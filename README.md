@@ -1,2 +1,16 @@
-# GROUP-ISP-18-19-
-group project for AI 
+# Finance Agentic AI Project
+## Project Overview
+This repository contains our agentic AI project in the finance domain.
+## Team Members
+- Member 1: Dev Patel
+- Member 2:
+## Project Ideas
+1. Chargeback evidence agent: gathers order, delivery and chat evidence for Indian merchants and drafts the dispute response
+2. M&A due-diligence red-flag agent: cross-checks a data room (MCA filings, GST, financials, contracts) and lists red flags with sources
+3. Settlement reconciliation agent (backup): matches UPI/card settlement files to gateway reports and the ledger
+
+Full idea cards are in ideas.md.
+## Final Project Idea
+To be decided.
+## Project Objectives
+To be added after finalizing the project idea.
