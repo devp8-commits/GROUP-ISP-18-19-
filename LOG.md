@@ -1,0 +1,6 @@
+# Team log
+
+## Session 1 (10 Dec 2026)
+- Built: team repository on GitHub, README with team members and ideas, ideas.md with three idea cards (chargeback evidence agent, M&A due-diligence red-flag agent, settlement reconciliation agent).
+- Stuck on: setting up Git, GitHub CLI, the Claude app and Python on our laptops; adding all four members as collaborators.
+- Decided: shortlist of three finance agent ideas; reconciliation is a backup because the market is crowded. Final pick to be agreed as a team.
