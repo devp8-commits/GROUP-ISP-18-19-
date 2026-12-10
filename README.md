@@ -3,7 +3,9 @@
 This repository contains our agentic AI project in the finance domain.
 ## Team Members
 - Member 1: Dev Patel
-- Member 2:
+- Member 2: Krish Patel
+- Member 3: Dakshil Shah
+- Member 4: Daksh Patel
 ## Project Ideas
 1. Chargeback evidence agent: gathers order, delivery and chat evidence for Indian merchants and drafts the dispute response
 2. M&A due-diligence red-flag agent: cross-checks a data room (MCA filings, GST, financials, contracts) and lists red flags with sources
