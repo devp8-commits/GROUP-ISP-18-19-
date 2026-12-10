@@ -42,6 +42,20 @@
 
 **Competition:** crowded. Razorpay Recon, Recko, OneCap and Cashfree already offer AI reconciliation, so this is our weakest idea.
 
+## Idea 4: Swap-ratio valuation agent (M&A)
+
+**Target user:** analyst at a registered valuer, merchant banker or company finance team working on an Indian merger or amalgamation
+
+**Pain today:** in a share-swap merger, valuers must value both companies with several methods (market price, comparables, DCF, net asset value), weight them and recommend a fair share exchange ratio. Building the models and the report takes weeks, and input errors or inconsistent assumptions can upset shareholders and draw objections at NCLT.
+
+**What the agent does:** reads both companies' financials and share price history, runs each valuation method, shows how different weightings change the swap ratio, checks that both valuations use consistent assumptions, and drafts the share exchange ratio report with every number traced to its source.
+
+**What a human must still decide:** the method weights, key assumptions and the final ratio, which the registered valuer signs and the boards approve.
+
+**Data:** made-up financials and share prices for two companies; public swap-ratio reports from past Indian mergers as format examples.
+
+**Competition:** swap ratios are prepared by registered valuers and Big 4 firms, often with a separate fairness opinion. Nobody yet clearly offers an agent that builds the multi-method valuation and drafts the report for smaller valuers (to verify).
+
 ## Favourite so far
 
-Idea 2 (M&A red flags): the pain is costly, the documents are messy, and a human clearly keeps the final call.
+Idea 2 (M&A red flags): the pain is costly, the documents are messy, and a human clearly keeps the final call. Idea 4 (swap ratio) is a strong alternative in the same M&A space.
