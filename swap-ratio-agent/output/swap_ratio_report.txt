@@ -1,0 +1,31 @@
+SWAP RATIO DRAFT (made-up data). Not a valuation opinion.
+A registered valuer must review and sign before any use.
+
+Input file: sample_companies.csv
+
+Acquirer: Acquirer Ltd
+  Market value per share (VWAP, 60 trading days, 2026-09-18 to 2026-12-10): 1032.15 INR. Source: sample_companies.csv, Acquirer Ltd, lines 2 to 61.
+  NAV per share (net assets 9800000000.00 INR / 12500000 shares): 784.00 INR. Source: sample_companies.csv, Acquirer Ltd, lines 2 to 61.
+Target: Target Ltd
+  Market value per share (VWAP, 60 trading days, 2026-09-18 to 2026-12-10): 336.49 INR. Source: sample_companies.csv, Target Ltd, lines 62 to 121.
+  NAV per share (net assets 2400000000.00 INR / 8000000 shares): 300.00 INR. Source: sample_companies.csv, Target Ltd, lines 62 to 121.
+
+Weights used: market price 50%, NAV 50% (set in the input file).
+Weighted value per share, Acquirer Ltd: 908.07 INR. Source: weights and VWAP/NAV above.
+Weighted value per share, Target Ltd: 318.25 INR. Source: weights and VWAP/NAV above.
+
+SWAP RATIO: 0.3505 new Acquirer Ltd share(s) for each 1 Target Ltd share. Source: the two weighted values above.
+
+Sensitivity: swap ratio for each weight split (source: same VWAP and NAV figures).
+  Market price %   NAV %   Swap ratio
+               0     100       0.3827
+              10      90       0.3754
+              20      80       0.3686
+              30      70       0.3622
+              40      60       0.3562
+              50      50       0.3505
+              60      40       0.3451
+              70      30       0.3399
+              80      20       0.3351
+              90      10       0.3304
+             100       0       0.3260
