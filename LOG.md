@@ -8,3 +8,4 @@
 ## Session 2 (15 Dec 2026)
 - Decided: final project idea is the swap-ratio valuation agent (Idea 4).
 - Built: README updated with the final idea and project objectives; ideas.md marks Idea 4 as the final choice.
+- Built: starter code with made-up data for two companies, four valuation methods (market price, comparables, DCF, NAV), weight scenarios, consistency checks and a generated draft swap ratio report.
