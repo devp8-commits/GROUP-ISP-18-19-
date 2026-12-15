@@ -1,0 +1,19 @@
+# Secrets: never commit keys, passwords or tokens
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Editor and OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local Claude Code settings that may hold personal paths
+.claude/settings.local.json
