@@ -4,7 +4,8 @@ from datetime import date
 from src.valuation import value_company
 from src.swap_ratio import weighted_value, swap_ratio, consistency_checks
 
-NAMES = {"market": "Market price", "comparables": "Comparable companies", "dcf": "DCF", "nav": "Net asset value"}
+NAMES = {"market": "Market price (VWAP)", "ccm": "Comparable companies (EV/EBITDA)", "dcf": "DCF",
+         "ecv": "Earnings capitalisation value", "nav": "Net asset value"}
 
 
 def per_ten(ratio):
@@ -52,10 +53,12 @@ def build_report(a, b, peers, weights, generated=None):
               f"Range across weight scenarios: {per_ten(low):.2f} to {per_ten(high):.2f} shares of {a['name']} per 10 of {b['name']}. "
               f"Recommended point (base weights): {per_ten(r):.2f}. The Registered Valuer chooses the final ratio.", "",
               "## 4. Sensitivity to method weights", "",
-              "| Scenario | Weights (market / comps / DCF / NAV) | Shares of A per 10 of B |", "|---|---|---|"]
+              "| Scenario | Weights (market / CCM / DCF / ECV / NAV) | Shares of A per 10 of B |", "|---|---|---|"]
     for name, w in weight_sets.items():
         ws = " / ".join(f"{w[m]:.0%}" for m in NAMES)
         lines.append(f"| {name} | {ws} | {per_ten(ratios[name]):.2f} |")
+    lines += ["", "The asset approach (NAV) has nil weight: the companies merge as going concerns, so the "
+              "operating business is valued on earnings and market evidence, not on break-up assets.", ""]
 
     lines += ["", "## 5. Workings (every number traced to the input files)", ""]
     for c, v, src in ((a, va, "data/company_a.json"), (b, vb, "data/company_b.json")):
@@ -63,7 +66,7 @@ def build_report(a, b, peers, weights, generated=None):
         lines += [f"- **{NAMES[m]}:** {v[m][1]}" for m in NAMES]
         lines.append("")
     lines += ["## 6. Decisions left to the valuer", "",
-              "- Final method weights and key assumptions (WACC, growth, forecasts)",
+              "- Final method weights and key assumptions (WACC, growth, forecasts, normalisation adjustments)",
               "- Final share exchange ratio, sign-off, and board approval"]
 
     return "\n".join(lines) + "\n"

@@ -10,10 +10,10 @@ import unittest
 from support import sample_report
 
 BASE_RATIO_LINE = (
-    "**6.86 equity shares of Alpha Textiles Ltd for every 10 equity shares of Beta Fabrics Ltd**"
+    "**6.67 equity shares of Alpha Textiles Ltd for every 10 equity shares of Beta Fabrics Ltd**"
 )
-RANGE_LINE = "Range across weight scenarios: 6.65 to 7.11 shares of Alpha Textiles Ltd per 10 of Beta Fabrics Ltd."
-RECOMMENDED_LINE = "Recommended point (base weights): 6.86."
+RANGE_LINE = "Range across weight scenarios: 6.48 to 6.95 shares of Alpha Textiles Ltd per 10 of Beta Fabrics Ltd."
+RECOMMENDED_LINE = "Recommended point (base weights): 6.67."
 
 
 class CommittedDraftTests(unittest.TestCase):
