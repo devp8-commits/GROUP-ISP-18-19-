@@ -2,28 +2,15 @@
 
 Run from the repo root: python -m unittest discover -s tests
 """
-import json
-import os
 import re
-import sys
 import unittest
-from datetime import date
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
-
-from src.report import build_report  # noqa: E402
-from src.valuation import load_peers  # noqa: E402
+from support import sample_report
 
 RANGE_LINE = re.compile(
     r"Range across weight scenarios: (\d+\.\d+) to (\d+\.\d+) shares .* "
     r"Recommended point \(base weights\): (\d+\.\d+)\."
 )
-
-
-def load(name):
-    with open(os.path.join(ROOT, "data", name)) as f:
-        return json.load(f)
 
 
 def sensitivity_ratios(text):
@@ -42,10 +29,7 @@ def sensitivity_ratios(text):
 
 class RangeOfRatiosTests(unittest.TestCase):
     def setUp(self):
-        a = load("company_a.json")
-        b = load("company_b.json")
-        peers = load_peers(os.path.join(ROOT, "data", "peers.csv"))
-        self.text = build_report(a, b, peers, load("weights.json"), generated=date(2026, 12, 15))
+        self.text = sample_report()
         match = RANGE_LINE.search(self.text)
         self.assertIsNotNone(match, "report has no range line in the expected form")
         self.low, self.high, self.recommended = (float(g) for g in match.groups())

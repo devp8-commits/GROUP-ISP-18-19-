@@ -1,6 +1,6 @@
 # Draft share exchange ratio report
 
-*Generated 2026-12-15 from made-up data. Draft for review by a registered valuer; not a final opinion.*
+*Generated 2026-12-15 from made-up data. Draft for review by a Registered Valuer; not a final opinion.*
 
 Merger of **Beta Fabrics Ltd** (transferor (merges into Alpha)) into **Alpha Textiles Ltd** (transferee (issues new shares)). Valuation date 2026-12-31. Values per share in INR.
 
@@ -18,7 +18,7 @@ Merger of **Beta Fabrics Ltd** (transferor (merges into Alpha)) into **Alpha Tex
 | Net asset value | 10% | 220.00 | 190.00 |
 | **Weighted value** | 100% | **480.75** | **329.76** |
 
-## 3. Recommended swap ratio (base weights)
+## 3. Recommended share exchange ratio (base weights)
 
 **6.86 equity shares of Alpha Textiles Ltd for every 10 equity shares of Beta Fabrics Ltd** (329.76 / 480.75 = 0.6859).
 
@@ -52,4 +52,4 @@ Range across weight scenarios: 6.65 to 7.11 shares of Alpha Textiles Ltd per 10 
 ## 6. Decisions left to the valuer
 
 - Final method weights and key assumptions (WACC, growth, forecasts)
-- Final swap ratio, sign-off, and board approval
+- Final share exchange ratio, sign-off, and board approval

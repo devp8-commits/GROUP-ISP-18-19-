@@ -3,22 +3,9 @@
 Seam: the report text returned by build_report.
 Run from the repo root: python -m unittest discover -s tests
 """
-import json
-import os
-import sys
 import unittest
-from datetime import date
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
-
-from src.report import build_report  # noqa: E402
-from src.valuation import load_peers  # noqa: E402
-
-
-def load(name):
-    with open(os.path.join(ROOT, "data", name)) as f:
-        return json.load(f)
+from support import load_pair, load_inputs, sample_report
 
 
 def section(text, number):
@@ -37,14 +24,11 @@ def section(text, number):
 
 class ReportSectionTests(unittest.TestCase):
     def setUp(self):
-        self.a = load("company_a.json")
-        self.b = load("company_b.json")
-        self.peers = load_peers(os.path.join(ROOT, "data", "peers.csv"))
-        self.weights = load("weights.json")
+        self.a, self.b = load_pair()
+        self.peers, self.weights = load_inputs()
 
     def report(self, a=None, b=None):
-        return build_report(a or self.a, b or self.b, self.peers, self.weights,
-                            generated=date(2026, 12, 15))
+        return sample_report(a or self.a, b or self.b)
 
     def test_consistency_section_says_no_issues_for_matching_inputs(self):
         self.assertIn("No issues found.", section(self.report(), 1))
@@ -58,11 +42,11 @@ class ReportSectionTests(unittest.TestCase):
     def test_decisions_section_names_weights_assumptions_ratio_and_sign_off(self):
         body = section(self.report(), 6)
         self.assertIn("Final method weights and key assumptions", body)
-        self.assertIn("Final swap ratio, sign-off, and board approval", body)
+        self.assertIn("Final share exchange ratio, sign-off, and board approval", body)
 
     def test_header_marks_report_as_draft_not_final_opinion(self):
         text = self.report()
-        self.assertIn("Draft for review by a registered valuer; not a final opinion.", text.splitlines()[2])
+        self.assertIn("Draft for review by a Registered Valuer; not a final opinion.", text.splitlines()[2])
 
     def test_header_names_valuation_date_and_currency(self):
         text = self.report()
