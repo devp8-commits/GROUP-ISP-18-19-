@@ -1,8 +1,0 @@
-{
-  "base": {"market": 0.3, "comparables": 0.2, "dcf": 0.4, "nav": 0.1},
-  "scenarios": {
-    "equal": {"market": 0.25, "comparables": 0.25, "dcf": 0.25, "nav": 0.25},
-    "market_heavy": {"market": 0.5, "comparables": 0.2, "dcf": 0.2, "nav": 0.1},
-    "dcf_heavy": {"market": 0.2, "comparables": 0.1, "dcf": 0.6, "nav": 0.1}
-  }
-}
