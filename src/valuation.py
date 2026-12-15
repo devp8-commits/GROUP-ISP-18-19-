@@ -12,7 +12,11 @@ def load_peers(path):
 
 
 def market_price(c):
+    """VWAP share price. For an infrequently traded listed share the price is kept in the background
+    only (value None) and the weights move to CCM (see swap_ratio.weighted_value)."""
     v = c["market_price_vwap"]
+    if c.get("infrequently_traded"):
+        return None, (f"VWAP {v:.2f} kept in background only: infrequently traded, so CCM is applied instead")
     return v, f"VWAP share price = {v:.2f}"
 
 
@@ -59,13 +63,27 @@ def dcf(c):
 
 
 def nav(c):
-    """Net asset value: realisable assets - external liabilities + notional calls - preference capital."""
-    net = c["realisable_assets"] - c["external_liabilities"] + c["notional_calls"] - c["preference_capital"]
+    """Net asset value per share, following the notes (section 3).
+
+    Net assets = realisable assets - external liabilities + notional calls - preference capital.
+    Fully paid value per share = net assets / total shares.
+    Partly paid shares: less the unpaid call per partly paid share (notional calls / partly paid shares).
+    """
+    calls, partly = c["notional_calls"], c["partly_paid_shares"]
+    if calls and not partly:
+        raise ValueError("Notional calls given but no partly paid shares to spread them over")
+    net = c["realisable_assets"] - c["external_liabilities"] + calls - c["preference_capital"]
     shares = c["shares_outstanding_crore"]
-    v = net / shares
-    return v, (f"Realisable assets {c['realisable_assets']} - external liabilities {c['external_liabilities']} "
-               f"+ notional calls {c['notional_calls']} - preference capital {c['preference_capital']} "
-               f"= {net:.2f} cr; / {shares} cr shares = {v:.2f}")
+    fully_paid = net / shares
+    unpaid = calls / partly if partly else 0.0
+    v = fully_paid - unpaid
+    head = (f"Realisable assets {c['realisable_assets']} - external liabilities {c['external_liabilities']} "
+            f"+ notional calls {calls} - preference capital {c['preference_capital']} = {net:.2f} cr; "
+            f"/ {shares} cr shares")
+    if partly:
+        return v, (f"{head} = fully paid {fully_paid:.2f}; less unpaid call per partly paid share "
+                   f"{unpaid:.2f} ({calls} / {partly} cr partly paid) = {v:.2f}")
+    return v, f"{head} = {v:.2f}"
 
 
 def value_company(c, peers):

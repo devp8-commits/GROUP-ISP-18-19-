@@ -2,9 +2,14 @@
 
 
 def weighted_value(values, weights):
+    """Weighted value per share. A method with no value (infrequently traded market price) passes its
+    weight to CCM, as the FAC 112 notes require."""
     if abs(sum(weights.values()) - 1) > 1e-9:
         raise ValueError(f"Weights must add up to 1, got {sum(weights.values())}")
-    return sum(values[m][0] * w for m, w in weights.items())
+    effective = dict(weights)
+    if values["market"][0] is None:
+        effective["ccm"] = effective.get("ccm", 0.0) + effective.pop("market", 0.0)
+    return sum(values[m][0] * w for m, w in effective.items())
 
 
 def swap_ratio(value_a, value_b):
