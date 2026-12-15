@@ -12,7 +12,8 @@ from support import load_inputs
 
 BASE_COMPANY = {
     "shares_outstanding_crore": 1.0, "market_price_vwap": 100.0, "ebitda": 100.0, "net_debt": 200.0,
-    "realisable_assets": 1000.0, "external_liabilities": 300.0, "notional_calls": 20.0, "preference_capital": 50.0,
+    "realisable_assets": 1000.0, "external_liabilities": 300.0, "notional_calls": 0.0, "preference_capital": 50.0,
+    "partly_paid_shares": 0.0,
     "pbt_history": [100.0], "pbt_adjustments": [], "future_recurring_expense": 0.0,
     "tax_rate": 0.0, "capitalisation_rate": 0.10,
 }
@@ -34,8 +35,13 @@ class MarketAndCcmTests(unittest.TestCase):
 
 class NavTests(unittest.TestCase):
     def test_nav_is_assets_less_liabilities_plus_calls_less_preference(self):
-        # (1000 - 300 + 20 - 50) / 10 shares = 67
-        self.assertAlmostEqual(nav(company(shares_outstanding_crore=10.0))[0], 67.0)
+        # (1000 - 300 - 50) / 10 shares = 65
+        self.assertAlmostEqual(nav(company(shares_outstanding_crore=10.0))[0], 65.0)
+
+    def test_notional_calls_are_added_then_unpaid_call_deducted(self):
+        # (1000 - 300 + 20 - 50) / 10 shares = 67; less 20 / 10 partly paid shares = 2 -> 65
+        c = company(shares_outstanding_crore=10.0, notional_calls=20.0, partly_paid_shares=10.0)
+        self.assertAlmostEqual(nav(c)[0], 65.0)
 
 
 class EcvTests(unittest.TestCase):

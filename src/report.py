@@ -8,6 +8,14 @@ NAMES = {"market": "Market price (VWAP)", "ccm": "Comparable companies (EV/EBITD
          "ecv": "Earnings capitalisation value", "nav": "Net asset value"}
 
 
+def fmt(value):
+    return "n/a" if value is None else f"{value:.2f}"
+
+
+def face(c):
+    return f"₹{c['face_value']:g}"
+
+
 def per_ten(ratio):
     """Scale a share exchange ratio to 'shares of A per 10 shares of B'."""
     return ratio * 10
@@ -40,7 +48,7 @@ def build_report(a, b, peers, weights, generated=None):
     lines += ["", "## 2. Value per share by method", "",
               f"| Method | Base weight | {a['name']} | {b['name']} |", "|---|---|---|---|"]
     for m in NAMES:
-        lines.append(f"| {NAMES[m]} | {weights['base'][m]:.0%} | {va[m][0]:.2f} | {vb[m][0]:.2f} |")
+        lines.append(f"| {NAMES[m]} | {weights['base'][m]:.0%} | {fmt(va[m][0])} | {fmt(vb[m][0])} |")
     wa, wb = weighted_value(va, weights["base"]), weighted_value(vb, weights["base"])
     r = swap_ratio(wa, wb)
     weight_sets = {"base": weights["base"], **weights["scenarios"]}
@@ -48,7 +56,8 @@ def build_report(a, b, peers, weights, generated=None):
     low, high = min(ratios.values()), max(ratios.values())
     lines += [f"| **Weighted value** | 100% | **{wa:.2f}** | **{wb:.2f}** |", "",
               "## 3. Recommended share exchange ratio (base weights)", "",
-              f"**{per_ten(r):.2f} equity shares of {a['name']} for every 10 equity shares of {b['name']}** "
+              f"**{per_ten(r):.2f} equity shares of {a['name']} of {face(a)} each fully paid up for every 10 equity shares "
+              f"of {b['name']} of {face(b)} each fully paid up** "
               f"({wb:.2f} / {wa:.2f} = {r:.4f}).", "",
               f"Range across weight scenarios: {per_ten(low):.2f} to {per_ten(high):.2f} shares of {a['name']} per 10 of {b['name']}. "
               f"Recommended point (base weights): {per_ten(r):.2f}. The Registered Valuer chooses the final ratio.", "",

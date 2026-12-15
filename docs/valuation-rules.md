@@ -23,6 +23,22 @@ Source: the FAC 112 chapter notes on valuation of shares (the course notes PDF, 
 - Average is a simple average. Weighted averages are not modelled.
 - Future recurring expenses are deducted after averaging, then tax is applied.
 
+## Partly paid shares (NAV)
+
+- Notional calls (unpaid amount on partly paid shares) are added to net assets.
+- Fully paid value per share = net assets / total shares.
+- Value per partly paid share = fully paid value less the unpaid call per partly paid share (notional calls / partly paid shares).
+- The report applies this to the partly paid class when `partly_paid_shares` is above zero. ECV and DCF are not adjusted.
+
+## Infrequently traded shares
+
+- If a listed share is infrequently traded (`infrequently_traded`), its market price is kept in the background only.
+- The market weight passes to CCM, so CCM carries the combined weight. The report shows the market row as n/a with the VWAP in the workings.
+
+## Face value
+
+- The swap ratio statement gives each company's face value (`face_value`, INR per share), as the notes' standard phrasing requires: "[X] equity shares of [Transferee] of ₹[FV] each fully paid up for every [Y] equity shares of [Transferor] of ₹[FV] each fully paid up".
+
 ## Combining methods
 
 - Weighted relative value per share = sum over methods of (method value x weight).
@@ -33,6 +49,5 @@ Source: the FAC 112 chapter notes on valuation of shares (the course notes PDF, 
 - Exclusion of abnormal years with zero operations (strikes, factory fires).
 - Weighted-average PBT with weights 1, 2, 3.
 - Market value conversion rules ("X% more than book value" and similar).
-- Partly paid-up shares (notional calls are input but not reduced per share).
 - Provident fund and investment classification (Trade vs. Non-trade), since the sample balance sheet has no such items.
 - Exclusion of goodwill and fictitious assets from realisable assets (the sample input is already net of these).
