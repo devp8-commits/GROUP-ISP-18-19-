@@ -1,16 +1,16 @@
 # Valuation rules applied in this repo
 
-Source: the FAC 112 chapter notes on valuation of shares (the course notes PDF, "Valuation of Shares — Complete Chapter Notes"). This page summarises the rules the code follows. It is not a copy of the notes.
+This page summarises the valuation rules the code follows.
 
 ## Methods
 
-| Method | Code | Rule applied | Notes reference |
-|---|---|---|---|
-| Market price | `market_price` | VWAP share price, per share | Section 2 (market approach) |
-| Comparable companies (CCM) | `ccm` | Median peer EV/EBITDA x EBITDA, less net debt, per share | Section 2 (CCM, EV/EBITDA) |
-| DCF | `dcf` | PV of forecast free cash flow plus PV of terminal value, less net debt, per share | Section 2 (income approach, DCF) |
-| Earnings capitalisation value (ECV) | `ecv` | Average normalised PBT, less future recurring expense, less tax = FMP (PAT); FMP x 100 / capitalisation rate; per share | Section 4 |
-| Net asset value (NAV) | `nav` | Realisable assets, less external liabilities, plus notional calls, less preference capital; per share | Section 3 |
+| Method | Code | Rule applied |
+|---|---|---|
+| Market price | `market_price` | VWAP share price, per share |
+| Comparable companies (CCM) | `ccm` | Median peer EV/EBITDA x EBITDA, less net debt, per share |
+| DCF | `dcf` | PV of forecast free cash flow plus PV of terminal value, less net debt, per share |
+| Earnings capitalisation value (ECV) | `ecv` | Average normalised PBT, less future recurring expense, less tax = FMP (PAT); FMP x 100 / capitalisation rate; per share |
+| Net asset value (NAV) | `nav` | Realisable assets, less external liabilities, plus notional calls, less preference capital; per share |
 
 ## Weights
 
@@ -37,7 +37,7 @@ Source: the FAC 112 chapter notes on valuation of shares (the course notes PDF, 
 
 ## Face value
 
-- The swap ratio statement gives each company's face value (`face_value`, INR per share), as the notes' standard phrasing requires: "[X] equity shares of [Transferee] of ₹[FV] each fully paid up for every [Y] equity shares of [Transferor] of ₹[FV] each fully paid up".
+- The swap ratio statement gives each company's face value (`face_value`, INR per share), in the standard phrasing: "[X] equity shares of [Transferee] of ₹[FV] each fully paid up for every [Y] equity shares of [Transferor] of ₹[FV] each fully paid up".
 
 ## Combining methods
 

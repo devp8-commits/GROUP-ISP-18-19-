@@ -1,6 +1,6 @@
-"""Valuation method formulas, checked against the FAC 112 chapter notes (docs/valuation-rules.md).
+"""Valuation method formulas, checked against a worked example and hand-computed inputs (docs/valuation-rules.md).
 
-Independent sources: the notes' worked examples and hand-computed inputs, not the report output.
+Independent sources: a worked example and hand-computed inputs, not the report output.
 Run from the repo root: python -m unittest discover -s tests
 """
 import unittest
@@ -45,8 +45,8 @@ class NavTests(unittest.TestCase):
 
 
 class EcvTests(unittest.TestCase):
-    def test_worked_example_capitalised_value_from_notes(self):
-        # Notes section 4: PAT 10,30,464.17 at a 10% rate gives a capitalised value of 1,03,04,641.67
+    def test_worked_example_capitalised_value(self):
+        # PAT 10,30,464.17 at a 10% rate gives a capitalised value of 1,03,04,641.67
         c = company(pbt_history=[1030464.17], tax_rate=0.0, capitalisation_rate=0.10)
         self.assertAlmostEqual(ecv(c)[0], 10304641.67, delta=0.05)
 
@@ -61,7 +61,7 @@ class EcvTests(unittest.TestCase):
         self.assertAlmostEqual(ecv(c)[0], 900.0)
 
     def test_abnormal_loss_is_added_back_to_its_year(self):
-        # Notes: abnormal loss is ADDED BACK to that year's PBT. Years 100, 100, 100 + 10 in year 3 -> average 103.33
+        # Abnormal loss is ADDED BACK to that year's PBT. Years 100, 100, 100 + 10 in year 3 -> average 103.33
         c = company(pbt_history=[100.0, 100.0, 100.0], pbt_adjustments=[{"year": 3, "amount": 10.0}])
         pat, average, adjusted = future_maintainable_profit(c)
         self.assertAlmostEqual(average, 310.0 / 3)
@@ -86,7 +86,7 @@ class WeightsAndRatioTests(unittest.TestCase):
                 self.assertAlmostEqual(sum(ws.values()), 1.0)
 
     def test_exchange_ratio_is_transferor_value_over_transferee_value(self):
-        # Notes section 5: Exchange Ratio = FV per share of transferor / FV per share of transferee.
+        # Exchange ratio = FV per share of transferor / FV per share of transferee.
         # swap_ratio(value_a, value_b) = value_b / value_a: shares of A per share of B.
         self.assertAlmostEqual(swap_ratio(100.0, 250.0), 2.5)
 

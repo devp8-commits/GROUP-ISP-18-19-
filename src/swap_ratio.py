@@ -3,7 +3,7 @@
 
 def weighted_value(values, weights):
     """Weighted value per share. A method with no value (infrequently traded market price) passes its
-    weight to CCM, as the FAC 112 notes require."""
+    weight to CCM."""
     if abs(sum(weights.values()) - 1) > 1e-9:
         raise ValueError(f"Weights must add up to 1, got {sum(weights.values())}")
     effective = dict(weights)
