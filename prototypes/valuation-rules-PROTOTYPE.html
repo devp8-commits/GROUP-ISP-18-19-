@@ -24,9 +24,9 @@
 </style>
 </head>
 <body>
-<div class="warn"><b>PROTOTYPE, throwaway.</b> Question: do the valuation methods (NAV, ECV, DCF, CCM, market price) and the manual weights behave as the FAC 112 notes describe? No company data is included. Company inputs start blank for the Registered Valuer. Units: crore shares and INR crore; per-share values in INR.</div>
+<div class="warn"><b>PROTOTYPE, throwaway.</b> Question: do the valuation methods (NAV, ECV, DCF, CCM, market price) and the manual weights behave as the valuation rules describe? No company data is included. Company inputs start blank for the Registered Valuer. Units: crore shares and INR crore; per-share values in INR.</div>
 <h1>Valuation of shares: method checks and manual weights</h1>
-<p class="note">Only one number in the notes can be checked directly (the ECV capitalisation example). The notes give no NAV or DCF figures, so those checks use hand-computed inputs and run the same functions the results use.</p>
+<p class="note">The ECV capitalisation example has one fixed figure to check. NAV and DCF checks use hand-computed inputs and run the same functions the results use.</p>
 
 <div class="card">
   <h2>1. Checks</h2>
@@ -45,7 +45,7 @@
     </div>
     <div class="col note">
       <div id="wsum"></div>
-      <p>Going-concern merger: NAV should carry nil weight (notes section 2). If a listed share is infrequently traded, its market weight moves to CCM.</p>
+      <p>Going-concern merger: NAV should carry nil weight. If a listed share is infrequently traded, its market weight moves to CCM.</p>
     </div>
   </div>
 </div>
@@ -76,17 +76,17 @@ const NAMES = { market: "Market price (VWAP)", ccm: "CCM (EV/EBITDA)", dcf: "DCF
 
 const ok = arr => arr.every(v => v !== null && v !== undefined && !Number.isNaN(v));
 
-// Notes section 4: capitalised value = PAT x 100 / rate
+// Capitalised value = PAT x 100 / rate
 function capitalised(pat, ratePct) { return pat * 100 / ratePct; }
 
-// Notes section 4: normalised PBT average, less recurring expense, less tax = FMP; capitalise; per share
+// Normalised PBT average, less recurring expense, less tax = FMP; capitalise; per share
 function ecvPerShare(pbts, fut, taxFrac, capFrac, shares) {
   const avg = pbts.reduce((a, b) => a + b, 0) / pbts.length;
   const pat = (avg - fut) * (1 - taxFrac);
   return (pat / capFrac) / shares;
 }
 
-// Notes section 3: (realisable assets - external liabilities + notional calls - preference) / shares,
+// NAV: (realisable assets - external liabilities + notional calls - preference) / shares,
 // less unpaid call per partly paid share (notional calls / partly paid shares)
 function navPerShare(assets, extliab, notional, pref, partly, shares) {
   const fully = (assets - extliab + notional - pref) / shares;
@@ -118,7 +118,7 @@ function methodValues(p, peer) {
   return v;
 }
 
-// Weighted value. A thin market's weight moves to CCM (notes section 2). Returns null if a weighted input is missing.
+// Weighted value. A thin market's weight moves to CCM. Returns null if a weighted input is missing.
 function weighted(vals, w, thin) {
   const e = { ...w };
   if (thin && e.market > 0) { e.ccm = (e.ccm || 0) + e.market; e.market = 0; }
@@ -189,13 +189,13 @@ const inr = x => (x === null || x === undefined) ? "—" :
 
 function runChecks() {
   const rows = [];
-  // 1. Notes' worked figure (section 4): PAT 10,30,464.17 at 10% -> 1,03,04,641.67
+  // 1. Fixed ECV figure: PAT 10,30,464.17 at 10% -> 1,03,04,641.67
   const cap = capitalised(1030464.17, 10);
-  rows.push(["ECV capitalisation: PAT 10,30,464.17 at 10% (notes section 4; notes round PAT to 2 dp, so allow under 0.05)", "1,03,04,641.67", inr(cap),
+  rows.push(["ECV capitalisation: PAT 10,30,464.17 at 10% (PAT is rounded to 2 dp, so allow under 0.05)", "1,03,04,641.67", inr(cap),
     Math.abs(cap - 10304641.67) < 0.05]);
-  // 2. NAV, hand-computed from the notes' formula: (1000 - 300 + 20 - 50) / 10 = 67, less 20 / 10 = 2 -> 65
+  // 2. NAV, hand-computed: (1000 - 300 + 20 - 50) / 10 = 67, less 20 / 10 = 2 -> 65
   const nav = navPerShare(1000, 300, 20, 50, 10, 10);
-  rows.push(["NAV, partly paid (hand-computed from notes section 3)", "65.00", inr(nav), Math.abs(nav - 65) < 1e-9]);
+  rows.push(["NAV, partly paid (hand-computed)", "65.00", inr(nav), Math.abs(nav - 65) < 1e-9]);
   // 3. DCF identity: flat FCF 100 for 5 years, WACC 10%, growth 0 -> perpetuity value 100 / 10% = 1,000
   const dcf = dcfPerShare([100, 100, 100, 100, 100], 0.10, 0, 0, 1);
   rows.push(["DCF, flat FCF with zero growth (hand-computed; perpetuity identity)", "1,000.00", inr(dcf), Math.abs(dcf - 1000) < 1e-6]);
