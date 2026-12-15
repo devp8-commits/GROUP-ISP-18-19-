@@ -4,6 +4,7 @@ Run from the repo root: python -m unittest discover -s tests
 """
 import json
 import os
+import re
 import sys
 import unittest
 from datetime import date
@@ -14,10 +15,29 @@ sys.path.insert(0, ROOT)
 from src.report import build_report  # noqa: E402
 from src.valuation import load_peers  # noqa: E402
 
+RANGE_LINE = re.compile(
+    r"Range across weight scenarios: (\d+\.\d+) to (\d+\.\d+) shares .* "
+    r"Recommended point \(base weights\): (\d+\.\d+)\."
+)
+
 
 def load(name):
     with open(os.path.join(ROOT, "data", name)) as f:
         return json.load(f)
+
+
+def sensitivity_ratios(text):
+    """Scenario name -> shares of A per 10 of B, read from the report's sensitivity table."""
+    ratios, in_section = {}, False
+    for line in text.splitlines():
+        if line.startswith("## 4."):
+            in_section = True
+        elif line.startswith("## "):
+            in_section = False
+        elif in_section and line.startswith("| ") and not line.startswith("| Scenario"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            ratios[cells[0]] = float(cells[-1])
+    return ratios
 
 
 class RangeOfRatiosTests(unittest.TestCase):
@@ -26,23 +46,22 @@ class RangeOfRatiosTests(unittest.TestCase):
         b = load("company_b.json")
         peers = load_peers(os.path.join(ROOT, "data", "peers.csv"))
         self.text = build_report(a, b, peers, load("weights.json"), generated=date(2026, 12, 15))
+        match = RANGE_LINE.search(self.text)
+        self.assertIsNotNone(match, "report has no range line in the expected form")
+        self.low, self.high, self.recommended = (float(g) for g in match.groups())
+        self.table = sensitivity_ratios(self.text)
 
-    def line_with(self, phrase):
-        matches = [line for line in self.text.splitlines() if phrase in line]
-        self.assertTrue(matches, f"no line contains {phrase!r}")
-        return matches[0]
+    def test_range_matches_lowest_and_highest_scenario_in_table(self):
+        self.assertEqual(len(self.table), 4)
+        self.assertAlmostEqual(self.low, min(self.table.values()), places=2)
+        self.assertAlmostEqual(self.high, max(self.table.values()), places=2)
 
-    def test_range_shows_lowest_and_highest_scenario_ratio(self):
-        # Scenario ratios per 10 shares of B: base 6.86, equal 7.11, market_heavy 7.11, dcf_heavy 6.65
-        line = self.line_with("Range")
-        self.assertIn("6.65", line)
-        self.assertIn("7.11", line)
+    def test_recommended_point_is_base_weight_row(self):
+        self.assertAlmostEqual(self.recommended, self.table["base"], places=2)
 
-    def test_base_ratio_is_marked_as_recommended_inside_range(self):
-        line = self.line_with("Recommended point")
-        self.assertIn("6.86", line)
-        low, high = 6.65, 7.11
-        self.assertTrue(low <= 6.86 <= high)
+    def test_recommended_point_lies_inside_range(self):
+        self.assertLessEqual(self.low, self.recommended)
+        self.assertLessEqual(self.recommended, self.high)
 
     def test_report_states_registered_valuer_chooses_final_ratio(self):
         self.assertIn("The Registered Valuer chooses the final ratio", self.text)
