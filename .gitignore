@@ -1,0 +1,17 @@
+# macOS junk
+.DS_Store
+
+# Claude Code local settings and worktrees
+.claude/
+
+# Secrets: never commit keys
+.env
+.env.*
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
