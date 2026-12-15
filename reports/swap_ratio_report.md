@@ -21,7 +21,7 @@ Merger of **Beta Fabrics Ltd** (transferor (merges into Alpha)) into **Alpha Tex
 
 ## 3. Recommended share exchange ratio (base weights)
 
-**6.67 equity shares of Alpha Textiles Ltd for every 10 equity shares of Beta Fabrics Ltd** (312.70 / 468.48 = 0.6675).
+**6.67 equity shares of Alpha Textiles Ltd of ₹10 each fully paid up for every 10 equity shares of Beta Fabrics Ltd of ₹10 each fully paid up** (312.70 / 468.48 = 0.6675).
 
 Range across weight scenarios: 6.48 to 6.95 shares of Alpha Textiles Ltd per 10 of Beta Fabrics Ltd. Recommended point (base weights): 6.67. The Registered Valuer chooses the final ratio.
 
