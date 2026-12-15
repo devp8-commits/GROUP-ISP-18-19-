@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PROTOTYPE: valuation rules (throwaway, wipe me)</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px; color: #1d1d1f; max-width: 980px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .warn { background: #fff4e5; border: 1px solid #f0b35c; padding: 8px 12px; margin-bottom: 16px; font-size: 13px; }
+  .row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .card { border: 1px solid #d0d0d6; border-radius: 8px; padding: 12px 16px; flex: 1; min-width: 280px; }
+  button { margin: 3px 4px 3px 0; padding: 5px 10px; cursor: pointer; }
+  button.on { background: #1d4e89; color: #fff; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; margin-top: 6px; }
+  td, th { border-bottom: 1px solid #eee; padding: 4px 6px; text-align: right; }
+  td:first-child, th:first-child { text-align: left; }
+  .big { font-size: 26px; font-weight: bold; }
+  .note { font-size: 12px; color: #555; }
+  pre { background: #f6f6f8; padding: 8px; font-size: 12px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="warn"><b>PROTOTYPE, throwaway.</b> Question: does the valuation-rules logic feel right? Flip the rules and watch the ratio move. Numbers are the sample data from <code>data/</code>. Nothing here is saved.</div>
+<h1>Share exchange ratio: rules playground</h1>
+<p class="note">Transferee A (Alpha) issues shares for transferor B (Beta). Ratio shown as shares of A per 10 shares of B.</p>
+
+<div class="row">
+  <div class="card">
+    <b>Company A (Alpha): transferee</b>
+    <div>Market price is thinly traded?
+      <button id="aThinNo" onclick="act('toggleThin','A')">No</button>
+      <button id="aThinYes" onclick="act('toggleThin','A')">Yes</button>
+    </div>
+    <div class="note">Unpaid call per partly paid share (NAV):
+      <button onclick="act('setUnpaid','A',0)">0</button>
+      <button onclick="act('setUnpaid','A',2)">2</button>
+    </div>
+  </div>
+  <div class="card">
+    <b>Company B (Beta): transferor</b>
+    <div>Market price is thinly traded?
+      <button id="bThinNo" onclick="act('toggleThin','B')">No</button>
+      <button id="bThinYes" onclick="act('toggleThin','B')">Yes</button>
+    </div>
+    <div class="note">Unpaid call per partly paid share (NAV):
+      <button onclick="act('setUnpaid','B',0)">0</button>
+      <button onclick="act('setUnpaid','B',20)">20</button>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <b>Weights</b>
+  <div>
+    <button onclick="act('useScenario','base')">Base (30/20/20/30/0)</button>
+    <button onclick="act('useScenario','equal')">Equal</button>
+    <button onclick="act('useScenario','market_heavy')">Market heavy</button>
+    <button onclick="act('useScenario','dcf_heavy')">DCF heavy</button>
+  </div>
+  <div class="note">Move 5 points of weight: from
+    <button onclick="act('moveWeight','market','ccm')">market to CCM</button>
+    <button onclick="act('moveWeight','ccm','market')">CCM to market</button>
+    <button onclick="act('moveWeight','dcf','ecv')">DCF to ECV</button>
+    <button onclick="act('moveWeight','ecv','dcf')">ECV to DCF</button>
+  </div>
+  <div id="weights" class="note"></div>
+</div>
+
+<div class="row" style="margin-top:16px">
+  <div class="card">
+    <div class="note">Recommended ratio (current weights)</div>
+    <div class="big" id="ratio"></div>
+    <div class="note" id="range"></div>
+    <div><button onclick="act('reset')">Reset to sample</button></div>
+  </div>
+  <div class="card">
+    <table id="values"></table>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px">
+  <b>Guided walkthrough</b>
+  <div class="note">Each step changes the state, then explains what the rule says.</div>
+  <div>
+    <button onclick="walk(0)">1. Sample</button>
+    <button onclick="walk(1)">2. Thin market for A</button>
+    <button onclick="walk(2)">3. Partly paid B</button>
+    <button onclick="walk(3)">4. Sensitivity extremes</button>
+  </div>
+  <div id="walkText" class="note"></div>
+</div>
+
+<h3>State log (after each action)</h3>
+<pre id="log"></pre>
+
+<script>
+// Pure logic (no DOM). Sample inputs match the repo's current report.
+const SAMPLE_VALUES = {
+  A: { market: 420.0, ccm: 469.20, dcf: 592.19, ecv: 434.00, nav: 220.00 },
+  B: { market: 310.0, ccm: 350.50, dcf: 371.77, ecv: 250.83, nav: 190.00 },
+};
+const SCENARIOS = {
+  base:         { market: 0.30, ccm: 0.20, dcf: 0.20, ecv: 0.30, nav: 0.0 },
+  equal:        { market: 0.25, ccm: 0.25, dcf: 0.25, ecv: 0.25, nav: 0.0 },
+  market_heavy: { market: 0.50, ccm: 0.20, dcf: 0.10, ecv: 0.20, nav: 0.0 },
+  dcf_heavy:    { market: 0.20, ccm: 0.10, dcf: 0.50, ecv: 0.20, nav: 0.0 },
+};
+const METHODS = ["market", "ccm", "dcf", "ecv", "nav"];
+const NAMES = { market: "Market price (VWAP)", ccm: "CCM (EV/EBITDA)", dcf: "DCF", ecv: "ECV", nav: "NAV" };
+// Partly paid: NAV is reduced by the unpaid call per share (notes section 3).
+const SAMPLE_STATE = {
+  thin: { A: false, B: false },
+  unpaid: { A: 0, B: 0 },
+  weights: { ...SCENARIOS.base },
+  scenario: "base",
+};
+
+function valuesFor(co, state, baseValues) {
+  const v = { ...baseValues[co] };
+  v.nav = v.nav - (state.unpaid[co] || 0);
+  if (state.thin[co]) v.market = null;     // kept in background only
+  return v;
+}
+
+// Mirrors src/swap_ratio.py weighted_value: a thin market's weight moves to CCM.
+function weighted(values, weights) {
+  const e = { ...weights };
+  if (values.market === null) {
+    e.ccm = (e.ccm || 0) + (e.market || 0);
+    delete e.market;
+  }
+  return Object.keys(e).reduce((s, m) => s + (values[m] ?? 0) * e[m], 0);
+}
+
+function computeRatio(state, weights) {
+  const va = valuesFor("A", state, SAMPLE_VALUES);
+  const vb = valuesFor("B", state, SAMPLE_VALUES);
+  const wa = weighted(va, weights), wb = weighted(vb, weights);
+  return { wa, wb, per10: 10 * wb / wa, va, vb };
+}
+
+function sensitivityRange(state) {
+  const ratios = Object.values(SCENARIOS).map(w => computeRatio(state, w).per10);
+  return { low: Math.min(...ratios), high: Math.max(...ratios) };
+}
+
+function applyAction(state, action, co, arg) {
+  const s = JSON.parse(JSON.stringify(state));
+  switch (action) {
+    case "toggleThin": s.thin[co] = !s.thin[co]; break;
+    case "setUnpaid": s.unpaid[co] = arg; break;
+    case "useScenario": s.weights = { ...SCENARIOS[co] }; s.scenario = co; break;
+    case "moveWeight": {
+      const from = co, to = arg, step = 0.05;
+      if (s.weights[from] >= step - 1e-9) { s.weights[from] -= step; s.weights[to] += step; }
+      s.scenario = "custom";
+      break;
+    }
+    case "reset": return JSON.parse(JSON.stringify(SAMPLE_STATE));
+  }
+  return s;
+}
+</script>
+
+<script>
+// UI (DOM only). Reads the pure logic above.
+let state = JSON.parse(JSON.stringify(SAMPLE_STATE));
+const log = [];
+
+function act(action, co, arg) {
+  // moveWeight passes (from, to) in co/arg; useScenario passes the name in co
+  state = applyAction(state, action, co, arg);
+  render(`${action} ${co ?? ""} ${arg ?? ""}`.trim());
+}
+
+function fmt(v) { return v === null ? "n/a" : v.toFixed(2); }
+
+function render(label) {
+  const r = computeRatio(state, state.weights);
+  const range = sensitivityRange(state);
+  document.getElementById("ratio").textContent = `${r.per10.toFixed(2)} shares of A per 10 of B`;
+  document.getElementById("range").textContent =
+    `Range across scenarios: ${range.low.toFixed(2)} to ${range.high.toFixed(2)}. Weights: ${state.scenario}.`;
+  document.getElementById("weights").textContent =
+    METHODS.map(m => `${NAMES[m]} ${(state.weights[m] * 100).toFixed(0)}%`).join(" / ");
+  document.getElementById("aThinYes").className = state.thin.A ? "on" : "";
+  document.getElementById("aThinNo").className = state.thin.A ? "" : "on";
+  document.getElementById("bThinYes").className = state.thin.B ? "on" : "";
+  document.getElementById("bThinNo").className = state.thin.B ? "" : "on";
+  let rows = "<tr><th>Method</th><th>A</th><th>B</th></tr>";
+  for (const m of METHODS) rows += `<tr><td>${NAMES[m]}</td><td>${fmt(r.va[m])}</td><td>${fmt(r.vb[m])}</td></tr>`;
+  rows += `<tr><td><b>Weighted</b></td><td><b>${r.wa.toFixed(2)}</b></td><td><b>${r.wb.toFixed(2)}</b></td></tr>`;
+  document.getElementById("values").innerHTML = rows;
+  log.push(`${label}\n  state: ${JSON.stringify(state)}\n  ratio per 10 = ${r.per10.toFixed(4)}  range ${range.low.toFixed(2)}-${range.high.toFixed(2)}`);
+  document.getElementById("log").textContent = log.join("\n");
+}
+
+const WALK = [
+  { text: "Sample: base weights, no thin trading, no unpaid calls. Expect 6.67, range 6.48 to 6.95 (matches the committed report).",
+    run: () => { state = JSON.parse(JSON.stringify(SAMPLE_STATE)); } },
+  { text: "Thin market for A: A's market price is background only, so its 30% moves to CCM. Watch A's weighted value rise and the ratio drop.",
+    run: () => { state = JSON.parse(JSON.stringify(SAMPLE_STATE)); state.thin.A = true; } },
+  { text: "Partly paid B: NAV for B drops by the unpaid call per share (20 here). NAV has nil weight in going-concern mergers, so the ratio should not move at base weights. Check that.",
+    run: () => { state = JSON.parse(JSON.stringify(SAMPLE_STATE)); state.unpaid.B = 20; } },
+  { text: "Sensitivity extremes: the DCF-heavy and market-heavy sets bound the range. Turn on thin trading for both to see the range shift.",
+    run: () => { state = JSON.parse(JSON.stringify(SAMPLE_STATE)); state.thin.A = true; state.thin.B = true; state.weights = { ...SCENARIOS.market_heavy }; state.scenario = "market_heavy"; } },
+];
+function walk(i) {
+  WALK[i].run();
+  document.getElementById("walkText").textContent = WALK[i].text;
+  render(`walk ${i + 1}`);
+}
+
+render("start");
+</script>
+</body>
+</html>
