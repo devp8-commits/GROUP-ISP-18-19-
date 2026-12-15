@@ -1,163 +1,133 @@
-# Build plan: Swap-ratio valuation agent and app
+# Project plan: Swap-ratio valuation agent and app
 
-Status: draft for team review. Based on the approved research deck (`research/India_MA_Valuation_Agent_Research.pptx`, on branch `claude/india-ma-valuation-agent-cef54d`) and the green flag from our faculty mentor. Sir asked us to research further and build an AI agent and an app.
+Status: draft for team review. Aligned to the course outline and session plan of **Reimagining Finance with Agentic AI** (Prof. Arun Gupta, Ahmedabad University, Independent Study Period, December 2026). Built on the approved research deck (`research/India_MA_Valuation_Agent_Research.pptx`, branch `claude/india-ma-valuation-agent-cef54d`).
 
-## 1. Goal
+## 1. Decisions to confirm with the professor first
 
-Build a working prototype that helps a registered valuer (IBBI, Section 247 Companies Act 2013) prepare a share swap-ratio valuation for an Indian merger:
+1. **Team size.** The outline says teams of **two**. We are four. Options: split into two teams of two, each building a different product, or ask for an exception with one shared product. Until decided, this plan assumes one product with four members.
+2. **Project choice.** The outline allows our own finance application, or one of five reserve projects. The swap-ratio agent is our own project, so it must pass the Project Selection and Scoping Clinic (1 hour, outside class) before Session 3.
+3. **Course stack.** The course requires Claude Code, Git/GitHub, GitHub Spec Kit, Supabase with pgvector, Pydantic, FastMCP, Docling, Presidio, promptfoo, Langfuse, React, FastAPI, Vercel, PostHog and Gitleaks. This plan uses that stack. It replaces the Streamlit choice in the earlier draft.
+4. **Starter repository.** The outline says each team repo is created from the course starter. We do not have that starter yet. Ask for it, or confirm that our repo is acceptable.
+5. **Session dates.** The outline gives no calendar dates. Assignment deadlines are "before 9:30 AM on the next class day". We need the dates.
 
-1. The **agent** reads both companies' inputs, runs several valuation methods, tests how weights change the swap ratio, checks the inputs for consistency, and drafts a report with every number traced to its source.
-2. The **app** is where the valuer uploads data, sets assumptions and weights, sees the sensitivity table, reviews the draft, and exports it with an audit trail.
+## 2. Product in one line
 
-The AI never signs. The registered valuer decides the weights and assumptions and signs the report. Every design choice below follows from that rule.
+An agent that helps a **registered valuer** (IBBI, Section 247 Companies Act 2013) prepare a share swap-ratio report for an Indian merger. It runs several valuation methods, shows how weights change the ratio, checks the inputs for consistency, and drafts the report with every number traced to a source. **The AI never signs; the valuer decides the weights and signs.**
 
-## 2. What the research tells us to build
+Why this fits the course's central challenge (redesigning a workflow across AI, software and a human):
 
-| Finding (from the deck) | Design consequence |
+| Part of the workflow | Who does it |
 |---|---|
-| Swap ratios get challenged; the Philips case had Rs 740 vs Rs 4,605–6,119 per share, both DCF (slide 7) | Show a sensitivity table and a documented assumption for every number. One ratio alone is not enough. |
-| The real cost is delay and rework, not the fee (slide 6) | Optimise for a first draft in hours, with traceable numbers, not for cheap pricing. |
-| No competitor found with a swap-ratio flow or IBBI sign-off (slides 8–9) | The swap-ratio step and the sign-off trail are the differentiator. Build these first. |
-| Only IBBI-registered valuers can sign (slide 3) | Human sign-off is a hard gate. Audit log of who changed what. |
-| Pannalal Bhansali v. Bharti Telecom (Mar 2026): valuation report not mandatory for capital reduction under s.66 (new finding, not in the deck) | Target merger/amalgamation schemes first, where a swap-ratio report is required. Re-check before the final presentation. |
-| Corporate Laws (Amendment) Bill 2026 would lower approval thresholds, still a bill (slide 12) | Do not build the product on it. Keep the rules module configurable. |
+| Reading inputs, running valuation methods, computing the ratio and sensitivity | Code (deterministic, tested) |
+| Finding inconsistencies, drafting explanations and report text, citing sources | AI agent (checked by code) |
+| Choosing weights and assumptions, reviewing, signing | Registered valuer (human) |
 
-## 3. Scope
+Grounding from the research deck: the Philips India NCLT case (Rs 740 vs Rs 4,605–6,119 per share, both DCF) shows why a sensitivity table and documented assumptions matter; no competitor found offers the swap-ratio flow or IBBI sign-off trail.
 
-**In scope (MVP)**
-- Two companies, one merger, one swap ratio.
-- Four methods from the deck: DCF, comparable multiples, NAV, market price (averaged).
-- Weight sliders with a sensitivity table of swap ratio against weights.
-- Consistency checks: same valuation date, same currency, same share count basis, net debt treated the same way in both companies.
-- Draft report (docx or PDF) with an appendix listing every input and its source.
-- Audit log: each input change, weight change and sign-off with a time stamp.
-- Synthetic data only. No real company data.
+## 3. Scope of the MVP
 
-**Out of scope (for now)**
-- Real company data, live MCA/NSE/BSE feeds.
-- NCLT filing or e-filing.
-- Fairness opinions, tax or FEMA valuations.
-- Multi-user roles beyond "valuer" and "reviewer".
-- Any production hosting or payment.
+**In:** one merger, two companies (A listed, B unlisted), four methods (DCF, comparable multiples, NAV, market price), weight sensitivity, consistency checks, draft report with source appendix, valuer approve/override, audit trail. Synthetic data only.
 
-## 4. Architecture
+**Out:** real company data, live MCA/NSE/BSE feeds, NCLT filing, fairness opinions, tax or FEMA valuations, production hosting beyond the course's Vercel demo.
+
+## 4. Session-by-session plan
+
+The outline's 14 sessions, with what we build in each. Assignments are due before 9:30 AM on the next class day (Session 13: before the Expo).
+
+| Session | Course topic | What we do for our product | Our assignment deliverable |
+|---|---|---|---|
+| 1 | LLMs vs agents; agentic opportunities in finance | Repo, README, idea cards (done: `ideas.md`, `LOG.md`) | Repo on both laptops, README, 2–3 idea cards, chatbot-vs-agent comparison |
+| 2 | Coding agents, costs, project selection | Choose the swap-ratio project; competitor check (start from deck slides 8–9, verify each); rename repo to match the project; start brand kit | Chosen project, one-page problem brief, checked competitor table, brand-kit start |
+| Clinic | Project selection and scoping (1 hour, outside class) | Approved problem statement, target user (valuer), workflow, data plan, measure of success | Scope approved by the professor |
+| 3 | Spec-driven development (Spec Kit) | Constitution (IBBI sign-off is a hard rule; no secrets; synthetic data only); spec for the valuation engine's DCF feature with numbered requirements, each proven by a test; `CLAUDE.md`; `.env` for keys; first Claude skill | Constitution, `CLAUDE.md`, first feature with passing tests, first decision records, first skill, tag `session-03` |
+| 4 | Agent architecture | AI / code / person diagram in Excalidraw; system prompt and context plan; core loop: AI finds contradictions between the two companies' inputs, code checks each citation | Design diagram in project docs, system prompt, core loop logging what AI proposed vs what code enforced |
+| 5 | Tools and APIs (MCP), data | Synthetic data for two companies in Indian formats (financials, share prices, MCA master data) behind a swappable data source; read-only MCP tools (`load_inputs`, `run_valuation`, `compute_swap_ratio`); data note on consent, purpose, retention (DPDP Act); work on branches | Synthetic data, data note, two read-only tools, MCP server connected to Claude Code, a merged branch |
+| 6 | Documents, data, RAG | Ingest past swap-ratio reports and annual reports (Docling); cited answers; hide PAN, GSTIN and other personal data with Presidio before any AI call; tamper-proof audit record; cite-your-source skill | Document search with cited answers, tamper-proof record, Presidio redaction, cite-your-source skill |
+| 7 | Testing and evaluation | 10+ tests (normal, difficult, missing data, tricky); engine tests against hand-computed swap ratios; promptfoo evals: the draft may cite only engine outputs; compare two models on accuracy, cost, speed; CI on GitHub Actions; protected `main`, changes only by reviewed PR | 10+ tests, promptfoo evals, two-model comparison with decision record, passing CI, one reviewed PR |
+| 8 | Reliable multi-step workflows | Checkpoints per valuation run; stopping rules (stop and ask if an input is missing; never fill in); handover to the valuer; planted failures (timeouts, missing share-price data); debug one bad answer in five steps; subagents | Checkpoints, stopping rules, handover, planted failures each proven by a test, one debugged answer |
+| 9 | Front-end UI and product experience | React, Vite, Tailwind, shadcn/ui over FastAPI. Screens: setup, inputs with validation status, method weights, result and sensitivity table, consistency checks, draft review, approve or override; start the product website (Google Stitch for sketches, PostHog for usage) | Main screens including approve or override, first website, README with screenshots |
+| 10 | Packaging and deployment | Deploy on Vercel (UI and backend), Supabase for data and logins; no keys in repo; cost log: hosting and review-time costs, cost per task on two models, price estimate | Live demo on Vercel with Supabase, cost table, price estimate |
+| 11 | Security, monitoring, audit | Attack table: prompt injection through uploaded documents, unsafe tool calls, data leakage, excessive permissions; a tested control for each; Langfuse tracing; spending cap in code; Claude Code hooks as rules; Gitleaks scan; redeploy | Attack table with controls, tracing, spending cap, clean Gitleaks scan, redeployed demo |
+| 12 | BFSI pilot readiness | Production-readiness review: valuer-facing controls, release and rollback, failure drill; pilot plan with unit economics; licence check (open-source licence); GitHub Release v1.0 with notes; check no secrets or real data in the release | Release v1.0, failure-drill results, pilot plan, finished website, one-page overview |
+| 13 | Project feedback | Pitch the app; investor deck (market sizing, traction, funding routes in India); final fixes; investor-ready repo | Feedback changes, investor-ready repo, pitch deck, tag for the Expo version |
+| 14 | ISP Expo | Live demo of the working prototype; business value; how it was tested; how it would be piloted | Expo presentation |
+
+**Founder's Corner topics** (taught in class, we apply them): value proposition and a baseline (hours per valuation, error rate), product-led demo, cost and pricing, enterprise sales and pilot economics, DPDP and India data infrastructure.
+
+## 5. Architecture (course stack)
 
 ```
-          +------------------------------+
-  Inputs  |  App (Streamlit, Python)     |  upload CSV/XLSX, weights, notes,
---------->|  - inputs, weights, review   |  review draft, sign-off button
-          |  - sensitivity table, audit  |
-          +--------------+---------------+
-                         |
-                         v
-          +------------------------------+
-          |  Valuation engine (Python)   |  deterministic: DCF, multiples,
-          |  - all numbers computed here |  NAV, market price, swap ratio,
-          |  - unit tests against hand   |  sensitivity grid, consistency checks
-          |    calculations              |
-          +--------------+---------------+
-                         |  results as structured JSON
-                         v
-          +------------------------------+
-          |  Agent (Claude API, tool use)|  calls engine tools, explains
-          |  - plans the run             |  breaks in consistency, drafts the
-          |  - explains results          |  report text. Never invents a number:
-          |  - drafts report text        |  every figure must come from the engine.
-          +--------------+---------------+
-                         |
-                         v
-          Draft report (docx/PDF) + audit log (SQLite)
+ Valuer (browser)
+      |
+      v
+ React + Vite + Tailwind + shadcn/ui  -->  FastAPI (Python, Pydantic models)
+                                                |
+                     +--------------------------+------------------------+
+                     |                                                   |
+          Valuation engine (deterministic)                 Agent (Claude API, tool use)
+          DCF, multiples, NAV, market price,              plans the run, explains results,
+          swap ratio, sensitivity, consistency checks     drafts report text; every figure
+          unit-tested against hand calculations           must come from engine output
+                     |                                                   |
+                     +-------------------+-------------------------------+
+                                         |
+                    Supabase (Postgres + pgvector for documents, audit log, logins)
+                    Presidio (personal data hidden before AI calls), Docling (PDF to text)
+                    FastMCP tools, Langfuse tracing, PostHog analytics
+                                         |
+                     Vercel (hosting), GitHub Actions (CI), Gitleaks (secret scan)
 ```
 
-**Key rule:** the engine computes numbers, the agent explains them. If the agent's text contains a number that is not in the engine output, the check fails and the draft is blocked. This is one of the first tests we write.
+**Key rule:** the engine computes numbers; the agent explains them. A guard checks every number in the agent's draft against the engine output and blocks the draft if one is unknown. This guard is one of the first tests.
 
-**Tech stack (proposed)**
-- Python 3.11+, pandas, numpy, pytest.
-- Streamlit for the app (fastest to a working screen for a student team). Revisit only if we need multi-user login.
-- Claude API with tool use for the agent (a current Claude model, chosen at build time).
-- SQLite for the audit log. python-docx for the report.
-- GitHub for code; one folder per part: `engine/`, `agent/`, `app/`, `data/synthetic/`, `tests/`.
+## 6. Data
 
-## 5. The agent: tools and behaviour
+- **Synthetic only.** Two made-up companies: A (listed acquirer) and B (unlisted target), three years of financials, one year of daily share prices for A, peer multiples.
+- **Known answers.** Each test case has a swap ratio we calculate by hand, so the engine is checked against our own numbers.
+- **Public examples.** Public structure of past swap-ratio reports as format examples; no copied text. Public information from the research deck is cited with its source.
+- Never use real customer data, confidential data, keys or passwords. Repos are public.
 
-Tools the agent may call (all wrap engine functions):
-1. `load_inputs(company, file)`: reads and validates a company's financials and share prices.
-2. `run_valuation(company, methods, weights)`: returns value per method and the blended value.
-3. `compute_swap_ratio(value_a, value_b, shares_a, shares_b)`: returns the ratio.
-4. `sensitivity(weight_grid)`: returns the swap ratio across weight combinations.
-5. `check_consistency()`: returns a list of mismatches, each with a severity.
-6. `draft_section(section_name)`: returns report text that cites engine output IDs.
+## 7. Team roles (to adjust once the team-size question is answered)
 
-Agent rules:
-- Ask the valuer before choosing weights. Never pick them silently.
-- Report every consistency mismatch, even when the run continues.
-- Flag when the sensitivity range is wide (for example, the ratio moves by more than 10% across plausible weights), with a note that the report must explain why.
-- Stop and ask if an input is missing. Do not fill it in.
-
-## 6. The app: screens (MVP)
-
-1. **Setup:** valuation date, currency, two company names, upload files.
-2. **Inputs review:** table of each input with its source file and a validation status.
-3. **Methods and weights:** sliders per method, default equal weights, shown with a warning that the valuer must set them.
-4. **Result:** value per method, blended value, swap ratio, and the sensitivity heatmap.
-5. **Consistency:** list of checks with pass, warn or fail.
-6. **Draft report:** agent-written sections next to the engine numbers they cite; the valuer edits and approves each section.
-7. **Sign-off and audit:** approve button (valuer name and registration number as text), export, audit log view.
-
-## 7. Data
-
-- Two synthetic companies, A (acquirer, listed) and B (target, unlisted), with 3 years of financials, 1 year of daily share prices for A, and a fixed set of peer multiples.
-- Known answers: each test case has a hand-computed swap ratio, so the engine is checked against numbers we worked out ourselves.
-- Optional: one past Indian swap-ratio report as a format example. Only the public structure, no copied text.
-
-## 8. Quality checks
-
-- **Unit tests:** each method against hand calculations (target: all passing before the app is built on them).
-- **Consistency tests:** deliberately broken inputs (different dates, mismatched share counts) must be caught.
-- **Agent tests:** a fixed set of prompts; the draft must cite only engine IDs and must not contain numbers outside the engine output.
-- **Usability test:** two or three people in the team walk through a case, timed. Target: the full run under 30 minutes with the synthetic data.
-
-## 9. Timeline (assumed 10 weeks; adjust to the college calendar)
-
-| Weeks | Work | Done when |
+| Role | Owner | Main sessions |
 |---|---|---|
-| 1 | Research follow-up: count IBBI SFA valuers, confirm the RVO and SEBI points, check the Philips appeal, read the primary sources on sebi.gov.in and mca.gov.in | Research note in repo; deck corrected |
-| 2 | Synthetic data, engine: DCF, multiples, NAV, market price | Unit tests passing |
-| 3 | Swap ratio, sensitivity grid, consistency checks | Known test cases match |
-| 4 | Agent: tools wired to engine; number-check guard | Agent tests passing |
-| 5 | App skeleton: setup, inputs, weights, results | Clickable run end to end |
-| 6 | Sensitivity heatmap, consistency screen | Screens reviewed by team |
-| 7 | Draft report generation, appendix of sources | Draft docx exported |
-| 8 | Sign-off, audit log, export | Full flow works |
-| 9 | Usability test with teammates; fix issues | Test notes written |
-| 10 | Final report, demo, slides | Presented to sir |
+| Valuation engine and tests | Member 1 | 3, 5, 7 |
+| Agent: tools, prompts, guard, evals | Member 2 | 4, 6, 7, 8 |
+| Front end and deployment | Member 3 | 9, 10, 11 |
+| Data, research follow-up, pitch and pilot plan | Member 4 | 2, 5, 6, 12, 13 |
 
-Checkpoint with sir after week 3 (engine working) and week 7 (draft report). Go/no-go on the next phase based on the valuer interviews from the deck's next steps (5–10 valuers).
+Every member reads and reviews the pull requests of others. Every member fills in their part of the reflection sheet.
 
-## 10. Team split (4 members)
+## 8. Research follow-up (this is part of Sessions 2 and 12)
 
-Suggested, to be agreed by the team:
-- **Member 1 (engine):** valuation methods and swap ratio, unit tests.
-- **Member 2 (agent):** tool definitions, number-check guard, prompts and agent tests.
-- **Member 3 (app):** Streamlit screens, sensitivity heatmap, audit log.
-- **Member 4 (data and report):** synthetic data sets, consistency checks, report template, research follow-ups and the valuer interviews.
+From the deck's open items and the new checks:
 
-Everyone reviews everyone's pull requests. Each member keeps the team log in `LOG.md`.
+- **Valuer count:** filter the IBBI register by SFA class; the total was not found. Source: [IBBI registered valuers](https://ibbi.gov.in/service-provider/rvs?page=307).
+- **RVO capital rule:** confirmed as an MCA amendment (G.S.R. 432(E)), Rs 25 lakh minimum capital, existing RVOs until 31 March 2028. Effective date differs across sources (1 or 5 June 2026): check the gazette.
+- **SEBI letter (16 Nov 2026, No. I/25868/2026):** one applicant; informal guidance, not a regulation.
+- **Corporate Laws (Amendment) Bill 2026:** still a bill; JPC report presented 3 Aug 2026. Do not build the product on it.
+- **Philips India NCLAT appeal:** pending; next hearing 20 Jan 2027. The fair-value figures differ across sources: reconcile before citing.
+- **Pannalal Bhansali v. Bharti Telecom (Supreme Court, March 2026):** a valuation report is not mandatory for capital reduction under Section 66. Read the judgment; it weakens the urgency case for that use. Focus the product on schemes of merger (Sections 230–232).
+- **Competitors:** no AI swap-ratio tool found in one search. Check again in Session 2 with the course's research method, and open each site.
 
-## 11. Risks and what we do
+Correct deck slide 12 (RVO rule and Bill) and slide 7 (Philips figures) before the Session 13 pitch.
 
-| Risk | What we do |
-|---|---|
-| The agent invents or changes numbers | Engine computes; number-check guard blocks drafts with unknown numbers |
-| Scope creep into real data or NCLT filing | Out of scope list above; sir approves any change |
-| Regulatory facts change (RVO rule, SEBI letter, Bill) | Rules kept in a config file with source and date; re-check before the final demo |
-| Weak evidence for market size or buyers | Keep the deck's "estimate" tags; interview valuers in week 9 |
-| Team unfamiliar with Git or Python | Week 1 setup session for all members; shared branch rules |
+## 9. Risks and controls
 
-## 12. Open questions for sir
+| Risk | Control | Where |
+|---|---|---|
+| The agent invents or changes a number | Engine computes; number guard blocks unknown figures | Sessions 4, 7 |
+| Prompt injection through an uploaded document | Document text treated as data; tool permissions limited; attack tested | Sessions 6, 11 |
+| Personal data leaks to an AI call | Presidio before every AI call; test with sample PAN and GSTIN | Session 6 |
+| Keys committed to the public repo | `.env` only; Gitleaks in CI; hooks | Sessions 3, 11 |
+| Scope too big for the course calendar | MVP scope in section 3; cut features, not tests | All |
+| Regulatory facts change | Rules in a config file with source and date; re-check before Session 13 | Sessions 12, 13 |
+| Team of four where the course expects two | Decision in section 1 | Before Session 2 |
 
-1. Should the MVP cover only share-swap mergers under Sections 230–232, or also reductions of capital?
-2. Is Streamlit acceptable for the app, or is a web framework required?
-3. Which model provider and budget should the agent use? (We plan the Claude API.)
-4. Can we interview one or two registered valuers through the college network?
-5. Do we present a working demo, a recorded demo, or both at the end?
+## 10. Open questions for the professor
+
+1. Can a four-member team build one product, or must we split into two teams of two?
+2. Is the swap-ratio agent accepted as our own project, given the Clinic?
+3. Can we have the course starter repository?
+4. What are the session dates and assignment deadlines?
+5. Is an interview with two or three registered valuers possible through the college network?
