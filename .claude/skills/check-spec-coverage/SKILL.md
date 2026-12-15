@@ -14,7 +14,7 @@ Purpose: enforce constitution principle III ("every requirement proven by a test
 
 - `specs/<feature>/spec.md`: requirements in the table under "Functional Requirements", each row like `| FR-001 | ... | T-001, T-006 |`.
 - `specs/<feature>/tests.md`: test list, each row like `| T-001 | Normal | FR-002, FR-003 | ... |`.
-- Test code: `tests/unit/test_*.py` (and any other `tests/` file). A test counts as existing when a function or comment named with its ID exists, for example `def test_T001_...` or `# T-001`.
+- Test code: `tests/unit/test_*.py` (and any other `tests/` file). A test counts as existing when a function or comment named with its ID exists. Accept both spellings of the ID: `T-001` in comments and `T001` in function names, for example `def test_T001_...` or `# T-001`. Both forms refer to the same test.
 
 If the feature argument is empty, run the check for every folder in `specs/`.
 

@@ -48,12 +48,15 @@ Each test is written from the spec before the code. Expected values are calculat
 | T-008 | Normal | FR-011 | SYNTH-A | Every step shows formula, inputs and source |
 | T-009 | Structural | FR-013 | Search the engine code | No import or call of any language-model library in the valuation module |
 
-## Test cases still to add (from the edge cases in the spec)
+## Added after the spec's edge cases and scenarios
 
-- Single-year forecast with terminal value given explicitly: accepted.
-- Single-year forecast without terminal value: error.
-- Negative FCF in some years: result returned with a loss-making warning.
-- Net debt greater than enterprise value: negative equity with a warning.
-- Discount rate higher for the same cash flows gives a lower value (User Story 1, scenario 3).
+| ID | Type | Covers | Input | Expected result |
+|---|---|---|---|---|
+| T-010 | Edge (warning) | FR-014 | SYNTH-A with FCF for year 2 = −20 | Result returned; warning names negative free cash flow |
+| T-011 | Edge (warning) | FR-014 | SYNTH-A with net debt 2,000 | Result returned; equity value negative; warning names negative equity |
+| T-012 | Edge | FR-015 | Single year FCF 100, terminal value 1,000 (explicit), r 0.12 | Accepted; EV = (100 + 1,000) / 1.12 = 982.14 (±0.01) |
+| T-013 | Error (edge) | FR-015 | Single year FCF 100, no terminal value | Stops with error naming "terminal value" |
+| T-014 | Scenario (US1-3) | FR-002 | SYNTH-A with discount rate 0.14 instead of 0.12 | Value per share lower than 147.69 |
+| T-015 | Error | FR-001 | Eleven years of FCF | Stops with error naming "free cash flow" |
 
-These are added to the test file as the spec is completed, bringing the total past the course target of ten.
+With these, the feature has 15 tests against the course target of ten.

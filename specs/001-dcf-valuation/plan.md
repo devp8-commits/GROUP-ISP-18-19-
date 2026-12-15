@@ -158,6 +158,12 @@ requirements.txt         # pydantic, pytest (pinned)
 | `Decimal` division by zero when r = g. | The check in step 3 runs before any division; T-003 covers it. |
 | AI-made changes weaken a test. | CLAUDE.md rule 4; reviewer checks test diffs first. |
 
+## Deviations as built
+
+1. `free_cash_flow` is `list[Decimal | None]`, not `list[Decimal]`. A `None` marks a missing year, so T-004 can name "free cash flow, year 3". A plain list cannot show which year is missing.
+2. `value_dcf` accepts raw input (a mapping) as well as `CompanyInput`, so invalid input raises `ValuationInputError` rather than a Pydantic error. The spec's single error type for the valuer depends on this.
+3. Spec gained FR-014 (warnings) and FR-015 (single-year rule), and tests T-010 to T-015, after the edge cases in the spec were turned into tests.
+
 ## Complexity Tracking
 
 No constitution violations. Nothing to justify.

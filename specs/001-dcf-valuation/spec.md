@@ -60,8 +60,8 @@ Each requirement is proven by the test listed in the **Proven by** column (see `
 
 | ID | Requirement | Proven by |
 |---|---|---|
-| FR-001 | The system MUST accept a forecast of free cash flow for one to ten years, in INR crore, with one value per year. | T-001, T-006 |
-| FR-002 | The system MUST discount each year's free cash flow at the stated discount rate, using end-of-year discounting. | T-001 |
+| FR-001 | The system MUST accept a forecast of free cash flow for one to ten years, in INR crore, with one value per year. | T-001, T-006, T-015 |
+| FR-002 | The system MUST discount each year's free cash flow at the stated discount rate, using end-of-year discounting. | T-001, T-014 |
 | FR-003 | The system MUST compute a terminal value with the Gordon growth formula from the final year's free cash flow and the terminal growth rate. | T-001, T-003 |
 | FR-004 | The system MUST return enterprise value as the sum of discounted free cash flows and the discounted terminal value. | T-001 |
 | FR-005 | The system MUST return equity value as enterprise value minus net debt. | T-002 |
@@ -73,6 +73,8 @@ Each requirement is proven by the test listed in the **Proven by** column (see `
 | FR-011 | The system MUST show the formula, input values and source for each step of the calculation. | T-008 |
 | FR-012 | The system MUST accept only INR and stop with an error for any other currency. | T-006 |
 | FR-013 | The system MUST NOT use any language model to compute a number. All numbers come from this calculation. | T-009 |
+| FR-014 | The system MUST return a warning, and still return the result, when any year's free cash flow is negative or when equity value is negative. | T-010, T-011 |
+| FR-015 | The system MUST accept a single-year forecast only when the terminal value is given as an explicit input; otherwise it MUST stop with an error naming the terminal value. | T-012, T-013 |
 
 ### Key Entities *(include if feature involves data)*
 
