@@ -2,7 +2,7 @@
 
 Proposed amalgamation of **Beta Fabrics Ltd** ("Transferor Company") into **Alpha Textiles Ltd** ("Transferee Company")
 
-**DRAFT for review by a Registered Valuer; not a final opinion.** Prepared automatically by the swap-ratio agent from the uploaded files. Gaps the valuer must fill are marked as to complete.
+**DRAFT for review by a Registered Valuer; not a final opinion.** Prepared automatically by the FinValue from the uploaded files. Gaps the valuer must fill are marked as to complete.
 
 | Item | Detail |
 |---|---|
@@ -61,23 +61,25 @@ The valuation follows the ICAI Valuation Standards 2018. The procedures were:
 
 ## 5. Valuation approach and methodology
 
+The weight for each method was set for each company from its own facts. The reasons are below; the full suggestion, with what would change it, is in Annexure 5.
+
 **Market approach**
 
-- *Market price method (VWAP).* Adopted. Both companies' shares are listed and frequently traded, so the market price reflects informed buyers and sellers.
-- *Comparable companies method (EV/EBITDA).* Adopted. Listed peers in the same industry give a market view of value through their EV/EBITDA multiples.
+- *Market price method (VWAP).* Alpha Textiles Ltd: Adopted (30%, strong basis): the share is listed and frequently traded, so the price reflects informed buyers and sellers. Beta Fabrics Ltd: Adopted (30%, strong basis): the share is listed and frequently traded, so the price reflects informed buyers and sellers.
+- *Comparable companies method (EV/EBITDA).* Alpha Textiles Ltd: Adopted (30%, strong basis): 5 comparable listed peers and positive EBITDA. Beta Fabrics Ltd: Adopted (30%, strong basis): 5 comparable listed peers and positive EBITDA.
 
 **Income approach**
 
-- *Discounted cash flow method.* Adopted. Management forecasts of free cash flow are available, and the companies merge as going concerns.
-- *Earnings capitalisation method.* Adopted. The companies have a record of profits, which after normalisation indicate maintainable earnings.
+- *Discounted cash flow method.* Alpha Textiles Ltd: Adopted (20%, reasonable basis): a 5-year forecast and 3 years of history to test it against. Beta Fabrics Ltd: Adopted (20%, reasonable basis): a 5-year forecast and 3 years of history to test it against.
+- *Earnings capitalisation method.* Alpha Textiles Ltd: Adopted (20%, reasonable basis): 3 years of stable profits. Beta Fabrics Ltd: Adopted (20%, reasonable basis): 3 years of stable profits.
 
 **Asset approach**
 
-- *Net asset value method.* Not adopted (nil weight). The companies are valued as going concerns, and their operating assets are meant to earn rather than be sold, so the asset approach is given nil weight.
+- *Net asset value method.* Alpha Textiles Ltd: Not adopted: the company is a profitable going concern whose assets are used to earn, not to be sold, so earnings and market methods are more relevant. Beta Fabrics Ltd: Not adopted: the company is a profitable going concern whose assets are used to earn, not to be sold, so earnings and market methods are more relevant.
 
 ## 6. Major factors that influenced the valuation
 
-- Weights: Market price method (VWAP) 30%, Earnings capitalisation method 30%, Discounted cash flow method 20%, Comparable companies method (EV/EBITDA) 20%.
+- Weights: Market price method (VWAP) 30%, Comparable companies method (EV/EBITDA) 30%, Earnings capitalisation method 20%, Discounted cash flow method 20%.
 - DCF assumptions: WACC 12.0% (Alpha Textiles Ltd) and 13.0% (Beta Fabrics Ltd); terminal growth 5.0% and 5.0%; 5-year forecasts.
 - Earnings: capitalisation rate 10% (Alpha Textiles Ltd) and 10% (Beta Fabrics Ltd); tax rate 30% and 30%.
 - Comparable companies: median peer EV/EBITDA of 5 peers.
@@ -87,20 +89,20 @@ The valuation follows the ICAI Valuation Standards 2018. The procedures were:
 | Valuation approach | Method | Alpha Textiles Ltd: value per share (INR) | Weight | Beta Fabrics Ltd: value per share (INR) | Weight |
 |---|---|---|---|---|---|
 | Market approach | Market price method (VWAP) | 420.00 | 30% | 310.00 | 30% |
-|  | Comparable companies method (EV/EBITDA) | 469.20 | 20% | 350.50 | 20% |
+|  | Comparable companies method (EV/EBITDA) | 469.20 | 30% | 350.50 | 30% |
 | Income approach | Discounted cash flow method | 592.19 | 20% | 371.77 | 20% |
-|  | Earnings capitalisation method | 434.00 | 30% | 250.83 | 30% |
+|  | Earnings capitalisation method | 434.00 | 20% | 250.83 | 20% |
 | Asset approach | Net asset value method | 220.00 | 0% | 190.00 | 0% |
-| **Relative value per share** | | **468.48** | **100%** | **312.70** | **100%** |
-| **Exchange ratio (rounded off)** | | | | | **2 : 3** |
+| **Relative value per share** | | **472.00** | **100%** | **322.67** | **100%** |
+| **Exchange ratio (rounded off)** | | | | | **1000 : 1463** |
 
-Exchange ratio = relative value per share of Beta Fabrics Ltd / relative value per share of Alpha Textiles Ltd = 312.70 / 468.48 = 0.6675, i.e. 2 equity shares of Alpha Textiles Ltd for every 3 of Beta Fabrics Ltd (0.6667, 0.12% from the computed ratio).
+Exchange ratio = relative value per share of Beta Fabrics Ltd / relative value per share of Alpha Textiles Ltd = 322.67 / 472.00 = 0.6836, i.e. 1000 equity shares of Alpha Textiles Ltd for every 1463 of Beta Fabrics Ltd (0.6835, 0.02% from the computed ratio). Fractional entitlements are consolidated and allotted to a trustee, who sells them and distributes the proceeds.
 
 ## 8. Recommendation
 
 On the basis set out in this report, the fair share exchange ratio for the proposed amalgamation of Beta Fabrics Ltd into Alpha Textiles Ltd is:
 
-> **2 (Two) equity shares of Alpha Textiles Ltd of ₹10 each fully paid up for every 3 (Three) equity shares of Beta Fabrics Ltd of ₹10 each fully paid up.**
+> **1000 (One thousand) equity shares of Alpha Textiles Ltd of ₹10 each fully paid up for every 1463 (One thousand four hundred and sixty-three) equity shares of Beta Fabrics Ltd of ₹10 each fully paid up.**
 
 The Registered Valuer chooses the final ratio after reviewing the weights, the assumptions and the range in Annexure 1.
 
@@ -122,7 +124,8 @@ These explain the limits of the exercise; they do not limit the valuer's respons
 
 | Weight set | Market / CCM / DCF / ECV / NAV | Shares of Alpha Textiles Ltd per share of Beta Fabrics Ltd |
 |---|---|---|
-| base (used) | 30% / 20% / 20% / 30% / 0% | 0.6675 |
+| used (per company) | Alpha Textiles Ltd: 30% / 30% / 20% / 20% / 0%; Beta Fabrics Ltd: 30% / 30% / 20% / 20% / 0% | 0.6836 |
+| base | 30% / 20% / 20% / 30% / 0% | 0.6675 |
 | equal | 25% / 25% / 25% / 25% / 0% | 0.6699 |
 | market_heavy | 50% / 20% / 10% / 20% / 0% | 0.6945 |
 | dcf_heavy | 20% / 10% / 50% / 20% / 0% | 0.6483 |
@@ -171,4 +174,68 @@ Companies (Registered Valuers and Valuation) Rules, 2017, rule 8(3): what the re
 - Weights and assumptions: awaiting the Registered Valuer's approval
 - Final ratio and sign-off: awaiting the Registered Valuer
 
-*Generated 2026-12-16 by the swap-ratio agent.*
+## Annexure 5: AI weight suggestions
+
+*Suggested by FinValue from each company's facts; the Registered Valuer decides the weights.*
+
+**Alpha Textiles Ltd**: confidence Medium
+
+| Method | Suggested weight | Basis |
+|---|---|---|
+| Market price | 30% | strong basis |
+| Comparable companies (EV/EBITDA) | 30% | strong basis |
+| Discounted cash flow | 20% | reasonable basis |
+| Earnings capitalisation | 20% | reasonable basis |
+| Net asset value | 0% | not usable |
+
+- Market price: Adopted (30%, strong basis): the share is listed and frequently traded, so the price reflects informed buyers and sellers.
+- Comparable companies (EV/EBITDA): Adopted (30%, strong basis): 5 comparable listed peers and positive EBITDA.
+- Discounted cash flow: Adopted (20%, reasonable basis): a 5-year forecast and 3 years of history to test it against.
+- Earnings capitalisation: Adopted (20%, reasonable basis): 3 years of stable profits.
+- Net asset value: Not adopted: the company is a profitable going concern whose assets are used to earn, not to be sold, so earnings and market methods are more relevant.
+
+What would change this suggestion:
+- If the company proved asset-heavy (give fixed and total assets), net asset value would carry weight.
+- Give fixed assets and total assets so the advisor can test whether the company is asset-heavy.
+
+**Beta Fabrics Ltd**: confidence Medium
+
+| Method | Suggested weight | Basis |
+|---|---|---|
+| Market price | 30% | strong basis |
+| Comparable companies (EV/EBITDA) | 30% | strong basis |
+| Discounted cash flow | 20% | reasonable basis |
+| Earnings capitalisation | 20% | reasonable basis |
+| Net asset value | 0% | not usable |
+
+- Market price: Adopted (30%, strong basis): the share is listed and frequently traded, so the price reflects informed buyers and sellers.
+- Comparable companies (EV/EBITDA): Adopted (30%, strong basis): 5 comparable listed peers and positive EBITDA.
+- Discounted cash flow: Adopted (20%, reasonable basis): a 5-year forecast and 3 years of history to test it against.
+- Earnings capitalisation: Adopted (20%, reasonable basis): 3 years of stable profits.
+- Net asset value: Not adopted: the company is a profitable going concern whose assets are used to earn, not to be sold, so earnings and market methods are more relevant.
+
+What would change this suggestion:
+- If the company proved asset-heavy (give fixed and total assets), net asset value would carry weight.
+- Give fixed assets and total assets so the advisor can test whether the company is asset-heavy.
+
+## Annexure 6: AI fairness review
+
+*AI review prepared to assist the Registered Valuer, the Audit Committee and the merchant banker. It is not the fairness opinion required from a SEBI-registered merchant banker.*
+
+**1. Scope.** Review of the share exchange ratio for the amalgamation of Beta Fabrics Ltd into Alpha Textiles Ltd, using the values, weights and inputs in this report.
+
+**2. Basis.** The checks cover arithmetic, the SEBI minimum price, consistency of assumptions, the basis of value, reliance on a single method, agreement between methods, relative earnings and asset multiples, the weights chosen and discounts.
+
+**3. Findings**
+
+| Severity | Check | Finding |
+|---|---|---|
+| Pass | Arithmetic | Relative values 322.67 / 472.00 = 0.6836 shares of Alpha Textiles Ltd per share of Beta Fabrics Ltd; every method value is traced to the inputs in the workings. |
+| Pass | Consistent assumptions | Same valuation date, currency, growth and forecast period; WACC gap within 3 points. |
+| Pass | Earnings multiples comparable | Implied P/E 10.9x (Alpha Textiles Ltd) and 12.9x (Beta Fabrics Ltd). |
+
+**4. Conclusion.** Fair (confidence: High). The ratio of 0.6836 shares of Alpha Textiles Ltd per share of Beta Fabrics Ltd is supported by the checks above.
+
+**Caveats.** The review relies on the inputs provided, which were not audited or verified. It does not recommend how any shareholder should vote.
+
+*Generated 2026-12-16 by the FinValue.*

@@ -1,6 +1,6 @@
 # 0007. Draft report in the registered valuer format
 
-- **Status:** Accepted
+- **Status:** Accepted; ratio format amended by [ADR 0010](0010-real-practice-pricing-and-ratio-format.md)
 - **Date:** 2026-12-16
 - **Deciders:** the team
 

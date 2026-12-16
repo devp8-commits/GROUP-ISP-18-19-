@@ -19,4 +19,7 @@ An architecture decision record (ADR) is a short note on one decision: the situa
 | [0004](0004-deterministic-engine-llm-orchestrates.md) | Deterministic engine; the LLM orchestrates and never calculates | Proposed |
 | [0005](0005-human-valuer-signs-off.md) | The registered valuer decides weights and signs off the ratio | Accepted |
 | [0006](0006-excel-uploads-with-openpyxl.md) | Excel uploads with openpyxl | Accepted |
-| [0007](0007-report-in-registered-valuer-format.md) | Draft report in the registered valuer format | Accepted |
+| [0007](0007-report-in-registered-valuer-format.md) | Draft report in the registered valuer format | Accepted, amended by 0010 |
+| [0008](0008-rule-based-weight-advisor.md) | Suggest weights from each company's facts, with reasons | Accepted |
+| [0009](0009-ai-fairness-review-not-statutory-opinion.md) | AI fairness review, not a statutory fairness opinion | Accepted |
+| [0010](0010-real-practice-pricing-and-ratio-format.md) | Real-practice issuer pricing and ratio format | Accepted |

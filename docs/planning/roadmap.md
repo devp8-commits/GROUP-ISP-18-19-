@@ -6,6 +6,7 @@
 |---|---|
 | Session 1 (10 Dec 2026) | Repo, README, three idea cards; reconciliation agent kept as backup |
 | Session 2 (15 Dec 2026) | Final idea chosen (swap-ratio valuation agent); starter engine with made-up data, methods, weight scenarios, consistency checks and generated report |
+| 16 Dec 2026 | AI weight suggestions with reasons, AI fairness review, per-company weights, SEBI issuer pricing (higher of 90/10-day VWAP), 1000-share ratio format |
 | 16 Dec 2026 | Upload web app (`app.py`): Excel workbooks + NSE/BSE price CSVs, automatic run, two valuer gates; draft report in the registered valuer format |
 | After session 2 | Methods aligned with FAC 112 notes (five methods including ECV); face value, partly paid NAV and infrequently traded market price; report builder with range of ratios; 43 tests |
 

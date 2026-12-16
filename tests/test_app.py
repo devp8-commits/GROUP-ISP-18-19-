@@ -78,8 +78,11 @@ class AppTests(unittest.TestCase):
         self.assertEqual(status, 303)
         run = loc
         page = self.get(run)
-        self.assertIn("2 : 3", page)
+        self.assertIn("1000 : 1463", page)
         self.assertIn("All consistency checks passed", page)
+        self.assertIn("AI suggested weights, with reasons", page)
+        self.assertIn("AI fairness review", page)
+        self.assertIn("Fair · confidence", page)
 
         # Gate 2 is refused before gate 1
         status, _, body = self.post(run + "/signoff", {"by": "R", "reg_no": "X", "final_n": 2, "final_d": 3,
@@ -88,9 +91,15 @@ class AppTests(unittest.TestCase):
         self.assertIn("Approve the weights", body)
 
         # Weights must add to 100%
-        bad = {"by": "R. Valuer", "w_market": 30, "w_ccm": 20, "w_dcf": 20, "w_ecv": 30, "w_nav": 10}
-        self.assertEqual(self.post(run + "/approve", bad)[0], 400)
-        self.assertEqual(self.post(run + "/approve", dict(bad, w_nav=0))[0], 303)
+        good = {"by": "R. Valuer"}
+        for slot in "ab":
+            good.update({f"w_{slot}_market": 30, f"w_{slot}_ccm": 30, f"w_{slot}_dcf": 20,
+                         f"w_{slot}_ecv": 20, f"w_{slot}_nav": 0})
+        bad = dict(good, w_b_nav=10)
+        status, _, body = self.post(run + "/approve", bad)
+        self.assertEqual(status, 400)
+        self.assertIn("Beta Fabrics Ltd: weights add up to 110%", body)
+        self.assertEqual(self.post(run + "/approve", good)[0], 303)
 
         # Sign-off refused while the report has gaps
         signoff = {"by": "R. Valuer", "reg_no": "IBBI/RV/00/0000/00000", "final_n": 2, "final_d": 3,
@@ -109,9 +118,10 @@ class AppTests(unittest.TestCase):
         self.assertIn("**Signed off by R. Valuer (IBBI/RV/00/0000/00000)", report)
         self.assertNotIn("[TO COMPLETE]", report)
         self.assertEqual(report.count("| Covered |"), 12)
+        self.assertIn("## Annexure 6: AI fairness review", report)
 
         # Locked after sign-off
-        self.assertEqual(self.post(run + "/approve", dict(bad, w_nav=0))[0], 409)
+        self.assertEqual(self.post(run + "/approve", good)[0], 409)
 
     def test_missing_price_file_and_vwap_is_explained(self):
         files = dict(self.FILES)

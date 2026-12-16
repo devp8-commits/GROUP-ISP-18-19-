@@ -18,6 +18,10 @@ FIELDS = [
     ("name", "Company name", "Company", "text", True, "Legal name, e.g. Alpha Textiles Ltd"),
     ("business_description", "Business description", "Company", "text", False,
      "One or two lines on what the company does (used in the report background)"),
+    ("listed", "Listed on a stock exchange? (Yes/No)", "Company", "bool", False,
+     "Blank means Yes. An unlisted company needs no share price file and has no market price"),
+    ("years_of_history", "Years of operating history", "Company", "number", False,
+     "Used by the weight advisor to judge how far earnings history can be relied on"),
     ("valuation_date", "Valuation date", "Company", "date", True, "Must be the same for both companies"),
     ("face_value", "Face value per share (INR)", "Company", "number", True, "e.g. 10"),
     ("shares_outstanding_crore", "Equity shares outstanding (crore)", "Company", "number", True,
@@ -37,6 +41,11 @@ FIELDS = [
     ("partly_paid_shares", "Partly paid shares (crore)", "Financials", "number", True,
      "0 if all shares are fully paid"),
     ("preference_capital", "Preference share capital (INR crore)", "Financials", "number", True, "0 if none"),
+    ("fixed_assets", "Fixed assets incl. property, book (INR crore)", "Financials", "number", False,
+     "With total assets, tells the weight advisor whether the company is asset-heavy"),
+    ("total_assets", "Total assets, book (INR crore)", "Financials", "number", False, "From the balance sheet"),
+    ("property_fair_valued", "Realisable assets based on a registered valuer's property valuation? (Yes/No)",
+     "Financials", "bool", False, "Yes if land and buildings are at a registered valuer's fair value"),
     ("future_recurring_expense", "Future recurring expense, pre-tax (INR crore)", "Earnings (ECV)", "number", True,
      "Expected yearly cost not in past PBT; 0 if none"),
     ("tax_rate", "Tax rate", "Earnings (ECV)", "rate", True, "e.g. 25.17% or 0.2517"),
@@ -209,8 +218,7 @@ def read_company_xlsx(path_or_bytes, slot, source_name=None):
             fcf.append(_num(value))
         except (ValueError, TypeError):
             problems.append(f"{name}: FCF for {year} is not a number")
-    if not fcf:
-        problems.append(f"{name}: '{FCF_SHEET}' has no years; enter the cash flow forecast")
+    # No forecast is allowed: DCF is then not computed and the weight advisor gives it nil weight.
     c["fcf_forecast"] = fcf
 
     if "wacc" in c and "terminal_growth" in c and c["wacc"] <= c["terminal_growth"]:
@@ -226,6 +234,8 @@ def read_company_xlsx(path_or_bytes, slot, source_name=None):
 # ---------- share price CSV ----------
 
 DATE_COLS = ("date",)
+TURNOVER_COLS = ("total turnover (rs.)", "turnover (rs.)", "total turnover", "turnover (₹)", "turnover ₹",
+                 "turnover")
 VOLUME_COLS = ("total traded quantity", "no.of shares", "no. of shares", "volume", "traded quantity",
                "quantity", "shares traded")
 PRICE_COLS = ("average price", "wap", "vwap", "close price", "close", "closing price")
@@ -240,10 +250,11 @@ def _pick(headers, choices):
 
 
 def read_price_history(path_or_text, source_name=None):
-    """Return [(date, price, volume)] sorted by date from an NSE/BSE style CSV.
+    """Return [(date, price, volume, turnover or None)] sorted by date from an NSE/BSE style CSV.
 
     Price is the day's average price (NSE 'Average Price', BSE 'WAP') when the file has it,
-    otherwise the close.
+    otherwise the close. Turnover (rupees) is kept when the file has it: SEBI's pricing formula
+    uses total turnover / shares traded.
     """
     if isinstance(path_or_text, (bytes, bytearray)):
         text, name = path_or_text.decode("utf-8-sig"), source_name or "price file"
@@ -257,6 +268,7 @@ def read_price_history(path_or_text, source_name=None):
     reader = csv.DictReader(io.StringIO(text))
     headers = reader.fieldnames or []
     dcol, vcol, pcol = _pick(headers, DATE_COLS), _pick(headers, VOLUME_COLS), _pick(headers, PRICE_COLS)
+    tcol = _pick(headers, TURNOVER_COLS)
     missing = [n for n, col in (("Date", dcol), ("volume (e.g. 'Total Traded Quantity')", vcol),
                                 ("price (e.g. 'Average Price' or 'Close Price')", pcol)) if col is None]
     if missing:
@@ -267,7 +279,8 @@ def read_price_history(path_or_text, source_name=None):
         if not any((v or "").strip() for v in r.values() if isinstance(v, str)):
             continue
         try:
-            rows.append((_date(r[dcol]), _num(r[pcol]), _num(r[vcol])))
+            t = _num(r[tcol]) if tcol and not _blank(r.get(tcol)) else None
+            rows.append((_date(r[dcol]), _num(r[pcol]), _num(r[vcol]), t))
         except (ValueError, TypeError, KeyError):
             problems.append(f"{name}: line {i} could not be read")
     if problems:
@@ -276,8 +289,13 @@ def read_price_history(path_or_text, source_name=None):
     return rows
 
 
-def market_from_prices(rows, valuation_date, shares_crore, name="price file"):
-    """VWAP over the last 90 trading days up to the valuation date, and the trading frequency test.
+def market_from_prices(rows, valuation_date, shares_crore, name="price file", issuer=False):
+    """Market price and the trading frequency test from daily prices up to the valuation date.
+
+    VWAP = total turnover / shares traded when the file has turnover (the SEBI formula), otherwise
+    average price x volume / volume. For the issuer (the company allotting shares) the price is the
+    SEBI ICDR regulation 164 minimum: the higher of the 90- and 10-trading-day VWAPs. For the other
+    company it is the 90-day VWAP.
 
     Frequency: shares traded in the 240 trading days before the valuation date must be at least
     10% of total shares (SEBI ICDR definition of frequently traded shares).
@@ -287,10 +305,18 @@ def market_from_prices(rows, valuation_date, shares_crore, name="price file"):
     if len(upto) < 10:
         raise InputError([f"{name}: only {len(upto)} trading days on or before {vdate}; need at least 10"])
 
+    # Use turnover only if every row has it and it agrees with the prices (guards against lakh/crore units).
+    use_turnover = all(len(r) > 3 and r[3] for r in upto[-VWAP_DAYS:])
+    if use_turnover:
+        implied = [r[3] / r[2] / r[1] for r in upto[-VWAP_DAYS:] if r[2] and r[1]]
+        use_turnover = bool(implied) and all(0.5 <= x <= 2.0 for x in implied)
+
     def vwap(window):
         vol = sum(r[2] for r in window)
         if vol <= 0:
             raise InputError([f"{name}: no traded volume in the last {len(window)} trading days"])
+        if use_turnover:
+            return sum(r[3] for r in window) / vol
         return sum(r[1] * r[2] for r in window) / vol
 
     w90, w10 = upto[-VWAP_DAYS:], upto[-10:]
@@ -300,18 +326,22 @@ def market_from_prices(rows, valuation_date, shares_crore, name="price file"):
     total = shares_crore * SHARES_PER_CRORE
     turnover = traded / total if total else 0.0
     infrequent = turnover < FREQUENT_SHARE
+    basis = "total turnover / shares traded" if use_turnover else "average price x volume / volume"
+    price = max(v90, v10) if issuer else v90
 
-    notes = [f"VWAP over {len(w90)} trading days {w90[0][0]} to {w90[-1][0]} = {v90:.2f}"
-             f" (10-day VWAP {v10:.2f}) from {name}",
-             f"Traded {traded:,.0f} shares in {len(freq_window)} trading days = {turnover:.1%} of "
-             f"{total:,.0f} shares; {'infrequently' if infrequent else 'frequently'} traded "
-             f"(test: at least {FREQUENT_SHARE:.0%} in {FREQUENCY_DAYS} trading days)"]
+    notes = [f"90-day VWAP {v90:.2f} ({w90[0][0]} to {w90[-1][0]}) and 10-day VWAP {v10:.2f}, computed as {basis}, from {name}"]
+    if issuer:
+        notes.append(f"Market price = higher of the two = {price:.2f} (SEBI ICDR regulation 164 minimum price; "
+                     "relevant date taken as the valuation date)")
+    notes.append(f"Traded {traded:,.0f} shares in {len(freq_window)} trading days = {turnover:.1%} of "
+                 f"{total:,.0f} shares; {'infrequently' if infrequent else 'frequently'} traded "
+                 f"(test: at least {FREQUENT_SHARE:.0%} in {FREQUENCY_DAYS} trading days)")
     if len(w90) < VWAP_DAYS:
         notes.append(f"Only {len(w90)} trading days available for the {VWAP_DAYS}-day VWAP")
     if len(freq_window) < FREQUENCY_DAYS:
         notes.append(f"Only {len(freq_window)} trading days available for the {FREQUENCY_DAYS}-day frequency test")
-    return {"market_price_vwap": round(v90, 2), "infrequently_traded": infrequent,
-            "vwap_10_day": round(v10, 2), "market_notes": notes}
+    return {"market_price_vwap": round(price, 2), "infrequently_traded": infrequent,
+            "vwap_90_day": round(v90, 2), "vwap_10_day": round(v10, 2), "market_notes": notes}
 
 
 def build_company(xlsx, slot, prices=None, xlsx_name=None, prices_name=None):
@@ -324,9 +354,12 @@ def build_company(xlsx, slot, prices=None, xlsx_name=None, prices_name=None):
         try:
             rows = read_price_history(prices, source_name=prices_name)
             c.update(market_from_prices(rows, c["valuation_date"], c["shares_outstanding_crore"],
-                                        name=prices_name or "price file"))
+                                        name=prices_name or "price file", issuer=(slot == "a")))
         except InputError as e:
             problems += e.problems
+    elif not c.get("listed", True):
+        c["infrequently_traded"] = False
+        c["market_notes"] = ["Not listed: no market price"]
     else:
         if "market_price_vwap" not in c:
             problems.append(f"{c['name']}: no share price file uploaded and no VWAP in the workbook")
