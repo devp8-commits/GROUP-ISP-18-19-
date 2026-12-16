@@ -1,6 +1,6 @@
 # 0002. Python standard library only for the engine
 
-- **Status:** Accepted
+- **Status:** Accepted; amended by [ADR 0006](0006-excel-uploads-with-openpyxl.md) (openpyxl for Excel uploads)
 - **Date:** 2026-12-15
 - **Deciders:** the team
 

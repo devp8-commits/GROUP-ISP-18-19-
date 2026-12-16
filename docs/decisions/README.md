@@ -14,7 +14,9 @@ An architecture decision record (ADR) is a short note on one decision: the situa
 | # | Decision | Status |
 |---|---|---|
 | [0001](0001-swap-ratio-valuation-agent.md) | Build the swap-ratio valuation agent | Accepted |
-| [0002](0002-python-standard-library-only.md) | Python standard library only for the engine | Accepted |
+| [0002](0002-python-standard-library-only.md) | Python standard library only for the engine | Accepted, amended by 0006 |
 | [0003](0003-fac112-notes-as-method-rulebook.md) | Follow the FAC 112 notes for valuation rules | Accepted |
 | [0004](0004-deterministic-engine-llm-orchestrates.md) | Deterministic engine; the LLM orchestrates and never calculates | Proposed |
 | [0005](0005-human-valuer-signs-off.md) | The registered valuer decides weights and signs off the ratio | Accepted |
+| [0006](0006-excel-uploads-with-openpyxl.md) | Excel uploads with openpyxl | Accepted |
+| [0007](0007-report-in-registered-valuer-format.md) | Draft report in the registered valuer format | Accepted |

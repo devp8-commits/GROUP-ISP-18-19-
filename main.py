@@ -1,13 +1,15 @@
-"""Run the swap-ratio valuation and write a draft report.
+"""Run the valuation on the sample files in data/ and write the draft reports.
 
-Usage: python main.py
+Usage: python main.py          (for uploading your own files, use: python app.py)
 """
 import json
 
 from src.report import base_ratio, build_report, per_ten
+from src.valuer_report import build_valuer_report
 from src.valuation import load_peers
 
 REPORT_PATH = "reports/swap_ratio_report.md"
+VALUER_REPORT_PATH = "reports/share_exchange_ratio_report.md"
 
 
 def load(path):
@@ -24,9 +26,13 @@ def main():
     with open(REPORT_PATH, "w") as f:
         f.write(text)
 
+    with open(VALUER_REPORT_PATH, "w") as f:
+        f.write(build_valuer_report(a, b, peers, weights))
+
     r = base_ratio(a, b, peers, weights)
     print(f"Share exchange ratio: {per_ten(r):.2f} shares of {a['name']} per 10 shares of {b['name']}")
-    print(f"Report written to {REPORT_PATH}")
+    print(f"Workings report written to {REPORT_PATH}")
+    print(f"Valuer-format draft written to {VALUER_REPORT_PATH}")
 
 
 if __name__ == "__main__":
