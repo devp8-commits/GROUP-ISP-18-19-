@@ -28,11 +28,18 @@ The app produces two reports for each run:
 | 8. Recommendation ("X equity shares of A of ₹FV each fully paid up for every Y equity shares of B of ₹FV each fully paid up") | (k) |
 | 9. Restrictions on use | (i) |
 | 10. Caveats, limitations and disclaimers | (l) |
-| Annexures: 1 sensitivity, 2 workings, 3 Rule 8(3) checklist, 4 approvals | |
+| Annexures: 1 sensitivity, 2 workings, 3 Rule 8(3) checklist, 4 approvals, 5 AI weight suggestions, 6 AI fairness review | |
 
 ## Rounding the ratio
 
-Published reports state whole numbers of shares (for example 5 shares for every 46). The app proposes the smallest whole-number ratio within 0.25% of the computed ratio (`simple_ratio`), shows the computed ratio and the gap next to it, and lets the valuer enter a different final ratio at sign-off ([ADR 0007](../decisions/0007-report-in-registered-valuer-format.md)).
+By default the ratio fixes one side at 1000 shares, as in real filings: "1000 equity shares of A for every N equity shares of B" (`ratio_per_1000`), with fractions consolidated to a trustee ([ADR 0010](../decisions/0010-real-practice-pricing-and-ratio-format.md)). The smallest whole-number ratio within 0.25% (`simple_ratio`, [ADR 0007](../decisions/0007-report-in-registered-valuer-format.md)) is still available with `ratio_style="simple"`. The valuer can enter a different final ratio at sign-off.
+
+## Weights, AI suggestions and AI fairness review
+
+- Each company can have its own weights; section 7's table and Annexure 1 show both.
+- Section 5 gives, for each method and each company, the reason for its weight. Where the valuer changed a suggested weight, it says so.
+- **Annexure 5: AI weight suggestions**: the suggestion for each company with reasons, confidence and what would change it.
+- **Annexure 6: AI fairness review**: findings, verdict, confidence and questions, laid out like a fairness opinion and labelled as not the statutory opinion ([ADR 0009](../decisions/0009-ai-fairness-review-not-statutory-opinion.md)).
 
 ## Gaps and sign-off
 

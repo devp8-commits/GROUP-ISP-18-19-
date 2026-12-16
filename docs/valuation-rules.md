@@ -37,7 +37,8 @@ Source: the FAC 112 chapter notes on valuation of shares (the course notes PDF, 
 
 ## Market price from a share price file
 
-- VWAP = volume-weighted average of the daily average price (close if no average) over the last 90 trading days up to the valuation date. The 10-day VWAP is shown alongside.
+- VWAP = total turnover ÷ shares traded (if the file has usable turnover), else the volume-weighted average of the daily average price (close if no average), over the last 90 and 10 trading days up to the valuation date.
+- Issuing company: market price = higher of the 90- and 10-day VWAP (SEBI ICDR regulation 164 minimum price). Other company: 90-day VWAP.
 - Frequently traded if shares traded in the 240 trading days before the valuation date are at least 10% of total shares (SEBI ICDR definition). Otherwise the rule under "Infrequently traded shares" applies.
 - Code: `src/ingest.py` (`market_from_prices`).
 

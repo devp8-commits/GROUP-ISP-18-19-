@@ -38,9 +38,31 @@ class StructureTests(unittest.TestCase):
         self.assertIn("**468.48**", text)
         self.assertIn("**312.70**", text)
 
-    def test_recommendation_states_whole_share_ratio_with_face_values(self):
+    def test_recommendation_uses_real_practice_1000_format_with_face_values(self):
+        self.assertIn("**1000 (One thousand) equity shares of Alpha Textiles Ltd of ₹10 each fully paid up for every "
+                      "1498 (One thousand four hundred and ninety-eight) equity shares of Beta Fabrics Ltd of ₹10 each "
+                      "fully paid up.**", report())
+
+    def test_simple_ratio_style_still_available(self):
         self.assertIn("**2 (Two) equity shares of Alpha Textiles Ltd of ₹10 each fully paid up for every "
-                      "3 (Three) equity shares of Beta Fabrics Ltd of ₹10 each fully paid up.**", report())
+                      "3 (Three) equity shares of Beta Fabrics Ltd of ₹10 each fully paid up.**",
+                      report(ratio_style="simple"))
+
+    def test_per_company_weights_advice_and_review_annexures(self):
+        from src.weight_advisor import suggest_pair
+        from src.fairness_review import review
+        a, b = load_pair()
+        peers, weights = load_inputs()
+        adv = suggest_pair(a, b, peers)
+        cw = {"a": adv["a"]["weights"], "b": adv["b"]["weights"]}
+        rv = review(a, b, peers, cw["a"], cw["b"], adv)
+        text = build_valuer_report(a, b, peers, weights, generated=REPORT_DATE, company_weights=cw,
+                                   advice=adv, review=rv)
+        self.assertIn("## Annexure 5: AI weight suggestions", text)
+        self.assertIn("## Annexure 6: AI fairness review", text)
+        self.assertIn("It is not the fairness opinion required from a SEBI-registered merchant banker.", text)
+        self.assertIn("| used (per company) |", text)
+        self.assertIn("Alpha Textiles Ltd: Adopted (30%, strong basis)", text)
 
     def test_nil_weight_method_gets_a_reason(self):
         self.assertIn("Not adopted (nil weight). The companies are valued as going concerns", report())
@@ -86,6 +108,11 @@ class SimpleRatioTests(unittest.TestCase):
     def test_smallest_whole_number_ratio_within_tolerance(self):
         self.assertEqual(simple_ratio(0.6675), (2, 3))
         self.assertEqual(simple_ratio(1.0), (1, 1))
+
+    def test_per_1000_format(self):
+        from src.valuer_report import ratio_per_1000
+        self.assertEqual(ratio_per_1000(86.33 / 576.95), (1000, 6683))
+        self.assertEqual(ratio_per_1000(2.5), (2500, 1000))
         self.assertEqual(simple_ratio(0.1087), (5, 46))
 
     def test_result_within_quarter_percent(self):

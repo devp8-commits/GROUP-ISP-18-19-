@@ -26,7 +26,9 @@ from src.ingest import InputError, build_company, read_peers
 from src.report import build_report
 from src.swap_ratio import consistency_checks, swap_ratio, weighted_value
 from src.valuation import value_company
-from src.valuer_report import APPROACHES, build_valuer_report, simple_ratio
+from src.valuer_report import APPROACHES, build_valuer_report, ratio_per_1000
+from src.weight_advisor import NAMES as ADVISOR_NAMES, STRENGTH, suggest_pair
+from src.fairness_review import review as fairness_review
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RUNS = os.path.join(ROOT, "runs")
@@ -103,8 +105,11 @@ def run_pipeline(files, engagement=None):
         with open(os.path.join(folder, safe), "wb") as f:
             f.write(data)
         sources.append([os.path.basename(name or slot), descriptions[slot]])
+    advice = suggest_pair(a, b, peers)
     state = {"created": datetime.now().isoformat(timespec="seconds"), "a": a, "b": b, "peers": peers,
-             "weights": default_weights(), "engagement": engagement or {}, "approvals": {}, "sources": sources}
+             "weights": default_weights(), "engagement": engagement or {}, "approvals": {}, "sources": sources,
+             "advice": advice,
+             "company_weights": {"a": dict(advice["a"]["weights"]), "b": dict(advice["b"]["weights"])}}
     save(run_id, state)
     return run_id, None
 
@@ -123,6 +128,25 @@ def load(run_id):
         return json.load(f)
 
 
+def company_weights(state):
+    """Weights used for each company: the valuer's (pre-filled with the AI suggestion)."""
+    cw = state.get("company_weights")
+    return cw if cw else {"a": state["weights"]["base"], "b": state["weights"]["base"]}
+
+
+def current_review(state):
+    cw = company_weights(state)
+    return fairness_review(state["a"], state["b"], state["peers"], cw["a"], cw["b"], state.get("advice"))
+
+
+def report_text(state, engagement=None):
+    return build_valuer_report(state["a"], state["b"], state["peers"], state["weights"],
+                               engagement=state["engagement"] if engagement is None else engagement,
+                               approvals=state["approvals"], sources=[tuple(s) for s in state["sources"]],
+                               company_weights=company_weights(state), advice=state.get("advice"),
+                               review=current_review(state))
+
+
 def save(run_id, state):
     path = os.path.join(RUNS, run_id)
     with open(os.path.join(path, "state.json"), "w") as f:
@@ -130,30 +154,40 @@ def save(run_id, state):
     a, b, peers, w = state["a"], state["b"], state["peers"], state["weights"]
     sources = [tuple(s) for s in state["sources"]]
     with open(os.path.join(path, "report.md"), "w") as f:
-        f.write(build_valuer_report(a, b, peers, w, engagement=state["engagement"],
-                                    approvals=state["approvals"], sources=sources))
+        f.write(report_text(state))
     with open(os.path.join(path, "workings.md"), "w") as f:
         f.write(build_report(a, b, peers, w, data_note="uploaded files"))
 
 
 def approve_weights(state, form):
-    """Gate 1. form: approver name and weights in percent. Returns problems list."""
+    """Gate 1. form: approver name and each company's weights in percent (w_a_<method>, w_b_<method>)."""
     by = form.get("by", "").strip()
     problems = [] if by else ["Enter the name of the person approving"]
-    new = {}
-    for m in METHODS:
-        try:
-            new[m] = float(form.get(f"w_{m}", "").strip().rstrip("%")) / 100
-            if new[m] < 0:
-                problems.append(f"{METHOD_NAMES[m]} weight cannot be negative")
-        except ValueError:
-            problems.append(f"{METHOD_NAMES[m]} weight is not a number")
-    if not problems and abs(sum(new.values()) - 1) > 1e-6:
-        problems.append(f"Weights add up to {sum(new.values()):.0%}; they must add up to 100%")
+    new = {"a": {}, "b": {}}
+    for slot in ("a", "b"):
+        name = state[slot]["name"]
+        for m in METHODS:
+            try:
+                new[slot][m] = float(form.get(f"w_{slot}_{m}", "").strip().rstrip("%")) / 100
+                if new[slot][m] < 0:
+                    problems.append(f"{name}: {METHOD_NAMES[m]} weight cannot be negative")
+            except ValueError:
+                problems.append(f"{name}: {METHOD_NAMES[m]} weight is not a number")
+        if not problems and abs(sum(new[slot].values()) - 1) > 1e-6:
+            problems.append(f"{name}: weights add up to {sum(new[slot].values()):.0%}; they must add up to 100%")
+    if not problems:
+        values = {s_: value_company(state[s_], state["peers"]) for s_ in ("a", "b")}
+        for slot in ("a", "b"):
+            missing = [METHOD_NAMES[m] for m in METHODS if m != "market" and new[slot][m] > 0
+                       and values[slot][m][0] is None]
+            if missing:
+                problems.append(f"{state[slot]['name']}: {', '.join(missing)} has no value, so its weight must be 0")
     if problems:
         return problems
-    changed = any(abs(new[m] - state["weights"]["base"][m]) > 1e-9 for m in METHODS)
-    state["weights"]["base"] = new
+    advice = state.get("advice")
+    changed = any(abs(new[sl][m] - (advice[sl]["weights"][m] if advice else state["weights"]["base"][m])) > 1e-9
+                  for sl in ("a", "b") for m in METHODS)
+    state["company_weights"] = new
     state["approvals"] = {"gate1": {"by": by, "at": now(), "weights_changed": changed}}
     return []
 
@@ -178,8 +212,7 @@ def sign_off(state, form):
     if form.get("confirm") != "yes":
         problems.append("Tick the box to confirm you have reviewed the draft")
     trial = dict(state["engagement"], valuer_name=by or None, valuer_reg_no=reg or None)
-    report = build_valuer_report(state["a"], state["b"], state["peers"], state["weights"], engagement=trial,
-                                 sources=[tuple(x) for x in state["sources"]])
+    report = report_text(state, engagement=trial)
     todo = report.count("[TO COMPLETE]")
     if todo:
         problems.append(f"The report still has {todo} [TO COMPLETE] item(s). Fill them under 'Report details' first")
@@ -216,17 +249,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 12px;
 .err{border:1px solid #B91C1C;background:#FEF2F2;border-radius:8px;padding:14px 18px}.err li{margin:4px 0}
 .big{font-size:44px;font-weight:700;line-height:1}.report{background:#FAFAFA;max-height:640px;overflow:auto}
 .report table{font-size:13px;margin:8px 0}.report h1{font-size:22px}.report h2{font-size:17px;margin-top:22px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}code{background:#F4F4F5;padding:1px 5px;border-radius:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid #A1A1AA;color:#3F3F46}
+.pill.ok{border-color:#15803D;color:#15803D}.pill.warn{border-color:#B45309;color:#92400E}.pill.bad{border-color:#B91C1C;color:#B91C1C}
+h3{font-size:15px}code{background:#F4F4F5;padding:1px 5px;border-radius:4px}
 """
 
 
 def page(title, body, step=None, done=(), sub=""):
-    steps = ["1 Upload", "2 Checks & values", "3 Approve weights ◆", "4 Report & sign-off ◆"]
+    steps = ["1 Upload", "2 Checks, values & AI weights", "3 Approve weights ◆", "4 Fairness review, report & sign-off ◆"]
     nav = "".join(f'<span class="{"on" if i == step else "done" if i in done else ""}">'
                   f'{"✓ " if i in done else ""}{s}</span>' for i, s in enumerate(steps, 1))
     return (f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' "
             f"content='width=device-width,initial-scale=1'><title>{e(title)}</title><style>{CSS}</style></head><body>"
-            f"<header><div><div class='t'>Swap-ratio agent</div><div class='s'>{e(sub)}</div></div>"
+            f"<header><div><div class='t'>FinValue</div><div class='s'>{e(sub)}</div></div>"
             f"<div class='tag'>Draft tool · the Registered Valuer decides</div></header>"
             f"<nav aria-label='Steps'>{nav}</nav><main>{body}</main></body></html>")
 
@@ -320,12 +356,15 @@ def md_to_html(text):
 
 
 def run_page(run_id, state, problems=None, focus=None):
-    a, b, peers, w = state["a"], state["b"], state["peers"], state["weights"]
+    a, b, peers = state["a"], state["b"], state["peers"]
+    cw = company_weights(state)
+    advice = state.get("advice")
+    rv = current_review(state)
     ap = state["approvals"]
     va, vb = value_company(a, peers), value_company(b, peers)
-    rva, rvb = weighted_value(va, w["base"]), weighted_value(vb, w["base"])
+    rva, rvb = weighted_value(va, cw["a"]), weighted_value(vb, cw["b"])
     r = swap_ratio(rva, rvb)
-    n, d = simple_ratio(r)
+    n, d = ratio_per_1000(r)
     issues = consistency_checks(a, b)
     g1, g2 = ap.get("gate1"), ap.get("gate2")
     fn, fd = (g2["final_n"], g2["final_d"]) if g2 else (n, d)
@@ -333,8 +372,28 @@ def run_page(run_id, state, problems=None, focus=None):
     step = 4 if g1 else 3
 
     rows = "".join(f"<tr><td>{e(METHOD_NAMES[m])}</td><td class='n'>{'NA' if va[m][0] is None else f'{va[m][0]:,.2f}'}</td>"
-                   f"<td class='n'>{'NA' if vb[m][0] is None else f'{vb[m][0]:,.2f}'}</td><td class='n'>{w['base'][m]:.0%}</td></tr>"
+                   f"<td class='n'>{cw['a'][m]:.0%}</td>"
+                   f"<td class='n'>{'NA' if vb[m][0] is None else f'{vb[m][0]:,.2f}'}</td><td class='n'>{cw['b'][m]:.0%}</td></tr>"
                    for m in METHODS)
+
+    def advice_card(slot, c):
+        if not advice:
+            return ""
+        ad = advice[slot]
+        trs = "".join(f"<tr><td>{e(ADVISOR_NAMES[m])}</td><td class='n'><strong>{ad['weights'][m]:.0%}</strong></td>"
+                      f"<td>{e(ad['reasons'][m])}</td></tr>" for m in METHODS)
+        ch = ("<p class='muted' style='margin-top:10px'><strong>What would change this:</strong></p><ul>"
+              + "".join(f"<li>{e(x)}</li>" for x in ad["would_change"]) + "</ul>") if ad["would_change"] else ""
+        return (f"<div><h3 style='margin:0 0 8px'>{e(c['name'])} <span class='pill'>confidence {e(ad['confidence'])}</span></h3>"
+                f"<div class='wrap'><table><thead><tr><th>Method</th><th class='n'>Suggested</th><th>Why</th></tr></thead>"
+                f"<tbody>{trs}</tbody></table></div>{ch}</div>")
+    sev_cls = {"fail": "bad", "major": "bad", "minor": "muted", "pass": "ok"}
+    sev_lbl = {"fail": "Fail", "major": "Major", "minor": "Minor", "pass": "Pass"}
+    review_rows = "".join(f"<tr><td class='{sev_cls[x['severity']]}'>{sev_lbl[x['severity']]}</td><td>{e(x['title'])}</td>"
+                          f"<td>{e(x['detail'])}</td></tr>" for x in rv["findings"])
+    review_q = ("<p style='margin-top:12px'><strong>Questions for the Registered Valuer</strong></p><ol>"
+                + "".join(f"<li>{e(q)}</li>" for q in rv["questions"]) + "</ol>") if rv["questions"] else ""
+    verdict_cls = {"Fair": "ok", "Fair with reservations": "warn", "Not fair": "bad"}[rv["verdict"]]
     workings = "".join(f"<li><strong>{e(c['name'])}, {e(METHOD_NAMES[m])}:</strong> {e(v[m][1])}</li>"
                        for c, v in ((a, va), (b, vb)) for m in METHODS)
     market_notes = "".join(f"<li><strong>{e(c['name'])}:</strong> {e(n_)}</li>"
@@ -344,9 +403,13 @@ def run_page(run_id, state, problems=None, focus=None):
               "<p class='muted'>Fix the input files and upload again, or explain the difference to the valuer before approving.</p>")
 
     locked = "disabled" if g2 else ""
-    winputs = "".join(f"<div><label for='w_{m}'>{e(METHOD_NAMES[m])} (%)</label>"
-                      f"<input type='number' step='any' min='0' max='100' id='w_{m}' name='w_{m}' value='{w['base'][m] * 100:g}' {locked}></div>"
-                      for m in METHODS)
+    def winputs(slot):
+        sug = advice[slot]["weights"] if advice else {}
+        return "".join(
+            f"<div><label for='w_{slot}_{m}'>{e(METHOD_NAMES[m])} (%)"
+            + (f" <span class='muted'>· suggested {sug[m]:.0%}</span>" if advice else "")
+            + f"</label><input type='number' step='any' min='0' max='100' id='w_{slot}_{m}' name='w_{slot}_{m}' "
+            f"value='{cw[slot][m] * 100:g}' {locked}></div>" for m in METHODS)
     gate1 = (f"<p class='ok'>✓ Approved by {e(g1['by'])} on {e(g1['at'])}"
              f"{' (weights changed from defaults)' if g1['weights_changed'] else ''}</p>" if g1 else "")
     eng = state["engagement"]
@@ -387,21 +450,31 @@ def run_page(run_id, state, problems=None, focus=None):
 <div class='card'><h2>Recommended share exchange ratio {'(signed off)' if g2 else '(draft)'}</h2>
 <div class='row'><span class='big'>{fn} : {fd}</span>
 <span>{fn} equity share{'s' if fn != 1 else ''} of {e(a['name'])} ({e(f"₹{a['face_value']:g}")} each) for every {fd} equity share{'s' if fd != 1 else ''} of {e(b['name'])} ({e(f"₹{b['face_value']:g}")} each)</span></div>
-<p class='muted'>Computed {rvb:,.2f} / {rva:,.2f} = {r:.4f}; rounded to {n}:{d} ({n / d:.4f}).</p></div>
+<p class='muted'>Computed {rvb:,.2f} / {rva:,.2f} = {r:.4f}; stated as {n} : {d} ({n / d:.4f}), the real-practice format with one side fixed at 1000 shares.</p></div>
 <div class='card'><h2>Consistency checks</h2>{checks}</div>
 <div class='card'><h2>Value per share by method (INR)</h2><div class='wrap'><table><thead><tr><th>Method</th>
-<th class='n'>{e(a['name'])}</th><th class='n'>{e(b['name'])}</th><th class='n'>Weight</th></tr></thead><tbody>{rows}
-<tr><td><strong>Relative value per share</strong></td><td class='n'><strong>{rva:,.2f}</strong></td><td class='n'><strong>{rvb:,.2f}</strong></td><td class='n'>100%</td></tr>
+<th class='n'>{e(a['name'])}</th><th class='n'>Weight</th><th class='n'>{e(b['name'])}</th><th class='n'>Weight</th></tr></thead><tbody>{rows}
+<tr><td><strong>Relative value per share</strong></td><td class='n'><strong>{rva:,.2f}</strong></td><td class='n'>100%</td><td class='n'><strong>{rvb:,.2f}</strong></td><td class='n'>100%</td></tr>
 </tbody></table></div>
 <details style='margin-top:12px'><summary>Market price data</summary><ul>{market_notes}</ul></details>
 <details style='margin-top:8px'><summary>Workings (every number traced to the inputs)</summary><ul>{workings}</ul></details></div>
+<div class='card'><h2>AI suggested weights, with reasons</h2>
+<p class='muted'>FinValue reads each company's facts (listing, trading, peers, forecasts, earnings history, assets) and suggests
+how much each method deserves. The Registered Valuer decides; the weights below are pre-filled with these suggestions.</p>
+<div class='grid'>{advice_card('a', a)}{advice_card('b', b)}</div></div>
 <form id='gate1' class='card gate' method='post' action='/run/{run_id}/approve'>
-<div class='k'>◆ Gate 1 · Registered Valuer approves weights and assumptions</div>{gate1}
-<p class='muted'>Defaults follow the FAC 112 notes: the asset approach (NAV) has nil weight for a going-concern merger. Changing weights after sign-off is not possible.</p>
-<div class='grid'>{winputs}</div>
+<div class='k'>◆ Gate 1 · Registered Valuer approves each company's weights</div>{gate1}
+<p class='muted'>Each company has its own weights; each set must add up to 100%. Changing weights after sign-off is not possible.</p>
+<div class='grid'><div><h3>{e(a['name'])}</h3>{winputs('a')}</div><div><h3>{e(b['name'])}</h3>{winputs('b')}</div></div>
 <label for='g1_by'>Approved by</label><input type='text' id='g1_by' name='by' value='{e((g1 or {}).get("by", eng.get("valuer_name", "")))}' {locked}>
 <div class='row' style='margin-top:12px'><button type='submit' {locked}>{'Re-approve' if g1 else 'Approve weights'}</button>
 {"<span class='muted'>Re-approving clears a later sign-off.</span>" if g1 and not g2 else ''}</div></form>
+<div id='review' class='card'><div class='row' style='justify-content:space-between'><h2>AI fairness review</h2>
+<span class='pill {verdict_cls}'>{e(rv['verdict'])} · confidence {e(rv['confidence'])}</span></div>
+<p class='muted'>An AI review to support the valuer, the Audit Committee and the merchant banker. It is not the statutory
+fairness opinion, which must come from a SEBI-registered merchant banker. It updates when the weights change.</p>
+<div class='wrap'><table><thead><tr><th>Severity</th><th>Check</th><th>Finding</th></tr></thead><tbody>{review_rows}</tbody></table></div>
+{review_q}</div>
 <form class='card' method='post' action='/run/{run_id}/details'><h2>Report details</h2>
 <p class='muted'>{todo} item(s) in the report still say [TO COMPLETE]. Fill them here; the report updates.</p>
 <div class='grid'><div>{eng_left}</div><div>{eng_right}</div></div>
@@ -420,7 +493,7 @@ def run_page(run_id, state, problems=None, focus=None):
 # ---------------------------------------------------------------- HTTP
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "SwapRatioAgent/1.0"
+    server_version = "FinValue/1.0"
 
     def log_message(self, fmt, *args):  # quieter console
         pass
@@ -570,7 +643,7 @@ def main():
     args = p.parse_args()
     httpd = make_server(args.port)
     url = f"http://127.0.0.1:{args.port}/"
-    print(f"Swap-ratio agent running at {url}  (Ctrl+C to stop)")
+    print(f"FinValue running at {url}  (Ctrl+C to stop)")
     if not args.no_browser:
         threading.Timer(0.5, lambda: webbrowser.open(url)).start()
     try:

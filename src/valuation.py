@@ -14,6 +14,8 @@ def load_peers(path):
 def market_price(c):
     """VWAP share price. For an infrequently traded listed share the price is kept in the background
     only (value None) and the weights move to CCM (see swap_ratio.weighted_value)."""
+    if not c.get("listed", True):
+        return None, "Not listed: no market price"
     v = c["market_price_vwap"]
     if c.get("infrequently_traded"):
         return None, (f"VWAP {v:.2f} kept in background only: infrequently traded, so CCM is applied instead")
@@ -51,7 +53,9 @@ def ecv(c):
 
 
 def dcf(c):
-    w, g, fcf = c["wacc"], c["terminal_growth"], c["fcf_forecast"]
+    w, g, fcf = c["wacc"], c["terminal_growth"], c.get("fcf_forecast") or []
+    if not fcf:
+        return None, "No cash flow forecast provided: DCF not computed"
     pv = sum(f / (1 + w) ** (t + 1) for t, f in enumerate(fcf))
     tv = fcf[-1] * (1 + g) / (w - g)
     pv_tv = tv / (1 + w) ** len(fcf)

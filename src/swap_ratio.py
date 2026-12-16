@@ -9,7 +9,10 @@ def weighted_value(values, weights):
     effective = dict(weights)
     if values["market"][0] is None:
         effective["ccm"] = effective.get("ccm", 0.0) + effective.pop("market", 0.0)
-    return sum(values[m][0] * w for m, w in effective.items())
+    missing = [m for m, w in effective.items() if w > 0 and values[m][0] is None]
+    if missing:
+        raise ValueError(f"No value for {', '.join(missing)} but it carries weight; set its weight to 0")
+    return sum(values[m][0] * w for m, w in effective.items() if w > 0)
 
 
 def swap_ratio(value_a, value_b):
@@ -24,7 +27,7 @@ def consistency_checks(a, b):
             issues.append(f"{key} differs: {a['name']} = {a[key]}, {b['name']} = {b[key]}")
     if abs(a["wacc"] - b["wacc"]) > 0.03:
         issues.append(f"WACC gap above 3 points ({a['wacc']:.1%} vs {b['wacc']:.1%}): justify the risk difference")
-    if len(b["fcf_forecast"]) != len(a["fcf_forecast"]):
+    if a.get("fcf_forecast") and b.get("fcf_forecast") and len(b["fcf_forecast"]) != len(a["fcf_forecast"]):
         issues.append("Forecast periods differ between the two companies")
     for c in (a, b):
         if c["wacc"] <= c["terminal_growth"]:

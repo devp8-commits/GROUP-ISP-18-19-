@@ -14,6 +14,8 @@ from datetime import date
 
 from src.swap_ratio import consistency_checks, swap_ratio, weighted_value
 from src.valuation import value_company
+from src.weight_advisor import advice_markdown
+from src.fairness_review import review_markdown
 
 APPROACHES = [
     ("Market approach", [("market", "Market price method (VWAP)"),
@@ -56,6 +58,14 @@ def simple_ratio(r, max_den=1000, tol=0.0025):
     return round(r * max_den), max_den
 
 
+def ratio_per_1000(r):
+    """Real-practice format: fix one side at 1000 shares and state the other in whole shares.
+    Returns (shares of the transferee, shares of the transferor)."""
+    if r < 1:
+        return 1000, round(1000 / r)
+    return round(r * 1000), 1000
+
+
 def _fv(c):
     return f"₹{c['face_value']:g}"
 
@@ -74,23 +84,30 @@ def _approach_rows(va, vb, wa, wb):
 
 
 def build_valuer_report(a, b, peers, weights, engagement=None, approvals=None, sources=None,
-                        generated=None, weight_set="base"):
+                        generated=None, weight_set="base", company_weights=None, advice=None, review=None,
+                        ratio_style="per_1000"):
     """Return the draft report (Markdown) recommending the exchange ratio for merging b into a.
 
     engagement: optional dict with valuer_name, valuer_reg_no, appointing_authority, appointment_date,
                 report_date, other_experts, interest_disclosure, inspections.
     approvals:  optional dict with gate1 {by, at, weights_changed} and gate2 {by, reg_no, at, final_n, final_d}.
     sources:    optional list of (file name, what it contained) for the sources section.
+    company_weights: optional {"a": weights, "b": weights} when the two companies are weighted differently.
+    advice:     optional weight_advisor.suggest_pair output (reasons used in section 5; Annexure 5).
+    review:     optional fairness_review.review output (Annexure 6).
+    ratio_style: "per_1000" (1000 shares of one side, real practice) or "simple" (smallest whole ratio).
     """
     e = {k: v for k, v in (engagement or {}).items() if v}
     approvals = approvals or {}
     generated = generated or date.today()
     w = weights[weight_set] if weight_set in weights else weights["base"]
+    w_a = (company_weights or {}).get("a", w)
+    w_b = (company_weights or {}).get("b", w)
     va, vb = value_company(a, peers), value_company(b, peers)
-    wa, wb = effective_weights(va, w), effective_weights(vb, w)
-    rva, rvb = weighted_value(va, w), weighted_value(vb, w)
+    wa, wb = effective_weights(va, w_a), effective_weights(vb, w_b)
+    rva, rvb = weighted_value(va, w_a), weighted_value(vb, w_b)
     r = swap_ratio(rva, rvb)
-    n, d = simple_ratio(r)
+    n, d = ratio_per_1000(r) if ratio_style == "per_1000" else simple_ratio(r)
     signed = "gate2" in approvals
     if signed:
         n, d = approvals["gate2"].get("final_n", n), approvals["gate2"].get("final_d", d)
@@ -98,11 +115,11 @@ def build_valuer_report(a, b, peers, weights, engagement=None, approvals=None, s
     A, B = a["name"], b["name"]
 
     status = (f"**Signed off by {approvals['gate2']['by']} ({approvals['gate2'].get('reg_no') or TODO}) on "
-              f"{approvals['gate2']['at']}.** Prepared with the swap-ratio agent; the Registered Valuer is "
+              f"{approvals['gate2']['at']}.** Prepared with the FinValue; the Registered Valuer is "
               f"responsible for its contents."
               if signed else
               "**DRAFT for review by a Registered Valuer; not a final opinion.** Prepared automatically by the "
-              "swap-ratio agent from the uploaded files. Gaps the valuer must fill are marked as to complete.")
+              "FinValue from the uploaded files. Gaps the valuer must fill are marked as to complete.")
 
     L = [f"# Report on recommendation of fair share exchange ratio", "",
          f"Proposed amalgamation of **{B}** (\"Transferor Company\") into **{A}** (\"Transferee Company\")", "",
@@ -163,9 +180,23 @@ def build_valuer_report(a, b, peers, weights, engagement=None, approvals=None, s
 
     # 5. Approach
     L += ["## 5. Valuation approach and methodology", ""]
+    if advice:
+        L += ["The weight for each method was set for each company from its own facts. The reasons are below; "
+              "the full suggestion, with what would change it, is in Annexure 5.", ""]
     for approach, methods in APPROACHES:
         L += [f"**{approach}**", ""]
         for key, label in methods:
+            if advice:
+                parts = []
+                for c, slot, used in ((a, "a", w_a), (b, "b", w_b)):
+                    sug = advice[slot]["weights"][key]
+                    why = advice[slot]["reasons"][key]
+                    if abs(used.get(key, 0) - sug) > 1e-9:
+                        why = (f"Weight {used.get(key, 0):.0%} set by the Registered Valuer (suggested {sug:.0%}). "
+                               + why)
+                    parts.append(f"{c['name']}: {why}")
+                L.append(f"- *{label}.* " + " ".join(parts))
+                continue
             used_a, used_b = wa[key] > 0, wb[key] > 0
             if key == "market" and (a.get("infrequently_traded") or b.get("infrequently_traded")):
                 who = [c["name"] for c in (a, b) if c.get("infrequently_traded")]
@@ -185,10 +216,12 @@ def build_valuer_report(a, b, peers, weights, engagement=None, approvals=None, s
             L += [f"Market price data for {c['name']}: " + "; ".join(notes) + ".", ""]
 
     # 6. Major factors
-    top = sorted(((w[k], k) for k in w if w[k] > 0), reverse=True)
     names = {k: lbl for _, ms in APPROACHES for k, lbl in ms}
+
+    def _top(ww):
+        return ", ".join(f"{names[k]} {wt:.0%}" for wt, k in sorted(((ww[k], k) for k in ww if ww[k] > 0), reverse=True))
     L += ["## 6. Major factors that influenced the valuation", "",
-          "- Weights: " + ", ".join(f"{names[k]} {wt:.0%}" for wt, k in top) + ".",
+          (f"- Weights: {_top(w_a)}." if w_a == w_b else f"- Weights: {A}: {_top(w_a)}; {B}: {_top(w_b)}."),
           f"- DCF assumptions: WACC {a['wacc']:.1%} ({A}) and {b['wacc']:.1%} ({B}); terminal growth "
           f"{a['terminal_growth']:.1%} and {b['terminal_growth']:.1%}; {len(a['fcf_forecast'])}-year forecasts.",
           f"- Earnings: capitalisation rate {a['capitalisation_rate']:.0%} ({A}) and {b['capitalisation_rate']:.0%} "
@@ -204,7 +237,8 @@ def build_valuer_report(a, b, peers, weights, engagement=None, approvals=None, s
           f"| **Exchange ratio (rounded off)** | | | | | **{n} : {d}** |", "",
           f"Exchange ratio = relative value per share of {B} / relative value per share of {A} = "
           f"{rvb:,.2f} / {rva:,.2f} = {r:.4f}, i.e. {n} equity shares of {A} for every {d} of {B} "
-          f"({n / d:.4f}, {abs(n / d - r) / r:.2%} from the computed ratio).", ""]
+          f"({n / d:.4f}, {abs(n / d - r) / r:.2%} from the computed ratio). Fractional entitlements are "
+          f"consolidated and allotted to a trustee, who sells them and distributes the proceeds.", ""]
 
     # 8. Recommendation
     L += ["## 8. Recommendation", "",
@@ -236,9 +270,16 @@ def build_valuer_report(a, b, peers, weights, engagement=None, approvals=None, s
     # Annexures
     weight_sets = {"base": weights["base"], **weights.get("scenarios", {})}
     ratios = {name: swap_ratio(weighted_value(va, ws), weighted_value(vb, ws)) for name, ws in weight_sets.items()}
+    if company_weights:
+        weight_set = None
+        ratios = {"used (per company)": r, **ratios}
     L += ["## Annexure 1: Sensitivity to method weights", "",
           "| Weight set | Market / CCM / DCF / ECV / NAV | Shares of " + A + " per share of " + B + " |",
           "|---|---|---|"]
+    if company_weights:
+        L.append(f"| used (per company) | {A}: " + " / ".join(f"{w_a[k]:.0%}" for k in ("market", "ccm", "dcf", "ecv", "nav"))
+                 + f"; {B}: " + " / ".join(f"{w_b[k]:.0%}" for k in ("market", "ccm", "dcf", "ecv", "nav"))
+                 + f" | {r:.4f} |")
     for name, ws in weight_sets.items():
         L.append(f"| {name}{' (used)' if name == weight_set else ''} | "
                  + " / ".join(f"{ws[k]:.0%}" for k in ("market", "ccm", "dcf", "ecv", "nav"))
@@ -282,7 +323,13 @@ def build_valuer_report(a, b, peers, weights, engagement=None, approvals=None, s
     g2 = approvals.get("gate2")
     L.append(f"- Final ratio and sign-off: {g2['by']} ({g2.get('reg_no') or TODO}) on {g2['at']}"
              if g2 else "- Final ratio and sign-off: awaiting the Registered Valuer")
-    L += ["", f"*Generated {generated} by the swap-ratio agent.*"]
+    if advice:
+        L += ["", "## Annexure 5: AI weight suggestions", "",
+              "*Suggested by FinValue from each company's facts; the Registered Valuer decides the weights.*", "",
+              advice_markdown(a, advice["a"]), "", advice_markdown(b, advice["b"])]
+    if review:
+        L += ["", "## Annexure 6: AI fairness review", "", review_markdown(a, b, review)]
+    L += ["", f"*Generated {generated} by the FinValue.*"]
     return "\n".join(L) + "\n"
 
 
@@ -292,7 +339,9 @@ _TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eigh
 
 
 def _words(n):
-    """Number in words, up to 99,999 (ratios are small)."""
+    """Number in words, up to 99,999 (ratios are small); larger numbers are given in figures."""
+    if n >= 100000:
+        return f"{n:,}"
     if n < 20:
         return _ONES[n].capitalize()
     if n < 100:

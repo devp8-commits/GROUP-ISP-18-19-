@@ -72,6 +72,12 @@ class WorkbookTests(unittest.TestCase):
             build_company(self.edited(), "a", xlsx_name="a.xlsx")
         self.assertIn("no share price file", ctx.exception.problems[0])
 
+    def test_unlisted_company_needs_no_price_file(self):
+        c = build_company(self.edited(listed="No", fixed_assets=900, total_assets=1300), "b", xlsx_name="b.xlsx")
+        self.assertFalse(c["listed"])
+        self.assertEqual(c["market_notes"], ["Not listed: no market price"])
+        self.assertAlmostEqual(c["fixed_assets"] / c["total_assets"], 900 / 1300)
+
     def test_not_an_excel_file(self):
         with self.assertRaises(InputError):
             build_company(b"not a workbook", "a", xlsx_name="bad.xlsx")
@@ -108,12 +114,32 @@ class PriceFileTests(unittest.TestCase):
     def test_bse_column_names_and_commas_are_read(self):
         rows = [f'{d:%d-%B-%Y},"1,050.00","1,040.00","2,000"' for d in days(20)]
         hist = read_price_history(self.csv(rows, header="Date,Close Price,WAP,No.of Shares"))
-        self.assertEqual(hist[0][1:], (1040.0, 2000.0))
+        self.assertEqual(hist[0][1:], (1040.0, 2000.0, None))
 
     def test_close_price_used_when_no_average_price(self):
         rows = [f"{d:%Y-%m-%d},77,100" for d in days(20)]
         m = market_from_prices(read_price_history(self.csv(rows, header="Date,Close,Volume")), "2026-12-31", 0.001)
         self.assertAlmostEqual(m["market_price_vwap"], 77.0)
+
+    def test_issuer_price_is_higher_of_90_and_10_day_vwap_using_turnover(self):
+        ds = days(100)
+        # last 10 days trade at 120, earlier at 100; turnover column given in rupees
+        rows = [f"{d:%d-%b-%Y},0,{120 if i >= 90 else 100},10,{(120 if i >= 90 else 100) * 10}" for i, d in enumerate(ds)]
+        hist = read_price_history(self.csv(rows, header="Date,Close Price,Average Price,No. of Shares,Total Turnover (Rs.)"))
+        issuer = market_from_prices(hist, "2026-12-31", 0.001, issuer=True)
+        other = market_from_prices(hist, "2026-12-31", 0.001)
+        self.assertAlmostEqual(issuer["market_price_vwap"], 120.0)   # 10-day is higher
+        self.assertAlmostEqual(other["market_price_vwap"], 102.22, places=2)   # 90-day
+        self.assertIn("total turnover / shares traded", issuer["market_notes"][0])
+        self.assertIn("regulation 164", issuer["market_notes"][1])
+
+    def test_turnover_in_other_units_is_ignored(self):
+        ds = days(20)
+        rows = [f"{d:%d-%b-%Y},0,100,10,0.01" for d in ds]   # turnover in lakhs, not rupees
+        hist = read_price_history(self.csv(rows, header="Date,Close Price,Average Price,Volume,Turnover"))
+        m = market_from_prices(hist, "2026-12-31", 0.001)
+        self.assertAlmostEqual(m["market_price_vwap"], 100.0)
+        self.assertIn("average price x volume", m["market_notes"][0])
 
     def test_missing_volume_column_is_reported(self):
         with self.assertRaises(InputError) as ctx:

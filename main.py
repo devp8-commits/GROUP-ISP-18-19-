@@ -6,6 +6,8 @@ import json
 
 from src.report import base_ratio, build_report, per_ten
 from src.valuer_report import build_valuer_report
+from src.weight_advisor import suggest_pair
+from src.fairness_review import review
 from src.valuation import load_peers
 
 REPORT_PATH = "reports/swap_ratio_report.md"
@@ -27,7 +29,10 @@ def main():
         f.write(text)
 
     with open(VALUER_REPORT_PATH, "w") as f:
-        f.write(build_valuer_report(a, b, peers, weights))
+        advice = suggest_pair(a, b, peers)
+        cw = {"a": advice["a"]["weights"], "b": advice["b"]["weights"]}
+        f.write(build_valuer_report(a, b, peers, weights, company_weights=cw, advice=advice,
+                                    review=review(a, b, peers, cw["a"], cw["b"], advice)))
 
     r = base_ratio(a, b, peers, weights)
     print(f"Share exchange ratio: {per_ten(r):.2f} shares of {a['name']} per 10 shares of {b['name']}")

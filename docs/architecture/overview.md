@@ -45,6 +45,8 @@ flowchart LR
 | `src/swap_ratio.py` | Combine method values with weights, compute the ratio, check the two companies' assumptions against each other. | `weighted_value`, `swap_ratio`, `consistency_checks` |
 | `src/report.py` | Assemble the six-section draft report from the values, weights and checks. | `build_report`, `base_ratio`, `per_ten` |
 | `src/ingest.py` | Read uploaded files: company workbook, NSE/BSE price CSV (VWAP, frequency test), peers CSV. Collects every problem; never guesses. | `build_company`, `read_peers`, `market_from_prices` |
+| `src/weight_advisor.py` | Suggest each company's method weights from its facts, with reasons, confidence and what would change them. | `suggest`, `suggest_pair`, `advice_markdown` |
+| `src/fairness_review.py` | AI fairness review: checks, verdict, confidence, questions; fairness-opinion layout. | `review`, `review_markdown` |
 | `src/valuer_report.py` | The draft in the registered valuer format (Rule 8(3), exchange computation table). | `build_valuer_report`, `simple_ratio` |
 | `app.py` | Local web app: upload, automatic run, gate 1 weights approval, report details, gate 2 sign-off, downloads. Saves runs in `runs/<id>/`. | `run_pipeline`, `approve_weights`, `sign_off`, `make_server` |
 | `templates/make_templates.py` | Builds the Excel template and sample upload files from the same field list `ingest.py` reads. | `main` |
