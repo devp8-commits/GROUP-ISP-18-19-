@@ -44,7 +44,11 @@ flowchart LR
 | `src/valuation.py` | One function per valuation method. Each returns `(value per share in INR, workings text)`. | `market_price`, `ccm`, `dcf`, `ecv`, `nav`, `value_company`, `load_peers` |
 | `src/swap_ratio.py` | Combine method values with weights, compute the ratio, check the two companies' assumptions against each other. | `weighted_value`, `swap_ratio`, `consistency_checks` |
 | `src/report.py` | Assemble the six-section draft report from the values, weights and checks. | `build_report`, `base_ratio`, `per_ten` |
-| `main.py` | Entry point: file I/O only. | `main` |
+| `src/ingest.py` | Read uploaded files: company workbook, NSE/BSE price CSV (VWAP, frequency test), peers CSV. Collects every problem; never guesses. | `build_company`, `read_peers`, `market_from_prices` |
+| `src/valuer_report.py` | The draft in the registered valuer format (Rule 8(3), exchange computation table). | `build_valuer_report`, `simple_ratio` |
+| `app.py` | Local web app: upload, automatic run, gate 1 weights approval, report details, gate 2 sign-off, downloads. Saves runs in `runs/<id>/`. | `run_pipeline`, `approve_weights`, `sign_off`, `make_server` |
+| `templates/make_templates.py` | Builds the Excel template and sample upload files from the same field list `ingest.py` reads. | `main` |
+| `main.py` | Entry point for the sample data: file I/O only. | `main` |
 | `tests/` | 43 standard-library unit tests; `support.py` holds shared helpers and a fixed report date. | |
 
 ## Key contracts
@@ -81,6 +85,21 @@ flowchart LR
 - **Pure core, thin edges.** Methods and report building take data and return data; only `main.py` touches files.
 - **Rules follow the course notes.** Method rules come from the FAC 112 notes ([ADR 0003](../decisions/0003-fac112-notes-as-method-rulebook.md)).
 
+## Upload flow (built)
+
+```mermaid
+flowchart LR
+    U[Analyst uploads<br/>2 workbooks, 2 price CSVs, peers CSV] --> I[ingest.py<br/>validate, VWAP, frequency test]
+    I -->|problems| U
+    I --> E[Engine<br/>valuation.py + swap_ratio.py]
+    E --> R1[valuer_report.py<br/>draft report]
+    E --> R2[report.py<br/>workings]
+    R1 --> G1{{Gate 1: valuer approves weights}}
+    G1 --> D[Report details<br/>fill TO COMPLETE items]
+    D --> G2{{Gate 2: valuer signs off ratio}}
+    G2 --> F[Signed report.md]
+```
+
 ## Where the agent layer plugs in
 
 The agent will sit in front of the engine, in place of `main.py`:
@@ -98,6 +117,7 @@ The engine functions become tools with the same contracts. Details in [design/ag
 
 ## Known limits
 
-- Inputs are JSON; Excel financials and share price CSVs are planned ([roadmap](../planning/roadmap.md)).
+- The engine reads dicts; uploads come in through `src/ingest.py` (Excel workbook and NSE/BSE CSV), the sample data through JSON.
+- No LLM yet: the report text is template-based. The agent layer would add explanations on top.
 - One merger of two companies at a time.
 - Rules not yet modelled are listed in [valuation-rules.md](../valuation-rules.md).

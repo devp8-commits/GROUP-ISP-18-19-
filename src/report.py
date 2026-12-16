@@ -27,18 +27,19 @@ def base_ratio(a, b, peers, weights):
     return swap_ratio(weighted_value(va, weights["base"]), weighted_value(vb, weights["base"]))
 
 
-def build_report(a, b, peers, weights, generated=None):
+def build_report(a, b, peers, weights, generated=None, data_note="made-up data"):
     """Return the draft report for merging company b into company a.
 
     a, b: company input dicts; peers: list of peer multiples;
     weights: dict with "base" and "scenarios" weight sets;
-    generated: date for the header (defaults to today).
+    generated: date for the header (defaults to today);
+    data_note: where the inputs came from, for the header.
     """
     generated = generated or date.today()
     va, vb = value_company(a, peers), value_company(b, peers)
 
     lines = [f"# Draft share exchange ratio report", "",
-             f"*Generated {generated} from made-up data. Draft for review by a Registered Valuer; not a final opinion.*", "",
+             f"*Generated {generated} from {data_note}. Draft for review by a Registered Valuer; not a final opinion.*", "",
              f"Merger of **{b['name']}** ({b['role']}) into **{a['name']}** ({a['role']}). "
              f"Valuation date {a['valuation_date']}. Values per share in INR.", "",
              "## 1. Consistency checks", ""]

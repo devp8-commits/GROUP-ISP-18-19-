@@ -35,6 +35,12 @@ Source: the FAC 112 chapter notes on valuation of shares (the course notes PDF, 
 - If a listed share is infrequently traded (`infrequently_traded`), its market price is kept in the background only.
 - The market weight passes to CCM, so CCM carries the combined weight. The report shows the market row as n/a with the VWAP in the workings.
 
+## Market price from a share price file
+
+- VWAP = volume-weighted average of the daily average price (close if no average) over the last 90 trading days up to the valuation date. The 10-day VWAP is shown alongside.
+- Frequently traded if shares traded in the 240 trading days before the valuation date are at least 10% of total shares (SEBI ICDR definition). Otherwise the rule under "Infrequently traded shares" applies.
+- Code: `src/ingest.py` (`market_from_prices`).
+
 ## Face value
 
 - The swap ratio statement gives each company's face value (`face_value`, INR per share), as the notes' standard phrasing requires: "[X] equity shares of [Transferee] of ₹[FV] each fully paid up for every [Y] equity shares of [Transferor] of ₹[FV] each fully paid up".
