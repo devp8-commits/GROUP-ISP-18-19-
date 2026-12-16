@@ -238,4 +238,4 @@ What would change this suggestion:
 
 **Caveats.** The review relies on the inputs provided, which were not audited or verified. It does not recommend how any shareholder should vote.
 
-*Generated 2026-12-16 by the FinValue.*
+*Generated 2026-12-16 by FinValue.*

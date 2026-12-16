@@ -56,6 +56,13 @@ class AppTests(unittest.TestCase):
         except urllib.error.HTTPError as err:
             return err.code, err.headers.get("Location"), err.read().decode()
 
+    def location(self, path):
+        """Where a GET redirects to (without following it)."""
+        try:
+            return self.opener.open(self.base + path).headers.get("Location")
+        except urllib.error.HTTPError as err:
+            return err.headers.get("Location")
+
     def get(self, path):
         return urllib.request.urlopen(self.base + path).read().decode()
 
@@ -77,12 +84,20 @@ class AppTests(unittest.TestCase):
         status, loc, _ = self.upload(self.FILES)
         self.assertEqual(status, 303)
         run = loc
-        page = self.get(run)
-        self.assertIn("1000 : 1463", page)
+        # A new run opens on the checks screen
+        self.assertEqual(self.location(run), run + "/checks")
+        page = self.get(run + "/checks")
+        self.assertIn("Checks and values", page)
         self.assertIn("All consistency checks passed", page)
-        self.assertIn("AI suggested weights, with reasons", page)
-        self.assertIn("AI fairness review", page)
-        self.assertIn("Fair · confidence", page)
+        self.assertIn("FinValue assistant", page)
+        page = self.get(run + "/weights")
+        self.assertIn("Gate 1", page)
+        self.assertIn("1000 : 1463", page)
+        self.assertIn("AI confidence", page)
+        self.assertIn("Suggested", page)
+        # Ratio and sign-off wait for gate 1
+        self.assertEqual(self.location(run + "/ratio"), run + "/weights")
+        self.assertIn("Draft report", self.get(run + "/report"))
 
         # Gate 2 is refused before gate 1
         status, _, body = self.post(run + "/signoff", {"by": "R", "reg_no": "X", "final_n": 2, "final_d": 3,
@@ -95,11 +110,22 @@ class AppTests(unittest.TestCase):
         for slot in "ab":
             good.update({f"w_{slot}_market": 30, f"w_{slot}_ccm": 30, f"w_{slot}_dcf": 20,
                          f"w_{slot}_ecv": 20, f"w_{slot}_nav": 0})
+        status, _, body = self.post(run + "/approve", good)
+        self.assertEqual(status, 400)
+        self.assertIn("Tick the box to approve", body)
+        good["confirm"] = "yes"
         bad = dict(good, w_b_nav=10)
         status, _, body = self.post(run + "/approve", bad)
         self.assertEqual(status, 400)
         self.assertIn("Beta Fabrics Ltd: weights add up to 110%", body)
-        self.assertEqual(self.post(run + "/approve", good)[0], 303)
+        self.assertIn("value='10'", body)  # the valuer's entry is kept on the error page
+        status, loc, _ = self.post(run + "/approve", good)
+        self.assertEqual((status, loc), (303, run + "/ratio"))
+        page = self.get(run + "/ratio")
+        self.assertIn("Range across weight scenarios", page)
+        self.assertIn("AI fairness review", page)
+        self.assertIn("· confidence", page)
+        self.assertIn("Before you sign", self.get(run + "/signoff"))
 
         # Sign-off refused while the report has gaps
         signoff = {"by": "R. Valuer", "reg_no": "IBBI/RV/00/0000/00000", "final_n": 2, "final_d": 3,
@@ -112,7 +138,8 @@ class AppTests(unittest.TestCase):
                    "interest_disclosure": "No interest", "inspections": "Management discussions",
                    "a_description": "Spins yarn.", "b_description": "Finishes fabric."}
         self.assertEqual(self.post(run + "/details", details)[0], 303)
-        self.assertEqual(self.post(run + "/signoff", signoff)[0], 303)
+        self.assertEqual(self.post(run + "/signoff", signoff)[:2], (303, run + "/report"))
+        self.assertIn("Signed off · locked", self.get(run + "/report"))
 
         report = self.get(run + "/report.md")
         self.assertIn("**Signed off by R. Valuer (IBBI/RV/00/0000/00000)", report)

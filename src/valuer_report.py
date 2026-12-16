@@ -115,7 +115,7 @@ def build_valuer_report(a, b, peers, weights, engagement=None, approvals=None, s
     A, B = a["name"], b["name"]
 
     status = (f"**Signed off by {approvals['gate2']['by']} ({approvals['gate2'].get('reg_no') or TODO}) on "
-              f"{approvals['gate2']['at']}.** Prepared with the FinValue; the Registered Valuer is "
+              f"{approvals['gate2']['at']}.** Prepared with FinValue; the Registered Valuer is "
               f"responsible for its contents."
               if signed else
               "**DRAFT for review by a Registered Valuer; not a final opinion.** Prepared automatically by the "
@@ -329,7 +329,7 @@ def build_valuer_report(a, b, peers, weights, engagement=None, approvals=None, s
               advice_markdown(a, advice["a"]), "", advice_markdown(b, advice["b"])]
     if review:
         L += ["", "## Annexure 6: AI fairness review", "", review_markdown(a, b, review)]
-    L += ["", f"*Generated {generated} by the FinValue.*"]
+    L += ["", f"*Generated {generated} by FinValue.*"]
     return "\n".join(L) + "\n"
 
 
