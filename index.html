@@ -478,6 +478,15 @@ const CONFIG = {
 
 const $ = id => document.getElementById(id);
 
+/* ---------- auth return links (email confirmation) ---------- */
+const authHash = new URLSearchParams(location.hash.slice(1));
+if (authHash.has("error_description")) {
+  const msg = authHash.get("error_code")==="otp_expired" ? "That email link was already used or has expired. If you confirmed before, just log in below." : authHash.get("error_description");
+  history.replaceState(null, "", location.pathname + "#login");
+  addEventListener("DOMContentLoaded", () => {}); setTimeout(() => { const m = document.getElementById("authMsg"); if (m){ m.className = "msg err"; m.textContent = msg; } }, 0);
+} else if (authHash.has("access_token")) {
+  setTimeout(() => { history.replaceState(null, "", location.pathname + "#try"); route(); }, 800);
+}
 /* ---------- routing ---------- */
 const views = ["home","how","try","trust","team","login"];
 function route(){
@@ -520,7 +529,8 @@ $("authForm").addEventListener("submit", async e => {
   if (!sb){ m.className="msg err"; m.textContent = "Supabase isn't configured yet. Add the URL and anon key in CONFIG."; return; }
   if (!email || password.length < 6){ m.className="msg err"; m.textContent = "Enter an email and a password of at least 6 characters."; return; }
   m.textContent = "Working…";
-  const { data, error } = signup ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
+  const back = location.origin + location.pathname;
+  const { data, error } = signup ? await sb.auth.signUp({ email, password, options:{ emailRedirectTo: back } }) : await sb.auth.signInWithPassword({ email, password });
   if (error){ m.className="msg err"; m.textContent = error.message; return; }
   if (signup && !data.session){ m.className="msg ok"; m.textContent = "Check your inbox to confirm your email, then log in."; return; }
   $("pw").value = ""; location.hash = "try";
