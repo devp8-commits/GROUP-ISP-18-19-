@@ -33,10 +33,10 @@ nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}nav a{white-space:nowra
 #authBtn{min-height:40px;padding:0 16px}
 </style>
 <header><div class="wrap">
-  <a class="logo" href="#home"><b>FV</b>FinValue</a>
+  <a class="logo" href="#kyc"><b>FV</b>FinValue</a>
   <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><i></i></button>
   <nav aria-label="Main" id="mainnav">
-    <a href="#home">Overview</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#trust">Trust</a><a href="#team">Team</a>
+    <a href="#kyc">Valuer KYC</a><a href="#home">Overview</a><a href="#how">How it works</a><a href="#try">Try it</a><a href="#trust">Trust</a><a href="#team">Team</a>
   </nav>
   <a class="btn" id="authBtn" href="#login">Log in</a>
 </div></header>
@@ -259,7 +259,7 @@ label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input
     <div class="card lock" id="step6">
       <h3>Step 6 · Report (summary)</h3>
       <div id="repTxt" class="mute">Locked until sign-off.</div>
-      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="dlRep" type="button">Download report (.html)</button><button class="btn ghost" id="reset">Start over</button></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><button class="btn" id="dlRep" type="button">Download PDF report</button><button class="btn ghost" id="reset">Start over</button></div>
     </div>
   </div>
   <aside class="side">
@@ -332,6 +332,72 @@ label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input
     <div><div id="qr" aria-label="QR code for this site"></div><p class="small mute" style="margin-top:8px">Scan to open this site</p></div>
   </div>
 </div></section>
+</div>
+
+<!-- ============ VALUER KYC (first page) ============ -->
+<div class="view" id="v-kyc">
+<style>
+.kyc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:start;padding-top:clamp(110px,12vw,140px);padding-bottom:64px}
+@media(max-width:900px){.kyc{grid-template-columns:1fr}}
+.kyc h1{font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.04em;margin:18px 0 16px}
+.ksteps{list-style:none;padding:0;margin:28px 0;counter-reset:k}
+.ksteps li{position:relative;padding:0 0 22px 52px;color:#cfcec8}
+.ksteps li::before{counter-increment:k;content:counter(k);position:absolute;left:0;top:-4px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:600;color:var(--ink)}
+.ksteps li.g::before{background:var(--acc);color:#111;border-color:var(--acc)}
+.ksteps li::after{content:"";position:absolute;left:17px;top:32px;bottom:2px;width:1px;background:var(--line)}.ksteps li:last-child::after{display:none}
+.ksteps b{display:block;color:var(--ink)}
+.kcard{background:var(--glass);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,32px);backdrop-filter:blur(10px)}
+.kcard .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}@media(max-width:560px){.kcard .grid2{grid-template-columns:1fr}}
+.kcard label.f{display:block;font-size:14px;font-weight:500;margin:14px 0 6px}.kcard label.f span{color:var(--mute);font-weight:400}
+.kcard input:not([type=checkbox]),.kcard select{width:100%}
+.kcard .chkrow{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:14.5px;color:#cfcec8}.kcard .chkrow input{width:20px;height:20px;min-height:0;margin-top:2px;flex:none}
+.kstatus{display:grid;gap:10px;margin-top:6px}.kstatus div{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+.kstatus i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}.kstatus .done i{background:var(--ok)}.kstatus .now i{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.note2{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+</style>
+<div class="wrap kyc">
+  <div>
+    <span class="eyebrow"><b>KYC</b>For Registered Valuers only</span>
+    <h1>Verify you're a Registered Valuer to use FinValue.</h1>
+    <p class="mute">FinValue drafts statutory share-exchange-ratio work, so access is limited to valuers registered with the Insolvency and Bankruptcy Board of India (IBBI). Apply once; our team verifies your registration before your first login.</p>
+    <ol class="ksteps">
+      <li><b>Submit KYC</b>Your name, IBBI registration number, asset class and registered valuers organisation.</li>
+      <li><b>Confirm your email</b>We send a link to the address you give.</li>
+      <li class="g"><b>FinValue team verifies</b>We check your number on IBBI's public register of valuers, usually within one working day.</li>
+      <li><b>Log in</b>Once approved, log in to run valuations and download signed reports.</li>
+    </ol>
+    <p class="small mute">Just exploring? <a href="#home">See what FinValue does</a> · Already applied? <a href="#login">Log in or check your status</a></p>
+  </div>
+  <div class="kcard">
+    <form id="kycForm" novalidate>
+      <h2 style="font-size:28px">Valuer KYC application</h2>
+      <div class="setup" id="kycSetup" hidden>KYC needs Supabase. Add the project URL and anon key in CONFIG.</div>
+      <div class="grid2">
+        <div><label class="f" for="kName">Full name <span>(as on IBBI certificate)</span></label><input id="kName" autocomplete="name" required></div>
+        <div><label class="f" for="kIbbi">IBBI registration number</label><input id="kIbbi" placeholder="IBBI/RV/06/2018/10240" autocapitalize="characters" spellcheck="false" required></div>
+        <div><label class="f" for="kClass">Asset class</label><select id="kClass"><option>Securities or Financial Assets</option><option>Land and Building</option><option>Plant and Machinery</option></select></div>
+        <div><label class="f" for="kRvo">Registered Valuers Organisation</label><input id="kRvo" placeholder="Your RVO's name"></div>
+        <div><label class="f" for="kFirm">Firm <span>(optional)</span></label><input id="kFirm" autocomplete="organization"></div>
+        <div><label class="f" for="kPhone">Phone <span>(optional)</span></label><input id="kPhone" type="tel" autocomplete="tel"></div>
+        <div><label class="f" for="kEmail">Work email</label><input id="kEmail" type="email" autocomplete="email" required></div>
+        <div></div>
+        <div><label class="f" for="kPw">Password</label><input id="kPw" type="password" autocomplete="new-password" minlength="8" required></div>
+        <div><label class="f" for="kPw2">Confirm password</label><input id="kPw2" type="password" autocomplete="new-password" minlength="8" required></div>
+      </div>
+      <label class="chkrow"><input type="checkbox" id="kD1"> I am registered with IBBI as a Registered Valuer and the details above are true.</label>
+      <label class="chkrow"><input type="checkbox" id="kD2"> I agree that FinValue may check my registration on IBBI's public register before approving access.</label>
+      <button class="btn" id="kSubmit" type="submit" style="margin-top:12px">Submit KYC</button>
+      <div class="msg" id="kMsg" role="status"></div>
+      <p class="note2">We don't ask for PAN, Aadhaar or bank details. Your application is visible only to you and the FinValue team.</p>
+    </form>
+    <div id="kycDone" hidden>
+      <h2 style="font-size:28px">Application received</h2>
+      <p class="mute" id="kDoneTxt"></p>
+      <div class="kstatus"><div class="done"><i></i>KYC submitted</div><div class="now"><i></i>Confirm your email (check spam too)</div><div><i></i>FinValue team verifies your IBBI registration</div><div><i></i>Log in</div></div>
+      <p class="small mute" style="margin-top:16px"><a href="#login">Check your status</a> any time by logging in.</p>
+    </div>
+  </div>
+</div>
 </div>
 
 <!-- ============ LOGIN ============ -->
@@ -464,6 +530,8 @@ footer{background:#070708}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script>
 {
 /* ---------- EDIT THESE ---------- */
@@ -492,9 +560,9 @@ if (authHash.has("error_description")) {
 }
 const recoveryLink = authHash.get("type")==="recovery";
 /* ---------- routing ---------- */
-const views = ["home","how","try","trust","team","login"];
+const views = ["kyc","home","how","try","trust","team","login"];
 function route(){
-  const h = location.hash.slice(1) || "home", v = views.includes(h) ? h : "home";
+  const h = location.hash.slice(1) || "kyc", v = views.includes(h) ? h : "kyc";
   views.forEach(n => $("v-"+n).classList.toggle("on", n===v));
   document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href")==="#"+v));
   if (v==="try") renderGate();
@@ -506,23 +574,34 @@ addEventListener("hashchange", route);
 const configured = !!(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && window.supabase);
 const sb = configured ? window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey) : null;
 let user = null, signup = false;
+/* KYC gate: a user counts as logged in only when their valuer_kyc row is approved */
+async function kycStatus(u){ const { data, error } = await sb.from("valuer_kyc").select("status,reviewer_note").eq("user_id", u.id).maybeSingle(); return error ? { status:"error", note:error.message } : { status:data?.status || "missing", note:data?.reviewer_note }; }
+const KYC_MSG = { pending:"Your KYC is under review. Our team is verifying your IBBI registration; you can log in once it's approved.", rejected:"Your KYC application wasn't approved.", missing:"No KYC application found for this account. Please apply on the Valuer KYC page first.", error:"Couldn't check your KYC status. Please try again." };
+async function admit(u, quiet){
+  if (!u){ user = null; paintAuth(); return null; }
+  const k = await kycStatus(u);
+  if (k.status === "approved"){ user = u; paintAuth(); return k; }
+  user = null; paintAuth(); await sb.auth.signOut();
+  if (!quiet){ const m = $("authMsg"); m.className = "msg err"; m.textContent = KYC_MSG[k.status] + (k.status==="rejected" && k.note ? " Reason: "+k.note : ""); }
+  return k;
+}
 function paintAuth(){
   const b = $("authBtn");
-  if (user){ b.textContent = "Log out"; b.href = "#home"; b.title = user.email; }
+  if (user){ b.textContent = "Log out"; b.href = "#kyc"; b.title = user.email; }
   else { b.textContent = "Log in"; b.href = "#login"; b.title = ""; }
   renderGate();
 }
-$("authBtn").addEventListener("click", async e => { if (user && sb){ e.preventDefault(); await sb.auth.signOut(); location.hash = "home"; } });
+$("authBtn").addEventListener("click", async e => { if (user && sb){ e.preventDefault(); await sb.auth.signOut(); location.hash = "kyc"; } });
 function renderGate(){
   const locked = configured && !user;
   $("sandbox").hidden = locked;
-  $("authGate").innerHTML = locked ? '<div class="card" style="text-align:center;padding:48px"><h2>Log in to open the sandbox</h2><p class="mute" style="margin:0 auto 20px">The sandbox runs on synthetic data. A free account keeps your session.</p><a class="btn" href="#login">Log in</a></div>' : "";
+  $("authGate").innerHTML = locked ? '<div class="card" style="text-align:center;padding:48px"><h2>Verified valuers only</h2><p class="mute" style="margin:0 auto 20px">Log in with a KYC-approved Registered Valuer account to open the sandbox.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#login">Log in</a><a class="btn ghost" href="#kyc">Apply for KYC</a></div></div>' : "";
 }
 $("setupNote").hidden = configured;
 let mode = "login";   // login | signup | forgot | reset
 function setMode(m, msg){
   mode = m; signup = m==="signup";
-  const T = { login:["Log in","Log in","Create an account"], signup:["Create an account","Sign up","I have an account"], forgot:["Reset your password","Send reset link","Back to log in"], reset:["Set a new password","Save new password","Back to log in"] }[m];
+  const T = { login:["Log in","Log in","New valuer? Apply for KYC"], signup:["Create an account","Sign up","I have an account"], forgot:["Reset your password","Send reset link","Back to log in"], reset:["Set a new password","Save new password","Back to log in"] }[m];
   $("authTitle").textContent = T[0]; $("authSubmit").textContent = T[1]; $("toggleMode").textContent = T[2];
   $("emailRow").hidden = m==="reset"; $("pwRow").hidden = m==="forgot"; $("pw2Row").hidden = m!=="reset"; $("forgotBtn").hidden = m!=="login";
   $("pwLabel").textContent = m==="reset" ? "New password" : "Password";
@@ -531,7 +610,7 @@ function setMode(m, msg){
   $("authHint").textContent = m==="forgot" ? "Enter your account email. We'll send a link that lets you choose a new password." : m==="reset" ? "Choose a new password of at least 6 characters." : "";
   const el = $("authMsg"); el.className = "msg" + (msg ? " "+msg[0] : ""); el.textContent = msg ? msg[1] : "";
 }
-$("toggleMode").addEventListener("click", () => setMode(mode==="login" ? "signup" : "login"));
+$("toggleMode").addEventListener("click", () => { if (mode==="login") location.hash = "kyc"; else setMode("login"); });
 $("forgotBtn").addEventListener("click", () => setMode("forgot"));
 $("authForm").addEventListener("submit", async e => {
   e.preventDefault();
@@ -550,20 +629,51 @@ $("authForm").addEventListener("submit", async e => {
     say("", "Saving…");
     const { error } = await sb.auth.updateUser({ password });
     if (error) return say("err", error.message);
-    $("pw").value = $("pw2").value = ""; setMode("login", ["ok","Password updated. You're logged in."]); history.replaceState(null, "", location.pathname + "#try"); route(); return;
+    $("pw").value = $("pw2").value = ""; const { data:u } = await sb.auth.getUser(); const k = await admit(u?.user, true);
+    if (k?.status !== "approved"){ setMode("login", ["ok","Password updated. " + (KYC_MSG[k?.status] || "")]); return; }
+    setMode("login", ["ok","Password updated. You're logged in."]); history.replaceState(null, "", location.pathname + "#try"); route(); return;
   }
   if (!email || password.length < 6) return say("err", "Enter an email and a password of at least 6 characters.");
   say("", "Working…");
   const { data, error } = signup ? await sb.auth.signUp({ email, password, options:{ emailRedirectTo: back } }) : await sb.auth.signInWithPassword({ email, password });
   if (error) return say("err", error.message==="Invalid login credentials" ? "Wrong email or password. Use “Forgot password?” to reset it." : error.message);
-  if (signup && !data.session) return say("ok", "Check your inbox to confirm your email, then log in.");
+  say("", "Checking your KYC status…");
+  const k = await admit(data.user);
+  if (k?.status !== "approved") return;
   $("pw").value = ""; location.hash = "try";
+});
+/* ---------- valuer KYC application ---------- */
+const IBBI_RE = /^IBBI\/RV(-E)?\/\d{2}\/\d{4}\/\d{2,6}$/;
+$("kycSetup").hidden = configured;
+$("kIbbi").addEventListener("blur", e => { e.target.value = e.target.value.trim().toUpperCase().replace(/\s+/g,""); });
+$("kycForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const m = $("kMsg"), say = (c,t) => { m.className = "msg "+c; m.textContent = t; };
+  const v = id => $(id).value.trim(), ibbi = v("kIbbi").toUpperCase().replace(/\s+/g,""), email = v("kEmail"), pw = $("kPw").value;
+  if (!sb) return say("err", "Supabase isn't configured yet.");
+  if (v("kName").length < 3) return say("err", "Enter your full name as on your IBBI certificate.");
+  if (!IBBI_RE.test(ibbi)) return say("err", "IBBI number should look like IBBI/RV/06/2018/10240 (or IBBI/RV-E/… for an entity).");
+  if (!v("kRvo")) return say("err", "Enter your Registered Valuers Organisation.");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return say("err", "Enter a valid email.");
+  if (pw.length < 8) return say("err", "Use a password of at least 8 characters.");
+  if (pw !== $("kPw2").value) return say("err", "The two passwords don't match.");
+  if (!$("kD1").checked || !$("kD2").checked) return say("err", "Please tick both declarations.");
+  say("", "Submitting…"); $("kSubmit").disabled = true;
+  const { data, error } = await sb.auth.signUp({ email, password: pw, options: { emailRedirectTo: location.origin + location.pathname,
+    data: { full_name: v("kName"), ibbi_reg_no: ibbi, asset_class: $("kClass").value, rvo: v("kRvo"), firm: v("kFirm"), phone: v("kPhone") } } });
+  $("kSubmit").disabled = false;
+  if (error) return say("err", /database error/i.test(error.message) ? "This IBBI registration number already has an application. Log in to check its status." : /registered/i.test(error.message) ? "This email already has an account. Log in to check your KYC status." : error.message);
+  if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length) return say("err", "This email already has an account. Log in to check your KYC status.");
+  if (data.session) await sb.auth.signOut();
+  $("kPw").value = $("kPw2").value = "";
+  $("kycForm").hidden = true; $("kycDone").hidden = false;
+  $("kDoneTxt").textContent = `Thank you, ${v("kName")}. We've sent a confirmation link to ${email}. After you confirm, our team checks ${ibbi} on IBBI's register of valuers and approves your access.`;
 });
 function startRecovery(){ history.replaceState(null, "", location.pathname + "#login"); route(); setMode("reset"); }
 if (recoveryLink) setTimeout(startRecovery, 0);
 if (sb){
-  sb.auth.getSession().then(({data}) => { user = data.session?.user || null; paintAuth(); });
-  sb.auth.onAuthStateChange((ev, s) => { user = s?.user || null; paintAuth(); if (ev==="PASSWORD_RECOVERY") startRecovery(); });
+  sb.auth.getSession().then(({data}) => { if (!recoveryLink) admit(data.session?.user || null, true); });
+  sb.auth.onAuthStateChange((ev, s) => { if (ev==="PASSWORD_RECOVERY") { startRecovery(); return; } if (!s) { user = null; paintAuth(); } });
 }
 
 /* ---------- team + QR ---------- */
@@ -878,7 +988,87 @@ $("csvIn").addEventListener("change", async e => {
 });
 $("dlTpl").addEventListener("click", () => download("finvalue_template.csv", toCSV({ a:{name:"Company A Ltd (issues shares)",face:1,date:"YYYY-MM-DD",cur:"INR",traded:true,assetHeavy:false}, b:{name:"Company B Ltd (merges in)",face:10,date:"YYYY-MM-DD",cur:"INR",traded:true,assetHeavy:false}, form:"fixB", basis:10, published:null, source:"", rows:{MP:[0,0,"",""],CCM:[0,0,"",""],DCF:[null,null,"",""],ECV:[null,null,"",""],NAV:[null,null,"",""]} }), "text/csv"));
 $("dlCase").addEventListener("click", () => download(`finvalue_${D.id}.csv`, toCSV(D), "text/csv"));
-$("dlRep").addEventListener("click", () => download(`finvalue_report_${D.id}.html`, reportHTML(false), "text/html"));
+/* ---------- detailed PDF report: workings and the reasons behind every weight ---------- */
+function buildPdf(){
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit:"pt", format:"a4" }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 48;
+  const clean = s => String(s ?? "").replace(/₹/g,"INR ").replace(/→/g,"into").replace(/[◆✓✗]/g,"").replace(/[—–]/g,"-").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,"...").replace(/[^\x00-\xFF—–·]/g,"");
+  const A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A, [x,y] = ratioPair(r), now = new Date();
+  const ink = [18,18,17], mute = [100,100,96], acc = [255,230,0];
+  let Y = M;
+  const head = { fillColor:[18,18,17], textColor:255, fontStyle:"bold", fontSize:9 }, body = { fontSize:9, textColor:ink, cellPadding:5, lineColor:[225,225,220], lineWidth:.5 };
+  const table = (h, rows, opt={}) => { doc.autoTable({ startY:Y, head:[h.map(clean)], body:rows.map(rw=>rw.map(clean)), margin:{left:M,right:M}, headStyles:head, styles:body, theme:"grid", ...opt }); Y = doc.lastAutoTable.finalY + 16; };
+  const need = h => { if (Y + h > H - 60){ doc.addPage(); Y = M; } };
+  const h2 = t => { need(60); doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.setTextColor(...ink); doc.text(clean(t), M, Y); doc.setFillColor(...acc); doc.rect(M, Y+5, 28, 2.5, "F"); Y += 22; };
+  const para = (t, size=10, color=ink) => { doc.setFont("helvetica","normal"); doc.setFontSize(size); doc.setTextColor(...color); const ls = doc.splitTextToSize(clean(t), W-2*M); need(ls.length*size*1.35); doc.text(ls, M, Y); Y += ls.length*size*1.35 + 6; };
+  const wf = w => ORDER.map((m,j)=>w[j]?`${m} ${w[j]}%`:"").filter(Boolean).join(", ") || "none";
+  // cover
+  doc.setFillColor(18,18,17); doc.rect(0,0,W,210,"F"); doc.setFillColor(...acc); doc.roundedRect(M,48,30,30,5,5,"F");
+  doc.setTextColor(18,18,17); doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.text("FV", M+7, 68);
+  doc.setTextColor(255); doc.setFontSize(22); doc.text("Share Exchange Ratio Report", M, 115);
+  doc.setFont("helvetica","normal"); doc.setFontSize(11); doc.setTextColor(200,200,195);
+  doc.text(doc.splitTextToSize(clean(`Proposed amalgamation of ${D.b.name} (transferor) into ${D.a.name} (transferee)`), W-2*M), M, 138);
+  doc.text(clean(`Valuation date ${D.a.date || "-"}  ·  Generated ${now.toLocaleString("en-IN")}  ·  ${st.g2 ? "Signed and locked" : "DRAFT - not signed"}`), M, 182);
+  Y = 250;
+  doc.setFont("helvetica","bold"); doc.setFontSize(30); doc.setTextColor(...ink); doc.text(`${x} : ${y}`, M, Y); Y += 22;
+  para(`${x} equity shares of ${D.a.name} (face value INR ${D.a.face}) for every ${y} equity shares of ${D.b.name} (face value INR ${D.b.face}).`, 11);
+  if (D.published) para(`Published ratio in the source report: ${D.published[0]} : ${D.published[1]} - ${D.published[0]===x && D.published[1]===y ? "FinValue's workings match it." : "FinValue's result at these weights differs from it."}`, 10, mute);
+  table(["Item","Detail"], [["Transferee (issues shares)", D.a.name], ["Transferor (merges in)", D.b.name], ["Basis of value","Relative value, going-concern premise"], ["Data source", D.kind==="public" ? `${D.valuer || "Published valuation report"} - ${D.source}` : D.kind==="synthetic" ? "Synthetic sample data (made-up companies)" : "Uploaded by the valuer"],
+    ["Registered Valuer", st.by || "-"], ["Gate 1 (weights approved)", st.g1 ? "Yes" : "No"], ["Gate 2 (signed off)", st.g2 ? "Yes" : "No"]], { columnStyles:{0:{cellWidth:150,fontStyle:"bold"}} });
+  // 1 checks
+  h2("1. Consistency checks");
+  table(["Check","Result","Detail"], checks().map(([t,ok,d]) => [t, ok?"Pass":"Review", d]), { columnStyles:{1:{cellWidth:55}} });
+  // 2 values
+  h2("2. Value per share by method (INR)");
+  table(["Method", D.a.name, D.b.name], ORDER.map(m => [METH[m], fmt(val(m,"a")), fmt(val(m,"b"))]), { columnStyles:{1:{halign:"right"},2:{halign:"right"}} });
+  // 3 weights + why
+  h2("3. Weights and why they were taken");
+  para("FinValue suggests each weight from the most similar companies in its library of 20 published Indian merger valuations (the case being valued is always left out). The Registered Valuer then sets the final weight. Reasons below come from those precedents and, for real cases, from the source report.", 9.5, mute);
+  ["a","b"].forEach(co => {
+    const s = suggestFor(D, co), wv = co==="a"?st.wA:st.wB, rep = reportW(co);
+    need(90); doc.setFont("helvetica","bold"); doc.setFontSize(11); doc.setTextColor(...ink); doc.text(clean(`${D[co].name}  (${co==="a"?"transferee":"transferor"})`), M, Y); Y += 14;
+    para(`Profile used for matching: ${Object.entries(s.f).filter(([k,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ") || "unlisted, no peers or projections"}. Suggestion confidence: ${s.conf}.`, 9, mute);
+    table(["Method","Value","Suggested","Final","Weighted value","Why"], ORDER.map((m,j) => [METH[m], fmt(val(m,co)), s.w[j]+"%", wv[j]+"%", val(m,co)==null ? "-" : fmt(val(m,co)*wv[j]/100), reason(m,co)]).concat([["Relative value per share","","", sum(wv)+"%", fmt(rel(wv,co)), ""]]),
+      { columnStyles:{0:{cellWidth:92},1:{halign:"right",cellWidth:52},2:{halign:"right",cellWidth:58},3:{halign:"right",cellWidth:40},4:{halign:"right",cellWidth:56},5:{fontSize:7.5}}, didParseCell:d => { if (d.row.index===ORDER.length) d.cell.styles.fontStyle="bold"; } });
+    table(["Closest precedent","Similarity distance","Valuer's weights in that case"], s.nb.map(n => [`${n.t[n.tc].name} (${n.t.b.name} into ${n.t.a.name}, ${n.t.year})`, n.d.toFixed(1), wf(n.w)]), { columnStyles:{1:{halign:"right",cellWidth:70}}, styles:{...body, fontSize:8} });
+    const diff = ORDER.filter((m,j)=>wv[j]!==s.w[j]);
+    para(diff.length ? `Valuer override: final weights differ from the suggestion for ${diff.map(m=>METH[m]).join(", ")}. The reason should be recorded in the valuer's report.` : "The valuer accepted FinValue's suggested weights.", 9, mute);
+    if (rep && D.kind==="public") para(`Weights in the published report for this company: ${wf(rep)}.`, 9, mute);
+  });
+  // 4 computation
+  h2("4. Computation of the share exchange ratio");
+  const line = co => ORDER.map((m,j)=>{ const w=(co==="a"?st.wA:st.wB)[j]; return w && val(m,co)!=null ? `${fmt(val(m,co))} x ${w}%` : null; }).filter(Boolean).join(" + ");
+  table(["Step","Working","Result"], [
+    [`Relative value - ${D.a.name}`, line("a"), fmt(A)], [`Relative value - ${D.b.name}`, line("b"), fmt(B)],
+    ["Shares of transferee per share of transferor", `${fmt(B)} / ${fmt(A)}`, r.toFixed(6)],
+    ["Ratio stated as in the scheme", D.form==="fixA" ? `${D.basis} / ${r.toFixed(6)} = ${(D.basis/r).toFixed(2)}, rounded` : `${r.toFixed(6)} x ${D.basis} = ${(r*D.basis).toFixed(2)}, rounded`, `${x} : ${y}`],
+    ["Check", `${x} / ${y}`, (x/y).toFixed(6)]], { columnStyles:{0:{cellWidth:150},2:{halign:"right",cellWidth:80,fontStyle:"bold"}} });
+  para("Fractional entitlements are consolidated and sold by a trustee, with the proceeds paid to the shareholders entitled to them.", 9, mute);
+  // 5 sensitivity
+  h2("5. Sensitivity to the weights");
+  const rows = [["approved", st.wA, st.wB], ...scenarios()].map(([n,wa,wb]) => { const rr = ratioOf(wa,wb); return [n, `${wf(wa.map(Math.round))}${wa.join()!==wb.join() ? " | "+wf(wb.map(Math.round)) : ""}`, isFinite(rr)?rr.toFixed(4):"-", isFinite(rr)&&rr>0?ratioStr(rr):"-"]; });
+  table(["Weight set","Weights","Shares per share","Ratio"], rows, { columnStyles:{2:{halign:"right"},3:{halign:"right"}} });
+  // 6 fairness
+  h2("6. AI fairness review (not the statutory fairness opinion)");
+  table(["Result","Check and finding"], [...$("fairRows").querySelectorAll("tr")].map(tr => [tr.cells[0].textContent, tr.cells[1].innerText.replace(/\n+/g," - ")]), { columnStyles:{0:{cellWidth:60}} });
+  // 7 log + caveats
+  h2("7. Decision log");
+  table(["Time and decision"], (st.log.length ? st.log.slice().reverse() : ["No decisions recorded"]).map(l=>[l]));
+  h2("8. Restrictions and caveats");
+  ["Prepared with FinValue, a student prototype, to support a Registered Valuer. It is not financial advice and not a recommendation to buy, sell or hold any security.",
+   "The AI fairness review is not the statutory fairness opinion, which must come from a SEBI-registered merchant banker.",
+   "Values per share are taken from the inputs as given; FinValue does not audit them and never fills in a missing value.",
+   "Weight suggestions are learned from 20 published Indian merger valuations; in leave-one-out testing they reproduced the published ratio in 14 of 20 cases. The Registered Valuer remains responsible for the final weights and ratio."].forEach(t => para("- " + t, 9.5));
+  if (D.kind==="public") para(`Source report: ${D.source}`, 8.5, mute);
+  const n = doc.getNumberOfPages();
+  for (let i=1;i<=n;i++){ doc.setPage(i); doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(...mute);
+    doc.text(clean(`FinValue  ·  ${D.b.name} into ${D.a.name}  ·  ${st.g2 ? "Signed by "+st.by : "Draft"}`), M, H-28); doc.text(`Page ${i} of ${n}`, W-M, H-28, { align:"right" }); }
+  return doc;
+}
+$("dlRep").addEventListener("click", () => {
+  if (!window.jspdf){ $("repTxt").insertAdjacentHTML("beforeend", '<p class="fail">The PDF library did not load. Check your connection and try again.</p>'); return; }
+  buildPdf().save(`FinValue_report_${D.id}_${new Date().toISOString().slice(0,10)}.pdf`);
+});
+
 
 $("wTables").addEventListener("input", e => {
   const t = e.target; if (!t.dataset.co || st.g1) return;
