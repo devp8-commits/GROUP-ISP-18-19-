@@ -172,8 +172,8 @@ nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}nav a{white-space:nowra
 .app{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:32px;align-items:start}@media(max-width:980px){.app{grid-template-columns:1fr}}
 .card{border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,24px);margin-bottom:20px;background:var(--bg)}
 .card.gatec{border:2px solid var(--ink)}.lock{opacity:.4;pointer-events:none;filter:grayscale(1)}
-.side{position:sticky;top:88px}.note{border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:8px;padding:12px;margin-bottom:10px;font-size:14px}.note.w{border-left-color:var(--warn)}
-.w{width:76px;text-align:right}td.num:has(.w){white-space:nowrap}.tot{font-weight:600}.tot.bad{color:var(--warn)}.tot.ok{color:var(--ok)}
+.side{position:sticky;top:132px}.note{border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:8px;padding:12px;margin-bottom:10px;font-size:14px}.note.warn{border-left-color:var(--warn);background:rgba(255,176,103,.06)}
+.wt{width:76px;text-align:right}td.num:has(.wt){white-space:nowrap}.tot{font-weight:600}.tot.bad{color:var(--warn)}.tot.ok{color:var(--ok)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;margin:16px 0}
 .kpis div{background:var(--soft);border-radius:10px;padding:14px}.kpis b{display:block;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .bigratio{font-size:clamp(48px,8vw,84px);font-weight:600;letter-spacing:-.03em;line-height:1}
@@ -184,6 +184,10 @@ nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}nav a{white-space:nowra
 label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input[type=checkbox]{width:22px;height:22px;min-height:0}
 .up{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.up label{font-size:14px;font-weight:500}.up select{display:block;margin-top:6px;min-width:min(100%,340px)}
 .pass{color:var(--ok);font-weight:600}.fail{color:var(--warn);font-weight:600}.na{color:var(--mute)}
+.fixnote{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0 4px}.fixnote>div{flex:1 1 320px}.fixnote .btn{min-height:38px;flex:none}
+.note{width:100%;overflow-wrap:anywhere}.note b{white-space:normal}
+.card{min-width:0}.kpis div{min-width:0}.kpis b{font-size:clamp(22px,3vw,28px)}
+.side .note{font-size:13.5px;line-height:1.5}
 </style>
 <div class="synth"><div class="wrap"><span id="bannerL"></span><span>Do not upload confidential data or account details.</span></div></div>
 <div class="stepper"><div class="wrap" id="stepper"></div></div>
@@ -229,7 +233,7 @@ label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input
     <div class="card" id="s2">
       <h3>Step 5 · Checks &amp; values</h3>
       <div id="fixBox"></div>
-      <div class="kpis"><div><b id="kChk">—</b>checks passed</div><div><b id="kMeth">—</b>methods with a value (A · B)</div><div><b id="kIss">—</b>issues to resolve</div></div>
+      <div class="kpis"><div><b id="kChk">—</b>checks passed</div><div><b id="kMeth">—</b>methods with a value (A · B)</div><div><b id="kIss">—</b><span id="kIssL">issues to resolve</span></div></div>
       <div class="scroll"><table><thead><tr><th>Consistency check</th><th>Result</th></tr></thead><tbody id="chkRows"></tbody></table></div>
       <div class="scroll" style="margin-top:20px"><table><thead><tr><th>Value per share (₹)</th><th class="num" id="hA"></th><th class="num" id="hB"></th></tr></thead><tbody id="valRows"></tbody></table></div>
     </div>
@@ -367,7 +371,7 @@ label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input
 .kfail{border:1px solid rgba(255,176,103,.45);background:rgba(255,176,103,.07);border-radius:14px;padding:14px 16px;margin-top:16px}
 .kfail ul{margin:8px 0 0;padding-left:18px}.kfail b{color:var(--warn)}
 .kok{border:1px solid rgba(122,214,154,.45);background:rgba(122,214,154,.07);border-radius:14px;padding:16px}
-.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}.badge.ok{background:rgba(122,214,154,.15);color:var(--ok)}.badge.w{background:rgba(255,176,103,.15);color:var(--warn)}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600}.badge.ok{background:rgba(122,214,154,.15);color:var(--ok)}.badge.warn{background:rgba(255,176,103,.15);color:var(--warn)}
 .note2{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
 </style>
 <div class="wrap kyc">
@@ -510,7 +514,7 @@ main{margin-top:-64px}
 .card h3{font-size:21px}.kpis div{border-radius:14px}.run>div{border-radius:14px}
 .lock{opacity:.35;filter:grayscale(1) blur(.3px)}
 .up{gap:10px}.up .btn{min-height:44px}
-.side .card{border-radius:18px}.note{border-left:2px solid rgba(255,255,255,.3)}.note.w{border-left-color:var(--warn)}
+.side .card{border-radius:18px}.note{border-left:2px solid rgba(255,255,255,.3)}.note.warn{border-left-color:var(--warn);background:rgba(255,176,103,.06)}
 .range{background:rgba(255,255,255,.08)}.range i{background:rgba(255,255,255,.35);border-radius:2px}.range i.ap{background:var(--acc);box-shadow:0 0 14px var(--acc)}
 .bigratio{background:linear-gradient(180deg,#fff,#9a9993);-webkit-background-clip:text;background-clip:text;color:transparent}
 #v-try section{padding-top:32px}
@@ -905,7 +909,8 @@ function checks(){
     ["Same currency", D.a.cur===D.b.cur, `${D.a.cur} · ${D.b.cur}`],
     ["Every weighted method has a value", !missing.length, missing.length ? "Missing: "+[...new Set(missing)].join(", ") : "All weighted methods have values"],
     ["Weights add up to 100% for each company", sum(st.wA)===100 && sum(st.wB)===100, `${sum(st.wA)}% · ${sum(st.wB)}%`],
-    ["Same methods weighted for both companies", usedA.join()===usedB.join(), `${usedA.join(", ")||"none"} · ${usedB.join(", ")||"none"}`],
+    (() => { const both = ORDER.filter(m => val(m,"a")!=null && val(m,"b")!=null), odd = both.filter(m => (st.wA[ORDER.indexOf(m)]>0) !== (st.wB[ORDER.indexOf(m)]>0));
+      return ["Methods available for both companies are weighted alike", !odd.length, odd.length ? `Weighted for only one company: ${odd.join(", ")} (explain why in the report)` : `${usedA.join(", ")||"none"} · ${usedB.join(", ")||"none"}`]; })(),
     ["Weighted method values within 3× of each other", spread("a")<=3 && spread("b")<=3, `highest/lowest ${spread("a").toFixed(1)}× · ${spread("b").toFixed(1)}×`]
   ];
 }
@@ -928,7 +933,7 @@ function loadCase(d, how, found){
   $("rvAl").textContent = "Relative value · "+D.a.name; $("rvBl").textContent = "Relative value · "+D.b.name;
   $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td><td class="num">${fmt(val(m,"a"))}</td><td class="num">${fmt(val(m,"b"))}</td></tr>`).join("");
   const rw = co => reportW(co);
-  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">· suggestion confidence ${suggestFor(D,co).conf} · profile: ${Object.entries(suggestFor(D,co).f).filter(([k,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"unlisted, no peers or projections"}</span></p><div class="scroll"><table><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><br><span class="small mute">${esc(reason(m,co))}</span></td><td class="num">${fmt(val(m,co))}</td><td class="num">${suggest(co)[i]}%</td>${rw(co)?`<td class="num">${rw(co)[i]}%</td>`:""}<td class="num"><input class="w" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
+  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">· suggestion confidence ${suggestFor(D,co).conf} · profile: ${Object.entries(suggestFor(D,co).f).filter(([k,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"unlisted, no peers or projections"}</span></p><div class="scroll"><table><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><br><span class="small mute">${esc(reason(m,co))}</span></td><td class="num">${fmt(val(m,co))}</td><td class="num">${suggest(co)[i]}%</td>${rw(co)?`<td class="num">${rw(co)[i]}%</td>`:""}<td class="num"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
   $("wTables").innerHTML = wT("a") + wT("b");
   if (found) log(`Opened ${how||"case"}: ${D.b.name} → ${D.a.name}`);
   paint(); replay();
@@ -936,9 +941,9 @@ function loadCase(d, how, found){
 
 function assist(){
   const n = [], ck = checks(), fails = ck.filter(c=>!c[1]);
-  n.push([fails.length?"w":"", fails.length ? `<b>${fails.length} check${fails.length>1?"s":""} need attention:</b> ${fails.map(f=>esc(f[0])).join("; ")}.` : `All ${ck.length} checks pass.`]);
+  n.push([fails.length?"warn":"", fails.length ? `<b>${fails.length} check${fails.length>1?"s need":" needs"} attention:</b> ${fails.map(f=>esc(f[0])).join("; ")}.` : `All ${ck.length} checks pass.`]);
   ["a","b"].forEach(co => { const v = avail(co).map(m=>[m,val(m,co)]).sort((x,y)=>y[1]-x[1]); if (v.length>1) n.push(["",`<b>${esc(D[co].name)}:</b> ${METH[v[0][0]]} gives the highest value (${fmt(v[0][1])}), ${METH[v.at(-1)[0]]} the lowest (${fmt(v.at(-1)[1])}).`]); });
-  if (st.wA.some((w,i)=>w!==suggest("a")[i]) || st.wB.some((w,i)=>w!==suggest("b")[i])) n.push(["w","Your weights differ from the suggestion. The reason for each change goes in the report."]);
+  if (st.wA.some((w,i)=>w!==suggest("a")[i]) || st.wB.some((w,i)=>w!==suggest("b")[i])) n.push(["warn","Your weights differ from the suggestion. The reason for each change goes in the report."]);
   const ra = reportW("a"), rb = reportW("b");
   if (ra) n.push(["", st.wA.join()===ra.join() && st.wB.join()===rb.join() ? "Your weights match the published report's weights." : `Published report weights: ${esc(D.a.name)} ${ra.join("/")}, ${esc(D.b.name)} ${rb.join("/")} (MP/CCM/DCF/ECV/NAV).`]);
   return n.map(([c,x])=>`<div class="note ${c}">${x}</div>`).join("");
@@ -956,8 +961,8 @@ function paint(){
   ["runCard","s2","gate1"].forEach(id => $(id).classList.toggle("lock", !st.ready));
   const ck = checks(), okN = ck.filter(c=>c[1]).length, blocking = !ck[2][1] || !ck[3][1];
   st.checksOk = ck.every(c=>c[1]);
-  $("fixBox").innerHTML = st.ready && !st.checksOk ? '<div class="note w" style="margin:12px 0"><b>A check fails.</b> Fix the inputs file and re-upload it in step 4, or adjust weights in step 6 if the issue is a weight. <button type="button" class="btn ghost" id="goFix" style="min-height:34px;margin-left:8px">Go to step 4</button></div>' : "";
-  $("kChk").textContent = `${okN} / ${ck.length}`; $("kMeth").textContent = `${avail("a").length} · ${avail("b").length}`; $("kIss").textContent = ck.length-okN;
+  $("fixBox").innerHTML = st.ready && !st.checksOk ? '<div class="note warn fixnote"><div><b>A check needs review.</b> Fix the inputs file and re-upload it in step 4, or adjust the weights in step 6 if the issue is a weight.</div><button type="button" class="btn ghost" id="goFix">Go to step 4</button></div>' : "";
+  $("kChk").textContent = `${okN} / ${ck.length}`; $("kMeth").textContent = `${avail("a").length} · ${avail("b").length}`; $("kIss").textContent = ck.length-okN; $("kIssL").textContent = ck.length-okN===1 ? "issue to resolve" : "issues to resolve";
   $("chkRows").innerHTML = ck.map(([t,ok,d])=>`<tr><td>${esc(t)}<br><span class="small mute">${esc(d)}</span></td><td class="${ok?"pass":"fail"}">${ok?"✓ Pass":"Review"}</td></tr>`).join("");
   const A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A, okR = !blocking && A>0 && B>0;
   $("rvA").textContent = okR?fmt(A):"—"; $("rvB").textContent = okR?fmt(B):"—"; $("rvR").textContent = okR?ratioStr(r):"—";
@@ -981,7 +986,7 @@ function paint(){
     const inRange = r>=lo-1e-9 && r<=hi+1e-9, fair = ck.every(c=>c[1]) && (pubMatch!==false);
     $("verdict").textContent = fair ? "· Fair · confidence High" : "· Review · confidence Medium"; $("verdict").style.color = fair ? "var(--ok)" : "var(--warn)";
     const fr = [["Arithmetic", true, `Relative values ${fmt(B)} / ${fmt(A)} = ${r.toFixed(4)}; every value traces to a line in the input.`],
-      ["Consistent assumptions", ck[0][1]&&ck[1][1]&&ck[4][1], "Same valuation date and currency; same methods weighted for both companies."],
+      ["Consistent assumptions", ck[0][1]&&ck[1][1]&&ck[4][1], "Same valuation date and currency; methods available for both companies weighted alike."],
       ["Ratio within scenario range", inRange, `Approved ratio ${r.toFixed(4)} sits in ${lo.toFixed(4)}–${hi.toFixed(4)}.`]];
     if (D.published) fr.push(["Matches the published ratio", pubMatch, `Published ${D.published[0]} : ${D.published[1]}; FinValue ${x} : ${y}.`]);
     $("fairRows").innerHTML = fr.map(([t,ok,d])=>`<tr><td style="width:80px" class="${ok?"pass":"fail"}">${ok?"Pass":"Review"}</td><td><b>${esc(t)}</b><br><span class="small mute">${esc(d)}</span></td></tr>`).join("");
