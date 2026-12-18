@@ -351,8 +351,10 @@ label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input
   <form id="authForm" novalidate>
     <h2 id="authTitle">Log in</h2>
     <div class="setup" id="setupNote" hidden>Supabase is not configured yet. Add your project URL and anon key in <code>CONFIG</code> at the bottom of this file. Until then the sandbox opens without login.</div>
-    <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
-    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" minlength="6" required>
+    <p class="small mute" id="authHint" hidden></p>
+    <div id="emailRow"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+    <div id="pwRow"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="pw" id="pwLabel">Password</label><button type="button" class="linkbtn" id="forgotBtn">Forgot password?</button></div><input id="pw" type="password" autocomplete="current-password" minlength="6" required></div>
+    <div id="pw2Row" hidden><label for="pw2">Confirm new password</label><input id="pw2" type="password" autocomplete="new-password" minlength="6"></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><button class="btn" id="authSubmit" type="submit">Log in</button><button class="btn ghost" type="button" id="toggleMode">Create an account</button></div>
     <div class="msg" id="authMsg" role="status"></div>
     <p class="small mute" style="margin-top:24px">Use a test email and password only. Authentication is handled by Supabase Auth.</p>
@@ -452,6 +454,7 @@ section[style*="var(--soft)"]{background:rgba(255,255,255,.02)!important;border-
 .auth .art big{background:linear-gradient(180deg,#fff,#8f8e88);-webkit-background-clip:text;background-clip:text;color:transparent}
 .auth form{background:var(--glass);border:1px solid var(--line);border-radius:24px;margin:120px auto 48px;max-width:460px;width:calc(100% - 32px)}
 .setup{border-color:rgba(255,230,0,.4);background:rgba(255,230,0,.05)}
+.linkbtn{background:none;border:0;color:var(--acc);font:500 14px/1 inherit;font-family:inherit;cursor:pointer;padding:12px 0;min-height:44px}.linkbtn:hover{text-decoration:underline}
 footer{background:#070708}
 /* reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
@@ -484,9 +487,10 @@ if (authHash.has("error_description")) {
   const msg = authHash.get("error_code")==="otp_expired" ? "That email link was already used or has expired. If you confirmed before, just log in below." : authHash.get("error_description");
   history.replaceState(null, "", location.pathname + "#login");
   addEventListener("DOMContentLoaded", () => {}); setTimeout(() => { const m = document.getElementById("authMsg"); if (m){ m.className = "msg err"; m.textContent = msg; } }, 0);
-} else if (authHash.has("access_token")) {
+} else if (authHash.has("access_token") && authHash.get("type")!=="recovery") {
   setTimeout(() => { history.replaceState(null, "", location.pathname + "#try"); route(); }, 800);
 }
+const recoveryLink = authHash.get("type")==="recovery";
 /* ---------- routing ---------- */
 const views = ["home","how","try","trust","team","login"];
 function route(){
@@ -515,29 +519,51 @@ function renderGate(){
   $("authGate").innerHTML = locked ? '<div class="card" style="text-align:center;padding:48px"><h2>Log in to open the sandbox</h2><p class="mute" style="margin:0 auto 20px">The sandbox runs on synthetic data. A free account keeps your session.</p><a class="btn" href="#login">Log in</a></div>' : "";
 }
 $("setupNote").hidden = configured;
-$("toggleMode").addEventListener("click", () => {
-  signup = !signup;
-  $("authTitle").textContent = signup ? "Create an account" : "Log in";
-  $("authSubmit").textContent = signup ? "Sign up" : "Log in";
-  $("toggleMode").textContent = signup ? "I have an account" : "Create an account";
-  $("pw").autocomplete = signup ? "new-password" : "current-password";
-});
+let mode = "login";   // login | signup | forgot | reset
+function setMode(m, msg){
+  mode = m; signup = m==="signup";
+  const T = { login:["Log in","Log in","Create an account"], signup:["Create an account","Sign up","I have an account"], forgot:["Reset your password","Send reset link","Back to log in"], reset:["Set a new password","Save new password","Back to log in"] }[m];
+  $("authTitle").textContent = T[0]; $("authSubmit").textContent = T[1]; $("toggleMode").textContent = T[2];
+  $("emailRow").hidden = m==="reset"; $("pwRow").hidden = m==="forgot"; $("pw2Row").hidden = m!=="reset"; $("forgotBtn").hidden = m!=="login";
+  $("pwLabel").textContent = m==="reset" ? "New password" : "Password";
+  $("pw").autocomplete = m==="login" ? "current-password" : "new-password";
+  $("authHint").hidden = !(m==="forgot"||m==="reset");
+  $("authHint").textContent = m==="forgot" ? "Enter your account email. We'll send a link that lets you choose a new password." : m==="reset" ? "Choose a new password of at least 6 characters." : "";
+  const el = $("authMsg"); el.className = "msg" + (msg ? " "+msg[0] : ""); el.textContent = msg ? msg[1] : "";
+}
+$("toggleMode").addEventListener("click", () => setMode(mode==="login" ? "signup" : "login"));
+$("forgotBtn").addEventListener("click", () => setMode("forgot"));
 $("authForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const m = $("authMsg"), email = $("email").value.trim(), password = $("pw").value;
-  m.className = "msg";
-  if (!sb){ m.className="msg err"; m.textContent = "Supabase isn't configured yet. Add the URL and anon key in CONFIG."; return; }
-  if (!email || password.length < 6){ m.className="msg err"; m.textContent = "Enter an email and a password of at least 6 characters."; return; }
-  m.textContent = "Working…";
-  const back = location.origin + location.pathname;
+  const m = $("authMsg"), email = $("email").value.trim(), password = $("pw").value, back = location.origin + location.pathname;
+  const say = (c,t) => { m.className = "msg "+c; m.textContent = t; };
+  if (!sb) return say("err", "Supabase isn't configured yet. Add the URL and anon key in CONFIG.");
+  if (mode==="forgot"){
+    if (!email) return say("err", "Enter the email you signed up with.");
+    say("", "Sending…");
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: back });
+    return error ? say("err", error.message) : say("ok", "If an account exists for that email, a reset link is on its way. Open it on this device.");
+  }
+  if (mode==="reset"){
+    if (password.length < 6) return say("err", "Use at least 6 characters.");
+    if (password !== $("pw2").value) return say("err", "The two passwords don't match.");
+    say("", "Saving…");
+    const { error } = await sb.auth.updateUser({ password });
+    if (error) return say("err", error.message);
+    $("pw").value = $("pw2").value = ""; setMode("login", ["ok","Password updated. You're logged in."]); history.replaceState(null, "", location.pathname + "#try"); route(); return;
+  }
+  if (!email || password.length < 6) return say("err", "Enter an email and a password of at least 6 characters.");
+  say("", "Working…");
   const { data, error } = signup ? await sb.auth.signUp({ email, password, options:{ emailRedirectTo: back } }) : await sb.auth.signInWithPassword({ email, password });
-  if (error){ m.className="msg err"; m.textContent = error.message; return; }
-  if (signup && !data.session){ m.className="msg ok"; m.textContent = "Check your inbox to confirm your email, then log in."; return; }
+  if (error) return say("err", error.message==="Invalid login credentials" ? "Wrong email or password. Use “Forgot password?” to reset it." : error.message);
+  if (signup && !data.session) return say("ok", "Check your inbox to confirm your email, then log in.");
   $("pw").value = ""; location.hash = "try";
 });
+function startRecovery(){ history.replaceState(null, "", location.pathname + "#login"); route(); setMode("reset"); }
+if (recoveryLink) setTimeout(startRecovery, 0);
 if (sb){
   sb.auth.getSession().then(({data}) => { user = data.session?.user || null; paintAuth(); });
-  sb.auth.onAuthStateChange((_e, s) => { user = s?.user || null; paintAuth(); });
+  sb.auth.onAuthStateChange((ev, s) => { user = s?.user || null; paintAuth(); if (ev==="PASSWORD_RECOVERY") startRecovery(); });
 }
 
 /* ---------- team + QR ---------- */
