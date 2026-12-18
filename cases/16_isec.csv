@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,ICICI Bank Ltd,ICICI Securities Ltd
+meta,face_value,2,5
+meta,valuation_date,2023-06-29,2023-06-29
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,yes,yes
+meta,ratio_form,fixB,
+meta,ratio_basis,100,
+meta,published_ratio,67:100,
+meta,source,https://www.icicisecurities.com/Upload/ArticleAttachments/Copy_of_Summary_of_the_Joint_Valuation_Report.pdf,
+value,MP,930.2,539.7,40,40,
+value,CCM,948.7,728.2,40,40,Price-to-book or price-to-earnings of listed peers.
+value,DCF,1046.2,690.2,20,20,Dividend discount model used for the bank and the broker.
+value,ECV,NA,NA,0,0,
+value,NAV,309.8,95.4,0,0,Going concern after delisting: earnings matter more than assets.

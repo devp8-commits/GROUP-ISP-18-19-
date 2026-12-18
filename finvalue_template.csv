@@ -4,13 +4,16 @@ meta,face_value,1,10
 meta,valuation_date,YYYY-MM-DD,YYYY-MM-DD
 meta,currency,INR,INR
 meta,frequently_traded,yes,yes
-meta,asset_heavy,no,no
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
 meta,ratio_form,fixB,
 meta,ratio_basis,10,
 meta,published_ratio,,
 meta,source,,
-value,MP,0,0,,,
-value,CCM,0,0,,,
-value,DCF,NA,NA,,,
-value,ECV,NA,NA,,,
-value,NAV,NA,NA,,,
+value,MP,0,0,,,Market price (VWAP) per share; NA if unlisted
+value,CCM,0,0,,,Comparable companies value per share; NA if no peers
+value,DCF,NA,NA,,,Discounted cash flow value per share; NA if no projections
+value,ECV,NA,NA,,,Earnings capitalisation value per share
+value,NAV,NA,NA,,,Net asset value per share

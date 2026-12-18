@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Kovilpatti Lakshmi Roller Flour Mills Ltd,Raya Foods Pvt Ltd
+meta,face_value,10,10
+meta,valuation_date,2022-08-22,2022-08-22
+meta,currency,INR,INR
+meta,frequently_traded,yes,no
+meta,unlisted,no,yes
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,10,
+meta,published_ratio,14:10,
+meta,source,https://klrf.in/uploads/Scheme%20of%20Amalgamation/Valuation%20Report%20and%20confirmation.pdf,
+value,MP,90.49,NA,50,0,Raya Foods is unlisted.
+value,CCM,NA,NA,0,0,No comparable company or transaction available.
+value,DCF,133.3,157.2,50,100,
+value,ECV,NA,NA,0,0,
+value,NAV,NA,NA,0,0,

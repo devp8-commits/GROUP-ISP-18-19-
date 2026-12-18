@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Network18 Media & Investments Ltd,Hathway Cable & Datacom Ltd
+meta,face_value,5,2
+meta,valuation_date,2020-02-14,2020-02-14
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,100,
+meta,published_ratio,78:100,
+meta,source,https://hathway.com/schemesPDF/Valuation%20Report.pdf,
+value,MP,28.1,21.9,100,100,Higher of 26-week and 2-week VWAP under ICDR rules.
+value,CCM,NA,NA,0,0,Few comparable listed peers in India and negative or non-normal EBITDA.
+value,DCF,NA,NA,0,0,Listed companies: projections are price-sensitive and weren't shared.
+value,ECV,NA,NA,0,0,
+value,NAV,NA,NA,0,0,Doesn't reflect going-concern value.

@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Minda Industries Ltd,Harita Seating Systems Ltd
+meta,face_value,2,10
+meta,valuation_date,2019-02-13,2019-02-13
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,100,
+meta,published_ratio,152:100,
+meta,source,https://www.unominda.com/uploads/investor/merger-acquistions/hssl/2)%20Valuation%20Report.pdf,
+value,MP,314.56,516.7,50,50,
+value,CCM,324.82,453.03,50,50,
+value,DCF,NA,NA,0,0,Cyclical industry and no detailed long-term projections.
+value,ECV,NA,NA,0,0,
+value,NAV,NA,NA,0,0,

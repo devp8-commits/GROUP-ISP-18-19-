@@ -81,7 +81,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}nav a{white-space:nowra
   <div class="ratio-tag"><mark>Approved ratio · sample</mark><big>1000 : 1463</big><span class="small" style="color:#9c9b95">Alpha Textiles : Beta Fabrics</span></div>
 </div>
 
-<div class="statband"><div class="wrap"><div><div><b>6 steps</b><span>upload to signed report</span></div><div><b>2 gates</b><span>where the valuer approves</span></div><div><b>3 / 3</b><span>published ratios reproduced</span></div><div><b>₹0</b><span>model cost per run, web version</span></div></div></div></div>
+<div class="statband"><div class="wrap"><div><div><b>6 steps</b><span>upload to signed report</span></div><div><b>2 gates</b><span>where the valuer approves</span></div><div><b id="statRepro">20 / 20</b><span>real published ratios reproduced</span></div><div><b>₹0</b><span>model cost per run, web version</span></div></div></div></div>
 <section><div class="wrap shot">
   <div>
     <h2>One screen answers the board's question.</h2>
@@ -145,13 +145,13 @@ nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}nav a{white-space:nowra
     <li>Workbook reader for the two valuation files</li>
     <li>Rule-based consistency checker (six checks)</li>
     <li>Market-price calculator: 90- and 10-day volume-weighted average price</li>
-    <li>Weight suggestions and the fairness review, each with a stated reason and confidence (rule-based in this web version)</li>
+    <li>Weight suggestions learned from 20 published Indian merger valuations: FinValue finds the most similar precedent companies and explains each weight with them</li>
     <li>Report generator in the registered valuer format</li></ul></div>
   <div class="glass"><h3>Data it uses</h3><ul>
     <li>The two companies' valuation workbooks (supplied by the valuer)</li>
     <li>Share price and volume files from NSE/BSE</li>
     <li>A file of comparable listed peers</li>
-    <li>Real cases: figures from valuation reports companies publish with their merger schemes</li><li>No account or personal financial data</li></ul></div>
+    <li>A library of 20 real cases: figures and reasons from valuation reports companies published with their merger schemes</li><li>No account or personal financial data</li></ul></div>
   <div class="glass"><h3>In plain words</h3><p class="mute">Think of FinValue as a careful junior analyst: it does the arithmetic, catches mismatches between the two valuations and writes a first draft with reasons. It cannot sign, and every number traces back to a line in the uploaded workbooks.</p></div>
 </div></section>
 
@@ -286,23 +286,23 @@ label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input
   <div class="cols">
     <div><h3>Arithmetic</h3><p class="mute">Each published case is rerun at the valuer's own weights, and FinValue's ratio is compared with the ratio in the report (table below).</p></div>
     <div><h3>Consistency checks</h3><p class="mute">Uploads with wrong headers, unknown methods, text in number fields or missing values are rejected with a plain message; weights that skip a missing value or don't total 100% block Gate 1.</p></div>
-    <div><h3>Weight suggestions</h3><p class="mute">The rule-based suggestion is compared with the weights the registered valuer actually used in each published report.</p></div>
+    <div><h3>Weight suggestions</h3><p class="mute">FinValue learned its weight suggestions from 20 published Indian merger valuations. To test it fairly, each case is hidden while its weights are suggested, then the suggestion is compared with what that valuer actually did.</p></div>
   </div>
   <div class="metrics">
-    <div>Published ratios reproduced<b id="mAcc">—</b></div>
-    <div>Suggested weights equal to the report's<b id="mSug">—</b></div>
-    <div>Model cost per run (web version)<b>₹0</b><span class="small mute">Rule-based in the browser, no model calls</span></div>
-    <div>Time to compute all cases<b id="mSpeed">—</b><span class="small mute">Measured live in your browser</span></div>
+    <div>Published ratios reproduced at the valuers' own weights<b id="mAcc">—</b><span class="small mute">Checks the arithmetic on every real case</span></div>
+    <div>Ratios matched using FinValue's own suggested weights<b id="mLoo">—</b><span class="small mute">Leave-one-out: each case hidden while its weights are suggested</span></div>
+    <div>Companies where the suggestion equals the valuer's weights<b id="mSug">—</b><span class="small mute">Average difference <span id="mShift">—</span> per method</span></div>
+    <div>Cost and time per run<b>₹0 · <span id="mSpeed">—</span></b><span class="small mute">Runs in the browser, no model calls; time for all 20 cases</span></div>
   </div>
-  <h3 style="margin-top:32px">Validation on real published cases</h3>
-  <p class="mute small">Each case is rerun at the weights the registered valuer used. FinValue's ratio is compared with the ratio in the report.</p>
-  <div class="scroll"><table><thead><tr><th>Case (opens the source report)</th><th class="num">Relative values B / A</th><th class="num">Published</th><th class="num">FinValue</th><th>Ratio</th><th>Suggested weights</th></tr></thead><tbody id="valRowsT"></tbody></table></div>
-  <p class="small mute" style="margin-top:12px">Three cases is a small test set. Add more published reports as CSVs to widen it.</p>
+  <h3 style="margin-top:32px">Validation on 20 real published cases</h3>
+  <p class="mute small">Weights are shown as transferee · transferor. MP market price, CCM comparable companies, DCF cash flows, NAV net assets.</p>
+  <div class="scroll"><table><thead><tr><th>Case (opens the source report)</th><th class="num">Published</th><th class="num">At valuer's weights</th><th>Valuer's weights</th><th>FinValue's suggestion (case hidden)</th><th class="num">At suggested weights</th></tr></thead><tbody id="valRowsT"></tbody></table></div>
+  <p class="small mute" style="margin-top:12px">Twenty cases is a small training set. Add more published reports as CSVs to widen it.</p>
 </div></section>
 <section style="background:var(--soft)"><div class="wrap cols">
   <div><h3>What it gets wrong</h3><ul>
-    <li>Weight suggestions have Medium confidence on the sample: an asset-heavy company could need net asset value weighted, which the agent can only tell if fixed and total assets are supplied.</li>
-    <li>All three real cases weight only market price and comparable companies, because projections were not published; the test set doesn't yet cover cases that weight discounted cash flow.</li>
+    <li>Suggestions copy what similar precedents did. When the nearest precedents disagree, or a case is unlike any of the 20, confidence drops to Medium or Low; the valuer must decide.</li>
+    <li>Rare situations have few precedents: holding companies (IDFC, Ujjivan Financial) and thinly traded shares (BN Holdings) get weaker suggestions, and an unusual valuer choice (UNO Minda at market price only) can't be predicted.</li>
     <li>It trusts the uploaded workbooks. If a workbook is wrong but internally consistent, the checks pass.</li>
     <li>The fairness review covers arithmetic, matching assumptions and the scenario range and the published ratio only; it does not judge strategy or negotiation.</li></ul></div>
   <div><h3>Controls and limits</h3><ul>
@@ -578,53 +578,137 @@ if (window.QRCode) new QRCode($("qr"), { text: CONFIG.siteUrl || location.href.s
 /* ---------- sandbox: data-driven model ---------- */
 const ORDER = ["MP","CCM","DCF","ECV","NAV"];
 const METH = { MP:"Market price method (VWAP)", CCM:"Comparable companies method (EV/EBITDA)", DCF:"Discounted cash flow method", ECV:"Earnings capitalisation method", NAV:"Net asset value method" };
-const tsl = "Tata Steel Ltd";
-/* Real cases: figures from the registered valuers' reports Tata Steel published for its 2022 amalgamations. */
-const CASES = [
-  { id:"sample", label:"Sample: Alpha Textiles ← Beta Fabrics (synthetic)", kind:"synthetic", form:"fixA", basis:1000, published:null, source:"", valuer:"",
-    a:{ name:"Alpha Textiles Ltd", face:10, date:"2026-12-31", cur:"INR", traded:true, assetHeavy:false },
-    b:{ name:"Beta Fabrics Ltd", face:10, date:"2026-12-31", cur:"INR", traded:true, assetHeavy:false },
-    rows:{ MP:[420.00,310.00], CCM:[469.20,350.50], DCF:[592.19,371.77], ECV:[434.00,250.83], NAV:[220.00,190.00] },
-    scen:[["equal",[25,25,25,25,0]],["market heavy",[50,20,10,20,0]],["dcf heavy",[20,10,50,20,0]]] },
-  { id:"tslp", label:"Real: Tata Steel Long Products → Tata Steel (2022)", kind:"public", form:"fixB", basis:10, published:[67,10],
-    source:"https://www.tatasteel.com/media/16667/03valuationreport.pdf", valuer:"Rashmi Shah, Registered Valuer (report dated 22 Sep 2022)",
-    a:{ name:tsl, face:1, date:"2022-09-22", cur:"INR", traded:true, assetHeavy:false },
-    b:{ name:"Tata Steel Long Products Ltd", face:10, date:"2022-09-22", cur:"INR", traded:true, assetHeavy:false },
-    rows:{ MP:[100,682,50,50], CCM:[112,735,50,50], DCF:[null,null,0,0], ECV:[null,null,0,0], NAV:[89,637,0,0] },
-    notes:{ DCF:"Projections not made available (price-sensitive for listed companies).", NAV:"Not used: both are operating businesses; book value doesn't reflect earning power." } },
-  { id:"tcil", label:"Real: Tinplate Company of India → Tata Steel (2022)", kind:"public", form:"fixB", basis:10, published:[33,10],
-    source:"https://www.tatasteel.com/media/16660/b-valuation-report.pdf", valuer:"Registered Valuer report for Tata Steel (valuation date 22 Sep 2022)",
-    a:{ name:tsl, face:1, date:"2022-09-22", cur:"INR", traded:true, assetHeavy:false },
-    b:{ name:"The Tinplate Company of India Ltd", face:10, date:"2022-09-22", cur:"INR", traded:true, assetHeavy:false },
-    rows:{ MP:[106.6,326.0,50,50], CCM:[107.4,382.1,50,50], DCF:[null,null,0,0], ECV:[null,null,0,0], NAV:[91.6,119.9,0,0] },
-    notes:{ MP:"NSE prices up to 12 Sep 2022 (higher turnover than BSE).", DCF:"Long-term projections not provided (price-sensitive).", NAV:"Not used: going concerns with no intent to sell assets." } },
-  { id:"trf", label:"Real: TRF Ltd → Tata Steel (2022)", kind:"public", form:"fixB", basis:10, published:[17,10],
-    source:"https://www.tatasteel.com/media/18723/i-valuation-report-trf.pdf", valuer:"Registered valuer reports for TRF / Tata Steel (dated 22 Sep 2022)",
-    a:{ name:tsl, face:1, date:"2022-09-22", cur:"INR", traded:true, assetHeavy:false },
-    b:{ name:"TRF Ltd", face:10, date:"2022-09-22", cur:"INR", traded:true, assetHeavy:false },
-    rows:{ MP:[100,259,50,50], CCM:[112,100,50,50], DCF:[null,null,0,0], ECV:[null,null,0,0], NAV:[89,null,0,0] },
-    notes:{ DCF:"Projections not available.", NAV:"TRF net asset value reported as nil; not used for either company." } }
+/* FinValue case library: 20 real Indian share-exchange-ratio valuations, taken from registered valuers' reports
+   that the companies published with their merger schemes. A = company issuing shares (transferee), B = company merging in.
+   rows: method -> [value A, value B, weight A %, weight B %]; null = no value in the report (method not applied).
+   flags per company: holding (holding company), infrequent (listed but thinly traded), loss (loss-making), fin (bank / NBFC / broker). */
+const LIBRARY = [
+ { id:"tslp", year:2022, a:{name:"Tata Steel Ltd",face:1}, b:{name:"Tata Steel Long Products Ltd",face:10}, date:"2022-09-22",
+   rows:{MP:[100,682,50,50],CCM:[112,735,50,50],DCF:[null,null,0,0],ECV:[null,null,0,0],NAV:[89,637,0,0]}, form:"fixB", basis:10, published:[67,10],
+   source:"https://www.tatasteel.com/media/16667/03valuationreport.pdf", valuer:"Rashmi Shah, Registered Valuer",
+   why:{DCF:"Projections not shared: price-sensitive for listed companies.", NAV:"Both are operating businesses; book value doesn't show earning power."} },
+ { id:"tcil", year:2022, a:{name:"Tata Steel Ltd",face:1}, b:{name:"The Tinplate Company of India Ltd",face:10}, date:"2022-09-22",
+   rows:{MP:[106.6,326.0,50,50],CCM:[107.4,382.1,50,50],DCF:[null,null,0,0],ECV:[null,null,0,0],NAV:[91.6,119.9,0,0]}, form:"fixB", basis:10, published:[33,10],
+   source:"https://www.tatasteel.com/media/16660/b-valuation-report.pdf", valuer:"Registered Valuer report for Tata Steel",
+   why:{MP:"NSE prices up to 12 Sep 2022 (higher turnover than BSE).", DCF:"Long-term projections not provided (price-sensitive).", NAV:"Going concerns with no intent to sell assets."} },
+ { id:"trf", year:2022, a:{name:"Tata Steel Ltd",face:1}, b:{name:"TRF Ltd",face:10}, date:"2022-09-22",
+   rows:{MP:[100,259,50,50],CCM:[112,100,50,50],DCF:[null,null,0,0],ECV:[null,null,0,0],NAV:[89,null,0,0]}, form:"fixB", basis:10, published:[17,10],
+   source:"https://www.tatasteel.com/media/18723/i-valuation-report-trf.pdf", valuer:"Rashmi Shah, Registered Valuer (with Deloitte)",
+   why:{DCF:"Projections not available.", NAV:"Operating businesses; historical book value doesn't reflect intrinsic value."} },
+ { id:"tsbsl", year:2019, a:{name:"Tata Steel Ltd",face:10}, b:{name:"Tata Steel BSL Ltd",face:2}, date:"2019-04-25",
+   rows:{MP:[538.26,34.57,100,50],CCM:[null,null,0,0],DCF:[null,37.28,0,50],ECV:[null,null,0,0],NAV:[null,null,0,0]}, form:"fixA", basis:1, published:[1,15],
+   source:"https://www.tatasteel.com/media/8801/valuation-report.pdf", valuer:"Vikrant Jain, Registered Valuer",
+   why:{MP:"Tata Steel is listed and the market leader, so market price alone was used for it.", DCF:"Tata Steel's business plan wasn't provided (forward-looking); Tata Steel BSL's cash flows were valued and given 50%.", NAV:"Cost approach not considered appropriate for going concerns."} },
+ { id:"tcl", year:2022, a:{name:"Tata Consumer Products Ltd",face:1}, b:{name:"Tata Coffee Ltd (remaining business)",face:1}, date:"2022-03-28",
+   rows:{MP:[754.26,null,24,0],CCM:[720.67,183.18,16,40],DCF:[781.18,203.15,60,60],ECV:[null,null,0,0],NAV:[null,null,0,0]}, form:"fixB", basis:55, published:[14,55],
+   source:"https://www.cse-india.com/upload/upload/Tata_Consumer-joint-valuation-report.pdf", valuer:"PwC Business Consulting Services (joint report with SSPA & Co.)",
+   why:{MP:"The remaining Tata Coffee business has no separate share price after the demerger.", NAV:"Asset approach not adopted: both continue as going concerns."} },
+ { id:"sfil", year:2025, a:{name:"Devyani International Ltd",face:1}, b:{name:"Sapphire Foods India Ltd",face:2}, date:"2025-12-31",
+   rows:{MP:[158.24,281.04,50,50],CCM:[null,null,0,0],DCF:[170.62,301.29,50,50],ECV:[null,null,0,0],NAV:[null,null,0,0]}, form:"fixB", basis:100, published:[177,100],
+   source:"https://dil-rjcorp.com/wp-content/uploads/2026/01/valuation-report.pdf", valuer:"Shilpi Gupta and Radhika Bansal, Registered Valuers",
+   why:{MP:"Shares regularly and freely traded; NSE used for its higher volumes.", DCF:"Captures earning potential and growth; management projections were available.", NAV:"Suited to asset-heavy or investment companies, not these."} },
+ { id:"idfc", year:2023, a:{name:"IDFC FIRST Bank Ltd",face:10,fin:true}, b:{name:"IDFC Ltd",face:10,fin:true,holding:true}, date:"2023-06-30",
+   rows:{MP:[77.9,102.8,50,50],CCM:[70.2,null,50,0],DCF:[null,null,0,0],ECV:[null,null,0,0],NAV:[38.9,126.8,0,50]}, form:"fixB", basis:100, published:[155,100],
+   source:"https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/investors/Joint-Valuation-Report-Harsh-Ruparelia-Deloitte-SSPA.pdf", valuer:"Harsh Chandrakant Ruparelia (joint report with Deloitte and SSPA)",
+   why:{NAV:"IDFC is a holding company whose value is its stake in the bank, so its net assets got 50%; the bank is operating, so 0%.", CCM:"IDFC has no operations of its own to compare with peers.", DCF:"Projections not available on a reliable basis."} },
+ { id:"ucwl", year:2024, a:{name:"JK Lakshmi Cement Ltd",face:5}, b:{name:"Udaipur Cement Works Ltd",face:4}, date:"2024-07-30",
+   rows:{MP:[870.35,41.88,25,50],CCM:[1138.17,null,25,0],DCF:[1113.77,42.60,50,50],ECV:[null,null,0,0],NAV:[280.41,15.63,0,0]}, form:"fixB", basis:100, published:[4,100],
+   source:"https://www.jklakshmicement.com/wp-content/uploads/2025/02/Valuation-Report_JKLC.pdf", valuer:"PwC Business Consulting Services",
+   why:{CCM:"Not used for Udaipur Cement: its size and an ongoing 2.5 MTPA capacity ramp-up make peers a poor fit.", NAV:"Going concerns: earning power matters more than net assets."} },
+ { id:"cigniti", year:2024, a:{name:"Coforge Ltd",face:10}, b:{name:"Cigniti Technologies Ltd",face:10}, date:"2024-12-26",
+   rows:{MP:[9397,1900,25,25],CCM:[9333,1855,25,25],DCF:[10310,2062,50,50],ECV:[null,null,0,0],NAV:[895,298,0,0]}, form:"fixA", basis:1, published:[1,5],
+   source:"https://www.coforge.com/hubfs/Valuation_Report.pdf", valuer:"PwC Business Consulting Services",
+   why:{MP:"Higher of 10-day and 90-day VWAP.", NAV:"Going concern, so no weight to the cost approach."} },
+ { id:"hssl", year:2019, a:{name:"Minda Industries Ltd",face:2}, b:{name:"Harita Seating Systems Ltd",face:10}, date:"2019-02-13",
+   rows:{MP:[314.56,516.70,50,50],CCM:[324.82,453.03,50,50],DCF:[null,null,0,0],ECV:[null,null,0,0],NAV:[null,null,0,0]}, form:"fixB", basis:100, published:[152,100],
+   source:"https://www.unominda.com/uploads/investor/merger-acquistions/hssl/2)%20Valuation%20Report.pdf", valuer:"Bansi S. Mehta & Co.",
+   why:{DCF:"Cyclical industry and no detailed long-term projections."} },
+ { id:"gruh", year:2019, a:{name:"Bandhan Bank Ltd",face:10,fin:true}, b:{name:"GRUH Finance Ltd",face:2,fin:true}, date:"2019-01-04",
+   rows:{MP:[554.30,308.51,50,50],CCM:[577.54,334.38,50,50],DCF:[null,null,0,0],ECV:[null,null,0,0],NAV:[85.75,23.60,0,0]}, form:"fixB", basis:1000, published:[568,1000],
+   source:"https://bandhan.bank.in/sites/default/files/2021-06/valuation-report.pdf", valuer:"Desai Haribhakti & Co.",
+   why:{NAV:"Operating assets taken at book value for a going concern; no weight given."} },
+ { id:"hathway", year:2020, a:{name:"Network18 Media & Investments Ltd",face:5}, b:{name:"Hathway Cable & Datacom Ltd",face:2}, date:"2020-02-14",
+   rows:{MP:[28.1,21.9,100,100],CCM:[null,null,0,0],DCF:[null,null,0,0],ECV:[null,null,0,0],NAV:[null,null,0,0]}, form:"fixB", basis:100, published:[78,100],
+   source:"https://hathway.com/schemesPDF/Valuation%20Report.pdf", valuer:"BDO Valuation Advisory",
+   why:{MP:"Higher of 26-week and 2-week VWAP under ICDR rules.", CCM:"Few comparable listed peers in India and negative or non-normal EBITDA.", DCF:"Listed companies: projections are price-sensitive and weren't shared.", NAV:"Doesn't reflect going-concern value."} },
+ { id:"vapl", year:2021, a:{name:"Vinati Organics Ltd",face:1}, b:{name:"Veeral Additives Pvt Ltd",face:10,unlisted:true}, date:"2021-09-07",
+   rows:{MP:[1814.97,null,100,0],CCM:[null,null,0,0],DCF:[null,35.64,0,100],ECV:[null,null,0,0],NAV:[null,null,0,0]}, form:"fixB", basis:713, published:[14,713],
+   source:"https://vinatiorganics.com/wp-content/uploads/2021/09/Signed-Valuation-Report-for-swap-ratio-pursuant-to-merger-of-VAPL-into-VOL.pdf", valuer:"Registered Valuer report (Sept 2021)",
+   why:{MP:"Veeral Additives is unlisted.", CCM:"No listed peers match Veeral; for Vinati the peer value fell below the ICDR market price.", DCF:"Veeral is still building capacity, so its future cash flows were the only fair measure."} },
+ { id:"eulogia", year:2023, a:{name:"Praveg Ltd",face:10}, b:{name:"Eulogia Inn Pvt Ltd",face:10,unlisted:true}, date:"2023-10-25",
+   rows:{MP:[554.52,null,100,0],CCM:[null,81.01,0,50],DCF:[null,79.12,0,50],ECV:[null,null,0,0],NAV:[null,null,0,0]}, form:"fixB", basis:187, published:[27,187],
+   source:"https://www.dizcoverpraveg.com/scheme_of_arrangement/eulogia_with_praveg/Annex_A_Revised_Valuation_Report_Final.pdf", valuer:"Registered Valuer report (Oct 2023)",
+   why:{MP:"Praveg valued at the higher of 90-day and 10-day VWAP; Eulogia is unlisted.", CCM:"Eulogia: peer price-to-book less a 15% discount for lack of marketability."} },
+ { id:"raya", year:2022, a:{name:"Kovilpatti Lakshmi Roller Flour Mills Ltd",face:10}, b:{name:"Raya Foods Pvt Ltd",face:10,unlisted:true}, date:"2022-08-22",
+   rows:{MP:[90.49,null,50,0],CCM:[null,null,0,0],DCF:[133.30,157.20,50,100],ECV:[null,null,0,0],NAV:[null,null,0,0]}, form:"fixB", basis:10, published:[14,10],
+   source:"https://klrf.in/uploads/Scheme%20of%20Amalgamation/Valuation%20Report%20and%20confirmation.pdf", valuer:"Vardhman Doogar, Registered Valuer",
+   why:{CCM:"No comparable company or transaction available.", MP:"Raya Foods is unlisted."} },
+ { id:"isec", year:2023, a:{name:"ICICI Bank Ltd",face:2,fin:true}, b:{name:"ICICI Securities Ltd",face:5,fin:true}, date:"2023-06-29",
+   rows:{MP:[930.2,539.7,40,40],CCM:[948.7,728.2,40,40],DCF:[1046.2,690.2,20,20],ECV:[null,null,0,0],NAV:[309.8,95.4,0,0]}, form:"fixB", basis:100, published:[67,100],
+   source:"https://www.icicisecurities.com/Upload/ArticleAttachments/Copy_of_Summary_of_the_Joint_Valuation_Report.pdf", valuer:"PwC Business Consulting Services (joint report with EY)",
+   why:{DCF:"Dividend discount model used for the bank and the broker.", CCM:"Price-to-book or price-to-earnings of listed peers.", NAV:"Going concern after delisting: earnings matter more than assets."} },
+ { id:"ufsl", year:2022, a:{name:"Ujjivan Small Finance Bank Ltd",face:10,fin:true}, b:{name:"Ujjivan Financial Services Ltd",face:10,fin:true,holding:true}, date:"2022-10-14",
+   rows:{MP:[21.95,188.70,50,45],CCM:[17.17,null,50,0],DCF:[null,null,0,0],ECV:[null,null,0,0],NAV:[null,258.29,0,55]}, form:"fixB", basis:10, published:[116,10],
+   source:"https://www.ujjivansfb.in/sites/default/files/2023-10/Annexure-18-USFB-JBPR-Valuation-Report-14Oct2022.pdf", valuer:"JBPR Valuation Advisors",
+   why:{NAV:"Pure holding company: bank shares are about 93% of its assets, so net assets got 55%.", DCF:"Listed bank: projections are price-sensitive; holding company has no operations.", CCM:"Holding company's value comes from assets, not earnings."} },
+ { id:"tmfl", year:2024, a:{name:"Tata Capital Ltd",face:10,fin:true,unlisted:true}, b:{name:"Tata Motors Finance Ltd",face:100,fin:true,unlisted:true}, date:"2024-05-31",
+   rows:{MP:[null,null,0,0],CCM:[253.9,86.9,50,50],DCF:[243.4,98.1,50,50],ECV:[null,null,0,0],NAV:[62.5,95.9,0,0]}, form:"fixB", basis:100, published:[37,100],
+   source:"https://www.tatacapital.com/content/dam/tata-capital/pdf/investors-and-financial-reports/scheme-of-arrangement/tmfl-valuation-report.pdf", valuer:"PwC Business Consulting Services",
+   why:{MP:"Neither company's equity was listed.", CCM:"Price-to-book multiple of listed lenders.", NAV:"Going concern: earning power matters more."} },
+ { id:"moipl", year:2026, a:{name:"UNO Minda Ltd",face:2}, b:{name:"Minda Onkyo India Pvt Ltd",face:10,unlisted:true,loss:true}, date:"2026-06-30",
+   rows:{MP:[1158.69,null,100,0],CCM:[937.29,5.42,0,0],DCF:[671.64,0.68,0,100],ECV:[null,null,0,0],NAV:[125.73,3.50,0,0]}, form:"fixB", basis:10000, published:[6,10000],
+   source:"https://www.unominda.com/uploads/investor/Valuation%20report.pdf", valuer:"Registered Valuer report (Aug 2026)",
+   why:{MP:"UNO Minda at the ICDR price (higher of 90-day and 10-day VWAP).", CCM:"Minda Onkyo's EBITDA is negative, so EV/EBITDA can't be applied.", DCF:"Best reflection of the loss-making company's going-concern value.", NAV:"Break-up value, not going-concern value."} },
+ { id:"bnal", year:2025, a:{name:"BN Holdings Ltd",face:"—",infrequent:true,loss:true}, b:{name:"B.N. Agritech Ltd",face:"—",unlisted:true}, date:"2025-06-28",
+   rows:{MP:[159.24,null,25,0],CCM:[null,204.58,0,25],DCF:[111.89,202.51,75,75],ECV:[null,null,0,0],NAV:[null,null,0,0]}, form:"fixB", basis:100, published:[164,100],
+   source:"https://www.bn-holdings.com/public/upload/scheme_of_Amalgamation/128742420.pdf", valuer:"Registered Valuer report (June 2025)",
+   why:{MP:"BN Holdings is infrequently traded (price swung 104–229, ~71% volatility), so only 25%.", CCM:"BN Holdings has negative EBITDA; the unlisted transferor got 25% on peers to match.", NAV:"Going concerns with no intent to sell assets."} }
 ];
+
+const SAMPLE = { id:"sample", label:"Sample: Beta Fabrics → Alpha Textiles (synthetic)", kind:"synthetic", form:"fixA", basis:1000, published:null, source:"", valuer:"",
+    a:{ name:"Alpha Textiles Ltd", face:10, date:"2026-12-31", cur:"INR", traded:true },
+    b:{ name:"Beta Fabrics Ltd", face:10, date:"2026-12-31", cur:"INR", traded:true },
+    rows:{ MP:[420.00,310.00], CCM:[469.20,350.50], DCF:[592.19,371.77], ECV:[434.00,250.83], NAV:[220.00,190.00] },
+    scen:[["equal",[25,25,25,25,0]],["market heavy",[50,20,10,20,0]],["dcf heavy",[20,10,50,20,0]]] };
+const CASES = [SAMPLE, ...LIBRARY.map(c => ({ ...c, kind:"public", label:`${c.b.name} → ${c.a.name} (${c.year})`, notes:c.why,
+  a:{ cur:"INR", date:c.date, traded:!c.a.unlisted && !c.a.infrequent, ...c.a }, b:{ cur:"INR", date:c.date, traded:!c.b.unlisted && !c.b.infrequent, ...c.b } }))];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = (x,d=2) => x==null ? "NA" : x.toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});
 const sum = w => w.reduce((a,b)=>a+b,0);
 let D = CASES[0], st;
 
-/* rule-based weight suggestion (the full agent uses a language model; same rules, stated reasons) */
-function suggest(co){
-  const c = D[co], i = co==="a"?0:1, has = m => D.rows[m] && D.rows[m][i]!=null;
-  const base = { MP: c.traded?30:0, CCM:30, DCF:20, ECV:20, NAV: c.assetHeavy?20:0 };
-  const raw = ORDER.map(m => has(m) ? base[m] : 0), t = sum(raw);
-  if (!t) return ORDER.map(()=>0);
-  let w = raw.map(x => Math.round(x/t*100/5)*5), d = 100-sum(w); w[w.indexOf(Math.max(...w))] += d; return w;
+/* Weight suggestions learned from the case library: nearest-precedent model.
+   Each company is described by facts a valuer weighs (listed? thinly traded? projections? peers? holding company? loss-making? financial sector?).
+   FinValue finds the 5 most similar companies in the other cases and averages their valuers' weights over the methods this company has values for.
+   The case being viewed is always left out, so a suggestion for a real case is a genuine test against what its valuer did. */
+const FEAT_W = { listed:2, infrequent:2, proj:2, peers:1.5, holding:3, loss:2, fin:1 };
+const FEAT_TXT = { listed:"listed", infrequent:"thinly traded", proj:"has projections", peers:"has listed peers", holding:"holding company", loss:"loss-making", fin:"financial sector" };
+function featOf(c, co){
+  const i = co==="a"?0:1, has = m => c.rows[m] && c.rows[m][i]!=null, k = c[co] || {};
+  return { listed: has("MP") && !k.unlisted, infrequent: !!k.infrequent, proj: has("DCF")||has("ECV"), peers: has("CCM"), holding: !!k.holding, loss: !!k.loss, fin: !!k.fin };
 }
+const fDist = (f,g) => Object.keys(FEAT_W).reduce((s,k) => s + (f[k]!==g[k] ? FEAT_W[k] : 0), 0);
+const sugCache = new Map();
+function suggestFor(c, co){
+  const key = c.id+"|"+co; if (sugCache.has(key)) return sugCache.get(key);
+  const i = co==="a"?0:1, availM = ORDER.map(m => c.rows[m] && c.rows[m][i]!=null), f = featOf(c, co), pool = [];
+  LIBRARY.forEach(t => { if (t.id===c.id) return; ["a","b"].forEach(tc => { const w = ORDER.map(m => t.rows[m]?.[tc==="a"?2:3] ?? 0);
+    pool.push({ t, tc, w, d: fDist(f, featOf(t, tc)) + (w.some((x,j)=>x>0 && !availM[j]) ? 1 : 0) }); }); });
+  pool.sort((x,y) => x.d - y.d);
+  const nb = pool.slice(0, 5);
+  let raw = ORDER.map((m,j) => availM[j] ? nb.reduce((s,n) => s + n.w[j]/(1+n.d), 0) : 0), tot = sum(raw);
+  if (!tot){ raw = ORDER.map((m,j) => availM[j] && m!=="NAV" ? 1 : 0); tot = sum(raw) || 1; }
+  const w = raw.map(x => Math.round(x/tot*100/5)*5), d = 100 - sum(w); if (d) w[w.indexOf(Math.max(...w))] += d;
+  const meanD = nb.reduce((s,n)=>s+n.d,0)/nb.length;
+  const out = { w, nb, f, conf: meanD < 1 ? "High" : meanD < 3 ? "Medium" : "Low" }; sugCache.set(key, out); return out;
+}
+function suggest(co){ return suggestFor(D, co).w; }
 function reason(m, co){
-  const c = D[co], v = D.rows[m]?.[co==="a"?0:1], s = suggest(co)[ORDER.indexOf(m)];
-  if (v==null) return "No value supplied" + (D.notes?.[m] ? ": "+D.notes[m] : ".") + " FinValue never fills in a missing value.";
-  const r = { MP: c.traded ? "the share is listed and frequently traded, so the price reflects informed buyers and sellers." : "the share is not frequently traded, so the price is a weak guide.",
-    CCM: "comparable listed peers give a market multiple.", DCF: "a forecast is available to value future cash flows.", ECV: "past profits give a maintainable earnings figure.",
-    NAV: c.assetHeavy ? "the company is asset-heavy, so its assets matter to value." : "a going concern whose assets are used to earn, not to be sold." }[m];
-  return (s ? `Adopted (${s}%): ` : "Not adopted: ") + r + (D.notes?.[m] ? " Report: "+D.notes[m] : "");
+  const i = co==="a"?0:1, v = D.rows[m]?.[i], s = suggestFor(D, co), j = ORDER.indexOf(m), wt = s.w[j];
+  if (v==null) return "No value in the input" + (D.notes?.[m] ? ": "+D.notes[m] : ".") + " FinValue never fills in a missing value.";
+  const prec = s.nb.slice(0,3).map(n => `${n.t[n.tc].name} ${n.w[j]}%`).join(", ");
+  const why = s.nb.map(n => n.t.why?.[m] && (n.w[j]>0) === (wt>0) ? `${n.t.b.name} → ${n.t.a.name} report: ${n.t.why[m]}` : null).find(Boolean);
+  return `${wt ? "Suggested "+wt+"%" : "Not adopted"} — closest precedents: ${prec}.` + (why ? ` Precedent — ${why}` : "") + (D.kind==="public" && D.notes?.[m] ? ` This report: ${D.notes[m]}` : "");
 }
 const val = (m,co) => D.rows[m]?.[co==="a"?0:1] ?? null;
 const avail = co => ORDER.filter(m => val(m,co)!=null);
@@ -668,7 +752,7 @@ function loadCase(d, how){
   $("rvAl").textContent = "Relative value · "+D.a.name; $("rvBl").textContent = "Relative value · "+D.b.name;
   $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td><td class="num">${fmt(val(m,"a"))}</td><td class="num">${fmt(val(m,"b"))}</td></tr>`).join("");
   const rw = co => reportW(co);
-  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">· suggestion confidence ${avail(co).length>=4?"Medium":"High"}</span></p><div class="scroll"><table><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><br><span class="small mute">${esc(reason(m,co))}</span></td><td class="num">${fmt(val(m,co))}</td><td class="num">${suggest(co)[i]}%</td>${rw(co)?`<td class="num">${rw(co)[i]}%</td>`:""}<td class="num"><input class="w" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
+  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">· suggestion confidence ${suggestFor(D,co).conf} · profile: ${Object.entries(suggestFor(D,co).f).filter(([k,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"unlisted, no peers or projections"}</span></p><div class="scroll"><table><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><br><span class="small mute">${esc(reason(m,co))}</span></td><td class="num">${fmt(val(m,co))}</td><td class="num">${suggest(co)[i]}%</td>${rw(co)?`<td class="num">${rw(co)[i]}%</td>`:""}<td class="num"><input class="w" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
   $("wTables").innerHTML = wT("a") + wT("b");
   log(`Loaded ${how||"case"}: ${D.a.name} ← ${D.b.name}`);
   paint(); replay();
@@ -743,7 +827,7 @@ function toCSV(d){
   const q = v => { v = v==null ? "NA" : String(v); return /[",\n]/.test(v) ? `"${v.replace(/"/g,'""')}"` : v; };
   const L = [TEMPLATE_HEAD,
     ["meta","name",d.a.name,d.b.name], ["meta","face_value",d.a.face,d.b.face], ["meta","valuation_date",d.a.date,d.b.date], ["meta","currency",d.a.cur,d.b.cur],
-    ["meta","frequently_traded",d.a.traded?"yes":"no",d.b.traded?"yes":"no"], ["meta","asset_heavy",d.a.assetHeavy?"yes":"no",d.b.assetHeavy?"yes":"no"],
+    ["meta","frequently_traded",d.a.traded?"yes":"no",d.b.traded?"yes":"no"], ["meta","unlisted",d.a.unlisted?"yes":"no",d.b.unlisted?"yes":"no"], ["meta","holding_company",d.a.holding?"yes":"no",d.b.holding?"yes":"no"], ["meta","loss_making",d.a.loss?"yes":"no",d.b.loss?"yes":"no"], ["meta","financial_sector",d.a.fin?"yes":"no",d.b.fin?"yes":"no"],
     ["meta","ratio_form",d.form,""], ["meta","ratio_basis",d.basis,""], ["meta","published_ratio",d.published?d.published.join(":"):"",""], ["meta","source",d.source||"",""],
     ...ORDER.map(m => { const r = d.rows[m]||[]; return ["value",m,r[0],r[1],r[2]??"",r[3]??"",d.notes?.[m]||""]; })
   ].map(r => Array.isArray(r) ? r.map(q).join(",") : r);
@@ -774,18 +858,20 @@ function fromCSV(text){
   const hasW = ORDER.some(m => vals[m]?.[2]!=null);
   ORDER.forEach(m => { vals[m] = vals[m] || [null,null,null,null]; if (hasW) { vals[m][2] ??= 0; vals[m][3] ??= 0; } else vals[m] = vals[m].slice(0,2); });
   const pub = (meta.published_ratio?.[0]||"").match(/^\s*(\d+)\s*:\s*(\d+)\s*$/);
-  const mk = i => ({ name:meta.name[i], face:meta.face_value?.[i]||"—", date:meta.valuation_date?.[i]||"", cur:meta.currency?.[i]||"INR", traded: meta.frequently_traded ? yes(meta.frequently_traded[i]) : true, assetHeavy: yes(meta.asset_heavy?.[i]) });
+  const mk = i => ({ name:meta.name[i], face:meta.face_value?.[i]||"—", date:meta.valuation_date?.[i]||"", cur:meta.currency?.[i]||"INR", traded: meta.frequently_traded ? yes(meta.frequently_traded[i]) : true, infrequent: meta.frequently_traded ? !yes(meta.frequently_traded[i]) && !yes(meta.unlisted?.[i]) : false, unlisted: yes(meta.unlisted?.[i]), holding: yes(meta.holding_company?.[i]), loss: yes(meta.loss_making?.[i]), fin: yes(meta.financial_sector?.[i]) });
   const form = meta.ratio_form?.[0]==="fixA" ? "fixA" : "fixB", basis = Number(meta.ratio_basis?.[0]) || (form==="fixA"?1000:10);
-  return { id:"upload", label:"Uploaded: "+meta.name[0]+" ← "+meta.name[1], kind:"upload", form, basis, published: pub?[+pub[1],+pub[2]]:null, source: meta.source?.[0]||"", valuer:"", a:mk(0), b:mk(1), rows:vals, notes };
+  return { id:"upload"+Date.now(), label:"Uploaded: "+meta.name[0]+" ← "+meta.name[1], kind:"upload", form, basis, published: pub?[+pub[1],+pub[2]]:null, source: meta.source?.[0]||"", valuer:"", a:mk(0), b:mk(1), rows:vals, notes };
 }
 function download(name, text, type){ const u = URL.createObjectURL(new Blob([text],{type})); const a = Object.assign(document.createElement("a"),{href:u,download:name}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),1000); }
 
-$("caseSel").innerHTML = CASES.map((c,i)=>`<option value="${i}">${esc(c.label)}</option>`).join("");
+const caseOpts = () => { const g = k => CASES.map((c,i)=>[c,i]).filter(([c])=>c.kind===k).map(([c,i])=>`<option value="${i}">${esc(c.label)}</option>`).join("");
+  $("caseSel").innerHTML = `<optgroup label="Synthetic">${g("synthetic")}</optgroup><optgroup label="Real published cases (${LIBRARY.length})">${g("public")}</optgroup>` + (CASES.some(c=>c.kind==="upload") ? `<optgroup label="Your upload">${g("upload")}</optgroup>` : ""); };
+caseOpts();
 $("caseSel").addEventListener("change", e => { if (CASES[+e.target.value]) { $("upMsg").textContent=""; loadCase(CASES[+e.target.value], "case"); } });
 $("csvIn").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return; const m = $("upMsg");
   try { const d = fromCSV(await f.text()); CASES.filter(c=>c.id==="upload").forEach(c=>CASES.splice(CASES.indexOf(c),1)); CASES.push(d);
-    $("caseSel").innerHTML = CASES.map((c,i)=>`<option value="${i}">${esc(c.label)}</option>`).join(""); $("caseSel").value = CASES.length-1;
+    sugCache.clear(); caseOpts(); $("caseSel").value = CASES.length-1;
     m.className="small pass"; m.textContent = `Loaded ${f.name}.`; loadCase(d, f.name); }
   catch(err){ m.className="small fail"; m.textContent = "Couldn't read that file: "+err.message; }
   e.target.value = "";
@@ -816,15 +902,21 @@ function replay(){
 $("replay").addEventListener("click", replay);
 loadCase(CASES[0], "sample");
 
-/* validation on the Trust tab: rerun every published case at the report's own weights */
+/* validation on the Trust tab: (1) every case at its valuer's weights; (2) leave-one-out test of the learned weight suggestions */
 {
   const t0 = performance.now(), keep = D, out = [];
-  CASES.filter(c=>c.kind==="public").forEach(c => { D = c; const wa = reportW("a"), wb = reportW("b"), r = ratioOf(wa,wb), [x,y] = ratioPair(r);
-    out.push({ c, A:rel(wa,"a"), B:rel(wb,"b"), r, mine:`${x} : ${y}`, ok: x===c.published[0] && y===c.published[1], sugg: suggest("a").join()===wa.join() && suggest("b").join()===wb.join() }); });
-  D = keep; const ms = performance.now()-t0;
-  $("valRowsT").innerHTML = out.map(o=>`<tr><td><a href="${esc(o.c.source)}" target="_blank" rel="noopener">${esc(o.c.b.name)} → ${esc(o.c.a.name)}</a></td><td class="num">${fmt(o.B)} / ${fmt(o.A)}</td><td class="num">${o.c.published.join(" : ")}</td><td class="num">${o.mine}</td><td class="${o.ok?"pass":"fail"}">${o.ok?"Match":"Differs"}</td><td class="${o.sugg?"pass":"fail"}">${o.sugg?"Same":"Different"}</td></tr>`).join("");
-  $("mAcc").textContent = `${out.filter(o=>o.ok).length} / ${out.length}`; $("mSug").textContent = `${out.filter(o=>o.sugg).length} / ${out.length}`;
-  $("mSpeed").textContent = ms < 1 ? "under 1 ms" : ms.toFixed(1)+" ms";
+  CASES.filter(c=>c.kind==="public").forEach(c => { D = c;
+    const wa = reportW("a"), wb = reportW("b"), r = ratioOf(wa,wb), [x,y] = ratioPair(r);
+    const sa = suggest("a"), sb = suggest("b"), r2 = ratioOf(sa,sb), [x2,y2] = ratioPair(r2);
+    const shift = (ORDER.reduce((s,m,j)=>s+Math.abs(sa[j]-wa[j]),0) + ORDER.reduce((s,m,j)=>s+Math.abs(sb[j]-wb[j]),0)) / 4;
+    out.push({ c, mine:`${x} : ${y}`, ok: x===c.published[0] && y===c.published[1], sug:`${x2} : ${y2}`, ok2: x2===c.published[0] && y2===c.published[1],
+      exact: (sa.join()===wa.join()) + (sb.join()===wb.join()), shift, sa, sb, wa, wb }); });
+  D = keep; const ms = performance.now()-t0, n = out.length;
+  const wf = w => ORDER.map((m,j)=>w[j]?m+" "+w[j]:"").filter(Boolean).join(", ");
+  $("valRowsT").innerHTML = out.map(o=>`<tr><td><a href="${esc(o.c.source)}" target="_blank" rel="noopener">${esc(o.c.b.name)} → ${esc(o.c.a.name)}</a> <span class="mute small">${o.c.year}</span></td><td class="num">${o.c.published.join(" : ")}</td><td class="num">${o.mine} <span class="${o.ok?"pass":"fail"}">${o.ok?"✓":"✗"}</span></td><td class="small">${esc(wf(o.wa))} · ${esc(wf(o.wb))}</td><td class="small">${esc(wf(o.sa))} · ${esc(wf(o.sb))}</td><td class="num">${o.sug} <span class="${o.ok2?"pass":"fail"}">${o.ok2?"✓":"✗"}</span></td></tr>`).join("");
+  $("mAcc").textContent = `${out.filter(o=>o.ok).length} / ${n}`; $("mLoo").textContent = `${out.filter(o=>o.ok2).length} / ${n}`;
+  $("mSug").textContent = `${out.reduce((s,o)=>s+o.exact,0)} / ${n*2}`; $("mShift").textContent = (out.reduce((s,o)=>s+o.shift,0)/n).toFixed(1) + " pts";
+  $("mSpeed").textContent = ms < 1 ? "under 1 ms" : ms.toFixed(0)+" ms"; $("statRepro").textContent = `${out.filter(o=>o.ok).length} / ${n}`;
 }
 
 /* ---------- 3D hero: two stacks of share coins; heights follow the relative values 472.00 : 322.67 ---------- */

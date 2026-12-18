@@ -4,7 +4,10 @@ meta,face_value,1,10
 meta,valuation_date,2022-09-22,2022-09-22
 meta,currency,INR,INR
 meta,frequently_traded,yes,yes
-meta,asset_heavy,no,no
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
 meta,ratio_form,fixB,
 meta,ratio_basis,10,
 meta,published_ratio,17:10,
@@ -13,4 +16,4 @@ value,MP,100,259,50,50,
 value,CCM,112,100,50,50,
 value,DCF,NA,NA,0,0,Projections not available.
 value,ECV,NA,NA,0,0,
-value,NAV,89,NA,0,0,TRF net asset value reported as nil; not used for either company.
+value,NAV,89,NA,0,0,Operating businesses; historical book value doesn't reflect intrinsic value.

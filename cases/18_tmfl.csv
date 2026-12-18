@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Tata Capital Ltd,Tata Motors Finance Ltd
+meta,face_value,10,100
+meta,valuation_date,2024-05-31,2024-05-31
+meta,currency,INR,INR
+meta,frequently_traded,no,no
+meta,unlisted,yes,yes
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,yes,yes
+meta,ratio_form,fixB,
+meta,ratio_basis,100,
+meta,published_ratio,37:100,
+meta,source,https://www.tatacapital.com/content/dam/tata-capital/pdf/investors-and-financial-reports/scheme-of-arrangement/tmfl-valuation-report.pdf,
+value,MP,NA,NA,0,0,Neither company's equity was listed.
+value,CCM,253.9,86.9,50,50,Price-to-book multiple of listed lenders.
+value,DCF,243.4,98.1,50,50,
+value,ECV,NA,NA,0,0,
+value,NAV,62.5,95.9,0,0,Going concern: earning power matters more.

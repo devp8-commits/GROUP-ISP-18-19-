@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,IDFC FIRST Bank Ltd,IDFC Ltd
+meta,face_value,10,10
+meta,valuation_date,2023-06-30,2023-06-30
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,yes
+meta,loss_making,no,no
+meta,financial_sector,yes,yes
+meta,ratio_form,fixB,
+meta,ratio_basis,100,
+meta,published_ratio,155:100,
+meta,source,https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/investors/Joint-Valuation-Report-Harsh-Ruparelia-Deloitte-SSPA.pdf,
+value,MP,77.9,102.8,50,50,
+value,CCM,70.2,NA,50,0,IDFC has no operations of its own to compare with peers.
+value,DCF,NA,NA,0,0,Projections not available on a reliable basis.
+value,ECV,NA,NA,0,0,
+value,NAV,38.9,126.8,0,50,"IDFC is a holding company whose value is its stake in the bank, so its net assets got 50%; the bank is operating, so 0%."
