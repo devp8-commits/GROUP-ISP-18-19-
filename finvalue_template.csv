@@ -1,0 +1,16 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Company A Ltd (issues shares),Company B Ltd (merges in)
+meta,face_value,1,10
+meta,valuation_date,YYYY-MM-DD,YYYY-MM-DD
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,asset_heavy,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,10,
+meta,published_ratio,,
+meta,source,,
+value,MP,0,0,,,
+value,CCM,0,0,,,
+value,DCF,NA,NA,,,
+value,ECV,NA,NA,,,
+value,NAV,NA,NA,,,

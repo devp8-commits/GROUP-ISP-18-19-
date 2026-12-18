@@ -1,0 +1,16 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Tata Steel Ltd,The Tinplate Company of India Ltd
+meta,face_value,1,10
+meta,valuation_date,2022-09-22,2022-09-22
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,asset_heavy,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,10,
+meta,published_ratio,33:10,
+meta,source,https://www.tatasteel.com/media/16660/b-valuation-report.pdf,
+value,MP,106.6,326,50,50,NSE prices up to 12 Sep 2022 (higher turnover than BSE).
+value,CCM,107.4,382.1,50,50,
+value,DCF,NA,NA,0,0,Long-term projections not provided (price-sensitive).
+value,ECV,NA,NA,0,0,
+value,NAV,91.6,119.9,0,0,Not used: going concerns with no intent to sell assets.
