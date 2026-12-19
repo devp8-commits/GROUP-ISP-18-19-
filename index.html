@@ -1074,18 +1074,25 @@ async function peersDataset(){ if (peersDsCache) return peersDsCache;
 async function pickPeers(sector, name, isin, target, date){
   const ds = await peersDataset(), me = normCo(name);
   let cand = ds.filter(x => x.sector === sector && x.isin !== isin && normCo(x.company) !== me);
+  /* data checks from the weekly job: a peer marked "exclude:" (EBITDA or market cap doesn't reconcile with Yahoo's own figures, or old accounts) is left out */
+  const flagged = cand.filter(x => /(^|;\s*)exclude:/i.test(x.quality || "")).map(x => `${x.company} (${String(x.quality).match(/exclude:\s*([^;]*)/i)[1]})`);
+  cand = cand.filter(x => !/(^|;\s*)exclude:/i.test(x.quality || ""));
   if (cand.length < 3) return { error: `the peers dataset has only ${cand.length} compan${cand.length===1?"y":"ies"} in ${sector} (at least 3 needed)${ds.length ? "" : "; the automatic dataset isn't on the market-data branch yet (run the Market data action)"}` };
   if (target > 0) cand.sort((a, b) => Math.abs(Math.log(+a.ebitda_cr / target)) - Math.abs(Math.log(+b.ebitda_cr / target)));   /* closest in size first */
   cand = cand.slice(0, 8);
-  const rows = [], noPrice = [], srcs = new Set();
-  await Promise.all(cand.map(async x => { const t = await mdPrices(x.isin).catch(() => null), lc = t && lastClose(t, date);
+  /* the close on the last trading day before the valuation date, the same cut-off as the VWAP */
+  const upto = date ? new Date(Date.parse(date) - 864e5).toISOString().slice(0,10) : null;
+  const rows = [], noPrice = [], srcs = new Set(), notes = [];
+  await Promise.all(cand.map(async x => { const t = await mdPrices(x.isin).catch(() => null), lc = t && lastClose(t, upto);
     if (!lc || !(+x.shares_cr > 0)) { noPrice.push(x.company); return; }
     if (date && (Date.parse(date) - lc.t) / 864e5 > 7) { noPrice.push(x.company + ` (last price ${lc.d})`); return; }
     srcs.add(/yahoo/i.test(x.source || "") ? "Yahoo Finance" : "annual reports");
-    rows.push(`"${x.company.replace(/"/g,'""')}",${(lc.c * +x.shares_cr).toFixed(2)},${+x.borrowings_cr || 0},${+x.cash_cr || 0},${+x.ebitda_cr},${+x.minority_interest_cr || 0},"close ${lc.d} × ${x.shares_cr} cr shares; ${(x.source || "").replace(/"/g,"'")}"`); }));
-  const csv = [`# FinValue peers file, built automatically for ${sector} on ${new Date().toISOString().slice(0,10)}. Market cap = closing price on or before ${date || "today"} × shares.`,
+    if (x.quality) notes.push(`${x.company}: ${x.quality}`);
+    rows.push(`"${x.company.replace(/"/g,'""')}",${(lc.c * +x.shares_cr).toFixed(2)},${+x.borrowings_cr || 0},${+x.cash_cr || 0},${+x.ebitda_cr},${+x.minority_interest_cr || 0},"close ${lc.d} × ${x.shares_cr} cr shares; accounts to ${x.fy_end || "?"}${x.quality ? "; check: " + x.quality.replace(/"/g,"'") : ""}; ${(x.source || "").replace(/"/g,"'")}"`); }));
+  const csv = [`# FinValue peers file, built automatically for ${sector} on ${new Date().toISOString().slice(0,10)}. Market cap = close on the last trading day before ${date || "today"} × shares. Borrowings exclude lease liabilities.`,
+    ...(flagged.length ? [`# Left out after data checks: ${flagged.join("; ")}`] : []),
     "company,market_cap_cr,borrowings_cr,cash_cr,ebitda_cr,minority_interest_cr,source_and_date", ...rows].join("\n");
-  return { csv, n: rows.length, noPrice, srcs: [...srcs] };
+  return { csv, n: rows.length, noPrice, srcs: [...srcs], flagged, notes, consolidated: [...srcs].includes("Yahoo Finance") };
 }
 async function autoPeers(c, r, date){
   const msg = $("peMsg"+c), say = (cls, t) => { msg.className = "small " + cls; msg.textContent = t; }, who = c==="A" ? "transferee" : "transferor";
@@ -1101,6 +1108,7 @@ async function autoPeers(c, r, date){
     const pe = { ...parsePeersCSV(got.csv),
       file: `Peers dataset, ${sector} (picked automatically)`, auto: true, sector };
     noPrice.forEach(n => pe.dropped.push({ name: n, why: "no price on the valuation date" }));
+    got.flagged.forEach(n => pe.dropped.push({ name: n, why: "failed the data checks" }));
     arState.pe[c] = pe; $(`arMult${c}`).value = pe.mult;
     say("pass", `Peers picked automatically (${sector}, closest in size): median EV/EBITDA ${pe.mult}× from ${pe.n} (${pe.peers.map(p => p.name + " " + p.m + "×").join(", ")})${pe.dropped.length ? `; left out ${pe.dropped.map(d => d.name + " (" + d.why + ")").join(", ")}` : ""}. Check they really fit.`);
     log(`Picked ${who} peers automatically: ${sector}, median ${pe.mult}×`);
@@ -1970,7 +1978,8 @@ $("docRows").addEventListener("click", async e => { const b = e.target.closest("
       arState.autoCase = D; let err = "";
       await applyPeers(c, file, (cls, t) => { if (cls === "fail") err = t; });
       if (err) problems.push(`${who}: ${err}`); else {
-        done.push(`${who}: ${got.n} peers${got.noPrice.length ? ", left out " + got.noPrice.join(", ") + " (no price on the date)" : ""}`);
+        const basis = String(D.arx?.basis?.[i] || "");
+        done.push(`${who}: ${got.n} peers${got.noPrice.length ? ", left out " + got.noPrice.join(", ") + " (no price on the date)" : ""}${got.flagged.length ? ", left out after data checks " + got.flagged.join(", ") : ""}${got.consolidated && /standalone/i.test(basis) ? ". Note: peer figures are consolidated but " + D[co].name + "'s are standalone; use its consolidated figures or a hand-built peers file for a like-for-like multiple" : ""}`);
         log(`Fetched ${who.toLowerCase()} peers automatically (${sector}): ${got.n} companies, data from ${got.srcs.join(" and ")}`); }
     } catch (err) { problems.push(`${who}: ${err.message || err}`); }
   }
