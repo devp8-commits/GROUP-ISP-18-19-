@@ -37,9 +37,9 @@ def build_report(a, b, peers, weights, generated=None):
     generated = generated or date.today()
     va, vb = value_company(a, peers), value_company(b, peers)
 
-    lines = [f"# Draft share exchange ratio report", "",
+    lines = ["# Draft share exchange ratio report", "",
              f"*Generated {generated} from made-up data. Draft for review by a Registered Valuer; not a final opinion.*", "",
-             f"Merger of **{b['name']}** ({b['role']}) into **{a['name']}** ({a['role']}). "
+             f"Merger of **{b['name']}**, the {b['role']}, into **{a['name']}**, the {a['role']}. "
              f"Valuation date {a['valuation_date']}. Values per share in INR.", "",
              "## 1. Consistency checks", ""]
     issues = consistency_checks(a, b)
