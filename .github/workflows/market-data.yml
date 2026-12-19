@@ -1,0 +1,51 @@
+name: Market data (NSE end-of-day prices for FinValue)
+
+# Keeps about one year of daily prices per ISIN on the `market-data` branch, which the website reads
+# to work out the VWAP automatically. Free: public NSE/BSE bhavcopy files and GitHub Actions.
+on:
+  schedule:
+    - cron: "45 13 * * 1-5"   # 19:15 IST on weekdays, after NSE publishes the day's bhavcopy
+    - cron: "15 3 * * 2-6"    # 08:45 IST next morning, catches up if the evening file was late
+  workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: "Calendar days to download on the first run"
+        default: "380"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load the current store from the market-data branch
+        run: |
+          mkdir -p store
+          if git ls-remote --exit-code --heads origin market-data >/dev/null; then
+            git fetch --depth 1 origin market-data
+            git archive FETCH_HEAD | tar -x -C store
+          fi
+
+      - name: Download missing trading days
+        run: python3 tools/market_data/update.py store --backfill "${{ github.event.inputs.backfill_days || '380' }}"
+
+      - name: Publish (one commit that replaces the branch, so the repository doesn't grow every day)
+        working-directory: store
+        run: |
+          cat > README.md <<'EOF'
+          Daily NSE end-of-day prices (BSE for BSE-only shares), one CSV per ISIN, about one year.
+          Written by .github/workflows/market-data.yml on main. Source: public exchange bhavcopy files.
+          Columns: Date, close, VOLUME (shares traded), VALUE (turnover in rupees), exchange.
+          EOF
+          git init -q -b market-data
+          git add -A
+          git -c user.name="FinValue data bot" -c user.email="actions@users.noreply.github.com" commit -q -m "Market data up to $(python3 -c "import json;print(json.load(open('state.json')).get('last_date'))")"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" market-data
