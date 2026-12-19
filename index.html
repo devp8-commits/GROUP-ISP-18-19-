@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Website for FinValue, a student-built AI agent that works out the share exchange ratio for Indian mergers. Visitors read how it works, run a sandbox on a synthetic case or real published Tata Steel merger cases, approve weights at two human gates and see a validation table. Black and white design with a 3D stack of share coins.">
 <meta name="description" content="FinValue suggests method weights and checks the share exchange ratio for Indian mergers; the Registered Valuer approves and signs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <style>
 /* Design: architect monograph — white, black, concrete planes, one safety-yellow accent (the approved ratio). Matches the FinValue wireframe's monochrome UI. */
 :root{color-scheme:dark;--bg:#0a0a0b;--ink:#f2f1ec;--mute:#9b9a94;--line:rgba(255,255,255,.09);--plane:#1b1b1e;--soft:rgba(255,255,255,.04);--night:#070708;--acc:#ffe600;--ok:#7ad69a;--warn:#ffb067}
@@ -257,6 +257,108 @@ footer{background:#070708}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.mock{transform:none}}
 </style>
+<style id="neo">
+/* ===== FinValue × NeoPOP-inspired redesign =====
+   true black, ivory type, sharp edges, solid-edge buttons. Gold means one thing only: the valuer must approve here. */
+:root,:root[data-theme=light],:root[data-theme=dark]{--bg:#000;--ink:#f5f3ee;--mute:#8c8a84;--line:#1f1f1f;--soft:rgba(255,255,255,.035);--plane:#141414;--glass:#0a0a0a;--night:#000;--acc:#f2d14b;--ok:#6fd39b;--warn:#ff9f6b;--edge:#5e5c57;--disp:"Archivo",system-ui,sans-serif}
+body{background:#000;font-size:16px}
+h1,h2,h3,.bigratio,.ratio-tag .big,.statband b,.kpis b,.metrics b,.mock .big,.auth .art .big,.people b{font-family:var(--disp);font-stretch:118%;font-weight:800;letter-spacing:-.025em}
+h1,h2{font-weight:800;line-height:.98}h2{font-size:clamp(32px,5vw,60px)}h3{font-weight:700;font-stretch:110%;letter-spacing:-.01em}
+.hero h1,.ratio-tag .big,.bigratio,.auth .art .big,.mock .big{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink)}
+p{max-width:60ch}.mute{color:var(--mute)}
+::selection{background:var(--ink);color:#000}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* NeoPOP buttons: a flat face on a solid edge that presses in */
+.btn{border-radius:0;border:1px solid var(--ink);background:var(--ink);color:#000;font-weight:700;letter-spacing:.01em;box-shadow:4px 4px 0 0 var(--edge);transition:transform .08s,box-shadow .08s}
+.btn:not(:disabled):hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 0 var(--edge)}
+.btn:not(:disabled):active{transform:translate(3px,3px);box-shadow:1px 1px 0 0 var(--edge)}
+.btn.ghost{background:#000;color:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 0 #2c2c2c}
+.btn.ghost:not(:disabled):hover{background:#000;box-shadow:5px 5px 0 0 #3a3a3a}.btn.ghost:not(:disabled):active{box-shadow:1px 1px 0 0 #2c2c2c}
+.btn:disabled{opacity:.35;box-shadow:none}
+#g1btn,#g2btn{background:var(--acc);border-color:var(--acc);color:#000;box-shadow:4px 4px 0 0 #7d6c22}
+input,select{border-radius:0;background:#0b0b0b;border-color:#2a2a2a}input:focus,select:focus{border-color:var(--ink);box-shadow:none}
+input[type=checkbox]{accent-color:var(--acc)}
+
+/* header */
+body.scrolled header,body.navopen header{background:rgba(0,0,0,.85);backdrop-filter:blur(12px);border-color:var(--line)}
+nav{background:none;border:0;padding:0;gap:2px}
+nav a{border-radius:0;color:var(--mute);padding:8px 12px;font-weight:600;font-size:14.5px}nav a:hover{color:var(--ink)}
+nav a[aria-current]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.logo{font-family:var(--disp);font-stretch:125%;font-weight:800;letter-spacing:-.02em}
+.logo b{border-radius:0;background:var(--ink);color:#000;box-shadow:3px 3px 0 var(--edge)}
+#authBtn{border-radius:0}
+
+/* hero: one statement, the coins, the ratio */
+.hero{background:#000;min-height:100svh}
+.hero::after{background:linear-gradient(to bottom,transparent 75%,#000)}
+.hero h1{font-size:clamp(40px,5.4vw,84px);line-height:.94;letter-spacing:-.04em;max-width:13ch;margin-bottom:24px}
+.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.rv,.rv.in{opacity:1;transform:none;transition:none}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#b9b7b1;max-width:40ch}
+.hero .copy>div{margin-top:36px}
+.ratio-tag mark{background:var(--acc);color:#000;border-radius:0;font-family:"Hanken Grotesk",sans-serif;font-weight:700;letter-spacing:0}
+.ratio-tag .big{font-size:clamp(44px,5.6vw,88px);letter-spacing:-.045em}
+.scrollcue{border-radius:0;border-color:#444}
+
+/* bands and sections */
+.statband{background:#000;border-color:var(--line)}
+.statband b{font-size:clamp(30px,4vw,52px)}
+.mock{border-radius:0;background:#0a0a0a;border:1px solid #262626;box-shadow:10px 10px 0 0 #161616;transform:none;backdrop-filter:none}.mock:hover{transform:none}
+.mock .bar b{border-radius:0}
+.pills span{border-radius:0}
+.steps6 div::before{height:3px;width:28px}
+.lede{border:0}.lede h2{max-width:14ch}.lede p{font-size:clamp(18px,1.7vw,22px);color:#c4c2bc;max-width:46ch}
+.flow{gap:0;border-top:1px solid var(--line);margin-top:48px}
+.flow>div{border-radius:0;background:none;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:28px 22px;backdrop-filter:none}
+.flow>div:hover{transform:none;border-color:var(--line)}
+.flow>div::before{border-radius:0;background:none;border:1px solid #3a3a3a;font-family:var(--disp);font-weight:800}
+.flow>div.g{box-shadow:none;border-color:var(--line)}.flow>div.g::before{background:var(--acc);border-color:var(--acc);color:#000}
+.flow p{font-size:15px}
+.cols>div.glass{border-radius:0;background:#0a0a0a;backdrop-filter:none}
+.gate{background:#000}.gate h2{max-width:14ch}.gate h2 span{background:none;color:var(--acc);padding:0}
+.gate .cols>div{border-top:3px solid #262626}.gate .cols>div:nth-child(2),.gate .cols>div:nth-child(3){border-top-color:var(--acc)}
+
+/* workspace */
+.synth{margin-top:64px;border-color:var(--line)}.synth span:first-child::before{border-radius:0;box-shadow:none}.synth a{color:var(--ink)}
+.stepper{background:rgba(0,0,0,.9)}
+.stepper button{border-radius:0;border-color:#2a2a2a;font-weight:600}
+.stepper button.cur{background:var(--ink);color:#000}.stepper button.gate.cur{background:var(--acc);border-color:var(--acc)}
+.card{border-radius:0;background:#070707;border:1px solid var(--line);backdrop-filter:none;padding:clamp(20px,3vw,32px)}
+.card h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:.4em}
+.card.gatec{border:1px solid var(--line);border-left:4px solid var(--acc);box-shadow:none}
+.card>.small:first-child{color:var(--acc)}
+.kpis div{border-radius:0;background:none;border:0;border-top:1px solid #2a2a2a;padding:14px 0 0;backdrop-filter:none}
+.kpis b{font-size:clamp(28px,3.6vw,44px)}
+.run>div{border-radius:0;background:#0b0b0b;border:1px solid var(--line);backdrop-filter:none}
+.note{border-radius:0;background:#0b0b0b;border:1px solid var(--line);border-left:3px solid #3a3a3a;backdrop-filter:none}.note.warn{border-left-color:var(--warn)}
+.side .card{border-radius:0}
+.bigratio{font-size:clamp(44px,6.4vw,104px);line-height:.95;letter-spacing:-.05em;white-space:nowrap;overflow-wrap:normal}
+.card h3+.bigratio{margin-top:8px}.card h3[style*="margin-top"]{font-size:clamp(17px,1.6vw,20px);font-stretch:105%}
+.hero .tags{display:none}
+.range{border-radius:0;height:4px;background:#1e1e1e}.range i{border-radius:0}.range i.ap{background:var(--acc);box-shadow:none}
+.arbox{border-radius:0;border-color:#2a2a2a;background:#0a0a0a}.arfile{border-radius:0}.ncform{border-radius:0}.ncco{border-radius:0}
+.badge{border-radius:0}
+table th{font-weight:600;font-size:12.5px;letter-spacing:.02em}
+.wtab td .why{display:block;font-size:13px;color:var(--mute);margin-top:3px;max-width:52ch}
+.pdfhint{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.pdfhint .btn{min-height:38px;font-size:14px}
+
+/* trust, team, login, kyc */
+.disc{background:#000}.metrics div::before{background:var(--ink)}
+.people>div{border-radius:0;background:#0a0a0a;backdrop-filter:none}.people>div:hover{transform:none}
+.people i{border-radius:0;background:var(--ink)}
+#qr{border-radius:0;box-shadow:8px 8px 0 #1c1c1c}
+.auth .art{background:#000;border-right:1px solid var(--line)}
+.kcard{border-radius:0;background:#070707;backdrop-filter:none}
+.flow9 li{border-radius:0}.flow9 li b{border-radius:0}.flow9 li.now{border-color:var(--acc)}
+.kfail,.kok,.setup{border-radius:0}
+footer{border-color:var(--line)}
+@media(max-width:860px){nav{background:#000;border:1px solid var(--line);border-radius:0}}
+#menuBtn{border-radius:0;background:#000}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero h1{font-size:clamp(40px,11vw,60px);max-width:none}}
+@media(max-width:900px){.flow>div{border-right:0}}
+</style>
 </head>
 <body>
 
@@ -276,11 +378,10 @@ footer{background:#070708}
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="copy">
-      <span class="eyebrow"><b>New</b>AI co-pilot for Registered Valuers</span>
-      <h1>The share swap ratio for an Indian merger, worked out and checked before the valuer signs.</h1>
-      <p>FinValue reads both companies' valuation workbooks, checks they use the same assumptions, suggests how much weight each valuation method should get, and proposes the share exchange ratio. The Registered Valuer approves every step.</p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#try">Start a valuation →</a><a class="btn ghost" href="#how">How it works</a></div>
-      <div class="tags"><span id="teamTag">Team FinValue</span><span id="boothTag" hidden>Booth —</span><span>For Registered Valuers &amp; merger teams</span></div>
+      <h1>Merger swap ratios, checked before you sign.</h1>
+      <p>FinValue values both companies five ways, suggests the weights and proposes the ratio. The Registered Valuer approves every step.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap"><a class="btn" href="#try">Start a valuation</a><a class="btn ghost" href="#how">How it works</a></div>
+      <div class="tags" hidden><span id="teamTag">Team FinValue</span><span id="boothTag" hidden></span></div>
     </div>
   </div>
   <a class="scrollcue" href="#how" aria-label="Scroll"></a>
@@ -290,10 +391,9 @@ footer{background:#070708}
 <div class="statband"><div class="wrap"><div><div><b>9 steps</b><span>sign-in to signed report</span></div><div><b>2 gates</b><span>valuer approves; KYC before any case</span></div><div><b id="statRepro">20 / 20</b><span>real published ratios reproduced</span></div><div><b>₹0</b><span>model cost per run, web version</span></div></div></div></div>
 <section><div class="wrap shot">
   <div>
-    <h2>One screen answers the board's question.</h2>
-    <p class="mute">At the approved weights, FinValue states the ratio the way real schemes do: one side fixed at 1000 shares. It also shows how far the ratio moves if the weights change.</p>
-    <p class="mute small">Screens use two made-up companies: Alpha Textiles Ltd (issues shares) and Beta Fabrics Ltd (merges in).</p>
-    <a class="btn" href="#try">Try it</a>
+    <h2>One number for the board.</h2>
+    <p class="mute">The ratio, stated the way schemes state it, and how far it moves if the weights change.</p>
+    <a class="btn" href="#try">Try the sample case</a>
   </div>
   <div class="mock" role="img" aria-label="FinValue ratio screen showing 1000 to 1463">
     <div class="bar"><b>FV</b><strong>FinValue</strong><span class="mute">Beta Fabrics Ltd → Alpha Textiles Ltd · 2026-12-31</span></div>
@@ -315,54 +415,33 @@ footer{background:#070708}
 <!-- ============ EDUCATE ============ -->
 <div class="view" id="v-how">
 <section class="lede"><div class="wrap">
-  <h2>What problem does FinValue handle?</h2>
-  <p>When one listed company merges into another, the shareholders of the company that disappears get new shares in the one that survives. The <b>share exchange ratio</b> says how many: for example, 1000 new shares for every 1463 old ones. Indian law requires a Registered Valuer to recommend this ratio in a formal report.</p>
-  <p>To get there, the valuer values each company in several ways (stock-market price, comparison with similar companies, future cash flows, past earnings and assets), decides how much each method should count, and checks both valuations were done the same way. FinValue does the checking, suggests the weights with reasons, and drafts the report. The valuer decides.</p>
+  <h2>Two companies merge. How many shares for each?</h2>
+  <p>The share exchange ratio answers that, and a Registered Valuer must recommend it. FinValue does the valuing, checking and drafting. The valuer decides.</p>
+  <p style="margin-top:28px"><button type="button" class="btn ghost" id="dlGuide">Download the full guide (PDF)</button></p>
 </div></section>
 
-<section><div class="wrap">
-  <h2>The agent's steps</h2>
-  <p class="mute">◆ marks where the Registered Valuer must approve before anything continues.</p>
+<section style="padding-top:0"><div class="wrap">
+  <h2>Nine steps, two signatures.</h2>
   <div class="flow">
-    <div><span class="ph">Get in</span><h3>Sign in</h3><p>Work email and password. Forgot-password link by email.</p><i>Uses: Supabase Auth</i></div>
-    <div><h3>KYC</h3><p>PAN, IBBI registration number and mobile OTP. Only verified Registered Valuers go further. If KYC fails, fix and retry.</p><i>Uses: IBBI/PAN format rules, SMS OTP · PAN kept masked + hashed</i></div>
-    <div><span class="ph">Build the case</span><h3>Find or create the case</h3><p>Search by case, account or registration number. If the case isn't there, create a new one: upload both companies' annual reports and FinValue reads the statements and works out the value per share by each method, or enter the values yourself.</p><i>Uses: case register (20 real + 1 sample), annual report reader (PDF), new-case form</i></div>
-    <div><h3>Case file</h3><p>Valuation inputs, both companies' workings, NSE/BSE price data and a peers file. If a required file is missing, the run stays locked. Nothing missing is ever filled in.</p><i>Uses: file reader, CSV template</i></div>
-    <div><h3>Checks &amp; values</h3><p>Six checks: same valuation date, same currency, every weighted method has a value, weights add to 100%, methods weighted alike, values within 3× of each other. Value per share by five methods.</p><i>Uses: rule-based checker · MP, CCM, DCF, ECV, NAV</i></div>
-    <div class="g"><span class="ph">Decide</span><h3>Approve weights · Gate 1</h3><p>FinValue suggests a weight for each method, with reasons drawn from the most similar real cases. The valuer sets the final weights and approves with name and tick.</p><i>Uses: nearest-precedent model over 20 merger reports</i></div>
-    <div><h3>Ratio &amp; fairness</h3><p>Ratio stated as 1000 : N, how it moves under other weightings, and an AI fairness review with verdict and confidence.</p><i>Uses: ratio calculator, sensitivity, AI review</i></div>
-    <div class="g"><h3>Details &amp; sign-off · Gate 2</h3><p>The valuer adds what files can't supply, works through a checklist and signs. The run then locks.</p><i>Uses: checklist, decision log</i></div>
-    <div><h3>Report</h3><p>Registered-valuer-format PDF: reasons for each weight, full workings, computation table, sensitivity, precedents, caveats and annexures.</p><i>Uses: PDF report builder</i></div>
+    <div><h3>Sign in</h3><p>Work email and password.</p></div>
+    <div><h3>KYC</h3><p>PAN, IBBI number and mobile OTP.</p></div>
+    <div><h3>Find the case</h3><p>Or create one from two annual reports.</p></div>
+    <div><h3>Case file</h3><p>Prices and peers fetched for you.</p></div>
+    <div><h3>Checks &amp; values</h3><p>Six checks, five methods.</p></div>
+    <div class="g"><h3>Approve weights</h3><p>Gate 1: the valuer sets each weight.</p></div>
+    <div><h3>Ratio &amp; fairness</h3><p>1000 : N, with its range.</p></div>
+    <div class="g"><h3>Sign off</h3><p>Gate 2: the run locks.</p></div>
+    <div><h3>Report</h3><p>PDF with charts and workings.</p></div>
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap cols">
-  <div class="glass"><h3>Tools it uses</h3><ul>
-    <li>Sign-in and KYC check (Supabase Auth, IBBI/PAN rules, mobile OTP)</li>
-    <li>Case finder (case, account or registration number) and a new-case form</li>
-    <li>Annual report reader: finds total equity, profit, EBITDA items, borrowings, cash and EPS in the statements (with page numbers) and works out NAV, earnings and comparable-companies values per share</li>
-    <li>File reader for the valuation inputs and workings</li>
-    <li>Rule-based consistency checker (six checks)</li>
-    <li>Market-price calculator: 90- and 10-day volume-weighted average price</li>
-    <li>Weight suggestions learned from 20 published Indian merger valuations: FinValue finds the most similar precedent companies and explains each weight with them</li>
-    <li>Ratio calculator with sensitivity and an AI fairness review</li>
-    <li>PDF report builder in the registered valuer format, with full workings</li></ul></div>
-  <div class="glass"><h3>Data it uses</h3><ul>
-    <li>The valuer's KYC: name, IBBI number, verified mobile. PAN is stored only masked and hashed</li>
-    <li>The two companies' annual reports, or their valuation inputs and workings (supplied by the valuer)</li>
-    <li>Share price and volume files from NSE/BSE</li>
-    <li>A file of comparable listed peers</li>
-    <li>A library of 20 real cases: figures and reasons from valuation reports companies published with their merger schemes</li><li>No bank, demat or investor account details, ever</li></ul></div>
-  <div class="glass"><h3>In plain words</h3><p class="mute">Think of FinValue as a careful junior analyst: it does the arithmetic, catches mismatches between the two valuations and writes a first draft with reasons. It cannot sign, it only opens cases for KYC-verified valuers, and every number traces back to a line in the uploaded files.</p></div>
-</div></section>
-
 <section class="gate"><div class="wrap">
-  <h2>Where a <span>human</span> has to approve</h2>
+  <h2>Where the <span>valuer</span> signs.</h2>
   <div class="cols" style="margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
-    <div><h3>Before anything · KYC</h3><p>Only a Registered Valuer whose PAN, IBBI number and mobile have been verified can open a case (step 2).</p></div>
-    <div><h3>Gate 1 · weights (step 6)</h3><p>Steps 7 to 9 stay locked until the Registered Valuer has set each method's weight, accepted the key assumptions, and approved with their name.</p></div>
-    <div><h3>Gate 2 · sign-off (step 8)</h3><p>The final ratio exists only once the valuer signs. After that the run is locked and every decision is in the log.</p></div>
-    <div><h3>Never on its own</h3><p>The AI review is not the statutory fairness opinion; that must come from a SEBI-registered merchant banker. FinValue never files, sends or moves anything.</p></div>
+    <div><h3>KYC</h3><p>Only verified Registered Valuers open cases.</p></div>
+    <div><h3>Gate 1: weights</h3><p>Nothing after step 6 runs until the valuer approves.</p></div>
+    <div><h3>Gate 2: sign-off</h3><p>The ratio is final only when signed. Then it locks.</p></div>
+    <div><h3>Never alone</h3><p>Not a fairness opinion. Never files or sends anything.</p></div>
   </div>
 </div></section>
 </div>
@@ -376,45 +455,45 @@ footer{background:#070708}
   <div class="app" id="sandbox">
   <div>
     <h2>Valuation workspace</h2>
-    <p class="mute">Find the case, complete its case file, review the checks, approve the weights at Gate 1, sign off at Gate 2 and download the report.</p>
+    <p class="mute">Open a case, check it, approve, sign.</p>
 
     <div class="card" id="s3">
       <h3>Step 3 · Find or create the case</h3>
-      <p class="mute small">Enter a case number, company name or registration number. Try <b>FV-DEMO-0001</b> (synthetic) or <b>FV-2023-007</b> (IDFC → IDFC FIRST Bank).</p>
+      <p class="mute small">Try <b>FV-DEMO-0001</b> or <b>FV-2023-007</b>.</p>
       <form class="otp" id="findForm" style="margin-top:12px"><input id="caseQ" type="text" aria-label="Case number, company or registration number" placeholder="Case no., company or reg. no." autocomplete="off" spellcheck="false"><button class="btn" type="submit">Find case</button></form>
       <div id="caseRes" class="small" role="status" style="margin-top:12px"></div>
       <details style="margin-top:14px"><summary class="small mute" style="cursor:pointer">Browse all cases</summary><label class="small" style="display:block;margin-top:10px">Case<select id="caseSel" style="display:block;margin-top:6px;width:100%"></select></label></details>
       <div class="ncbar"><span class="small mute">Not in the register?</span><button type="button" class="btn ghost" id="ncOpen" aria-expanded="false" aria-controls="ncForm">+ Create a new case</button></div>
       <form id="ncForm" class="ncform" hidden novalidate>
         <h4>Create a new case</h4>
-        <p class="small mute">Enter both companies and the value per share each method gives. Leave a method blank (NA) if it wasn't used: FinValue never fills in a missing value. The case gets its own case number and is kept in this browser only.</p>
+        <p class="small mute">Kept in this browser only.</p>
         <div class="arbox">
           <h4>Start from the annual reports <span class="small mute">(recommended)</span></h4>
-          <p class="small mute">Just upload both companies' annual reports (PDF). FinValue reads them as soon as both are chosen, extracts the figures each method needs into a CSV, and works out the value per share. You check the figures before anything is used. Then FinValue suggests the weights (step 6) and the ratio (step 7). Full 300–400 page reports are fine: FinValue jumps to the standalone financial statements (using the PDF's bookmarks when it has them) instead of reading every page. Text PDFs only: a scanned report can't be read.</p>
+          <p class="small mute">Upload both annual reports (PDF). FinValue reads the figures, and you check them.</p>
           <div class="arup">
             <label class="arfile"><span>Transferee's annual report <span class="mute">(issues shares)</span></span><input type="file" id="arFileA" accept="application/pdf,.pdf"></label>
             <label class="arfile"><span>Transferor's annual report <span class="mute">(merges in)</span></span><input type="file" id="arFileB" accept="application/pdf,.pdf"></label>
           </div>
-          <p class="small mute" style="margin:12px 0 0">Share prices are fetched automatically from the company's ISIN when the reports are read. To use your own instead, add each company's share price history (the CSV you download from the NSE or BSE website, at least the last 90 trading days). FinValue works out the VWAP itself and uses the market price method. Leave it out and market price is not used, with the reason written into the report.</p>
+          <p class="small mute" style="margin:12px 0 0">Prices are fetched automatically. Add your own NSE/BSE file to override.</p>
           <p class="small mute" id="pxDates" style="margin:6px 0 0"></p>
           <div class="arup">
             <label class="arfile"><span>Transferee's share prices <span class="mute">(NSE/BSE CSV, optional)</span></span><input type="file" id="pxFileA" accept=".csv,text/csv"><span class="small mute" id="pxMsgA"></span></label>
             <label class="arfile"><span>Transferor's share prices <span class="mute">(NSE/BSE CSV, optional)</span></span><input type="file" id="pxFileB" accept=".csv,text/csv"><span class="small mute" id="pxMsgB"></span></label>
           </div>
-          <p class="small mute" style="margin:12px 0 0">Optional: a comparable companies file for each company (4 to 8 listed peers with market cap, borrowings, cash and EBITDA). FinValue works out each peer's EV/EBITDA, drops outliers, takes the median and uses the comparable companies method.</p>
+          <p class="small mute" style="margin:12px 0 0">Peers are picked automatically. Add your own peers file to override.</p>
           <div class="arup">
             <label class="arfile"><span>Transferee's peers <span class="mute">(CSV, optional)</span></span><input type="file" id="peFileA" accept=".csv,text/csv"><span class="small mute" id="peMsgA"></span></label>
             <label class="arfile"><span>Transferor's peers <span class="mute">(CSV, optional)</span></span><input type="file" id="peFileB" accept=".csv,text/csv"><span class="small mute" id="peMsgB"></span></label>
           </div>
-          <details class="guide" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Where to get the share price and peers files, and how FinValue uses them</summary>
+          <details class="guide" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Build a peers dataset from annual reports</summary>
             <div class="small" id="dataGuide" style="line-height:1.6"></div>
           </details>
           <div class="up" style="margin-top:10px"><button type="button" class="btn" id="arRead">Read again</button><a class="btn ghost" href="samples/Orion_Polymers_Annual_Report_2025-26.pdf" download>Sample: transferee report (379 pages)</a><a class="btn ghost" href="samples/Nova_Plastics_Annual_Report_2025-26.pdf" download>Sample: transferor report (319 pages)</a></div>
           <p id="arMsg" class="small" role="status" style="margin-top:10px"></p>
           <div id="arReview" hidden>
-            <p class="small" style="margin:14px 0 6px"><b>Check the figures FinValue found.</b> Correct anything that's wrong: every number can be edited, and the page it came from is shown.</p>
+            <p class="small" style="margin:14px 0 6px"><b>Check the figures.</b> Each shows its page; edit any that are wrong.</p>
             <div class="scroll"><table class="art2"><thead><tr><th>Figure</th><th id="arHA">Transferee</th><th id="arHB">Transferor</th></tr></thead><tbody><tr><td>Units in the statements</td><td data-l="Transferee"><input type="text" id="arA_unit" readonly aria-label="Units in the statements, transferee"><span class="arpg small mute" id="arA_unit_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_unit" readonly aria-label="Units in the statements, transferor"><span class="arpg small mute" id="arB_unit_pg"></span></td></tr><tr><td>Statements used</td><td data-l="Transferee"><input type="text" id="arA_basis" readonly aria-label="Statements used, transferee"><span class="arpg small mute" id="arA_basis_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_basis" readonly aria-label="Statements used, transferor"><span class="arpg small mute" id="arB_basis_pg"></span></td></tr><tr><td>Total equity (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferee"><span class="arpg small mute" id="arA_equity_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferor"><span class="arpg small mute" id="arB_equity_pg"></span></td></tr><tr><td>Profit for the year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferee"><span class="arpg small mute" id="arA_pat_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferor"><span class="arpg small mute" id="arB_pat_pg"></span></td></tr><tr><td>Profit for the previous year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferee"><span class="arpg small mute" id="arA_patPrev_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferor"><span class="arpg small mute" id="arB_patPrev_pg"></span></td></tr><tr><td>Profit before tax (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferee"><span class="arpg small mute" id="arA_pbt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferor"><span class="arpg small mute" id="arB_pbt_pg"></span></td></tr><tr><td>Profit before tax, previous year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pbtPrev" inputmode="decimal" aria-label="Profit before tax, previous year (₹ cr), transferee"><span class="arpg small mute" id="arA_pbtPrev_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pbtPrev" inputmode="decimal" aria-label="Profit before tax, previous year (₹ cr), transferor"><span class="arpg small mute" id="arB_pbtPrev_pg"></span></td></tr><tr><td>Exceptional items, this year (₹ cr; gain +, loss −)</td><td data-l="Transferee"><input type="text" id="arA_exc" inputmode="decimal" aria-label="Exceptional items, this year (₹ cr; gain +, loss −), transferee"><span class="arpg small mute" id="arA_exc_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_exc" inputmode="decimal" aria-label="Exceptional items, this year (₹ cr; gain +, loss −), transferor"><span class="arpg small mute" id="arB_exc_pg"></span></td></tr><tr><td>Exceptional items, previous year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_excPrev" inputmode="decimal" aria-label="Exceptional items, previous year (₹ cr), transferee"><span class="arpg small mute" id="arA_excPrev_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_excPrev" inputmode="decimal" aria-label="Exceptional items, previous year (₹ cr), transferor"><span class="arpg small mute" id="arB_excPrev_pg"></span></td></tr><tr><td>Finance costs (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferee"><span class="arpg small mute" id="arA_fin_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferor"><span class="arpg small mute" id="arB_fin_pg"></span></td></tr><tr><td>Depreciation and amortisation (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferee"><span class="arpg small mute" id="arA_dep_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferor"><span class="arpg small mute" id="arB_dep_pg"></span></td></tr><tr><td>Other income (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferee"><span class="arpg small mute" id="arA_oi_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferor"><span class="arpg small mute" id="arB_oi_pg"></span></td></tr><tr><td>Borrowings, total (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferee"><span class="arpg small mute" id="arA_debt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferor"><span class="arpg small mute" id="arB_debt_pg"></span></td></tr><tr><td>Cash and cash equivalents (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferee"><span class="arpg small mute" id="arA_cash_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferor"><span class="arpg small mute" id="arB_cash_pg"></span></td></tr><tr><td>Basic EPS (₹)</td><td data-l="Transferee"><input type="text" id="arA_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferee"><span class="arpg small mute" id="arA_eps_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferor"><span class="arpg small mute" id="arB_eps_pg"></span></td></tr><tr><td>Shares outstanding (crore)</td><td data-l="Transferee"><input type="text" id="arA_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferee"><span class="arpg small mute" id="arA_shares_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferor"><span class="arpg small mute" id="arB_shares_pg"></span></td></tr></tbody></table></div>
-            <p class="small" style="margin:16px 0 6px"><b>Assumptions the annual report can't give.</b> Optional: leave a box blank and that method stays NA. Values update as you type.</p>
+            <p class="small" style="margin:16px 0 6px"><b>Assumptions.</b> Leave blank for NA.</p>
             <div class="ncg3">
               <div><label class="f" for="arCap">Capitalisation rate for ECV, also cost of equity (%)</label><input type="text" inputmode="decimal" id="arCap" value="12"></div>
               <div><label class="f" for="arG">DCF growth, next 5 years (%)</label><input type="text" inputmode="decimal" id="arG" value="6"></div>
@@ -463,7 +542,7 @@ footer{background:#070708}
         <button class="btn ghost" id="dlCase" type="button">Download this case</button>
       </div>
       <p class="small" id="upMsg" role="status" style="margin-top:12px"></p>
-      <p class="small mute">Files you attach stay in this browser; nothing is uploaded to a server.</p>
+
     </div>
 
     <div class="card" id="runCard">
@@ -486,8 +565,9 @@ footer{background:#070708}
     <div class="card gatec" id="gate1">
       <p class="small" style="font-weight:600;margin-bottom:6px">◆ Gate 1 · the Registered Valuer approves the weights</p>
       <h3>Step 6 · Approve method weights</h3>
-      <p class="mute small">FinValue suggests each weight from the company's facts, with the reason under each method. A method with no value stays at 0%: FinValue never fills in a missing value. Each company's weights must add up to 100%.</p>
+      <p class="mute small">Suggested from each company's facts. Each column must total 100%.</p>
       <div id="wTables"></div>
+      <div class="pdfhint"><span>Full reasons, charts and workings are in the PDF.</span><button type="button" class="btn ghost" data-dlpdf>Download details (PDF)</button></div>
       <div class="kpis"><div><b id="rvA">—</b><span id="rvAl">Relative value · A</span></div><div><b id="rvB">—</b><span id="rvBl">Relative value · B</span></div><div><b id="rvR">—</b>Ratio at these weights</div></div>
       <label class="row" style="display:block"><span class="small">Approved by (Registered Valuer name)</span><br><input id="g1name" type="text" placeholder="e.g. A. Sample" style="width:min(100%,320px);margin-top:6px"></label>
       <label class="row"><input type="checkbox" id="g1tick"> I approve these weights and the key assumptions.</label>
@@ -504,7 +584,7 @@ footer{background:#070708}
       <div class="range" id="rangeBar"></div>
       <div class="scroll"><table><thead><tr><th>Weight set (A · B)</th><th class="num">Shares of A per share of B</th><th class="num">Ratio</th></tr></thead><tbody id="scRows"></tbody></table></div>
       <h3 style="margin-top:28px">AI fairness review <span class="small" id="verdict"></span></h3>
-      <p class="small mute">Supports the valuer, Audit Committee and merchant banker. Not the statutory fairness opinion.</p>
+      <p class="small mute">Not the statutory fairness opinion.</p>
       <table><tbody id="fairRows"></tbody></table>
     </div>
 
@@ -512,7 +592,7 @@ footer{background:#070708}
       <p class="small" style="font-weight:600;margin-bottom:6px">◆ Gate 2 · the Registered Valuer signs</p>
       <h3>Step 8 · Details &amp; sign-off</h3>
       <label class="row"><input type="checkbox" class="chk"> Rule 8(3) details the files can't supply are complete</label>
-      <label class="row"><input type="checkbox" class="chk"> I have read the reasons for every weight</label>
+      <label class="row"><input type="checkbox" class="chk"> I have read the reasons for every weight (details PDF)</label>
       <label class="row"><input type="checkbox" class="chk"> I understand the AI review is not the statutory fairness opinion</label>
       <button class="btn" id="g2btn" disabled>Sign off final ratio</button>
     </div>
@@ -534,15 +614,15 @@ footer{background:#070708}
 <!-- ============ TRUST ============ -->
 <div class="view" id="v-trust">
 <section class="disc"><div class="wrap">
-  <h2>Not financial advice.</h2>
-  <p>FinValue is a student prototype built for a course. It assists a Registered Valuer; it does not recommend any investment, and its fairness review is not the statutory fairness opinion, which must come from a SEBI-registered merchant banker. The sample case is synthetic; the real cases use figures companies published in their merger valuation reports.</p>
+  <h2>Tested on 20 real mergers.</h2>
+  <p>A student prototype that assists a Registered Valuer. Not financial advice, and not a fairness opinion.</p>
 </div></section>
 <section><div class="wrap">
   <h2>How we tested it</h2>
   <div class="cols">
-    <div><h3>Arithmetic</h3><p class="mute">Each published case is rerun at the valuer's own weights, and FinValue's ratio is compared with the ratio in the report (table below).</p></div>
-    <div><h3>Consistency checks</h3><p class="mute">Uploads with wrong headers, unknown methods, text in number fields or missing values are rejected with a plain message; weights that skip a missing value or don't total 100% block Gate 1.</p></div>
-    <div><h3>Weight suggestions</h3><p class="mute">FinValue learned its weight suggestions from 20 published Indian merger valuations. To test it fairly, each case is hidden while its weights are suggested, then the suggestion is compared with what that valuer actually did.</p></div>
+    <div><h3>Arithmetic</h3><p class="mute">Each published ratio rerun at the valuer's own weights.</p></div>
+    <div><h3>Checks</h3><p class="mute">Bad uploads are rejected; bad weights block Gate 1.</p></div>
+    <div><h3>Suggestions</h3><p class="mute">Each case hidden while its weights are suggested.</p></div>
   </div>
   <div class="metrics">
     <div>Published ratios reproduced at the valuers' own weights<b id="mAcc">—</b><span class="small mute">Checks the arithmetic on every real case</span></div>
@@ -551,7 +631,7 @@ footer{background:#070708}
     <div>Cost and time per run<b>₹0 · <span id="mSpeed">—</span></b><span class="small mute">Runs in the browser, no model calls; time for all 20 cases</span></div>
   </div>
   <h3 style="margin-top:32px">Validation on 20 real published cases</h3>
-  <p class="mute small">Weights are shown as transferee · transferor. MP market price, CCM comparable companies, DCF cash flows, NAV net assets.</p>
+  <p class="mute small">MP market price, CCM comparable companies, DCF cash flows, NAV net assets.</p>
   <div class="scroll"><table><thead><tr><th>Case (opens the source report)</th><th class="num">Published</th><th class="num">At valuer's weights</th><th>Valuer's weights</th><th>FinValue's suggestion (case hidden)</th><th class="num">At suggested weights</th></tr></thead><tbody id="valRowsT"></tbody></table></div>
   <p class="small mute" style="margin-top:12px">Twenty cases is a small training set. Add more published reports as CSVs to widen it.</p>
 </div></section>
@@ -589,7 +669,7 @@ footer{background:#070708}
   <div>
     <span class="eyebrow"><b>Step 2</b>KYC for Registered Valuers</span>
     <h1>Verify your identity and IBBI registration.</h1>
-    <p class="mute">FinValue drafts statutory share-exchange-ratio work, so every user must be a Registered Valuer. KYC takes your PAN, IBBI registration number and a one-time password on your mobile. If any check fails, fix it and retry.</p>
+    <p class="mute">PAN, IBBI number and a mobile OTP. Takes two minutes.</p>
     <ol class="flow9" id="flow9"></ol>
   </div>
   <div class="kcard">
@@ -625,7 +705,7 @@ footer{background:#070708}
 <!-- ============ LOGIN ============ -->
 <div class="view" id="v-login">
 <div class="auth">
-  <div class="art"><span style="color:#9c9b95">Step 1 of 9</span><span class="big" style="font-size:clamp(40px,5vw,64px)">FinValue for Registered Valuers</span><p style="color:#bdbcb6;margin:14px 0 18px">Sign in, verify your KYC, then work a case from its file to a signed report.</p><ol class="flow9" id="flow9b" style="margin:0;max-width:420px"></ol></div>
+  <div class="art"><span style="color:#9c9b95">Step 1 of 9</span><span class="big" style="font-size:clamp(44px,6vw,84px)">Sign in. Value. Sign off.</span><p style="color:#bdbcb6;margin:18px 0 22px">For Registered Valuers.</p><ol class="flow9" id="flow9b" style="margin:0;max-width:420px"></ol></div>
   <form id="authForm" novalidate>
     <h2 id="authTitle">Log in</h2>
     <div class="setup" id="setupNote" hidden>Supabase is not configured yet. Add your project URL and anon key in <code>CONFIG</code> at the bottom of this file. Until then the sandbox opens without login.</div>
@@ -1014,20 +1094,20 @@ function vwapHint(date){ const w = vwapWindow(date); if (!w) return "";
   return `Download daily prices from <b>${w.from}</b> to <b>${w.to}</b> (the day before the valuation date). FinValue uses the last 90 trading days (about ${w.v90} to ${w.to}) and the last 10 (about ${w.v10} to ${w.to}) for the VWAP, and the full year for SEBI's frequently-traded test. If the merger was announced earlier, end the range on the day before the announcement instead, so the deal itself doesn't move the price.`; }
 function priceRowInfo(){
   const px = D.arx?.px || {}, line = (c, co) => { const p = px[c];
-    return `<li>${esc(D[co].name)}: ${p ? `✓ ${esc(p.file)}: 90-day VWAP ₹${fmt(p.v90)}, 10-day ₹${fmt(p.v10)}, used ₹${fmt(p.used)} (${p.from} to ${p.to})${p.warn ? "; "+esc(p.warn) : ""}` : "not added yet"}</li>`; };
-  return `<div class="small mute" style="margin-top:6px;font-weight:400">${vwapHint(D.a?.date)}<ul style="margin:4px 0 0">${line("A","a")}${line("B","b")}</ul></div>`;
+    return `<li>${esc(D[co].name)}: ${p ? `VWAP ₹${fmt(p.used)} (${p.from} to ${p.to})${p.warn ? "; "+esc(p.warn) : ""}` : "not added yet"}</li>`; };
+  return `<div class="small mute" style="margin-top:6px;font-weight:400"><ul style="margin:4px 0 0">${line("A","a")}${line("B","b")}</ul></div>`;
 }
 function peersRowInfo(){
   const sec = D.arx?.sector || {}, pe = D.arx?.pe || {}, first = Object.keys(SECTOR_PEERS)[0], opts = sel => Object.keys(SECTOR_PEERS).map(k => `<option${k===sel?" selected":""}>${esc(k)}</option>`).join("");
   const byName = n => { const hit = SECTOR_RX.find(([, rx]) => { rx.lastIndex = 0; const t = rx.test(String(n||"")); rx.lastIndex = 0; return t; }); return hit ? hit[0] : null; };
   const one = (c, co) => { const fromName = !sec[c] && byName(D[co].name), g = sec[c] || fromName, g2 = sec[c+"2"], p = pe[c];
-    return `<div style="margin-top:8px"><b>${esc(D[co].name)}</b>: ${g ? `${fromName ? "its name suggests" : "its annual report reads most like"} <b>${esc(g)}</b>${g2 ? ` (also ${esc(g2)})` : ""}` : "sector not detected; pick one"}.
+    return `<div style="margin-top:10px"><b>${esc(D[co].name)}</b>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px"><select data-sec="${c}" style="max-width:260px">${opts(g || first)}</select>
       <button type="button" class="btn" data-autope="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Fetch peers automatically</button>
       <button type="button" class="btn ghost" data-tpl="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Download peers file</button></div>
-      <span data-seclist="${c}">Suggested peers: ${esc(SECTOR_PEERS[g || first].join(", "))}</span>
-      ${p ? `<br>✓ ${esc(p.file)}: median ${fmt(p.mult)}× from ${p.n} peers (${esc(p.peers.map(x => x.name).join(", "))})` : ""}</div>`; };
-  return `<div class="small mute" style="margin-top:6px;font-weight:400">Pick 4 to 8 listed companies in the same business and of similar size. <b>Fetch peers automatically</b> takes the peers in the sector you pick, closest in size, with their market cap on the valuation date and their latest borrowings, cash and EBITDA (fetched weekly, free, from Yahoo Finance; prices from NSE). Or download the file, fill it in yourself (annual reports or screener.in) and attach it.
+      <span data-seclist="${c}" hidden>${esc(SECTOR_PEERS[g || first].join(", "))}</span>
+      ${p ? `<span>Median ${fmt(p.mult)}× from ${p.n} peers</span>` : ""}</div>`; };
+  return `<div class="small mute" style="margin-top:6px;font-weight:400">Pick each company's sector, then fetch.
     <div style="margin-top:6px"><button type="button" class="btn" data-autope="AB" style="min-height:32px;padding:0 10px;font-size:13px">Fetch peers for both companies</button> <span id="autoPeMsg" role="status"></span></div>${one("A","a")}${one("B","b")}</div>`;
 }
 /* ---------- automatic share prices and peers (free) ----------
@@ -1149,11 +1229,11 @@ function gapPanel(){
   if (!suggestFor(D,"a").byRule || st.g1) return "";
   const has = m => D.rows[m]?.[0] != null && D.rows[m]?.[1] != null, need = [];
   const btn = (attr, co, txt) => `<label class="btn ghost" style="min-height:34px;padding:0 10px;cursor:pointer;font-size:13px">${txt}<input type="file" accept=".csv,text/csv" ${attr}="${co}" hidden></label>`;
-  if (!has("MP")) need.push(`<li><b>Market price (VWAP)</b>: add each listed company's NSE/BSE price history (1 year). ${["A","B"].filter((c,i) => D.rows.MP?.[i] == null).map(c => btn("data-px", c, (c==="A"?"Transferee":"Transferor")+" prices")).join(" ")}</li>`);
-  if (!has("CCM")) need.push(`<li><b>Comparable companies (EV/EBITDA)</b>: add a peers file of 4 to 8 listed companies in the same business. ${["A","B"].filter((c,i) => D.rows.CCM?.[i] == null).map(c => btn("data-pe", c, (c==="A"?"Transferee":"Transferor")+" peers")).join(" ")}</li>`);
-  if (!has("DCF")) need.push(`<li><b>DCF</b>: couldn't be built for ${["a","b"].filter((co,i) => D.rows.DCF?.[i] == null).map(co => esc(D[co].name)).join(" and ")}; the reason is under the method below.</li>`);
-  if (!need.length) return `<div class="note" style="margin:10px 0"><b>All four value methods have values for both companies.</b> <span class="small">Net asset value is shown as a cross-check; its reason explains its weight.</span></div>`;
-  return `<div class="note warn" style="margin:10px 0"><b>For a complete valuation, add:</b><ul class="small" style="margin:6px 0 0">${need.join("")}</ul><p class="small mute" style="margin:6px 0 0">See "Where to get the share price and peers files" in step 3 for sources. The suggested weights update as soon as a file is added.</p></div>`;
+  if (!has("MP")) need.push(`<li><b>Market price</b>: add NSE/BSE prices. ${["A","B"].filter((c,i) => D.rows.MP?.[i] == null).map(c => btn("data-px", c, (c==="A"?"Transferee":"Transferor")+" prices")).join(" ")}</li>`);
+  if (!has("CCM")) need.push(`<li><b>Comparable companies</b>: fetch peers in step 4, or add a file. ${["A","B"].filter((c,i) => D.rows.CCM?.[i] == null).map(c => btn("data-pe", c, (c==="A"?"Transferee":"Transferor")+" peers")).join(" ")}</li>`);
+  if (!has("DCF")) need.push(`<li><b>DCF</b>: not available for ${["a","b"].filter((co,i) => D.rows.DCF?.[i] == null).map(co => esc(D[co].name)).join(" and ")}.</li>`);
+  if (!need.length) return `<div class="note" style="margin:10px 0"><b>All four methods have values for both companies.</b></div>`;
+  return `<div class="note warn" style="margin:10px 0"><b>For a complete valuation, add:</b><ul class="small" style="margin:6px 0 0">${need.join("")}</ul><p class="small mute" style="margin:6px 0 0">Weights update as soon as a file is added.</p></div>`;
 }
 function factSuggest(c, co){
   /* only methods with a value for BOTH companies are weighted, and both get the same weights, so the ratio compares like with like */
@@ -1231,6 +1311,16 @@ function factReason(m, co){
     return `${share}Book value per share = total equity ${crf(f.equity)}${pages(f.pgEq)} ÷ ${fmt(f.shares)} cr shares. Both companies carry on as going concerns and none of their assets are being sold, so book value shows what was spent on the assets, not what they will earn for shareholders. In mergers of going concerns, Indian valuers often give it 0% and show it only as a cross-check.${cmp}`;
   }
   return "";
+}
+/* one line on screen; the full reason goes in the PDF */
+function shortReason(m, co){
+  const full = String(reason(m, co) || "").replace(/\s+/g," ").trim();
+  const pm = full.match(/^(Suggested \d+%|Not adopted)\.\s*Closest precedents:\s*([^;]+)/);   /* precedent-based: the lead and the nearest precedent */
+  if (pm) return `${pm[1]}. Nearest precedent: ${pm[2].trim().replace(/\.$/,"")}.`;
+  let t = (full.match(/^.*?[.!?](\s|$)/) || [full])[0].trim();
+  if (t.length < 30) { const two = full.match(/^.*?[.!?]\s.*?[.!?](\s|$)/); if (two) t = two[0].trim(); }
+  if (t.length > 120) { t = t.slice(0, 117).replace(/[\s,;:(]+\S*$/, "") + "…"; }
+  return t;
 }
 function reason(m, co){
   if (suggestFor(D, co).byRule) return factReason(m, co);
@@ -1315,7 +1405,7 @@ function loadCase(d, how, found){
   $("rvAl").textContent = "Relative value · "+D.a.name; $("rvBl").textContent = "Relative value · "+D.b.name;
   $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td><td class="num">${fmt(val(m,"a"))}</td><td class="num">${fmt(val(m,"b"))}</td></tr>`).join("");
   const rw = co => reportW(co);
-  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">· suggestion confidence ${suggestFor(D,co).conf} · profile: ${suggestFor(D,co).byRule ? esc(suggestFor(D,co).profile) : Object.entries(suggestFor(D,co).f).filter(([,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"unlisted, no peers or projections"}</span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><br><span class="small mute">${esc(reason(m,co))}</span></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
+  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">confidence ${suggestFor(D,co).conf}</span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><span class="why">${esc(shortReason(m,co))}</span></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
   $("wTables").innerHTML = gapPanel() + wT("a") + wT("b");
   if (found) log(`Opened ${how||"case"}: ${D.b.name} → ${D.a.name}`);
   paint(); replay();
@@ -2114,6 +2204,128 @@ const METH_DESC = {
   DCF:"Discounted Cash Flow method: present value of the free cash flows the business is expected to generate, at a discount rate reflecting its risk, plus a terminal value.",
   ECV:"Earnings Capitalisation method: maintainable earnings capitalised at a rate reflecting the risk of those earnings.",
   NAV:"Net Asset Value method: book (or adjusted) value of assets less liabilities. Usually relevant for holding or asset-heavy companies, not operating going concerns." };
+/* ---------- PDF charts and diagrams (jsPDF primitives; white pages, ink + one gold accent) ---------- */
+const PDFC = { ink:[18,18,17], mute:[110,109,104], line:[225,224,219], soft:[244,243,239], acc:[242,209,75], b:[150,149,143] };
+const pdfClean = s => String(s ?? "").replace(/₹/g,"INR ").replace(/→/g,"into").replace(/[◆✓✗]/g,"").replace(/[—–]/g,"-").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,"...").replace(/≈/g,"~").replace(/×/g,"x").replace(/÷/g,"/").replace(/[^\x00-\xFF·]/g,"");
+function pdfTitle(doc, t, x, y){ doc.setFont("helvetica","bold"); doc.setFontSize(10.5); doc.setTextColor(...PDFC.ink); doc.text(pdfClean(t), x, y); }
+function pdfNote(doc, t, x, y, w){ doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(...PDFC.mute); const l = doc.splitTextToSize(pdfClean(t), w); doc.text(l, x, y); return l.length * 10; }
+/* the nine steps; gates in gold */
+function pdfFlow(doc, x, y, w){
+  const steps = ["Sign in","KYC","Find case","Case file","Checks","Gate 1: weights","Ratio","Gate 2: sign-off","Report"], n = steps.length, gap = 5, bw = (w - gap*(n-1))/n, bh = 40;
+  steps.forEach((t, i) => { const bx = x + i*(bw+gap), gate = /Gate/.test(t);
+    doc.setFillColor(...(gate ? PDFC.acc : PDFC.soft)); doc.rect(bx, y, bw, bh, "F");
+    doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(...PDFC.ink); doc.text(String(i+1), bx+5, y+13);
+    doc.setFont("helvetica", gate ? "bold" : "normal"); doc.setFontSize(6.6); doc.text(doc.splitTextToSize(t, bw-8), bx+5, y+24);
+    if (i < n-1) { doc.setDrawColor(...PDFC.b); doc.setLineWidth(.8); doc.line(bx+bw+.5, y+bh/2, bx+bw+gap-.5, y+bh/2); } });
+  return bh;
+}
+/* grouped bars: value per share by method, both companies */
+function pdfBars(doc, x, y, w, h, cats, a, b, la, lb){
+  const max = Math.max(1, ...a.filter(v=>v!=null), ...b.filter(v=>v!=null)), n = cats.length, gw = w/n, bw = Math.min(26, gw*0.3);
+  doc.setDrawColor(...PDFC.line); doc.setLineWidth(.5);
+  [0,.25,.5,.75,1].forEach(f => { const yy = y+h-h*f; doc.line(x, yy, x+w, yy); doc.setFont("helvetica","normal"); doc.setFontSize(6.5); doc.setTextColor(...PDFC.mute); doc.text(fmtK(max*f), x-4, yy+2, { align:"right" }); });
+  cats.forEach((c, i) => { const cx = x + gw*i + gw/2;
+    [[a[i], PDFC.ink, -bw-1], [b[i], PDFC.b, 1]].forEach(([v, col, off]) => { const bx = cx + off;
+      if (v == null) { doc.setFontSize(6.5); doc.setTextColor(...PDFC.mute); doc.text("NA", bx+bw/2, y+h-3, { align:"center" }); return; }
+      const bh = h*v/max; doc.setFillColor(...col); doc.rect(bx, y+h-bh, bw, bh, "F");
+      doc.setFontSize(6.3); doc.setTextColor(...PDFC.ink); doc.text(fmtK(v), bx+bw/2, y+h-bh-3, { align:"center" }); });
+    doc.setFont("helvetica","bold"); doc.setFontSize(7.5); doc.setTextColor(...PDFC.ink); doc.text(c, cx, y+h+11, { align:"center" }); });
+  pdfLegend(doc, x, y+h+22, [[la, PDFC.ink], [lb, PDFC.b]]);
+  return h + 30;
+}
+function pdfLegend(doc, x, y, items){ let xx = x; doc.setFont("helvetica","normal"); doc.setFontSize(7.5);
+  items.forEach(([t, col]) => { doc.setFillColor(...col); doc.rect(xx, y-6, 8, 8, "F"); doc.setTextColor(...PDFC.ink); const tt = pdfClean(t); doc.text(tt, xx+11, y+1); xx += 20 + doc.getTextWidth(tt); }); }
+const fmtK = v => v == null ? "NA" : Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en-IN") : (+v).toFixed(v >= 100 ? 0 : 2);
+/* 100% stacked bar of the approved weights */
+function pdfWeights(doc, x, y, w, rows){
+  const shades = [PDFC.ink, [70,69,66], [120,119,114], [170,169,164], [210,209,204]], bh = 16;
+  rows.forEach(([label, wv], r) => { const yy = y + r*(bh+22);
+    doc.setFont("helvetica","bold"); doc.setFontSize(8); doc.setTextColor(...PDFC.ink); doc.text(pdfClean(label), x, yy);
+    let xx = x; wv.forEach((p, j) => { if (!p) return; const ww = w*p/100; doc.setFillColor(...shades[j]); doc.rect(xx, yy+4, ww, bh, "F");
+      if (ww > 34) { doc.setFont("helvetica","bold"); doc.setFontSize(7); doc.setTextColor(...(j < 2 ? [255,255,255] : PDFC.ink)); doc.text(`${ORDER[j]} ${p}%`, xx+4, yy+4+bh/2+2.5); }
+      xx += ww; }); });
+  pdfLegend(doc, x, y + rows.length*(bh+22) + 2, ORDER.map((m, j) => [m, shades[j]]));
+  return rows.length*(bh+22) + 12;
+}
+/* dot plot: ratio under each weight scenario, approved in gold */
+function pdfRange(doc, x, y, w, pts){
+  const vals = pts.map(p => p[1]).filter(isFinite), lo = Math.min(...vals), hi = Math.max(...vals), span = (hi-lo) || 1, px = v => x + (v-lo)/span*w;
+  pts.forEach(([name, v, appr], i) => { if (!isFinite(v)) return; const yy = y + i*16;
+    doc.setDrawColor(...PDFC.line); doc.setLineWidth(.5); doc.line(x, yy, x+w, yy);
+    doc.setFillColor(...(appr ? PDFC.acc : PDFC.ink)); doc.circle(px(v), yy, appr ? 4.2 : 2.8, "F");
+    doc.setFont("helvetica", appr ? "bold" : "normal"); doc.setFontSize(7.2); doc.setTextColor(...PDFC.ink);
+    doc.text(pdfClean(name), x-6, yy+2.5, { align:"right" }); doc.text(v.toFixed(4), x+w+6, yy+2.5); });
+  return pts.length*16;
+}
+/* peers: each peer's EV/EBITDA, median line */
+function pdfPeers(doc, x, y, w, pe){
+  const ps = pe.peers.slice(0, 8), max = Math.max(...ps.map(p => p.m), pe.mult) * 1.1, bh = 9;
+  ps.forEach((p, i) => { const yy = y + i*(bh+5), ww = w*p.m/max;
+    doc.setFont("helvetica","normal"); doc.setFontSize(7); doc.setTextColor(...PDFC.ink); doc.text(pdfClean(p.name).slice(0, 30), x-6, yy+bh-1.5, { align:"right" });
+    doc.setFillColor(...PDFC.b); doc.rect(x, yy, ww, bh, "F"); doc.text(p.m.toFixed(2)+"x", x+ww+4, yy+bh-1.5); });
+  const mx = x + w*pe.mult/max, hh = ps.length*(bh+5);
+  doc.setDrawColor(...PDFC.ink); doc.setLineWidth(1.2); doc.line(mx, y-4, mx, y+hh-2);
+  doc.setFont("helvetica","bold"); doc.setFontSize(7); doc.text(`median ${pe.mult}x`, mx+3, y-5);
+  return hh + 6;
+}
+/* the "at a glance" page of the case report */
+function pdfGlance(doc, M, W, startY){
+  let Y = startY; const IW = W - 2*M, A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A;
+  pdfTitle(doc, "The process: two signatures by the Registered Valuer", M, Y); Y += 10; Y += pdfFlow(doc, M, Y, IW) + 26;
+  pdfTitle(doc, "Value per share by method (INR)", M, Y); Y += 18;
+  Y += pdfBars(doc, M+34, Y, IW-34, 120, ORDER, ORDER.map(m => val(m,"a")), ORDER.map(m => val(m,"b")), D.a.name+" (transferee)", D.b.name+" (transferor)") + 16;
+  pdfTitle(doc, "Approved weights", M, Y); Y += 18;
+  Y += pdfWeights(doc, M, Y, IW, [[`${D.a.name}: relative value INR ${fmt(A)}`, st.wA], [`${D.b.name}: relative value INR ${fmt(B)}`, st.wB]]) + 16;
+  const pts = [["Approved weights", r, true], ...scenarios().map(([n, wa, wb]) => [n, ratioOf(wa, wb), false])];
+  pdfTitle(doc, "Shares of the transferee per transferor share, by weighting", M, Y); Y += 16;
+  Y += pdfRange(doc, M+150, Y, IW-200, pts) + 8;
+  Y += pdfNote(doc, "Gold marks the approved weights. The further the other dots sit from it, the more the ratio depends on the weights chosen.", M, Y, IW);
+  return Y;
+}
+function buildGuidePdf(){
+  const { jsPDF } = window.jspdf, doc = new jsPDF({ unit:"pt", format:"a4" }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 50, IW = W - 2*M;
+  let Y = 0;
+  const need = h => { if (Y + h > H - 60) { doc.addPage(); Y = 64; } };
+  const h1 = t => { need(60); doc.setFont("helvetica","bold"); doc.setFontSize(16); doc.setTextColor(...PDFC.ink); doc.text(pdfClean(t), M, Y); doc.setFillColor(...PDFC.ink); doc.rect(M, Y+7, 30, 3, "F"); Y += 28; };
+  const para = (t, size = 9.6) => { doc.setFont("helvetica","normal"); doc.setFontSize(size); doc.setTextColor(...PDFC.ink); const l = doc.splitTextToSize(pdfClean(t), IW); need(l.length*size*1.4); doc.text(l, M, Y); Y += l.length*size*1.4 + 6; };
+  const item = (h, t) => { doc.setFont("helvetica","bold"); doc.setFontSize(9.6); const l = doc.splitTextToSize(pdfClean(t), IW-130); need(l.length*13+8); doc.setTextColor(...PDFC.ink); doc.text(pdfClean(h), M, Y); doc.setFont("helvetica","normal"); doc.text(l, M+130, Y); Y += l.length*13 + 8; };
+  /* cover */
+  doc.setFillColor(0,0,0); doc.rect(0, 0, W, H*0.5, "F");
+  doc.setFillColor(245,243,238); doc.rect(M, 60, 30, 30, "F"); doc.setFont("helvetica","bold"); doc.setFontSize(11); doc.setTextColor(0,0,0); doc.text("FV", M+7, 80);
+  doc.setTextColor(245,243,238); doc.setFontSize(34); doc.text(doc.splitTextToSize("How FinValue works", IW), M, 190);
+  doc.setFont("helvetica","normal"); doc.setFontSize(12); doc.setTextColor(190,188,182); doc.text(doc.splitTextToSize("The share exchange ratio for an Indian merger: what FinValue does, the data it uses, and where the Registered Valuer decides.", IW), M, 222);
+  Y = H*0.5 + 50; pdfTitle(doc, "Nine steps, two signatures", M, Y); Y += 12; Y += pdfFlow(doc, M, Y, IW) + 30;
+  para("When one company merges into another, the shareholders of the company that disappears get new shares in the one that survives. The share exchange ratio says how many: for example, 1000 new shares for every 1463 old ones. Indian law requires a Registered Valuer to recommend this ratio in a formal report.");
+  para("To get there, the valuer values each company in several ways (stock-market price, comparison with similar companies, future cash flows, past earnings and assets), decides how much each method should count, and checks both valuations were done the same way. FinValue does the checking, suggests the weights with reasons, and drafts the report. The valuer decides.");
+  doc.addPage(); Y = 64;
+  h1("The steps");
+  [["1. Sign in", "Work email and password, with a forgot-password link by email (Supabase Auth)."],
+   ["2. KYC", "PAN, IBBI registration number and mobile OTP. Only verified Registered Valuers go further; if KYC fails, fix and retry. PAN is kept only masked and hashed."],
+   ["3. Find or create the case", "Search by case, company or registration number. If the case isn't there, create one: upload both companies' annual reports and FinValue reads the statements and works out the value per share by each method, or enter the values yourself."],
+   ["4. Case file", "Valuation inputs, both companies' workings, NSE/BSE price data and a peers file. If a required file is missing, the run stays locked. Nothing missing is ever filled in."],
+   ["5. Checks & values", "Six checks: same valuation date, same currency, every weighted method has a value, weights add to 100%, methods weighted alike, values within 3x of each other. Value per share by five methods."],
+   ["6. Gate 1: weights", "FinValue suggests a weight for each method, with reasons from the company's facts or the most similar real cases. The valuer sets the final weights and approves with name and tick."],
+   ["7. Ratio & fairness", "The ratio stated as 1000 : N, how it moves under other weightings, and an AI fairness review with a verdict and confidence."],
+   ["8. Gate 2: sign-off", "The valuer adds what the files can't supply, works through a checklist and signs. The run then locks."],
+   ["9. Report", "Registered-valuer-format PDF: charts, reasons for each weight, full workings, computation table, sensitivity, precedents, caveats and annexures."]].forEach(([h, t]) => item(h, t));
+  Y += 10; h1("The five valuation methods"); ORDER.forEach(m => item(m, METH_DESC[m]));
+  doc.addPage(); Y = 64;
+  h1("Where the data comes from");
+  [["Annual reports", "Uploaded by the valuer. FinValue finds total equity, profit, EBITDA items, borrowings, cash and EPS in the standalone statements, with page numbers, and the valuer checks every figure."],
+   ["Share prices", "A GitHub Action downloads NSE's public end-of-day bhavcopy every weekday and keeps about a year of prices per ISIN. FinValue uses the higher of the 90- and 10-trading-day VWAP ending the day before the valuation date (SEBI ICDR), and the full year for SEBI's frequently-traded test (10% of shares traded in 240 days). A valuer's own NSE/BSE file overrides it."],
+   ["Peers", "Each week the same job reads each listed peer's latest consolidated figures from Yahoo Finance: shares, borrowings (without lease liabilities), cash, EBITDA and minority interest. FinValue picks up to 8 peers in the sector, closest in EBITDA, takes market cap as the close on the day before the valuation date times shares (adjusted for any later split or bonus), drops outliers and uses the median EV/EBITDA."],
+   ["Data checks", "A peer is left out when its EBITDA or market cap doesn't reconcile with Yahoo's own figures, its implied multiple is implausible, or its accounts are over 18 months old. US-dollar reporters are converted to rupees."],
+   ["Precedents", "20 real cases: figures and reasons from valuation reports companies published with their merger schemes."],
+   ["Never used", "No bank, demat or investor account details."]].forEach(([h, t]) => item(h, t));
+  Y += 10; h1("Where the valuer decides");
+  [["KYC", "Only a Registered Valuer whose PAN, IBBI number and mobile are verified can open a case."],
+   ["Gate 1", "Steps 7 to 9 stay locked until the valuer sets each weight, accepts the key assumptions and approves with their name."],
+   ["Gate 2", "The final ratio exists only once the valuer signs. The run then locks and every decision is in the log."],
+   ["Never on its own", "The AI review is not the statutory fairness opinion, which must come from a SEBI-registered merchant banker. FinValue never files, sends or moves anything."]].forEach(([h, t]) => item(h, t));
+  Y += 10; h1("Limits"); para("Suggestions follow similar precedents; when they disagree, or a case is unlike any of the 20, confidence drops and the valuer must decide. FinValue trusts the uploaded files: if a workbook is wrong but internally consistent, the checks pass. The fairness review covers arithmetic, matching assumptions and the scenario range only. FinValue is a student prototype, not financial advice.");
+  const n = doc.getNumberOfPages(); for (let i = 2; i <= n; i++) { doc.setPage(i); doc.setFont("helvetica","normal"); doc.setFontSize(7.8); doc.setTextColor(...PDFC.mute); doc.text("FinValue guide", M, 34); doc.text(`Page ${i} of ${n}`, W-M, H-30, { align:"right" }); }
+  return doc;
+}
 function buildPdf(){
   const { jsPDF } = window.jspdf, doc = new jsPDF({ unit:"pt", format:"a4" }), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 50;
   const clean = s => String(s ?? "").replace(/₹/g,"INR ").replace(/→/g,"into").replace(/←/g,"from").replace(/[◆✓✗]/g,"").replace(/[—–]/g,"-").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,"...").replace(/≈/g,"~").replace(/[^\x00-\xFF·]/g,"");
@@ -2148,6 +2360,8 @@ function buildPdf(){
   table(null, [["Prepared by", `${valuer}, Registered Valuer (${aclass})`], ["IBBI registration no.", ibbi], ["Registered Valuers Organisation", rvo], ["Prepared for", `Audit Committees and Boards of Directors of ${D.a.name} and ${D.b.name}`], ["Prepared with", "FinValue - AI-assisted share exchange ratio workspace (student prototype)"]], { columnStyles:{0:{cellWidth:170,fontStyle:"bold"}}, theme:"plain", styles:{...body, lineWidth:0} });
   if (draft) para("DRAFT: this report has not been signed off at Gate 2 and must not be relied on.", 9.5, [180,90,20], "bold");
 
+  /* at a glance: process, values, weights, sensitivity */
+  h1("At a glance"); Y = pdfGlance(doc, M, W, Y) + 10;
   /* details table, in the order of Rule 8(3) of the Companies (Registered Valuers and Valuation) Rules, 2017 */
   h1("Details of the valuation (Rule 8(3) items)");
   const srcInfo = D.kind==="public" ? `Values per share and weights from the published valuation report (${D.valuer || "registered valuer"}): ${D.source}` : D.kind==="synthetic" ? "Synthetic sample workbooks prepared for demonstration (made-up companies)." : "Valuation inputs CSV and supporting documents attached to the case file by the valuer.";
@@ -2183,6 +2397,12 @@ function buildPdf(){
     val(m,"a")==null ? "No value (NA)" : (st.wA[ORDER.indexOf(m)] ? `Yes, ${st.wA[ORDER.indexOf(m)]}%` : "Computed, 0% weight"),
     val(m,"b")==null ? "No value (NA)" : (st.wB[ORDER.indexOf(m)] ? `Yes, ${st.wB[ORDER.indexOf(m)]}%` : "Computed, 0% weight")]),
     { columnStyles:{0:{cellWidth:95,fontStyle:"bold"},2:{cellWidth:72},3:{cellWidth:72}}, styles:{...body, fontSize:8.2} });
+
+  /* peers behind the comparable companies multiple */
+  const peSets = ["A","B"].map(c => [c, D.arx?.pe?.[c]]).filter(([, pe]) => pe?.peers?.length);
+  if (peSets.length) { h2("Comparable companies: each peer's EV/EBITDA");
+    peSets.forEach(([c, pe]) => { need(pe.peers.length*14 + 40); doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(...ink);
+      doc.text(clean(`${c==="A" ? D.a.name : D.b.name}: median ${pe.mult}x from ${pe.n} peers`), M, Y); Y += 14; Y += pdfPeers(doc, M+130, Y, W-2*M-180, pe) + 10; }); }
 
   /* 4 weights and reasons */
   h1("4. Basis of weights: why each weight was taken");
@@ -2295,6 +2515,12 @@ function buildPdf(){
     doc.text(clean(`${draft ? "DRAFT" : "Signed by "+valuer+", "+ibbi}`), M, H-30); doc.text(`Page ${i} of ${n}`, W-M, H-30, { align:"right" }); }
   return doc;
 }
+document.addEventListener("click", e => { const b = e.target.closest("[data-dlpdf]"); if (!b) return;
+  if (!window.jspdf) { b.insertAdjacentHTML("afterend", ' <span class="fail small">The PDF library did not load.</span>'); return; }
+  if (!st.found && !D?.a) return;
+  buildPdf().save(`FinValue_details_${(D.caseNo||D.id)}_${new Date().toISOString().slice(0,10)}.pdf`); log("Downloaded the details PDF (draft)");
+});
+$("dlGuide")?.addEventListener("click", () => { if (window.jspdf) buildGuidePdf().save("FinValue_guide.pdf"); });
 $("dlRep").addEventListener("click", () => {
   if (!window.jspdf){ $("repTxt").insertAdjacentHTML("beforeend", '<p class="fail">The PDF library did not load. Check your connection and try again.</p>'); return; }
   buildPdf().save(`FinValue_report_${(D.caseNo||D.id)}_${new Date().toISOString().slice(0,10)}.pdf`);
