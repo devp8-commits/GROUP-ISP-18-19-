@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Vinati Organics Ltd,Veeral Additives Pvt Ltd
+meta,face_value,1,10
+meta,valuation_date,2021-09-07,2021-09-07
+meta,currency,INR,INR
+meta,frequently_traded,yes,no
+meta,unlisted,no,yes
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,713,
+meta,published_ratio,14:713,
+meta,source,https://vinatiorganics.com/wp-content/uploads/2021/09/Signed-Valuation-Report-for-swap-ratio-pursuant-to-merger-of-VAPL-into-VOL.pdf,
+value,MP,1814.97,NA,100,0,Veeral Additives is unlisted.
+value,CCM,NA,NA,0,0,No listed peers match Veeral; for Vinati the peer value fell below the ICDR market price.
+value,DCF,NA,35.64,0,100,"Veeral is still building capacity, so its future cash flows were the only fair measure."
+value,ECV,NA,NA,0,0,
+value,NAV,NA,NA,0,0,

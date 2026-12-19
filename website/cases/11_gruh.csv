@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Bandhan Bank Ltd,GRUH Finance Ltd
+meta,face_value,10,2
+meta,valuation_date,2019-01-04,2019-01-04
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,yes,yes
+meta,ratio_form,fixB,
+meta,ratio_basis,1000,
+meta,published_ratio,568:1000,
+meta,source,https://bandhan.bank.in/sites/default/files/2021-06/valuation-report.pdf,
+value,MP,554.3,308.51,50,50,
+value,CCM,577.54,334.38,50,50,
+value,DCF,NA,NA,0,0,
+value,ECV,NA,NA,0,0,
+value,NAV,85.75,23.6,0,0,Operating assets taken at book value for a going concern; no weight given.
