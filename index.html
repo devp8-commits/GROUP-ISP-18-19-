@@ -36,7 +36,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}nav a{white-space:nowra
   <a class="logo" href="#login"><b>FV</b>FinValue</a>
   <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><i></i></button>
   <nav aria-label="Main" id="mainnav">
-    <a href="#login">Sign in</a><a href="#kyc">KYC</a><a href="#try">Valuation</a><a href="#home">Overview</a><a href="#how">How it works</a><a href="#trust">Trust</a><a href="#team">Team</a>
+    <a href="#kyc" id="navKyc" hidden>KYC</a><a href="#try">Valuation</a><a href="#home">Overview</a><a href="#how">How it works</a><a href="#trust">Trust</a><a href="#team">Team</a>
   </nav>
   <a class="btn" id="authBtn" href="#login">Log in</a>
 </div></header>
@@ -197,6 +197,19 @@ label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input
 .card{min-width:0}.kpis div{min-width:0}.kpis b{font-size:clamp(22px,3vw,28px)}
 .side .note{font-size:13.5px;line-height:1.5}
 #v-trust td.num{white-space:nowrap}
+#v-try td.num{white-space:nowrap}
+@media(max-width:700px){
+ .wtab thead{display:none}.wtab,.wtab tbody{display:block}
+ .wtab tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(88px,1.2fr);gap:6px 10px;padding:14px 0;border-bottom:1px solid var(--line)}
+ .wtab td{border:0!important;padding:0!important;text-align:left!important}.wtab td:first-child{grid-column:1/-1}
+ .wtab td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mute);margin-bottom:2px}
+ .wtab td:empty{display:none}.wtab tr:last-child td.tot{grid-column:1/-1}
+ .wtab .wt{width:62px;padding:0 8px;text-align:center}
+ #v-try td.pass,#v-try td.fail{white-space:nowrap}
+ .dtab thead{display:none}.dtab,.dtab tbody{display:block}
+ .dtab tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .dtab td{border:0!important;padding:0!important}.dtab td:first-child{flex:1 1 100%}.dtab td:last-child{margin-left:auto}
+}
 </style>
 <div class="synth"><div class="wrap"><span id="bannerL"></span><span>Do not upload confidential data or account details.</span></div></div>
 <div class="stepper"><div class="wrap" id="stepper"></div></div>
@@ -219,7 +232,7 @@ label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input
       <h3>Step 4 · Case file</h3>
       <div id="caseInfo" class="small mute" style="margin-bottom:12px"></div>
       <p class="mute small" id="docIntro">Find a case first, or start a new case by uploading its valuation inputs.</p>
-      <div class="scroll"><table><thead><tr><th>Document</th><th>Status</th><th></th></tr></thead><tbody id="docRows"></tbody></table></div>
+      <div class="scroll"><table class="dtab"><thead><tr><th>Document</th><th>Status</th><th></th></tr></thead><tbody id="docRows"></tbody></table></div>
       <p id="runLock" style="font-weight:600;margin-top:12px"></p>
       <div class="up" style="margin-top:8px">
         <label class="btn ghost" for="csvIn" style="cursor:pointer">Upload inputs CSV (new case)</label><input type="file" id="csvIn" accept=".csv,text/csv" hidden>
@@ -430,7 +443,7 @@ label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input
 .auth label{display:block;font-size:14px;font-weight:500;margin:16px 0 6px}.auth input{width:100%}
 .msg{margin-top:16px;font-size:14px}.msg.err{color:var(--warn)}.msg.ok{color:var(--ok)}
 .setup{border:1px dashed var(--mute);border-radius:10px;padding:14px;font-size:14px;margin-bottom:20px}
-@media(max-width:800px){.auth{grid-template-columns:1fr}.auth .art{min-height:200px}}
+@media(max-width:800px){.auth{grid-template-columns:1fr}.auth .art{min-height:0}.auth form{order:-1;padding-bottom:8px}.auth .art big{font-size:34px!important}}
 </style>
 <div class="auth">
   <div class="art"><span style="color:#9c9b95">Step 1 of 9</span><big style="font-size:clamp(40px,5vw,64px)">FinValue for Registered Valuers</big><p style="color:#bdbcb6;margin:14px 0 18px">Sign in, verify your KYC, then work a case from its file to a signed report.</p><ol class="flow9" id="flow9b" style="margin:0;max-width:420px"></ol></div>
@@ -610,6 +623,7 @@ function paintAuth(){
   const b = $("authBtn");
   if (user){ b.textContent = "Log out"; b.href = "#login"; b.title = user.email; }
   else { b.textContent = "Sign in"; b.href = "#login"; b.title = ""; }
+  if ($("navKyc")) $("navKyc").hidden = !user;
   renderGate(); renderKyc(); renderFlow("flow9"); renderFlow("flow9b");
   if (kyc?.full_name && window.$ && $("g1name") && !$("g1name").value) $("g1name").value = kyc.full_name;
 }
@@ -867,9 +881,10 @@ function suggest(co){ return suggestFor(D, co).w; }
 function reason(m, co){
   const i = co==="a"?0:1, v = D.rows[m]?.[i], s = suggestFor(D, co), j = ORDER.indexOf(m), wt = s.w[j];
   if (v==null) return "No value in the input" + (D.notes?.[m] ? ": "+D.notes[m] : ".") + " FinValue never fills in a missing value.";
-  const prec = s.nb.slice(0,3).map(n => `${n.t[n.tc].name} ${n.w[j]}%`).join(", ");
+  const sh = x => x.replace(/\s*\(.*?\)|\s+(Ltd|Limited|Pvt|Private|India|of India|Company|The)\b\.?/gi,"").replace(/^The\s+/,"").trim(), oth = n => n.t[n.tc==="a"?"b":"a"].name;
+  const prec = s.nb.slice(0,3).map(n => `${n.t[n.tc].name} (with ${sh(oth(n))}, ${n.t.year}) ${n.w[j]}%`).join("; ");
   const why = s.nb.map(n => n.t.why?.[m] && (n.w[j]>0) === (wt>0) ? `${n.t.b.name} → ${n.t.a.name} report: ${n.t.why[m]}` : null).find(Boolean);
-  return `${wt ? "Suggested "+wt+"%" : "Not adopted"} — closest precedents: ${prec}.` + (why ? ` Precedent — ${why}` : "") + (D.kind==="public" && D.notes?.[m] ? ` This report: ${D.notes[m]}` : "");
+  return `${wt ? "Suggested "+wt+"%" : "Not adopted"}. Closest precedents: ${prec}.` + (why ? ` Source: ${why}` : "") + (D.kind==="public" && D.notes?.[m] ? ` This report: ${D.notes[m]}` : "");
 }
 const val = (m,co) => D.rows[m]?.[co==="a"?0:1] ?? null;
 const avail = co => ORDER.filter(m => val(m,co)!=null);
@@ -942,7 +957,7 @@ function loadCase(d, how, found){
   $("rvAl").textContent = "Relative value · "+D.a.name; $("rvBl").textContent = "Relative value · "+D.b.name;
   $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td><td class="num">${fmt(val(m,"a"))}</td><td class="num">${fmt(val(m,"b"))}</td></tr>`).join("");
   const rw = co => reportW(co);
-  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">· suggestion confidence ${suggestFor(D,co).conf} · profile: ${Object.entries(suggestFor(D,co).f).filter(([k,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"unlisted, no peers or projections"}</span></p><div class="scroll"><table><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><br><span class="small mute">${esc(reason(m,co))}</span></td><td class="num">${fmt(val(m,co))}</td><td class="num">${suggest(co)[i]}%</td>${rw(co)?`<td class="num">${rw(co)[i]}%</td>`:""}<td class="num"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
+  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">· suggestion confidence ${suggestFor(D,co).conf} · profile: ${Object.entries(suggestFor(D,co).f).filter(([k,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"unlisted, no peers or projections"}</span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><br><span class="small mute">${esc(reason(m,co))}</span></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
   $("wTables").innerHTML = wT("a") + wT("b");
   if (found) log(`Opened ${how||"case"}: ${D.b.name} → ${D.a.name}`);
   paint(); replay();
