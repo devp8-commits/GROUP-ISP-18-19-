@@ -86,6 +86,24 @@ label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input
 .card{min-width:0}.kpis div{min-width:0}.kpis b{font-size:clamp(22px,3vw,28px)}
 .side .note{font-size:13.5px;line-height:1.5}
 #v-trust td.num{white-space:nowrap}
+.arbox .btn{font-size:14px;min-height:40px}.arbox{border:1px solid rgba(240,201,41,.35);border-radius:12px;padding:14px 16px;margin:12px 0 4px;background:rgba(240,201,41,.03)}.arbox h4{margin:0 0 4px;font-size:15.5px}
+.arup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:10px}
+.arfile{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}.arfile input{font-size:13px;max-width:100%}
+.art2 td{padding:5px 8px 5px 0;vertical-align:top}.art2 td:first-child{font-size:13px;min-width:170px}.art2 input{width:100%;min-width:110px}.art2 input[readonly]{opacity:.8}
+.arpg{display:block;margin-top:2px;font-size:11px}
+#arOut table td{padding:4px 10px 4px 0}
+@media(max-width:700px){.art2 thead{display:none}.art2,.art2 tbody{display:block}.art2 tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:8px 0;border-bottom:1px solid var(--line)}.art2 td{padding:0!important;border:0!important}.art2 td:first-child{grid-column:1/-1}.art2 td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mute)}}
+.ncbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.ncform{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(255,255,255,.02)}.ncform h4{margin:0 0 4px;font-size:17px}
+.ncform label.f{display:block;font-size:13.5px;font-weight:500;margin:12px 0 6px}.ncform label.f span{color:var(--mute);font-weight:400}
+.ncform input[type=text],.ncform input[type=date],.ncform select{width:100%}
+.ncco2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:10px}
+.ncco{border:1px solid var(--line);border-radius:12px;padding:4px 14px 14px;margin:0;min-width:0}.ncco legend{font-size:13px;font-weight:600;padding:0 6px}
+.ncp{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:13px;color:var(--mute)}.ncform .ncp label{display:flex;gap:6px;align-items:center;margin:0;padding:0;min-height:0;font-weight:400;line-height:1.3}
+.ncg3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 14px}
+.nct td{padding:6px 8px 6px 0}.nct td:first-child{font-size:13.5px;min-width:150px}.nct input{min-width:90px}
+@media(max-width:700px){.nct thead{display:none}.nct,.nct tbody{display:block}.nct tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.nct td{padding:0!important;border:0!important}.nct td:first-child,.nct td:last-child{grid-column:1/-1}.nct td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--mute);margin-bottom:3px}}
+#ncErr ul{margin:6px 0 0;padding-left:18px}
 #v-try td.num{white-space:nowrap}
 @media(max-width:700px){
  .wtab thead{display:none}.wtab,.wtab tbody{display:block}
@@ -308,7 +326,7 @@ footer{background:#070708}
   <div class="flow">
     <div><span class="ph">Get in</span><h3>Sign in</h3><p>Work email and password. Forgot-password link by email.</p><i>Uses: Supabase Auth</i></div>
     <div><h3>KYC</h3><p>PAN, IBBI registration number and mobile OTP. Only verified Registered Valuers go further. If KYC fails, fix and retry.</p><i>Uses: IBBI/PAN format rules, SMS OTP · PAN kept masked + hashed</i></div>
-    <div><span class="ph">Build the case</span><h3>Find the case</h3><p>Search by case, account or registration number. If nothing matches, try another number.</p><i>Uses: case register (20 real + 1 sample)</i></div>
+    <div><span class="ph">Build the case</span><h3>Find or create the case</h3><p>Search by case, account or registration number. If the case isn't there, create a new one: upload both companies' annual reports and FinValue reads the statements and works out the value per share by each method, or enter the values yourself.</p><i>Uses: case register (20 real + 1 sample), annual report reader (PDF), new-case form</i></div>
     <div><h3>Case file</h3><p>Valuation inputs, both companies' workings, NSE/BSE price data and a peers file. If a required file is missing, the run stays locked. Nothing missing is ever filled in.</p><i>Uses: file reader, CSV template</i></div>
     <div><h3>Checks &amp; values</h3><p>Six checks: same valuation date, same currency, every weighted method has a value, weights add to 100%, methods weighted alike, values within 3× of each other. Value per share by five methods.</p><i>Uses: rule-based checker · MP, CCM, DCF, ECV, NAV</i></div>
     <div class="g"><span class="ph">Decide</span><h3>Approve weights · Gate 1</h3><p>FinValue suggests a weight for each method, with reasons drawn from the most similar real cases. The valuer sets the final weights and approves with name and tick.</p><i>Uses: nearest-precedent model over 20 merger reports</i></div>
@@ -321,7 +339,8 @@ footer{background:#070708}
 <section style="padding-top:0"><div class="wrap cols">
   <div class="glass"><h3>Tools it uses</h3><ul>
     <li>Sign-in and KYC check (Supabase Auth, IBBI/PAN rules, mobile OTP)</li>
-    <li>Case finder: case, account or registration number</li>
+    <li>Case finder (case, account or registration number) and a new-case form</li>
+    <li>Annual report reader: finds total equity, profit, EBITDA items, borrowings, cash and EPS in the statements (with page numbers) and works out NAV, earnings and comparable-companies values per share</li>
     <li>File reader for the valuation inputs and workings</li>
     <li>Rule-based consistency checker (six checks)</li>
     <li>Market-price calculator: 90- and 10-day volume-weighted average price</li>
@@ -330,7 +349,7 @@ footer{background:#070708}
     <li>PDF report builder in the registered valuer format, with full workings</li></ul></div>
   <div class="glass"><h3>Data it uses</h3><ul>
     <li>The valuer's KYC: name, IBBI number, verified mobile. PAN is stored only masked and hashed</li>
-    <li>The two companies' valuation inputs and workings (supplied by the valuer)</li>
+    <li>The two companies' annual reports, or their valuation inputs and workings (supplied by the valuer)</li>
     <li>Share price and volume files from NSE/BSE</li>
     <li>A file of comparable listed peers</li>
     <li>A library of 20 real cases: figures and reasons from valuation reports companies published with their merger schemes</li><li>No bank, demat or investor account details, ever</li></ul></div>
@@ -360,11 +379,59 @@ footer{background:#070708}
     <p class="mute">Find the case, complete its case file, review the checks, approve the weights at Gate 1, sign off at Gate 2 and download the report.</p>
 
     <div class="card" id="s3">
-      <h3>Step 3 · Find the case</h3>
+      <h3>Step 3 · Find or create the case</h3>
       <p class="mute small">Enter a case number, company name or registration number. Try <b>FV-DEMO-0001</b> (synthetic) or <b>FV-2023-007</b> (IDFC → IDFC FIRST Bank).</p>
       <form class="otp" id="findForm" style="margin-top:12px"><input id="caseQ" type="text" aria-label="Case number, company or registration number" placeholder="Case no., company or reg. no." autocomplete="off" spellcheck="false"><button class="btn" type="submit">Find case</button></form>
       <div id="caseRes" class="small" role="status" style="margin-top:12px"></div>
       <details style="margin-top:14px"><summary class="small mute" style="cursor:pointer">Browse all cases</summary><label class="small" style="display:block;margin-top:10px">Case<select id="caseSel" style="display:block;margin-top:6px;width:100%"></select></label></details>
+      <div class="ncbar"><span class="small mute">Not in the register?</span><button type="button" class="btn ghost" id="ncOpen" aria-expanded="false" aria-controls="ncForm">+ Create a new case</button></div>
+      <form id="ncForm" class="ncform" hidden novalidate>
+        <h4>Create a new case</h4>
+        <p class="small mute">Enter both companies and the value per share each method gives. Leave a method blank (NA) if it wasn't used: FinValue never fills in a missing value. The case gets its own case number and is kept in this browser only.</p>
+        <div class="arbox">
+          <h4>Start from the annual reports <span class="small mute">(recommended)</span></h4>
+          <p class="small mute">Upload both companies' annual reports (PDF). FinValue reads the financial statements, pulls out the figures each method needs, and works out the value per share. You check the figures before anything is used. Then FinValue suggests the weights (step 6) and the ratio (step 7). Text PDFs only: a scanned report can't be read.</p>
+          <div class="arup">
+            <label class="arfile"><span>Transferee's annual report <span class="mute">(issues shares)</span></span><input type="file" id="arFileA" accept="application/pdf,.pdf"></label>
+            <label class="arfile"><span>Transferor's annual report <span class="mute">(merges in)</span></span><input type="file" id="arFileB" accept="application/pdf,.pdf"></label>
+          </div>
+          <div class="up" style="margin-top:10px"><button type="button" class="btn" id="arRead">Read annual reports</button><a class="btn ghost" href="samples/Orion_Polymers_Annual_Report_2025-26.pdf" download>Sample: transferee report</a><a class="btn ghost" href="samples/Nova_Plastics_Annual_Report_2025-26.pdf" download>Sample: transferor report</a></div>
+          <p id="arMsg" class="small" role="status" style="margin-top:10px"></p>
+          <div id="arReview" hidden>
+            <p class="small" style="margin:14px 0 6px"><b>Check the figures FinValue found.</b> Correct anything that's wrong: every number can be edited, and the page it came from is shown.</p>
+            <div class="scroll"><table class="art2"><thead><tr><th>Figure</th><th id="arHA">Transferee</th><th id="arHB">Transferor</th></tr></thead><tbody><tr><td>Units in the statements</td><td data-l="Transferee"><input type="text" id="arA_unit" readonly aria-label="Units in the statements, transferee"><span class="arpg small mute" id="arA_unit_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_unit" readonly aria-label="Units in the statements, transferor"><span class="arpg small mute" id="arB_unit_pg"></span></td></tr><tr><td>Statements used</td><td data-l="Transferee"><input type="text" id="arA_basis" readonly aria-label="Statements used, transferee"><span class="arpg small mute" id="arA_basis_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_basis" readonly aria-label="Statements used, transferor"><span class="arpg small mute" id="arB_basis_pg"></span></td></tr><tr><td>Total equity (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferee"><span class="arpg small mute" id="arA_equity_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferor"><span class="arpg small mute" id="arB_equity_pg"></span></td></tr><tr><td>Profit for the year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferee"><span class="arpg small mute" id="arA_pat_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferor"><span class="arpg small mute" id="arB_pat_pg"></span></td></tr><tr><td>Profit for the previous year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferee"><span class="arpg small mute" id="arA_patPrev_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferor"><span class="arpg small mute" id="arB_patPrev_pg"></span></td></tr><tr><td>Profit before tax (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferee"><span class="arpg small mute" id="arA_pbt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferor"><span class="arpg small mute" id="arB_pbt_pg"></span></td></tr><tr><td>Finance costs (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferee"><span class="arpg small mute" id="arA_fin_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferor"><span class="arpg small mute" id="arB_fin_pg"></span></td></tr><tr><td>Depreciation and amortisation (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferee"><span class="arpg small mute" id="arA_dep_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferor"><span class="arpg small mute" id="arB_dep_pg"></span></td></tr><tr><td>Other income (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferee"><span class="arpg small mute" id="arA_oi_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferor"><span class="arpg small mute" id="arB_oi_pg"></span></td></tr><tr><td>Borrowings, total (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferee"><span class="arpg small mute" id="arA_debt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferor"><span class="arpg small mute" id="arB_debt_pg"></span></td></tr><tr><td>Cash and cash equivalents (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferee"><span class="arpg small mute" id="arA_cash_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferor"><span class="arpg small mute" id="arB_cash_pg"></span></td></tr><tr><td>Basic EPS (₹)</td><td data-l="Transferee"><input type="text" id="arA_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferee"><span class="arpg small mute" id="arA_eps_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferor"><span class="arpg small mute" id="arB_eps_pg"></span></td></tr><tr><td>Shares outstanding (crore)</td><td data-l="Transferee"><input type="text" id="arA_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferee"><span class="arpg small mute" id="arA_shares_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferor"><span class="arpg small mute" id="arB_shares_pg"></span></td></tr></tbody></table></div>
+            <p class="small" style="margin:16px 0 6px"><b>Assumptions the annual report can't give.</b> Leave a box blank and that method stays NA.</p>
+            <div class="ncg3">
+              <div><label class="f" for="arCap">Capitalisation rate for ECV (%)</label><input type="text" inputmode="decimal" id="arCap" value="12"></div>
+              <div><label class="f" for="arMultA">Peer EV/EBITDA multiple · transferee</label><input type="text" inputmode="decimal" id="arMultA" placeholder="e.g. 11.5"></div>
+              <div><label class="f" for="arMultB">Peer EV/EBITDA multiple · transferor</label><input type="text" inputmode="decimal" id="arMultB" placeholder="e.g. 9.0"></div>
+              <div><label class="f" for="arVwapA">90-day VWAP · transferee (₹, if listed)</label><input type="text" inputmode="decimal" id="arVwapA" placeholder="NA if unlisted"></div>
+              <div><label class="f" for="arVwapB">90-day VWAP · transferor (₹, if listed)</label><input type="text" inputmode="decimal" id="arVwapB" placeholder="NA if unlisted"></div>
+            </div>
+            <div class="up" style="margin-top:14px"><button type="button" class="btn" id="arCalc">Calculate values per share →</button></div>
+            <div id="arOut" class="small" style="margin-top:12px"></div>
+          </div>
+        </div>
+        <p class="small mute" style="margin:18px 0 0">Or enter the companies and values yourself:</p>
+        <div class="ncco2"><fieldset class="ncco"><legend>Company issuing shares (transferee)</legend>
+          <div class="ncg"><label class="f" for="ncAname">Company name</label><input type="text" id="ncAname" placeholder="e.g. Alpha Textiles Ltd" autocomplete="off">
+          <label class="f" for="ncAcin">CIN / registration no. <span>(optional)</span></label><input type="text" id="ncAcin" placeholder="L27100MH1907PLC000260" autocomplete="off" spellcheck="false">
+          <label class="f" for="ncAface">Face value per share (₹)</label><input type="text" inputmode="decimal" id="ncAface" value="10"></div>
+          <div class="ncp"><label><input type="checkbox" id="ncAunl"> Unlisted</label><label><input type="checkbox" id="ncAinf"> Listed but infrequently traded</label><label><input type="checkbox" id="ncAhold"> Holding company</label><label><input type="checkbox" id="ncAloss"> Loss-making</label><label><input type="checkbox" id="ncAfin"> Financial sector</label></div></fieldset><fieldset class="ncco"><legend>Company merging in (transferor)</legend>
+          <div class="ncg"><label class="f" for="ncBname">Company name</label><input type="text" id="ncBname" placeholder="e.g. Beta Fabrics Ltd" autocomplete="off">
+          <label class="f" for="ncBcin">CIN / registration no. <span>(optional)</span></label><input type="text" id="ncBcin" placeholder="L27100MH1907PLC000260" autocomplete="off" spellcheck="false">
+          <label class="f" for="ncBface">Face value per share (₹)</label><input type="text" inputmode="decimal" id="ncBface" value="10"></div>
+          <div class="ncp"><label><input type="checkbox" id="ncBunl"> Unlisted</label><label><input type="checkbox" id="ncBinf"> Listed but infrequently traded</label><label><input type="checkbox" id="ncBhold"> Holding company</label><label><input type="checkbox" id="ncBloss"> Loss-making</label><label><input type="checkbox" id="ncBfin"> Financial sector</label></div></fieldset></div>
+        <div class="ncg3">
+          <div><label class="f" for="ncDate">Valuation date</label><input type="date" id="ncDate"></div>
+          <div><label class="f" for="ncCur">Currency</label><select id="ncCur"><option>INR</option><option>USD</option></select></div>
+          <div><label class="f" for="ncForm2">State the ratio as</label><select id="ncForm2"><option value="fixA:1000">1000 shares of the issuer for every N of the merging company</option><option value="fixB:100">N shares of the issuer for every 100 of the merging company</option><option value="fixB:10">N shares of the issuer for every 10 of the merging company</option></select></div>
+        </div>
+        <label class="f" style="margin-top:18px">Value per share by method (₹)</label>
+        <div class="scroll"><table class="nct"><thead><tr><th>Method</th><th id="ncHA">Issuing company</th><th id="ncHB">Merging company</th><th>Note</th></tr></thead><tbody><tr><td>Market price (VWAP)</td><td data-l="Issuing company"><input type="text" inputmode="decimal" id="ncMPa" aria-label="Market price (VWAP), issuing company" placeholder="NA"></td><td data-l="Merging company"><input type="text" inputmode="decimal" id="ncMPb" aria-label="Market price (VWAP), merging company" placeholder="NA"></td><td><input type="text" id="ncMPn" aria-label="Market price (VWAP), note" placeholder="Optional note"></td></tr><tr><td>Comparable companies (EV/EBITDA)</td><td data-l="Issuing company"><input type="text" inputmode="decimal" id="ncCCMa" aria-label="Comparable companies (EV/EBITDA), issuing company" placeholder="NA"></td><td data-l="Merging company"><input type="text" inputmode="decimal" id="ncCCMb" aria-label="Comparable companies (EV/EBITDA), merging company" placeholder="NA"></td><td><input type="text" id="ncCCMn" aria-label="Comparable companies (EV/EBITDA), note" placeholder="Optional note"></td></tr><tr><td>Discounted cash flow</td><td data-l="Issuing company"><input type="text" inputmode="decimal" id="ncDCFa" aria-label="Discounted cash flow, issuing company" placeholder="NA"></td><td data-l="Merging company"><input type="text" inputmode="decimal" id="ncDCFb" aria-label="Discounted cash flow, merging company" placeholder="NA"></td><td><input type="text" id="ncDCFn" aria-label="Discounted cash flow, note" placeholder="Optional note"></td></tr><tr><td>Earnings capitalisation</td><td data-l="Issuing company"><input type="text" inputmode="decimal" id="ncECVa" aria-label="Earnings capitalisation, issuing company" placeholder="NA"></td><td data-l="Merging company"><input type="text" inputmode="decimal" id="ncECVb" aria-label="Earnings capitalisation, merging company" placeholder="NA"></td><td><input type="text" id="ncECVn" aria-label="Earnings capitalisation, note" placeholder="Optional note"></td></tr><tr><td>Net asset value</td><td data-l="Issuing company"><input type="text" inputmode="decimal" id="ncNAVa" aria-label="Net asset value, issuing company" placeholder="NA"></td><td data-l="Merging company"><input type="text" inputmode="decimal" id="ncNAVb" aria-label="Net asset value, merging company" placeholder="NA"></td><td><input type="text" id="ncNAVn" aria-label="Net asset value, note" placeholder="Optional note"></td></tr></tbody></table></div>
+        <div id="ncErr" class="note warn" hidden></div>
+        <div class="up" id="ncCreateRow" style="margin-top:14px"><button class="btn" type="submit" id="ncSubmit">Create case and open the case file →</button><button class="btn ghost" type="button" id="ncCancel">Cancel</button></div>
+      </form>
     </div>
 
     <div class="card" id="s4">
@@ -893,7 +960,7 @@ function suggestFor(c, co){
 function suggest(co){ return suggestFor(D, co).w; }
 function reason(m, co){
   const i = co==="a"?0:1, v = D.rows[m]?.[i], s = suggestFor(D, co), j = ORDER.indexOf(m), wt = s.w[j];
-  if (v==null) return "No value in the input" + (D.notes?.[m] ? ": "+D.notes[m] : ".") + " FinValue never fills in a missing value.";
+  if (v==null) return "No value in the input" + (D.notes?.[m] ? ": "+String(D.notes[m]).replace(/[.\s]+$/,"")+"." : ".") + " FinValue never fills in a missing value.";
   const sh = x => x.replace(/\s*\(.*?\)|\s+(Ltd|Limited|Pvt|Private|India|of India|Company|The)\b\.?/gi,"").replace(/^The\s+/,"").trim(), oth = n => n.t[n.tc==="a"?"b":"a"].name;
   const prec = s.nb.slice(0,3).map(n => `${n.t[n.tc].name} (with ${sh(oth(n))}, ${n.t.year}) ${n.w[j]}%`).join("; ");
   const why = s.nb.map(n => n.t.why?.[m] && (n.w[j]>0) === (wt>0) ? `${n.t.b.name} → ${n.t.a.name} report: ${n.t.why[m]}` : null).find(Boolean);
@@ -913,9 +980,9 @@ function docsFor(c){
   const listed = ["a","b"].some(co => c.rows.MP && c.rows.MP[co==="a"?0:1]!=null), peers = ["a","b"].some(co => c.rows.CCM && c.rows.CCM[co==="a"?0:1]!=null);
   const pre = c.kind==="public" ? "Published valuation report" : c.kind==="synthetic" ? "Synthetic sample file" : null;
   return [
-    { k:"inputs", label:"Valuation inputs: value per share by method (CSV)", req:true, have: c.kind==="upload" ? "Uploaded CSV" : pre },
-    { k:"wA", label:`${c.a.name}: valuation workings`, req:true, have: pre },
-    { k:"wB", label:`${c.b.name}: valuation workings`, req:true, have: pre },
+    { k:"inputs", label: c.created ? "Valuation inputs: value per share by method" : "Valuation inputs: value per share by method (CSV)", req:true, have: c.kind==="upload" ? (c.ars ? "Calculated from the annual reports" : c.created ? "Entered in step 3" : "Uploaded CSV") : pre },
+    { k:"wA", label:`${c.a.name}: ${c.ars ? "annual report and valuation workings" : "valuation workings"}`, req:true, have: c.ars?.a ? `Annual report ${c.ars.a} + FinValue workings` : pre },
+    { k:"wB", label:`${c.b.name}: ${c.ars ? "annual report and valuation workings" : "valuation workings"}`, req:true, have: c.ars?.b ? `Annual report ${c.ars.b} + FinValue workings` : pre },
     { k:"price", label:"Share price data for VWAP (NSE/BSE)", req:listed, have: pre },
     { k:"peers", label:"Comparable companies file", req:peers, have: pre },
     { k:"board", label:"Audit Committee / Board appointment letter", req:false, have: null } ];
@@ -927,7 +994,7 @@ function docRowsHTML(){
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.doc || !t.files[0]) return; st.docs[t.dataset.doc] = t.files[0].name; log(`Attached ${t.files[0].name} to the case file`); paint(); });
 /* step 3: find the case by case no., company name or registration no. */
 function findCases(q){ q = q.trim().toLowerCase().replace(/\s+/g," "); if (q.length < 2) return [];
-  return CASES.filter(c => [c.caseNo, c.id, c.a.name, c.b.name, c.label].some(s => String(s||"").toLowerCase().includes(q))); }
+  return CASES.filter(c => [c.caseNo, c.id, c.a.name, c.b.name, c.a.cin, c.b.cin, c.label].some(s => String(s||"").toLowerCase().includes(q))); }
 $("findForm").addEventListener("submit", e => {
   e.preventDefault(); const q = $("caseQ").value, res = findCases(q), out = $("caseRes");
   if (!res.length){ out.innerHTML = `<span class="fail">No case found for “${esc(q.trim())}”. Try another number</span> <span class="mute">or start a new case in step 4 by uploading its inputs CSV.</span>`; return; }
@@ -962,7 +1029,7 @@ function scenarios(){
 function loadCase(d, how, found){
   D = d; newState(st); st.found = !!found; $("g1name").value = kyc?.full_name || ""; $("g1tick").checked=false; document.querySelectorAll(".chk").forEach(c=>c.checked=false);
   $("bannerL").innerHTML = D.kind==="synthetic" ? "Synthetic data only. Alpha Textiles Ltd and Beta Fabrics Ltd are made-up companies." :
-    D.kind==="public" ? `Public data from a published valuation report · <a href="${esc(D.source)}" target="_blank" rel="noopener">source</a>` : "Your uploaded file. It stays in this browser and is not saved.";
+    D.kind==="public" ? `Public data from a published valuation report · <a href="${esc(D.source)}" target="_blank" rel="noopener">source</a>` : D.created ? "Your new case. It is kept in this browser only and not sent to a server." : "Your uploaded file. It stays in this browser and is not saved.";
   $("caseInfo").innerHTML = `<span class="badge ok">${esc(D.caseNo || "New case")}</span> <b>${esc(D.a.name)}</b> (issues shares, ₹${esc(D.a.face)} face value) and <b>${esc(D.b.name)}</b> (merges in, ₹${esc(D.b.face)}).` +
     (D.valuer ? ` ${esc(D.valuer)}.` : "") + (D.published ? ` Published ratio: <b>${D.published[0]} : ${D.published[1]}</b>.` : "") +
     (D.source ? ` <a href="${esc(D.source)}" target="_blank" rel="noopener">Open the source report</a>` : "");
@@ -1094,7 +1161,7 @@ function fromCSV(text){
 function download(name, text, type){ const u = URL.createObjectURL(new Blob([text],{type})); const a = Object.assign(document.createElement("a"),{href:u,download:name}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),1000); }
 
 const caseOpts = () => { const g = k => CASES.map((c,i)=>[c,i]).filter(([c])=>c.kind===k).map(([c,i])=>`<option value="${i}">${esc(c.label)}</option>`).join("");
-  $("caseSel").innerHTML = `<optgroup label="Synthetic">${g("synthetic")}</optgroup><optgroup label="Real published cases (${LIBRARY.length})">${g("public")}</optgroup>` + (CASES.some(c=>c.kind==="upload") ? `<optgroup label="Your upload">${g("upload")}</optgroup>` : ""); };
+  $("caseSel").innerHTML = `<optgroup label="Synthetic">${g("synthetic")}</optgroup><optgroup label="Real published cases (${LIBRARY.length})">${g("public")}</optgroup>` + (CASES.some(c=>c.kind==="upload") ? `<optgroup label="Your cases">${g("upload")}</optgroup>` : ""); };
 caseOpts();
 $("caseSel").addEventListener("change", e => { if (CASES[+e.target.value]) { $("upMsg").textContent=""; loadCase(CASES[+e.target.value], "case "+CASES[+e.target.value].caseNo, true); } });
 $("csvIn").addEventListener("change", async e => {
@@ -1107,6 +1174,197 @@ $("csvIn").addEventListener("change", async e => {
 });
 $("dlTpl").addEventListener("click", () => download("finvalue_template.csv", toCSV({ a:{name:"Company A Ltd (issues shares)",face:1,date:"YYYY-MM-DD",cur:"INR",traded:true,assetHeavy:false}, b:{name:"Company B Ltd (merges in)",face:10,date:"YYYY-MM-DD",cur:"INR",traded:true,assetHeavy:false}, form:"fixB", basis:10, published:null, source:"", rows:{MP:[0,0,"",""],CCM:[0,0,"",""],DCF:[null,null,"",""],ECV:[null,null,"",""],NAV:[null,null,"",""]} }), "text/csv"));
 $("dlCase").addEventListener("click", () => download(`finvalue_${D.id}.csv`, toCSV(D), "text/csv"));
+
+/* step 3b: create a new case (kept in this browser only) */
+const NC_KEY = "finvalue_my_cases";
+const myCases = () => { try { return JSON.parse(localStorage.getItem(NC_KEY) || "[]"); } catch(e) { return []; } };
+const saveMyCases = list => { try { localStorage.setItem(NC_KEY, JSON.stringify(list)); } catch(e) {} };
+myCases().forEach(c => { if (c && c.a && c.b && c.rows && !CASES.some(x=>x.id===c.id)) CASES.push(c); }); caseOpts();
+const ncNum = s => { s = String(s||"").trim().replace(/[₹,\s]/g,""); if (s==="" || /^na$/i.test(s)) return null; const n = Number(s); return isFinite(n) && n>0 ? n : NaN; };
+function ncOpen(on){ $("ncForm").hidden = !on; $("ncOpen").setAttribute("aria-expanded", on); if (on) { if (!$("ncDate").value) $("ncDate").value = new Date().toISOString().slice(0,10); $("ncAname").focus(); } }
+$("ncOpen").addEventListener("click", () => ncOpen($("ncForm").hidden));
+$("ncCancel").addEventListener("click", () => { ncOpen(false); $("ncErr").hidden = true; });
+["A","B"].forEach(c => $("nc"+c+"name").addEventListener("input", e => { $("ncH"+c).textContent = e.target.value.trim() || (c==="A" ? "Issuing company" : "Merging company"); }));
+$("ncForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => $(id).value.trim(), errs = [], rows = {}, notes = {};
+  const nA = v("ncAname"), nB = v("ncBname");
+  if (nA.length < 3) errs.push("Enter the issuing company's name");
+  if (nB.length < 3) errs.push("Enter the merging company's name");
+  if (nA && nB && nA.toLowerCase()===nB.toLowerCase()) errs.push("The two companies must be different");
+  const fA = ncNum(v("ncAface")), fB = ncNum(v("ncBface"));
+  if (!(fA>0)) errs.push("Face value of the issuing company must be a number above 0");
+  if (!(fB>0)) errs.push("Face value of the merging company must be a number above 0");
+  if (!v("ncDate")) errs.push("Enter the valuation date");
+  ORDER.forEach(m => { const a = ncNum(v("nc"+m+"a")), b = ncNum(v("nc"+m+"b"));
+    if (Number.isNaN(a)) errs.push(`${METH[m]}: the issuing company's value must be a number above 0, or blank`);
+    if (Number.isNaN(b)) errs.push(`${METH[m]}: the merging company's value must be a number above 0, or blank`);
+    rows[m] = [Number.isNaN(a)?null:a, Number.isNaN(b)?null:b]; if (v("nc"+m+"n")) notes[m] = v("nc"+m+"n"); });
+  if (!ORDER.some(m => rows[m][0]!=null && rows[m][1]!=null)) errs.push("At least one method needs a value for both companies");
+  ["A","B"].forEach(c => { if ($("nc"+c+"unl").checked && $("nc"+c+"inf").checked) errs.push(`${c==="A"?"Issuing":"Merging"} company: choose unlisted or infrequently traded, not both`);
+    if ($("nc"+c+"unl").checked && rows.MP[c==="A"?0:1]!=null) errs.push(`${c==="A"?"Issuing":"Merging"} company is marked unlisted but has a market price value`); });
+  const box = $("ncErr");
+  if (errs.length) { box.hidden = false; box.innerHTML = `<b>Can't create the case yet: fix and retry</b><ul class="small">${errs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; box.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  box.hidden = true;
+  const yr = v("ncDate").slice(0,4), seq = myCases().length + 1;
+  const mk = c => { const unl = $("nc"+c+"unl").checked, inf = $("nc"+c+"inf").checked;
+    return { name: v("nc"+c+"name"), cin: v("nc"+c+"cin").toUpperCase(), face: c==="A"?fA:fB, date: v("ncDate"), cur: v("ncCur"), traded: !unl && !inf, infrequent: inf, unlisted: unl, holding: $("nc"+c+"hold").checked, loss: $("nc"+c+"loss").checked, fin: $("nc"+c+"fin").checked }; };
+  const [form, basis] = v("ncForm2").split(":");
+  const d = { id: "new"+Date.now(), caseNo: `FV-${yr}-N${String(seq).padStart(3,"0")}`, kind: "upload", created: new Date().toISOString(), createdBy: user?.email || "",
+    form, basis: +basis, published: null, source: "", valuer: kyc?.full_name ? `${kyc.full_name}${kyc.ibbi_reg_no && /^IBBI/.test(kyc.ibbi_reg_no) ? ", "+kyc.ibbi_reg_no : ""}` : "",
+    a: mk("A"), b: mk("B"), rows, notes, ars: arState.used ? { a: arState.files.A, b: arState.files.B } : null };
+  d.label = `${d.caseNo} · ${d.b.name} → ${d.a.name} (new)`;
+  CASES.push(d); saveMyCases([...myCases(), d]); sugCache.clear(); caseOpts(); $("caseSel").value = CASES.indexOf(d);
+  $("ncForm").reset(); ["A","B"].forEach(c => $("ncH"+c).textContent = c==="A" ? "Issuing company" : "Merging company"); ncOpen(false);
+  $("arReview").hidden = true; $("arOut").innerHTML = ""; $("arMsg").textContent = ""; arState.A = arState.B = null; arState.used = false; arState.files = {};
+  $("caseRes").innerHTML = `<span class="pass">Created ${esc(d.caseNo)}. Attach its documents in step 4.</span>`;
+  log(`Created case ${d.caseNo}: ${d.b.name} → ${d.a.name}`);
+  openCase(d);
+});
+/* step 3c: read both annual reports (PDF) in the browser and work out value per share by method.
+   Rule-based reader: it finds the standard Ind AS line items in the financial statements. The valuer checks every figure. */
+const PDFJS_URL = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+let pdfjsReady = null;
+function loadPdfJs(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if (pdfjsReady) return pdfjsReady;
+  pdfjsReady = new Promise((ok, bad) => { const s = document.createElement("script"); s.src = PDFJS_URL; s.crossOrigin = "anonymous";
+    s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_URL.replace("pdf.min.js","pdf.worker.min.js"); ok(window.pdfjsLib); };
+    s.onerror = () => { pdfjsReady = null; bad(new Error("Couldn't load the PDF reader. Check your internet connection and try again.")); }; document.head.append(s); });
+  return pdfjsReady;
+}
+/* text of every page, grouped into lines by position */
+async function pdfLines(file, onPage){
+  const lib = await loadPdfJs(), doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise, pages = [];
+  for (let n = 1; n <= doc.numPages; n++){
+    const tc = await (await doc.getPage(n)).getTextContent(), rows = [];
+    tc.items.filter(i => i.str && i.str.trim()).forEach(i => { const y = i.transform[5], x = i.transform[4];
+      let r = rows.find(r => Math.abs(r.y - y) < 3); if (!r) rows.push(r = { y, parts: [] }); r.parts.push([x, i.str]); });
+    rows.sort((a,b) => b.y - a.y);
+    pages.push(rows.map(r => r.parts.sort((a,b) => a[0]-b[0]).map(p => p[1].trim()).join(" ").replace(/\s+/g," ").trim()));
+    if (onPage) onPage(n, doc.numPages);
+  }
+  return pages;
+}
+const AR_RX = {
+  equity: [/^total equity(?! and)\b/i, /^total shareholders'? funds\b/i],
+  pat: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?(for|after tax for) the (year|period)\b/i, /^profit after tax\b/i],
+  pbt: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?before (exceptional items and )?tax\b/i],
+  fin: [/^finance (costs?|charges)\b/i],
+  dep: [/^depreciation(,)? (and|&) amorti[sz]ation( expenses?)?\b/i],
+  oi: [/^other income\b/i],
+  cash: [/^cash and cash equivalents\b/i],
+  borrow: [/^(long[- ]term |short[- ]term )?borrowings\b/i],
+  eps: [/^(\(?[a-z]\)\s*)?basic\b/i, /^earnings per (equity )?share.*\bbasic\b/i],
+  cap: [/^(equity )?share capital\b/i]
+};
+const UNIT = [[/in\s*crores?|crore/i, 1, "₹ crore"], [/in\s*(lakhs?|lacs?)|lakhs?/i, 0.01, "₹ lakh"], [/in\s*millions?|₹\s*mn|rs\.?\s*mn|million/i, 0.1, "₹ million"], [/in\s*thousands?|'000|’000/i, 0.0001, "₹ thousand"]];
+function arNums(s){
+  const toks = (s.match(/\(?-?\d[\d,]*(\.\d+)?\)?/g) || []).filter(t => /\d/.test(t));
+  let v = toks.map(t => ({ raw: t, n: (/^\(.*\)$/.test(t) || t.startsWith("-") ? -1 : 1) * Number(t.replace(/[(),\-]/g,"")) }));
+  if (v.length >= 3 && /^\d{1,2}(\.\d)?$/.test(v[0].raw)) v = v.slice(1);   /* drop the note number column */
+  return v.map(x => x.n).filter(n => isFinite(n));
+}
+function arLabel(line){ const i = line.search(/\(?-?\d[\d,]*(\.\d+)?\)?(\s|$)/); return (i < 0 ? line : line.slice(0, i)).replace(/^[\s•\-–(]*([ivx]+|[a-z]|\d+)[).]\s+/i, "").trim(); }
+function parseAnnualReport(pages){
+  const kind = t => /balance sheet/i.test(t) ? "bs" : /profit (and|&) loss|statement of profit/i.test(t) ? "pl" : null;
+  const st = pages.map((lines, i) => { const head = lines.slice(0, 8).join(" "), all = lines.join(" ");
+    return { i, lines, k: kind(head), cons: /consolidated/i.test(head), sa: /standalone/i.test(head) || !/consolidated/i.test(head), unit: UNIT.find(u => u[0].test(head)) || UNIT.find(u => u[0].test(all.slice(0, 600))) }; }).filter(p => p.k && p.lines.some(l => arNums(l).length >= 2));
+  const pick = st.some(p => p.sa && !p.cons) ? st.filter(p => p.sa && !p.cons) : st;
+  const out = { basis: pick.length ? (pick.some(p=>p.cons) ? "Consolidated" : "Standalone") : "", pg: {} };
+  const unitP = pick.find(p => p.unit); const factor = unitP ? unitP.unit[1] : 1e-7; out.unit = unitP ? unitP.unit[2] : "₹ (rupees)";
+  const find = (key, kinds, all) => { const hits = [];
+    for (const p of pick.filter(p => kinds.includes(p.k))) for (const l of p.lines) { const lab = arLabel(l), ns = arNums(l);
+      if (ns.length && AR_RX[key].some(rx => rx.test(lab))) { hits.push({ cur: ns[0], prev: ns[1], page: p.i + 1 }); if (!all) return hits; } }
+    return hits; };
+  const one = (key, kinds, scale = true) => { const h = find(key, kinds)[0]; if (!h) return null; out.pg[key] = h.page; return { cur: scale ? h.cur*factor : h.cur, prev: h.prev==null ? null : scale ? h.prev*factor : h.prev }; };
+  const r = k => { const v = one(k.key, k.kinds, k.scale); return v; };
+  const eq = r({key:"equity", kinds:["bs"]}), pat = r({key:"pat", kinds:["pl"]}), pbt = r({key:"pbt", kinds:["pl"]}), fin = r({key:"fin", kinds:["pl"]}),
+    dep = r({key:"dep", kinds:["pl"]}), oi = r({key:"oi", kinds:["pl"]}), cash = r({key:"cash", kinds:["bs"]}), eps = r({key:"eps", kinds:["pl"], scale:false}), cap = r({key:"cap", kinds:["bs"]});
+  const bh = find("borrow", ["bs"], true); if (bh.length) out.pg.debt = bh[0].page;
+  Object.assign(out, { equity: eq?.cur, pat: pat?.cur, patPrev: pat?.prev, pbt: pbt?.cur, fin: fin?.cur, dep: dep?.cur, oi: oi?.cur, cash: cash?.cur, eps: eps?.cur, cap: cap?.cur,
+    debt: bh.length ? bh.reduce((s,h) => s + h.cur*factor, 0) : null });
+  const allText = pages.flat().join(" ");
+  const face = allText.match(/face value (of )?(₹|rs\.?|inr|re\.?)\s*(\d+(\.\d+)?)/i); out.face = face ? +face[3] : null;
+  if (out.pat && out.eps) { out.shares = out.pat / out.eps; out.pg.shares = out.pg.eps; out.sharesHow = "profit for the year ÷ basic EPS"; }
+  else if (out.cap && out.face) { out.shares = out.cap / out.face; out.pg.shares = out.pg.cap; out.sharesHow = "share capital ÷ face value"; }
+  const cin = allText.match(/\b[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}\b/); out.cin = cin ? cin[0] : "";
+  const nm = pages[0]?.find(l => /\b(limited|ltd\.?)\s*$/i.test(l) && l.length < 80) || pages.flat().slice(0, 40).find(l => /\b(limited|ltd\.?)\s*$/i.test(l) && l.length < 80); out.name = nm ? nm.trim() : "";
+  return out;
+}
+function arValues(f, o){
+  /* f: checked figures (₹ crore, shares in crore); o: { cap %, mult, vwap } -> values per share (₹) and how each was worked out */
+  const res = {}, why = {}, sh = f.shares;
+  const r2 = x => Math.round(x*100)/100, cr = x => x.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  if (!(sh > 0)) return { res: {}, why: {}, err: "Shares outstanding is missing, so no value per share can be worked out." };
+  res.NAV = f.equity > 0 ? r2(f.equity / sh) : null;
+  why.NAV = f.equity > 0 ? `Total equity ₹${cr(f.equity)} cr ÷ ${cr(sh)} cr shares` : "Total equity not found or not positive";
+  const fmp = f.patPrev != null ? (f.pat + f.patPrev) / 2 : f.pat;
+  res.ECV = fmp > 0 && o.cap > 0 ? r2(fmp / (o.cap/100) / sh) : null;
+  why.ECV = fmp > 0 && o.cap > 0 ? `Maintainable profit ₹${cr(fmp)} cr (${f.patPrev != null ? "average of two years" : "latest year"}) ÷ ${o.cap}% ÷ ${cr(sh)} cr shares` : fmp > 0 ? "No capitalisation rate given" : "Profit is not positive, so the earnings method isn't used";
+  const ebitda = [f.pbt, f.fin, f.dep].every(x => x != null) ? f.pbt + f.fin + f.dep - (f.oi || 0) : null;
+  res.CCM = ebitda > 0 && o.mult > 0 ? r2((ebitda * o.mult - (f.debt || 0) + (f.cash || 0)) / sh) : null;
+  why.CCM = ebitda == null ? "EBITDA couldn't be built (profit before tax, finance costs or depreciation missing)" : !(o.mult > 0) ? "No peer EV/EBITDA multiple given" :
+    `EBITDA ₹${cr(ebitda)} cr (PBT + finance costs + depreciation − other income) × ${o.mult} − borrowings ₹${cr(f.debt || 0)} cr + cash ₹${cr(f.cash || 0)} cr, ÷ ${cr(sh)} cr shares`;
+  if (res.CCM != null && res.CCM <= 0) { res.CCM = null; why.CCM += " gives a negative equity value, so the method isn't used"; }
+  res.MP = o.vwap > 0 ? r2(o.vwap) : null; why.MP = o.vwap > 0 ? `90-day VWAP ₹${o.vwap} entered by the valuer` : "No share price entered (unlisted, or not provided)";
+  res.DCF = null; why.DCF = "An annual report has no projections, so DCF is left NA";
+  return { res, why, ebitda };
+}
+const arState = { A: null, B: null, files: {} };
+const arNum = s => { s = String(s ?? "").replace(/[₹,\s]/g,""); if (s === "" || /^na$/i.test(s)) return null; const n = Number(s.replace(/^\((.*)\)$/,"-$1")); return isFinite(n) ? n : NaN; };
+const AR_KEYS = ["equity","pat","patPrev","pbt","fin","dep","oi","debt","cash","eps","shares"];
+function arFill(c, f, fileName){
+  const fx = x => x == null ? "" : String(Math.round(x*100)/100);
+  $(`ar${c}_unit`).value = f.unit || ""; $(`ar${c}_basis`).value = f.basis ? `${f.basis} · ${fileName}` : fileName;
+  AR_KEYS.forEach(k => { $(`ar${c}_${k}`).value = k==="shares" && f.shares != null ? String(Math.round(f.shares*10000)/10000) : fx(f[k]);
+    $(`ar${c}_${k}_pg`).textContent = f[k] == null ? "not found: enter it" : k==="shares" ? (f.sharesHow ? `${f.sharesHow}, p.${f.pg.shares}` : "") : k==="patPrev" ? (f.pg.pat ? `p.${f.pg.pat}, previous-year column` : "") : f.pg[k] ? `p.${f.pg[k]}` : "";
+    $(`ar${c}_${k}_pg`).classList.toggle("fail", f[k] == null); });
+}
+$("arRead").addEventListener("click", async () => {
+  const m = $("arMsg"), fa = $("arFileA").files[0], fb = $("arFileB").files[0];
+  const say = (c, t) => { m.className = "small " + c; m.textContent = t; };
+  if (!fa || !fb) return say("fail", "Choose both annual reports first: the transferee's and the transferor's.");
+  if (![fa, fb].every(f => /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name))) return say("fail", "Both files must be PDFs.");
+  $("arRead").disabled = true;
+  try {
+    for (const [c, f] of [["A", fa], ["B", fb]]) {
+      const pages = await pdfLines(f, (n, t) => say("", `Reading the ${c==="A" ? "transferee's" : "transferor's"} report: page ${n} of ${t}…`));
+      if (!pages.some(p => p.length)) throw new Error(`${f.name} has no readable text. It may be a scanned PDF: enter the figures by hand instead.`);
+      const r = parseAnnualReport(pages); if (!r.basis) throw new Error(`Couldn't find a balance sheet and a statement of profit and loss in ${f.name}. Enter the figures by hand instead.`);
+      arState[c] = r; arState.files[c] = f.name; arFill(c, r, f.name);
+      if (r.name && !$(`nc${c}name`).value.trim()) { $(`nc${c}name`).value = r.name; $(`nc${c}name`).dispatchEvent(new Event("input")); }
+      if (r.cin && !$(`nc${c}cin`).value.trim()) $(`nc${c}cin`).value = r.cin;
+      if (r.face) $(`nc${c}face`).value = r.face;
+      $(`arH${c}`).textContent = r.name || (c==="A" ? "Transferee" : "Transferor");
+    }
+    const miss = ["A","B"].flatMap(c => AR_KEYS.filter(k => arState[c][k] == null).map(k => k));
+    $("arReview").hidden = false;
+    say(miss.length ? "" : "pass", miss.length ? `Read both reports. ${miss.length} figure${miss.length>1?"s weren't":" wasn't"} found: fill ${miss.length>1?"them":"it"} in below, then check the rest.` : "Read both reports. Check the figures below, then calculate.");
+    log(`Read annual reports: ${fa.name}, ${fb.name}`);
+  } catch (err) { say("fail", err.message || String(err)); }
+  $("arRead").disabled = false;
+});
+$("arCalc").addEventListener("click", () => {
+  const out = $("arOut"), errs = [], vals = {};
+  ["A","B"].forEach(c => { const f = {};
+    AR_KEYS.forEach(k => { const n = arNum($(`ar${c}_${k}`).value); if (Number.isNaN(n)) errs.push(`${c==="A"?"Transferee":"Transferor"}: "${$(`ar${c}_${k}`).value}" is not a number`); f[k] = Number.isNaN(n) ? null : n; });
+    if (!(f.shares > 0)) errs.push(`${c==="A"?"Transferee":"Transferor"}: enter shares outstanding (in crore)`);
+    vals[c] = arValues(f, { cap: arNum($("arCap").value), mult: arNum($(`arMult${c}`).value), vwap: arNum($(`arVwap${c}`).value) });
+    vals[c].f = f; });
+  if (errs.length) { out.innerHTML = `<div class="note warn"><b>Fix these first</b><ul class="small">${errs.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`; return; }
+  ORDER.forEach(m => { const a = vals.A.res[m], b = vals.B.res[m];
+    $(`nc${m}a`).value = a ?? ""; $(`nc${m}b`).value = b ?? "";
+    const tw = s => String(s).replace(/\.+$/,""); $(`nc${m}n`).value = `${a!=null||b!=null ? "From annual reports. " : ""}Transferee: ${tw(vals.A.why[m])}. Transferor: ${tw(vals.B.why[m])}`.slice(0, 400); });
+  ["A","B"].forEach(c => { const f = vals[c].f; if (f.pat != null && f.pat < 0) $(`nc${c}loss`).checked = true; if (!(arNum($(`arVwap${c}`).value) > 0)) $(`nc${c}unl`).checked = $(`nc${c}unl`).checked || false; });
+  const both = ORDER.filter(m => vals.A.res[m] != null && vals.B.res[m] != null);
+  out.innerHTML = `<div class="note ${both.length ? "" : "warn"}"><b>${both.length ? `Values per share worked out for ${both.length} method${both.length>1?"s":""} (${both.join(", ")}).` : "No method has a value for both companies yet."}</b>
+    <div class="scroll"><table><thead><tr><th>Method</th><th class="num">${esc($("ncAname").value || "Transferee")}</th><th class="num">${esc($("ncBname").value || "Transferor")}</th></tr></thead><tbody>${ORDER.map(m => `<tr><td>${METH[m]}</td><td class="num">${vals.A.res[m] ?? "NA"}</td><td class="num">${vals.B.res[m] ?? "NA"}</td></tr>`).join("")}</tbody></table></div>
+    <p class="small mute" style="margin:8px 0 0">The values are filled into the table below with how each was worked out. Check them, then press <b>Create case</b>: FinValue then suggests the weights (step 6) and the ratio (step 7) for you to approve.</p></div>`;
+  arState.used = true; log(`Calculated values per share from the annual reports (${both.join(", ") || "none for both"})`);
+  $("ncCreateRow").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
 /* ---------- final PDF: registered-valuer report format with full workings and the reasons for every weight ---------- */
 function inWords(n){ n = Math.round(n); if (!n) return "Zero";
   const a = ["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen"], t = ["","","Twenty","Thirty","Forty","Fifty","Sixty","Seventy","Eighty","Ninety"];
