@@ -186,6 +186,21 @@ def fundamentals(tk, today=None):
         debt = (first(bs, ["Long Term Debt"], bcol) or 0) + (first(bs, ["Current Debt"], bcol) or 0)
     cash = first(bs, ["Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"], bcol) or 0
     mi = first(bs, ["Minority Interest"], bcol) or 0
+
+    # sanity check on the multiple, using Yahoo's market cap (always in rupees for an NSE listing)
+    def multiple(ri, rb):
+        e = ebitda * ri
+        return (mc + (debt + mi - cash) * rb) / e if mc and e > 0 else None
+    if cur != "INR" and mc:
+        m_conv, m_raw = multiple(r_inc, r_bs), multiple(1.0, 1.0)
+        ok = lambda m: m is not None and 1.5 <= m <= 100
+        if not ok(m_conv) and ok(m_raw):     # Yahoo labels the statements in another currency, but the numbers are in rupees
+            r_inc = r_bs = 1.0
+            quality[:] = [q for q in quality if not q.startswith("converted from")]
+            quality.append(f"Yahoo labels the accounts in {cur} but the figures are in rupees (EV/EBITDA {m_raw:.1f}x unconverted vs {m_conv:.2f}x converted); not converted")
+    m = multiple(r_inc, r_bs)
+    if m is not None and not (1 <= m <= 150):
+        quality.append(f"exclude: implied EV/EBITDA {m:.2f}x is implausible; the figures are probably in the wrong unit")
     return {
         "fy_end": str(fy),
         "shares_cr": round(shares / CRORE, 4),
