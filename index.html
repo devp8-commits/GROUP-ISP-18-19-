@@ -1023,15 +1023,18 @@ function peersRowInfo(){
   const one = (c, co) => { const fromName = !sec[c] && byName(D[co].name), g = sec[c] || fromName, g2 = sec[c+"2"], p = pe[c];
     return `<div style="margin-top:8px"><b>${esc(D[co].name)}</b>: ${g ? `${fromName ? "its name suggests" : "its annual report reads most like"} <b>${esc(g)}</b>${g2 ? ` (also ${esc(g2)})` : ""}` : "sector not detected; pick one"}.
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px"><select data-sec="${c}" style="max-width:260px">${opts(g || first)}</select>
+      <button type="button" class="btn" data-autope="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Fetch peers automatically</button>
       <button type="button" class="btn ghost" data-tpl="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Download peers file</button></div>
       <span data-seclist="${c}">Suggested peers: ${esc(SECTOR_PEERS[g || first].join(", "))}</span>
       ${p ? `<br>✓ ${esc(p.file)}: median ${fmt(p.mult)}× from ${p.n} peers (${esc(p.peers.map(x => x.name).join(", "))})` : ""}</div>`; };
-  return `<div class="small mute" style="margin-top:6px;font-weight:400">Pick 4 to 8 listed companies in the same business and of similar size. FinValue suggests a starting set from each company's sector: download the file, fill in each peer's market cap on the valuation date, borrowings, cash and EBITDA (from their annual reports or screener.in), delete any that aren't really comparable, and attach it.${one("A","a")}${one("B","b")}</div>`;
+  return `<div class="small mute" style="margin-top:6px;font-weight:400">Pick 4 to 8 listed companies in the same business and of similar size. <b>Fetch peers automatically</b> takes the peers in the sector you pick, closest in size, with their market cap on the valuation date and their latest borrowings, cash and EBITDA (fetched weekly, free, from Yahoo Finance; prices from NSE). Or download the file, fill it in yourself (annual reports or screener.in) and attach it.
+    <div style="margin-top:6px"><button type="button" class="btn" data-autope="AB" style="min-height:32px;padding:0 10px;font-size:13px">Fetch peers for both companies</button> <span id="autoPeMsg" role="status"></span></div>${one("A","a")}${one("B","b")}</div>`;
 }
 /* ---------- automatic share prices and peers (free) ----------
    Prices: a GitHub Action on main (.github/workflows/market-data.yml) downloads NSE's public end-of-day bhavcopy every weekday
    and keeps about a year of prices per ISIN on the market-data branch; the page reads them by the ISIN in the annual report.
-   Peers: data/peers_fundamentals.csv (built with the peers dataset builder below) gives each peer's shares, borrowings, cash and EBITDA;
+   Peers: peers_fundamentals.csv on the market-data branch (fetched weekly from Yahoo Finance by tools/market_data/peers.py) plus
+   data/peers_fundamentals.csv (built with the peers dataset builder below) give each peer's shares, borrowings, cash and EBITDA;
    market cap = closing price on the valuation date × shares. */
 const MD_BASE = "https://raw.githubusercontent.com/devp8-commits/GROUP-ISP-18-19-/market-data/";
 let mdSymCache = null, peersDsCache = null;
@@ -1059,30 +1062,53 @@ async function autoPrices(c, r, date){
   } catch (e) { say("fail", `Couldn't fetch prices for ISIN ${isin}: ${e.message || e}`); }
 }
 async function peersDataset(){ if (peersDsCache) return peersDsCache;
-  try { const r = await fetch("data/peers_fundamentals.csv", { cache: "no-cache" }); const t = r.ok ? await r.text() : "";
+  /* two sources: the automatic dataset the GitHub Action fetches every week (market-data branch) and the hand-built
+     data/peers_fundamentals.csv (peers dataset builder); a hand-built row replaces the automatic one for the same ISIN */
+  const read = async url => { try { const r = await fetch(url, { cache: "no-cache" }); const t = r.ok ? await r.text() : "";
     const lines = t.split(/\r?\n/).filter(l => l.trim() && !/^\s*#/.test(l)); const h = lines.length ? csvSplit(lines[0]).map(x => x.trim().toLowerCase()) : [];
-    peersDsCache = lines.slice(1).map(l => { const v = csvSplit(l), o = {}; h.forEach((k, i) => o[k] = v[i]); return o; }).filter(o => o.isin && o.company); }
-  catch (e) { peersDsCache = []; } return peersDsCache; }
+    return lines.slice(1).map(l => { const v = csvSplit(l), o = {}; h.forEach((k, i) => o[k] = v[i]); return o; }).filter(o => o.isin && o.company); } catch (e) { return []; } };
+  const [auto, local] = await Promise.all([read(MD_BASE + "peers_fundamentals.csv"), read("data/peers_fundamentals.csv")]);
+  const m = new Map(); auto.forEach(o => m.set(o.isin, o)); local.forEach(o => m.set(o.isin, o));
+  peersDsCache = [...m.values()]; return peersDsCache; }
+/* builds a peers file for one company: peers in its sector, closest in size, market cap on the valuation date */
+async function pickPeers(sector, name, isin, target, date){
+  const ds = await peersDataset(), me = normCo(name);
+  let cand = ds.filter(x => x.sector === sector && x.isin !== isin && normCo(x.company) !== me);
+  /* data checks from the weekly job: a peer marked "exclude:" (EBITDA or market cap doesn't reconcile with Yahoo's own figures, or old accounts) is left out */
+  const flagged = cand.filter(x => /(^|;\s*)exclude:/i.test(x.quality || "")).map(x => `${x.company} (${String(x.quality).match(/exclude:\s*([^;]*)/i)[1]})`);
+  cand = cand.filter(x => !/(^|;\s*)exclude:/i.test(x.quality || ""));
+  if (cand.length < 3) return { error: `the peers dataset has only ${cand.length} compan${cand.length===1?"y":"ies"} in ${sector} (at least 3 needed)${ds.length ? "" : "; the automatic dataset isn't on the market-data branch yet (run the Market data action)"}` };
+  if (target > 0) cand.sort((a, b) => Math.abs(Math.log(+a.ebitda_cr / target)) - Math.abs(Math.log(+b.ebitda_cr / target)));   /* closest in size first */
+  cand = cand.slice(0, 8);
+  /* the close on the last trading day before the valuation date, the same cut-off as the VWAP */
+  const upto = date ? new Date(Date.parse(date) - 864e5).toISOString().slice(0,10) : null;
+  const rows = [], noPrice = [], srcs = new Set(), notes = [];
+  await Promise.all(cand.map(async x => { const t = await mdPrices(x.isin).catch(() => null), lc = t && lastClose(t, upto);
+    if (!lc || !(+x.shares_cr > 0)) { noPrice.push(x.company); return; }
+    if (date && (Date.parse(date) - lc.t) / 864e5 > 7) { noPrice.push(x.company + ` (last price ${lc.d})`); return; }
+    srcs.add(/yahoo/i.test(x.source || "") ? "Yahoo Finance" : "annual reports");
+    if (x.quality) notes.push(`${x.company}: ${x.quality}`);
+    rows.push(`"${x.company.replace(/"/g,'""')}",${(lc.c * +x.shares_cr).toFixed(2)},${+x.borrowings_cr || 0},${+x.cash_cr || 0},${+x.ebitda_cr},${+x.minority_interest_cr || 0},"close ${lc.d} × ${x.shares_cr} cr shares; accounts to ${x.fy_end || "?"}${x.quality ? "; check: " + x.quality.replace(/"/g,"'") : ""}; ${(x.source || "").replace(/"/g,"'")}"`); }));
+  const csv = [`# FinValue peers file, built automatically for ${sector} on ${new Date().toISOString().slice(0,10)}. Market cap = close on the last trading day before ${date || "today"} × shares. Borrowings exclude lease liabilities.`,
+    ...(flagged.length ? [`# Left out after data checks: ${flagged.join("; ")}`] : []),
+    "company,market_cap_cr,borrowings_cr,cash_cr,ebitda_cr,minority_interest_cr,source_and_date", ...rows].join("\n");
+  return { csv, n: rows.length, noPrice, srcs: [...srcs], flagged, notes, consolidated: [...srcs].includes("Yahoo Finance") };
+}
 async function autoPeers(c, r, date){
   const msg = $("peMsg"+c), say = (cls, t) => { msg.className = "small " + cls; msg.textContent = t; }, who = c==="A" ? "transferee" : "transferor";
   if (arState.pe[c] && !arState.pe[c].auto) return;
   const byName = n => { const hit = SECTOR_RX.find(([, rx]) => { rx.lastIndex = 0; const t = rx.test(String(n||"")); rx.lastIndex = 0; return t; }); return hit ? hit[0] : null; };
   const sector = r.sector || byName(r.name);
   if (!sector) return say("", `Couldn't tell the ${who}'s sector from its report, so peers weren't picked automatically. Add a peers file.`);
-  const ds = await peersDataset(), me = normCo(r.name);
-  let cand = ds.filter(x => x.sector === sector && x.isin !== r.isin && normCo(x.company) !== me);
-  if (cand.length < 3) return say("", `Peers: the ${who} looks like ${sector}, but the peers dataset has only ${cand.length} compan${cand.length===1?"y":"ies"} in that sector (at least 3 needed). Add peers with the dataset builder in the guide, or attach a peers file.`);
   const target = [r.pbt, r.fin, r.dep].every(v => v != null) ? r.pbt + r.fin + r.dep - (r.oi || 0) : null;
-  if (target > 0) cand.sort((a, b) => Math.abs(Math.log(+a.ebitda_cr / target)) - Math.abs(Math.log(+b.ebitda_cr / target)));   /* closest in size first */
-  cand = cand.slice(0, 8);
-  const rows = [], noPrice = [];
-  for (const x of cand) { const t = await mdPrices(x.isin).catch(() => null), lc = t && lastClose(t, date);
-    if (!lc || !(+x.shares_cr > 0)) { noPrice.push(x.company); continue; }
-    rows.push(`"${x.company.replace(/"/g,'""')}",${(lc.c * +x.shares_cr).toFixed(2)},${+x.borrowings_cr || 0},${+x.cash_cr || 0},${+x.ebitda_cr},${+x.minority_interest_cr || 0}`); }
+  const got = await pickPeers(sector, r.name, r.isin, target, date);
+  if (got.error) return say("", `Peers: the ${who} looks like ${sector}, but ${got.error}. Add peers with the dataset builder in the guide, or attach a peers file.`);
+  const noPrice = got.noPrice;
   try {
-    const pe = { ...parsePeersCSV("company,market_cap_cr,borrowings_cr,cash_cr,ebitda_cr,minority_interest_cr\n" + rows.join("\n")),
+    const pe = { ...parsePeersCSV(got.csv),
       file: `Peers dataset, ${sector} (picked automatically)`, auto: true, sector };
     noPrice.forEach(n => pe.dropped.push({ name: n, why: "no price on the valuation date" }));
+    got.flagged.forEach(n => pe.dropped.push({ name: n, why: "failed the data checks" }));
     arState.pe[c] = pe; $(`arMult${c}`).value = pe.mult;
     say("pass", `Peers picked automatically (${sector}, closest in size): median EV/EBITDA ${pe.mult}× from ${pe.n} (${pe.peers.map(p => p.name + " " + p.m + "×").join(", ")})${pe.dropped.length ? `; left out ${pe.dropped.map(d => d.name + " (" + d.why + ")").join(", ")}` : ""}. Check they really fit.`);
     log(`Picked ${who} peers automatically: ${sector}, median ${pe.mult}×`);
@@ -1933,6 +1959,35 @@ $("docRows").addEventListener("change", e => { const t = e.target; if (!t.datase
   arState.autoCase = D; applyPeers(t.dataset.pe, t.files[0], () => {}); });
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.sec) return;
   const l = document.querySelector(`[data-seclist="${t.dataset.sec}"]`); if (l) l.textContent = "Suggested peers: " + SECTOR_PEERS[t.value].join(", "); });
+$("docRows").addEventListener("click", async e => { const b = e.target.closest("[data-autope]"); if (!b) return;
+  const say = (cls, t) => { const out = $("autoPeMsg"); if (out) { out.className = "small " + cls; out.textContent = t; } };
+  if (st.g1) { say("fail", "The weights are already approved at Gate 1. Start the case again to add peers."); return; }
+  const list = b.dataset.autope === "AB" ? ["A","B"] : [b.dataset.autope], done = [], problems = [];
+  document.querySelectorAll("[data-autope]").forEach(x => x.disabled = true); say("mute", "Fetching peers…");
+  const date = D.a?.date || D.b?.date;
+  for (const c of list) {
+    const co = c==="A" ? "a" : "b", i = c==="A" ? 0 : 1, who = c==="A" ? "Transferee" : "Transferor";
+    const sector = document.querySelector(`select[data-sec="${c}"]`)?.value, fg = k => D.arx?.figs?.[k]?.[i];
+    const target = ["pbt","fin","dep"].every(k => fg(k) != null) ? fg("pbt") + fg("fin") + fg("dep") - (fg("oi") || 0) : null;
+    try {
+      const got = await pickPeers(sector, D[co].name, D.arx?.px?.[c]?.isin || "", target, date);
+      if (got.error) { problems.push(`${who}: ${got.error}`); continue; }
+      if (got.n < 3) { problems.push(`${who}: only ${got.n} peer${got.n===1?"":"s"} had a price on ${date}${got.noPrice.length ? " (no price: " + got.noPrice.join(", ") + ")" : ""}`); continue; }
+      const nm = String(D[co].name).replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/ +/g,"_");
+      const file = { name: `peers_${nm}_auto.csv`, text: async () => got.csv };
+      arState.autoCase = D; let err = "";
+      await applyPeers(c, file, (cls, t) => { if (cls === "fail") err = t; });
+      if (err) problems.push(`${who}: ${err}`); else {
+        const basis = String(D.arx?.basis?.[i] || "");
+        done.push(`${who}: ${got.n} peers${got.noPrice.length ? ", left out " + got.noPrice.join(", ") + " (no price on the date)" : ""}${got.flagged.length ? ", left out after data checks " + got.flagged.join(", ") : ""}${got.consolidated && /standalone/i.test(basis) ? ". Note: peer figures are consolidated but " + D[co].name + "'s are standalone; use its consolidated figures or a hand-built peers file for a like-for-like multiple" : ""}`);
+        log(`Fetched ${who.toLowerCase()} peers automatically (${sector}): ${got.n} companies, data from ${got.srcs.join(" and ")}`); }
+    } catch (err) { problems.push(`${who}: ${err.message || err}`); }
+  }
+  document.querySelectorAll("[data-autope]").forEach(x => x.disabled = false);
+  const msg = [done.length ? "✓ " + done.join("; ") + ". Check each peer really fits the business before Gate 1." : "", problems.join("; ")].filter(Boolean).join(" ");
+  const res = $("caseRes"); if (res) res.innerHTML = `<span class="${problems.length ? (done.length ? "mute" : "fail") : "pass"}">${esc(msg)}</span>`;
+  say(problems.length && !done.length ? "fail" : "pass", msg);
+});
 $("docRows").addEventListener("click", e => { const b = e.target.closest("[data-tpl]"); if (!b) return; const c = b.dataset.tpl, co = c==="A" ? "a" : "b";
   const sec = document.querySelector(`select[data-sec="${c}"]`)?.value || Object.keys(SECTOR_PEERS)[0], nm = String(D[co].name).replace(/[^A-Za-z0-9 ]/g,"").trim();
   download(`FinValue peers - ${nm} - ${sec.replace(/[^A-Za-z0-9 ]/g,"").replace(/\s+/g," ")}.csv`, peersTemplate(sec), "text/csv"); });
