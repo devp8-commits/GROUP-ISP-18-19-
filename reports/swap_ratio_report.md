@@ -2,7 +2,7 @@
 
 *Generated 2026-12-15 from made-up data. Draft for review by a Registered Valuer; not a final opinion.*
 
-Merger of **Beta Fabrics Ltd** (transferor (merges into Alpha)) into **Alpha Textiles Ltd** (transferee (issues new shares)). Valuation date 2026-12-31. Values per share in INR.
+Merger of **Beta Fabrics Ltd**, the transferor (merges into Alpha), into **Alpha Textiles Ltd**, the transferee (issues new shares). Valuation date 2026-12-31. Values per share in INR.
 
 ## 1. Consistency checks
 

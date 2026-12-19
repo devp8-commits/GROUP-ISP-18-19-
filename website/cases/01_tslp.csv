@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Tata Steel Ltd,Tata Steel Long Products Ltd
+meta,face_value,1,10
+meta,valuation_date,2022-09-22,2022-09-22
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,10,
+meta,published_ratio,67:10,
+meta,source,https://www.tatasteel.com/media/16667/03valuationreport.pdf,
+value,MP,100,682,50,50,
+value,CCM,112,735,50,50,
+value,DCF,NA,NA,0,0,Projections not shared: price-sensitive for listed companies.
+value,ECV,NA,NA,0,0,
+value,NAV,89,637,0,0,Both are operating businesses; book value doesn't show earning power.

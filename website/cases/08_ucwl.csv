@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,JK Lakshmi Cement Ltd,Udaipur Cement Works Ltd
+meta,face_value,5,4
+meta,valuation_date,2024-07-30,2024-07-30
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,100,
+meta,published_ratio,4:100,
+meta,source,https://www.jklakshmicement.com/wp-content/uploads/2025/02/Valuation-Report_JKLC.pdf,
+value,MP,870.35,41.88,25,50,
+value,CCM,1138.17,NA,25,0,Not used for Udaipur Cement: its size and an ongoing 2.5 MTPA capacity ramp-up make peers a poor fit.
+value,DCF,1113.77,42.6,50,50,
+value,ECV,NA,NA,0,0,
+value,NAV,280.41,15.63,0,0,Going concerns: earning power matters more than net assets.

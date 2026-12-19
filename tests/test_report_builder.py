@@ -23,7 +23,9 @@ class CommittedDraftTests(unittest.TestCase):
             self.committed = f.read()
 
     def test_report_matches_committed_draft_exactly(self):
-        self.assertEqual(self.text, self.committed)
+        # Ignore the "Generated <date>" stamp: running main.py rewrites it with today's date.
+        stamp = re.compile(r"Generated \d{4}-\d{2}-\d{2} ")
+        self.assertEqual(stamp.sub("Generated <date> ", self.text), stamp.sub("Generated <date> ", self.committed))
 
     def test_base_ratio_matches_committed_draft(self):
         self.assertIn(BASE_RATIO_LINE, self.text)

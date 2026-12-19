@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Tata Consumer Products Ltd,Tata Coffee Ltd (remaining business)
+meta,face_value,1,1
+meta,valuation_date,2022-03-28,2022-03-28
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,55,
+meta,published_ratio,14:55,
+meta,source,https://www.cse-india.com/upload/upload/Tata_Consumer-joint-valuation-report.pdf,
+value,MP,754.26,NA,24,0,The remaining Tata Coffee business has no separate share price after the demerger.
+value,CCM,720.67,183.18,16,40,
+value,DCF,781.18,203.15,60,60,
+value,ECV,NA,NA,0,0,
+value,NAV,NA,NA,0,0,Asset approach not adopted: both continue as going concerns.

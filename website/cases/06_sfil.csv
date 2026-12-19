@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Devyani International Ltd,Sapphire Foods India Ltd
+meta,face_value,1,2
+meta,valuation_date,2025-12-31,2025-12-31
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,100,
+meta,published_ratio,177:100,
+meta,source,https://dil-rjcorp.com/wp-content/uploads/2026/01/valuation-report.pdf,
+value,MP,158.24,281.04,50,50,Shares regularly and freely traded; NSE used for its higher volumes.
+value,CCM,NA,NA,0,0,
+value,DCF,170.62,301.29,50,50,Captures earning potential and growth; management projections were available.
+value,ECV,NA,NA,0,0,
+value,NAV,NA,NA,0,0,"Suited to asset-heavy or investment companies, not these."
