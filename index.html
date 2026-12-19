@@ -400,6 +400,14 @@ footer{background:#070708}
             <label class="arfile"><span>Transferee's share prices <span class="mute">(NSE/BSE CSV, optional)</span></span><input type="file" id="pxFileA" accept=".csv,text/csv"><span class="small mute" id="pxMsgA"></span></label>
             <label class="arfile"><span>Transferor's share prices <span class="mute">(NSE/BSE CSV, optional)</span></span><input type="file" id="pxFileB" accept=".csv,text/csv"><span class="small mute" id="pxMsgB"></span></label>
           </div>
+          <p class="small mute" style="margin:12px 0 0">Optional: a comparable companies file for each company (4 to 8 listed peers with market cap, borrowings, cash and EBITDA). FinValue works out each peer's EV/EBITDA, drops outliers, takes the median and uses the comparable companies method.</p>
+          <div class="arup">
+            <label class="arfile"><span>Transferee's peers <span class="mute">(CSV, optional)</span></span><input type="file" id="peFileA" accept=".csv,text/csv"><span class="small mute" id="peMsgA"></span></label>
+            <label class="arfile"><span>Transferor's peers <span class="mute">(CSV, optional)</span></span><input type="file" id="peFileB" accept=".csv,text/csv"><span class="small mute" id="peMsgB"></span></label>
+          </div>
+          <details class="guide" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Where to get the share price and peers files, and how FinValue uses them</summary>
+            <div class="small" id="dataGuide" style="line-height:1.6"></div>
+          </details>
           <div class="up" style="margin-top:10px"><button type="button" class="btn" id="arRead">Read again</button><a class="btn ghost" href="samples/Orion_Polymers_Annual_Report_2025-26.pdf" download>Sample: transferee report (379 pages)</a><a class="btn ghost" href="samples/Nova_Plastics_Annual_Report_2025-26.pdf" download>Sample: transferor report (319 pages)</a></div>
           <p id="arMsg" class="small" role="status" style="margin-top:10px"></p>
           <div id="arReview" hidden>
@@ -982,14 +990,19 @@ function arFacts(c, co){
   f.roe = f.pat != null && f.equity > 0 ? f.pat / f.equity : null;
   f.de = f.debt != null && f.equity > 0 ? f.debt / f.equity : null;
   f.ebitda = [f.pbt, f.fin, f.dep].every(v => v != null) ? f.pbt + f.fin + f.dep - (f.oi || 0) : null;
-  f.oneOff = f.pat != null && f.pbt != null && f.pat > f.pbt * 1.15;   /* profit after tax above profit before tax: exceptional or discontinued items */
+  f.oneOff = f.pat != null && f.pbt != null && f.pat > f.pbt * 1.15;
+  const C = co==="a" ? "A" : "B"; f.px = x.px?.[C] || null; f.pe = x.pe?.[C] || null;
+  /* SEBI ICDR "frequently traded": shares traded in the 240 trading days before the relevant date ≥ 10% of shares outstanding */
+  f.turnover = f.px?.vol240 && f.shares > 0 ? f.px.vol240 / (f.shares * 1e7) : null;
+  f.thin = f.turnover != null && f.px.n240 >= 240 ? f.turnover < 0.10 : c[co].infrequent ? true : null;   /* profit after tax above profit before tax: exceptional or discontinued items */
   return f;
 }
 function factSuggest(c, co){
   const i = co==="a"?0:1, has = m => c.rows[m]?.[i] != null, f = arFacts(c, co);
   const earn = ["CCM","DCF","ECV"].filter(has), w = ORDER.map(() => 0), set = (m, v) => { w[ORDER.indexOf(m)] = v; };
   let rule;
-  if (has("MP") && earn.length) { set("MP", 50); earn.forEach(m => set(m, 50/earn.length)); rule = "mp+earn"; }
+  const mpW = f.thin ? 25 : 50;   /* thinly traded shares: the price is less reliable, so it carries less */
+  if (has("MP") && earn.length) { set("MP", mpW); earn.forEach(m => set(m, (100-mpW)/earn.length)); rule = "mp+earn"; }
   else if (has("MP")) { set("MP", has("NAV") ? 50 : 100); if (has("NAV")) set("NAV", 50); rule = "mp-only"; }
   else if (earn.length) { earn.forEach(m => set(m, 100/earn.length)); rule = "earn"; }
   else if (has("NAV")) { set("NAV", 100); rule = "nav-only"; }
@@ -1008,21 +1021,29 @@ function factReason(m, co){
   const share = wt ? `Weight ${wt}%: ` : "Weight 0%: ";
   const pages = p => p ? ` (annual report ${p})` : "";
   if (m === "MP") {
-    if (v != null) return `${share}${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""} and its shares trade on the exchanges, so the price investors actually pay is the most direct, independent evidence of value. Using the higher of the 90-day and 10-day volume-weighted average price (VWAP ₹${fmt(v)}) smooths out daily swings and short-term spikes. For listed companies, Indian swap-ratio reports normally give market price the largest single weight, so it carries half and the earnings-based methods share the rest.`;
-    return f.listed ? `Not used. ${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""}, so market price would normally be one of the main methods, but no NSE/BSE share price history was provided and FinValue never makes up a price. Adding the price CSV in step 4 brings it in at 50%. Without it, the ratio rests on book figures only, so treat it as a first estimate.`
+    if (v != null) {
+      const px = f.px, src = px ? ` from ${px.file}: 90-day VWAP ₹${fmt(px.v90)} and 10-day VWAP ₹${fmt(px.v10)}, ${px.from} to ${px.to}` : "";
+      const turn = f.turnover == null ? "" : px.n240 < 240
+        ? ` In the ${px.n240} trading days in the file, ${pct(f.turnover)} of its shares changed hands. SEBI's ICDR test for frequently traded shares (at least 10% traded) uses 240 trading days, so download a full year of prices to run it properly.`
+        : ` In the last 240 trading days ${pct(f.turnover)} of its shares changed hands, ${f.turnover >= 0.10 ? "above the 10% that SEBI's ICDR rules use to call shares frequently traded, so the price is reliable" : "below the 10% that SEBI's ICDR rules use to call shares frequently traded, so the price is less reliable"}.`;
+      return `${share}${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""} and its shares trade on the exchanges, so the price investors actually pay is the most direct, independent evidence of value, and shareholders will judge the ratio against it. VWAP ₹${fmt(v)} is the higher of the 90-day and 10-day volume-weighted average prices${src}, the SEBI ICDR pricing convention; it smooths out daily swings and short-term spikes.${turn} ${f.thin ? "Because trading is thin, market price carries 25% and the earnings-based methods share the rest." : "Indian swap-ratio reports for listed companies often give market price the largest single weight, so here it carries half and the earnings-based methods share the rest."}`;
+    }
+    return f.listed ? `Not used. ${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""}, so market price would normally be one of the main methods, but no NSE/BSE share price history was provided and FinValue never makes up a price. Adding the NSE/BSE price CSV in step 4 brings it in at 50% (25% if the shares turn out to be thinly traded). Without it, the ratio rests on book figures only, so treat it as a first estimate.`
       : `Not used. No share price history was provided for ${nm}. If its shares are listed and traded, add the NSE/BSE price CSV in step 4: market price would then normally be one of the main methods (50%). If it is unlisted, there is no market price and this method doesn't apply.`;
   }
   if (m === "DCF") return v != null ? `${share}Discounted cash flow values the business on its own future cash flows, the most complete income method when management projections are available.`
     : `Not used. Discounted cash flow needs management's cash-flow projections for the next 3 to 5 years. An annual report gives only past results, and FinValue doesn't invent forecasts.`;
   if (m === "CCM") {
-    if (v != null) return `${share}EBITDA ${crf(f.ebitda)} (profit before tax + finance costs + depreciation − other income) × the peer EV/EBITDA multiple, less borrowings ${crf(f.debt)}, plus cash ${crf(f.cash)}. This shows what investors pay for similar listed businesses, which is a market check on the earnings method.`;
-    return `Not used. No peer EV/EBITDA multiple was given.${f.ebitda > 0 ? ` The report gives an EBITDA of ${crf(f.ebitda)}, so one industry multiple is all this method needs.` : ""}`;
+    if (v != null) { const pe = f.pe, mult = D.arx?.assume?.["mult"+(co==="a"?"A":"B")];
+      const peerTxt = pe ? ` The ${fmt(pe.mult)}× multiple is the median of ${pe.n} listed peers (${pe.peers.map(x => `${x.name} ${fmt(x.m,1)}×`).join(", ")})${pe.dropped.length ? `; left out: ${pe.dropped.map(d => `${d.name} (${d.why})`).join(", ")}` : ""}. The median is used because one unusual peer can't move it much.${pe.warn ? " Caution: "+pe.warn+"." : ""}` : "";
+      return `${share}EBITDA ${crf(f.ebitda)} (profit before tax + finance costs + depreciation − other income) × ${mult ? fmt(mult)+"× " : ""}peer EV/EBITDA, less borrowings ${crf(f.debt)}, plus cash ${crf(f.cash)}, gives the equity value. This shows what investors pay today for similar listed businesses, so it checks the earnings method against the market, and EBITDA is less affected than profit by differences in borrowing and depreciation.${peerTxt}`; }
+    return `Not used. No comparable companies file was given.${f.ebitda > 0 ? ` The report gives an EBITDA of ${crf(f.ebitda)}, so a file of 4 to 8 listed peers (see "Where to get the share price and peers files") is all this method needs.` : ""}`;
   }
   if (m === "ECV") {
     if (v == null) return f.pat != null && f.pat <= 0 ? `Not used. ${nm} made a loss (${crf(f.pat)}), so there are no earnings to capitalise.` : "Not used. Profit for the year or the capitalisation rate is missing.";
     const parts = [];
     parts.push(`${nm} made a profit of ${crf(f.pat)}${f.patPrev != null ? ` this year and ${crf(f.patPrev)} last year` : ""}${pages(f.pgPat)}.`);
-    parts.push(`Both companies carry on their businesses after the merger, so what each company's shares are worth to the other's shareholders depends mainly on the profit it brings in.`);
+    parts.push(`Both businesses carry on after the merger, so what each one contributes to the merged company, and what its shareholders should get for it, depends mainly on the profit it earns.`);
     parts.push(`Maintainable profit ${crf(f.fmp)}${f.patPrev != null ? " (two-year average, so one good or bad year doesn't swing the ratio)" : ""} is capitalised at ${f.cap}%, giving ₹${fmt(v)} per share.`);
     parts.push(`The same ${f.cap}% rate is applied to both companies, so the comparison is like for like.`);
     if (f.growth != null && Math.abs(f.growth) >= 0.2) parts.push(`Profit ${f.growth > 0 ? "rose" : "fell"} ${pct(Math.abs(f.growth))} in one year, another reason to average the two years.`);
@@ -1036,7 +1057,7 @@ function factReason(m, co){
     if (v == null) return "Not used. Total equity was not found or is not positive.";
     const ecv = D.rows.ECV?.[i], cmp = ecv != null && f.roe != null && f.cap ? ` ${nm} earns ${pct(f.roe)} on its equity, ${f.roe*100 < f.cap ? "below" : "above"} the ${f.cap}% capitalisation rate, which is why book value per share (₹${fmt(v)}) is ${v > ecv ? "higher" : "lower"} than the earnings value (₹${fmt(ecv)}).` : "";
     if (wt) return `${share}No earnings-based method has a value for ${nm}, so book value (total equity ${crf(f.equity)} ÷ ${fmt(f.shares)} cr shares) is the only basis available.${cmp}`;
-    return `${share}Book value per share = total equity ${crf(f.equity)}${pages(f.pgEq)} ÷ ${fmt(f.shares)} cr shares. Both companies carry on as going concerns and none of their assets are being sold, so book value shows what was spent on the assets, not what they will earn for shareholders. Indian valuers usually leave it at 0% in such mergers and show it only as a cross-check.${cmp}`;
+    return `${share}Book value per share = total equity ${crf(f.equity)}${pages(f.pgEq)} ÷ ${fmt(f.shares)} cr shares. Both companies carry on as going concerns and none of their assets are being sold, so book value shows what was spent on the assets, not what they will earn for shareholders. In mergers of going concerns, Indian valuers often give it 0% and show it only as a cross-check.${cmp}`;
   }
   return "";
 }
@@ -1067,14 +1088,14 @@ function docsFor(c){
     { k:"wA", label:`${c.a.name}: ${c.ars ? "annual report and valuation workings" : "valuation workings"}`, req:true, have: c.ars?.a ? `Annual report ${c.ars.a} + FinValue workings` : pre },
     { k:"wB", label:`${c.b.name}: ${c.ars ? "annual report and valuation workings" : "valuation workings"}`, req:true, have: c.ars?.b ? `Annual report ${c.ars.b} + FinValue workings` : pre },
     { k:"price", label:"Share price data for VWAP (NSE/BSE)", req:listed, have: pre || (c.ars && (c.ars.pa || c.ars.pb) ? "Price history " + [c.ars.pa, c.ars.pb].filter(Boolean).join(", ") : null) },
-    { k:"peers", label:"Comparable companies file", req:peers, have: pre },
+    { k:"peers", label:"Comparable companies file", req:peers, have: pre || (c.ars && (c.ars.ca || c.ars.cb) ? "Peers " + [c.ars.ca, c.ars.cb].filter(Boolean).join(", ") : null) },
     { k:"board", label:"Audit Committee / Board appointment letter", req:false, have: null } ];
 }
 function docRowsHTML(){
   if (!st.found) return '<tr><td colspan="3" class="mute">No case open yet.</td></tr>';
   return docsFor(D).map(d => { const got = st.docs[d.k] || d.have;
-    if (d.k === "price" && D.ars && D.kind === "upload" && !st.g1) { const pb = co => `<label class="btn ghost" style="min-height:36px;padding:0 12px;cursor:pointer;font-size:13.5px">${co==="A" ? "Transferee" : "Transferor"} CSV<input type="file" accept=".csv,text/csv" data-px="${co}" hidden></label>`;
-      return `<tr><td>${esc(d.label)}${d.req?"":' <span class="mute small">(optional: adds the market price method)</span>'}</td><td class="${got?"pass":d.req?"fail":"na"}">${got ? "✓ "+esc(got) : d.req ? "Missing" : "Not attached"}</td><td><div class="up" style="gap:6px">${pb("A")}${pb("B")}</div></td></tr>`; }
+    if ((d.k === "price" || d.k === "peers") && D.ars && D.kind === "upload" && !st.g1) { const attr = d.k === "price" ? "data-px" : "data-pe", pb = co => `<label class="btn ghost" style="min-height:36px;padding:0 12px;cursor:pointer;font-size:13.5px">${co==="A" ? "Transferee" : "Transferor"} CSV<input type="file" accept=".csv,text/csv" ${attr}="${co}" hidden></label>`;
+      return `<tr><td>${esc(d.label)}${d.req?"":` <span class="mute small">(optional: adds the ${d.k === "price" ? "market price" : "comparable companies"} method)</span>`}</td><td class="${got?"pass":d.req?"fail":"na"}">${got ? "✓ "+esc(got) : d.req ? "Missing" : "Not attached"}</td><td><div class="up" style="gap:6px">${pb("A")}${pb("B")}</div></td></tr>`; }
     return `<tr><td>${esc(d.label)}${d.req?"":' <span class="mute small">(optional)</span>'}</td><td class="${got?"pass":d.req?"fail":"na"}">${got ? "✓ "+esc(got) : d.req ? "Missing" : "Not attached"}</td><td>${!got || st.docs[d.k] ? `<label class="btn ghost" style="min-height:36px;padding:0 12px;cursor:pointer;font-size:13.5px">Attach<input type="file" data-doc="${d.k}" hidden></label>` : ""}</td></tr>`; }).join(""); }
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.doc || !t.files[0]) return; st.docs[t.dataset.doc] = t.files[0].name; log(`Attached ${t.files[0].name} to the case file`); paint(); });
 /* step 3: find the case by case no., company name or registration no. */
@@ -1305,7 +1326,7 @@ $("ncForm").addEventListener("submit", e => {
   box.hidden = true;
   CASES.push(d); saveMyCases([...myCases(), d]); sugCache.clear(); caseOpts(); $("caseSel").value = CASES.indexOf(d);
   $("ncForm").reset(); ["A","B"].forEach(c => $("ncH"+c).textContent = c==="A" ? "Issuing company" : "Merging company"); ncOpen(false);
-  $("arReview").hidden = true; $("arOut").innerHTML = ""; $("arMsg").textContent = ""; arState.A = arState.B = null; arState.used = false; arState.files = {}; arState.px = {}; $("pxMsgA").textContent = $("pxMsgB").textContent = "";
+  $("arReview").hidden = true; $("arOut").innerHTML = ""; $("arMsg").textContent = ""; arState.A = arState.B = null; arState.used = false; arState.files = {}; arState.px = {}; arState.pe = {}; $("pxMsgA").textContent = $("pxMsgB").textContent = $("peMsgA").textContent = $("peMsgB").textContent = "";
   $("caseRes").innerHTML = `<span class="pass">Created ${esc(d.caseNo)}. Attach its documents in step 4.</span>`;
   log(`Created case ${d.caseNo}: ${d.b.name} → ${d.a.name}`);
   openCase(d);
@@ -1450,6 +1471,8 @@ function arValues(f, o){
   why.CCM = ebitda == null ? "EBITDA couldn't be built (profit before tax, finance costs or depreciation missing)" : !(o.mult > 0) ? "No peer EV/EBITDA multiple given" :
     `EBITDA ₹${cr(ebitda)} cr (PBT + finance costs + depreciation − other income) × ${o.mult} − borrowings ₹${cr(f.debt || 0)} cr + cash ₹${cr(f.cash || 0)} cr, ÷ ${cr(sh)} cr shares`;
   if (res.CCM != null && res.CCM <= 0) { res.CCM = null; why.CCM += " gives a negative equity value, so the method isn't used"; }
+  const pe = o.pe && o.pe.mult === o.mult ? o.pe : null;
+  if (pe && res.CCM != null) why.CCM += ` (median of ${pe.n} peers: ${pe.peers.map(x => x.name).join(", ")})`;
   const px = o.px && o.px.used === o.vwap ? o.px : null;
   res.MP = o.vwap > 0 ? r2(o.vwap) : null;
   why.MP = px ? `Higher of the 90-trading-day VWAP ₹${px.v90} and the 10-day VWAP ₹${px.v10}, from ${px.file} (${px.from} to ${px.to}${px.warn ? "; "+px.warn : ""})`
@@ -1495,10 +1518,94 @@ function parsePriceCSV(text, upto){
   const d90 = rows.slice(0, 90), d10 = rows.slice(0, 10), v90 = vwap(d90), v10 = vwap(d10), fd = t => new Date(t).toISOString().slice(0,10);
   if (!(v90 > 0) || !(v10 > 0)) throw new Error("Couldn't work out a VWAP from this file.");
   const r2 = x => Math.round(x*100)/100;
-  return { v90: r2(v90), v10: r2(v10), used: r2(Math.max(v90, v10)), n: d90.length, from: fd(d90[d90.length-1].d), to: fd(d90[0].d),
+  const d240 = rows.slice(0, 240), vol240 = d240.every(r => r.v >= 0) ? d240.reduce((s,r) => s + (r.v > 0 ? r.v : 0), 0) : null;
+  return { v90: r2(v90), v10: r2(v10), used: r2(Math.max(v90, v10)), n: d90.length, from: fd(d90[d90.length-1].d), to: fd(d90[0].d), vol240: vol240 > 0 ? vol240 : null, n240: d240.length,
     warn: d90.length < 90 ? `only ${d90.length} trading days in the file` : "" };
 }
-const arState = { A: null, B: null, files: {}, px: {} };
+/* comparable companies file -> median EV/EBITDA.
+   Columns (any order, ₹ crore): company, market_cap_cr, borrowings_cr, cash_cr, ebitda_cr; optional minority_interest_cr, or ev_ebitda given directly.
+   EV = market cap + borrowings + minority interest − cash. Peers with EBITDA ≤ 0 or EV ≤ 0 are dropped (the multiple means nothing),
+   and with 5 or more peers, multiples outside 1.5 × the interquartile range are dropped as outliers. The median is used because one odd peer can't move it much. */
+function parsePeersCSV(text){
+  const lines = text.replace(/^\uFEFF/,"").split(/\r?\n/).filter(l => l.trim() && !/^\s*#/.test(l));
+  const hi = lines.findIndex(l => /company|name|peer/i.test(l));
+  if (hi < 0) throw new Error("No 'company' column found. Use FinValue's peers template.");
+  const head = csvSplit(lines[hi]).map(h => h.toLowerCase().replace(/[^a-z0-9]/g,""));
+  const col = rx => head.findIndex(h => rx.test(h));
+  const cN = col(/^(company|name|peer|companyname)/), cM = col(/^(marketcap|mcap|marketcapitalisation|marketcapitalization)/), cB = col(/^(borrowings|debt|totaldebt|grossdebt)/),
+        cC = col(/^(cash|cashandequivalents|cashandcashequivalents)/), cE = col(/^ebitda/), cI = col(/^(minority|noncontrolling|nci)/), cX = col(/^(evebitda|evtoebitda|multiple)/);
+  if (cN < 0) throw new Error("No 'company' column found. Use FinValue's peers template.");
+  if (cX < 0 && (cM < 0 || cE < 0)) throw new Error("The file needs market_cap_cr and ebitda_cr columns (or an ev_ebitda column).");
+  const used = [], dropped = [];
+  lines.slice(hi + 1).map(csvSplit).forEach(r => { const name = r[cN]; if (!name) return;
+    let m = cX >= 0 ? pxNum(r[cX]) : NaN, how = "given";
+    if (!(m > 0) && cM >= 0 && cE >= 0) { const mc = pxNum(r[cM]), e = pxNum(r[cE]), b = cB >= 0 ? pxNum(r[cB]) || 0 : 0, c = cC >= 0 ? pxNum(r[cC]) || 0 : 0, mi = cI >= 0 ? pxNum(r[cI]) || 0 : 0;
+      if (!(mc > 0)) { dropped.push({ name, why: "no market cap" }); return; }
+      if (!(e > 0)) { dropped.push({ name, why: "EBITDA not positive" }); return; }
+      const ev = mc + b + mi - c; if (!(ev > 0)) { dropped.push({ name, why: "enterprise value not positive" }); return; }
+      m = ev / e; how = "computed"; }
+    if (!(m > 0)) { dropped.push({ name, why: "no usable multiple" }); return; }
+    used.push({ name, m: Math.round(m*100)/100, how }); });
+  const med = a => { const v = a.map(x => x.m).sort((x,y) => x-y), n = v.length; return n % 2 ? v[(n-1)/2] : (v[n/2-1] + v[n/2]) / 2; };
+  let keep = used;
+  if (used.length >= 5) { const v = used.map(x => x.m).sort((x,y) => x-y), q = f => { const i = (v.length-1)*f, lo = Math.floor(i); return v[lo] + (v[Math.ceil(i)] - v[lo]) * (i - lo); };
+    const q1 = q(0.25), q3 = q(0.75), iqr = q3 - q1, lo = q1 - 1.5*iqr, hiB = q3 + 1.5*iqr;
+    keep = used.filter(x => x.m >= lo && x.m <= hiB); used.filter(x => !keep.includes(x)).forEach(x => dropped.push({ name: x.name, why: `outlier at ${x.m}×` })); }
+  if (keep.length < 2) throw new Error(`Only ${keep.length} usable peer${keep.length===1?"":"s"}; give at least 3 (ideally 4 to 8).`);
+  const mult = Math.round(med(keep)*100)/100, vals = keep.map(x => x.m);
+  return { mult, n: keep.length, peers: keep, dropped, lo: Math.min(...vals), hi: Math.max(...vals),
+    warn: keep.length < 3 ? "fewer than 3 peers: a single company sets the multiple" : keep.length > 10 ? "more than 10 peers: check every one is really comparable" : "" };
+}
+const SECTOR_PEERS = {
+  "Oil refining & petrochemicals": ["Indian Oil Corporation","Bharat Petroleum Corporation","Hindustan Petroleum Corporation","Mangalore Refinery and Petrochemicals","Chennai Petroleum Corporation"],
+  "Oil & gas exploration": ["Oil and Natural Gas Corporation","Oil India"],
+  "Metals: aluminium, zinc, copper": ["Hindalco Industries","National Aluminium Company","Hindustan Zinc","Hindustan Copper"],
+  "Steel": ["Tata Steel","JSW Steel","Steel Authority of India","Jindal Steel & Power"],
+  "Mining: iron ore, coal": ["NMDC","Coal India","Sandur Manganese & Iron Ores"],
+  "Power generation": ["NTPC","Tata Power","JSW Energy","Torrent Power","NHPC"],
+  "Telecom": ["Bharti Airtel","Indus Towers","Tata Communications"],
+  "Retail": ["Avenue Supermarts","Trent","Aditya Birla Fashion and Retail","V-Mart Retail"],
+  "Cement": ["UltraTech Cement","Ambuja Cements","ACC","Shree Cement","Dalmia Bharat"],
+  "IT services": ["Tata Consultancy Services","Infosys","HCL Technologies","Wipro","Tech Mahindra"],
+  "FMCG": ["Hindustan Unilever","Nestle India","Britannia Industries","Dabur India","Marico"],
+  "Pharmaceuticals": ["Sun Pharmaceutical Industries","Dr. Reddy's Laboratories","Cipla","Lupin","Zydus Lifesciences"],
+  "Specialty chemicals": ["SRF","Navin Fluorine International","Deepak Nitrite","Vinati Organics","Aarti Industries"],
+  "Plastics & pipes": ["Supreme Industries","Astral","Finolex Industries","Prince Pipes and Fittings"],
+  "Automobiles": ["Maruti Suzuki India","Mahindra & Mahindra","Tata Motors","Bajaj Auto","Hero MotoCorp"]
+};
+function peersTemplate(sector){
+  const head = "company,market_cap_cr,borrowings_cr,cash_cr,ebitda_cr,minority_interest_cr,source_and_date";
+  const rows = (SECTOR_PEERS[sector] || ["Peer 1","Peer 2","Peer 3","Peer 4","Peer 5"]).map(n => `"${n}",,,,,,`);
+  return [`# FinValue peers file. ₹ crore. Market cap on the valuation date; borrowings, cash, EBITDA from the latest full year (same year as the company being valued).`,
+    `# EBITDA = profit before tax + finance costs + depreciation − other income. Delete peers that aren't really comparable; keep 4 to 8.`, head, ...rows].join("\n");
+}
+function renderDataGuide(){
+  const opts = Object.keys(SECTOR_PEERS).map(k => `<option>${esc(k)}</option>`).join("");
+  $("dataGuide").innerHTML = `
+  <h4 style="margin:12px 0 4px">1. Share prices for VWAP</h4>
+  <ul>
+    <li><b>Where:</b> NSE: <a href="https://www.nseindia.com/" target="_blank" rel="noopener">nseindia.com</a> → search the company → <i>Historical data</i> → <i>Price Volume data</i> → period 1Y → download CSV. BSE: <a href="https://www.bseindia.com/" target="_blank" rel="noopener">bseindia.com</a> → <i>Markets → Equity → Archives → Stock Prices</i> → choose the scrip and dates → download CSV. Both are free; FinValue reads either format.</li>
+    <li><b>Which exchange:</b> the one where the shares trade most in the 90 trading days before the valuation date (usually NSE). Use the same exchange for both companies.</li>
+    <li><b>How much:</b> one year (about 250 trading days). FinValue needs at least 90 for the VWAP and uses 240 to test whether the shares are frequently traded.</li>
+    <li><b>What FinValue does:</b> VWAP = total value traded ÷ total shares traded, over the 90 and the 10 trading days up to the valuation date, and takes the higher. That follows the SEBI ICDR pricing rule (Regulation 164) that Indian swap-ratio reports commonly use for listed shares. It also checks the "frequently traded" test: shares traded in the last 240 trading days should be at least 10% of shares outstanding. If they aren't, the price is less reliable and market price gets 25% instead of 50%.</li>
+    <li><b>Why market price matters:</b> for listed companies it is the price real investors pay, so it is the most independent evidence of value, and shareholders will compare the ratio with it. Use prices before the merger was announced, so the deal itself doesn't move them.</li>
+  </ul>
+  <h4 style="margin:14px 0 4px">2. Comparable companies (EV/EBITDA)</h4>
+  <ul>
+    <li><b>Which companies:</b> listed in India, in the same business as the company being valued (same products and customers, not just the same broad sector), of broadly similar size (roughly ¼ to 4 times its revenue), profitable at EBITDA level, and frequently traded. Leave out companies in the middle of a merger, restructuring or a big one-off.</li>
+    <li><b>How many:</b> 4 to 8. Fewer than 3 and a single company sets the multiple; more than about 10 usually means some aren't really comparable. FinValue uses the <b>median</b>, which one odd peer can't move much, and drops outliers when there are 5 or more.</li>
+    <li><b>Where to get the numbers:</b> market cap on the valuation date from the NSE/BSE quote page (or price × shares); borrowings, cash and EBITDA from each peer's latest annual report, or from <a href="https://www.screener.in/" target="_blank" rel="noopener">screener.in</a> (free, exports to Excel). Registered valuers often use paid databases: CMIE Prowess, Capitaline, ACE Equity, Bloomberg or S&amp;P Capital IQ.</li>
+    <li><b>Keep it consistent:</b> same financial year as the company being valued; EBITDA defined the same way (profit before tax + finance costs + depreciation − other income); EV = market cap + borrowings + minority interest − cash.</li>
+    <li><b>Groups and conglomerates:</b> if a company runs several different businesses, pick peers for the businesses that are in the figures being valued. For example, Reliance's standalone accounts are mainly oil-to-chemicals and oil &amp; gas (its retail and digital businesses sit in subsidiaries), so refining and exploration peers fit those figures. For Vedanta, check which businesses remain in its standalone accounts after its demerger and use metals and mining peers for those.</li>
+  </ul>
+  <p style="margin:10px 0 4px"><b>Starting list of peers by sector</b> (check each one's business mix before keeping it):</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="sectorSel" style="max-width:320px">${opts}</select><button type="button" class="btn ghost" id="peersTpl" style="min-height:36px">Download peers template for this sector</button></div>
+  <p class="mute" id="sectorList" style="margin:6px 0 0"></p>`;
+  const show = () => { $("sectorList").textContent = SECTOR_PEERS[$("sectorSel").value].join(" · "); };
+  $("sectorSel").addEventListener("change", show); show();
+  $("peersTpl").addEventListener("click", () => download(`FinValue peers - ${$("sectorSel").value.replace(/[^A-Za-z0-9 ]/g,"").replace(/\s+/g," ").trim()}.csv`, peersTemplate($("sectorSel").value), "text/csv"));
+}
+const arState = { A: null, B: null, files: {}, px: {}, pe: {} };
 const arNum = s => { s = String(s ?? "").replace(/[₹,\s]/g,""); if (s === "" || /^na$/i.test(s)) return null; const n = Number(s.replace(/^\((.*)\)$/,"-$1")); return isFinite(n) ? n : NaN; };
 const AR_KEYS = ["equity","pat","patPrev","pbt","fin","dep","oi","debt","cash","eps","shares"];
 function arFill(c, f, fileName){
@@ -1524,7 +1631,7 @@ async function applyPx(c, f, say){
     if (ac && D === ac && !st.g1) {
       const i = c==="A" ? 0 : 1, co = c==="A" ? "a" : "b";
       D.rows.MP[i] = px.used; D[co].unlisted = false; D[co].traded = !D[co].infrequent;
-      D.ars = { ...(D.ars || {}), ["p"+co]: f.name };
+      D.ars = { ...(D.ars || {}), ["p"+co]: f.name }; if (D.arx) D.arx.px = { ...(D.arx.px || {}), [c]: px };
       D.notes.MP = [D.notes.MP && !/not used: no NSE/.test(D.notes.MP) ? D.notes.MP : "", `${who}: higher of the 90-trading-day VWAP ₹${px.v90} and the 10-day VWAP ₹${px.v10}, from ${f.name} (${px.from} to ${px.to})`].filter(Boolean).join(" ");
       saveMyCases(myCases().map(x => x.id === D.id ? D : x)); sugCache.clear();
       loadCase(D, "case " + D.caseNo, true);
@@ -1538,6 +1645,36 @@ async function applyPx(c, f, say){
 /* the same, from the case file (step 4) once FinValue has created the case */
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.px || !t.files[0]) return;
   arState.autoCase = D; applyPx(t.dataset.px, t.files[0], (cls, txt) => { if (cls === "pass") st.docs.price = null; }); });
+/* peers files: median EV/EBITDA -> comparable companies method */
+async function applyPeers(c, f, say){
+  const who = c==="A" ? "Transferee" : "Transferor";
+  if (!f) { delete arState.pe[c]; say("mute", ""); return; }
+  try {
+    const pe = { ...parsePeersCSV(await f.text()), file: f.name };
+    arState.pe[c] = pe; $(`arMult${c}`).value = pe.mult;
+    say("pass", `Median EV/EBITDA ${pe.mult}× from ${pe.n} peers (range ${pe.lo}× to ${pe.hi}×)${pe.dropped.length ? `; left out ${pe.dropped.map(d => d.name+" ("+d.why+")").join(", ")}` : ""}${pe.warn ? "; "+pe.warn : ""}`);
+    log(`${who} peers read from ${f.name}: median EV/EBITDA ${pe.mult}× (${pe.n} peers)`);
+    if (arState.A && arState.B) { arCalculate(false); return; }
+    const ac = arState.autoCase;
+    if (ac && D === ac && !st.g1 && D.arx) {
+      const i = c==="A" ? 0 : 1, co = c==="A" ? "a" : "b", fg = Object.fromEntries(Object.entries(D.arx.figs).map(([k, v]) => [k, v[i]]));
+      const r = arValues(fg, { cap: D.arx.assume?.cap, mult: pe.mult, vwap: D.rows.MP?.[i] });
+      if (r.res.CCM == null) throw new Error(r.why.CCM || "The comparable companies value couldn't be worked out.");
+      D.rows.CCM[i] = r.res.CCM; D.arx.assume = { ...(D.arx.assume || {}), ["mult"+c]: pe.mult }; D.arx.pe = { ...(D.arx.pe || {}), [c]: pe };
+      D.ars = { ...(D.ars || {}), ["c"+co]: f.name };
+      D.notes.CCM = [D.notes.CCM && !/No peer EV\/EBITDA/.test(D.notes.CCM) ? D.notes.CCM : "", `${who}: ${r.why.CCM}`].filter(Boolean).join(" ");
+      saveMyCases(myCases().map(x => x.id === D.id ? D : x)); sugCache.clear();
+      loadCase(D, "case " + D.caseNo, true);
+      $("caseRes").innerHTML = `<span class="pass">Added the comparable companies method (median ${esc(pe.mult)}× from ${pe.n} peers) to ${esc(D.caseNo)}. The suggested weights were updated.</span>`;
+      setTimeout(() => $("gate1").scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+    }
+  } catch (err) { delete arState.pe[c]; say("fail", err.message || String(err)); if (!(arState.A && arState.B)) $("caseRes").innerHTML = `<span class="fail">${esc(who)}'s peers file: ${esc(err.message || String(err))}</span>`; }
+}
+["A","B"].forEach(c => $("peFile"+c).addEventListener("change", e => {
+  const msg = $("peMsg"+c); applyPeers(c, e.target.files[0], (cls, t) => { msg.className = "small " + cls; msg.textContent = t; }); }));
+$("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.pe || !t.files[0]) return;
+  arState.autoCase = D; applyPeers(t.dataset.pe, t.files[0], () => {}); });
+renderDataGuide();
 ["arFileA","arFileB"].forEach(id => $(id).addEventListener("change", () => { if ($("arFileA").files[0] && $("arFileB").files[0]) $("arRead").click(); }));
 $("arRead").addEventListener("click", async () => {
   const m = $("arMsg"), fa = $("arFileA").files[0], fb = $("arFileB").files[0];
@@ -1583,7 +1720,7 @@ function arCalculate(scroll){
   ["A","B"].forEach(c => { const f = {};
     AR_KEYS.forEach(k => { const n = arNum($(`ar${c}_${k}`).value); if (Number.isNaN(n)) errs.push(`${c==="A"?"Transferee":"Transferor"}: "${$(`ar${c}_${k}`).value}" is not a number`); f[k] = Number.isNaN(n) ? null : n; });
     if (!(f.shares > 0)) errs.push(`${c==="A"?"Transferee":"Transferor"}: enter shares outstanding (in crore)`);
-    vals[c] = arValues(f, { cap: arNum($("arCap").value), mult: arNum($(`arMult${c}`).value), vwap: arNum($(`arVwap${c}`).value), px: arState.px[c] });
+    vals[c] = arValues(f, { cap: arNum($("arCap").value), mult: arNum($(`arMult${c}`).value), vwap: arNum($(`arVwap${c}`).value), px: arState.px[c], pe: arState.pe[c] });
     vals[c].f = f; });
   if (errs.length) { arState.used = false; out.innerHTML = `<div class="note warn"><b>Fix these first</b><ul class="small">${errs.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`; return; }
   ORDER.forEach(m => { const a = vals.A.res[m], b = vals.B.res[m];
@@ -1610,7 +1747,7 @@ function arExtract(){
   const g = (c,k) => { const n = arNum($(`ar${c}_${k}`).value); return Number.isNaN(n) ? null : n; }, pg = (c,k) => $(`ar${c}_${k}_pg`).textContent;
   return { files: { A: arState.files.A, B: arState.files.B }, unit: [$("arA_unit").value, $("arB_unit").value], basis: [$("arA_basis").value, $("arB_basis").value],
     figs: Object.fromEntries(AR_KEYS.map(k => [k, [g("A",k), g("B",k), pg("A",k), pg("B",k)]])),
-    assume: { cap: arNum($("arCap").value), multA: arNum($("arMultA").value), multB: arNum($("arMultB").value), vwapA: arNum($("arVwapA").value), vwapB: arNum($("arVwapB").value) } };
+    assume: { cap: arNum($("arCap").value), multA: arNum($("arMultA").value), multB: arNum($("arMultB").value), vwapA: arNum($("arVwapA").value), vwapB: arNum($("arVwapB").value) }, px: { ...arState.px }, pe: { ...arState.pe } };
 }
 const AR_CSV_KEY = { equity:"total_equity_cr", pat:"profit_for_year_cr", patPrev:"profit_previous_year_cr", pbt:"profit_before_tax_cr", fin:"finance_costs_cr", dep:"depreciation_amortisation_cr", oi:"other_income_cr", debt:"borrowings_total_cr", cash:"cash_and_equivalents_cr", eps:"basic_eps_rs", shares:"shares_outstanding_crore" };
 function arCsvRows(x){
@@ -1784,7 +1921,7 @@ function buildPdf(){
   /* Annexure 4: AI weight suggestions */
   if (suggestFor(D,"a").byRule) {
     h1("Annexure 4: How the weights were suggested");
-    para("1. Listed shares with a market price: market price 50%, the earnings-based methods (earnings capitalisation, comparable companies, DCF) share the other 50% equally. 2. No market price: the earnings-based methods share 100% equally. 3. Net asset value: 0% while the business carries on after the merger and an earnings-based method has a value; it is used only when no earnings-based method has one. 4. A method with no value always gets 0%; FinValue never fills in a missing value.", 9);
+    para("1. Listed shares with a market price: market price 50% (25% if fewer than 10% of the shares traded in the last 240 trading days, SEBI's frequently-traded test), the earnings-based methods (earnings capitalisation, comparable companies, DCF) share the other 50% equally. 2. No market price: the earnings-based methods share 100% equally. 3. Net asset value: 0% while the business carries on after the merger and an earnings-based method has a value; it is used only when no earnings-based method has one. 4. A method with no value always gets 0%; FinValue never fills in a missing value.", 9);
     table(["Key figure (₹ crore unless stated)", D.a.name, D.b.name], (() => { const A = arFacts(D,"a"), B = arFacts(D,"b"), r = x => x==null ? "-" : x.toLocaleString("en-IN",{maximumFractionDigits:2}), p = x => x==null ? "-" : (x*100).toFixed(1)+"%";
       return [["Profit for the year", r(A.pat), r(B.pat)], ["Profit, previous year", r(A.patPrev), r(B.patPrev)], ["Change in profit", p(A.growth), p(B.growth)], ["Profit before tax", r(A.pbt), r(B.pbt)],
         ["Total equity", r(A.equity), r(B.equity)], ["Return on equity", p(A.roe), p(B.roe)], ["Borrowings ÷ equity", A.de==null?"-":A.de.toFixed(2)+"×", B.de==null?"-":B.de.toFixed(2)+"×"], ["EBITDA", r(A.ebitda), r(B.ebitda)], ["Listed", A.listed?"Yes":"No", B.listed?"Yes":"No"]]; })(),
