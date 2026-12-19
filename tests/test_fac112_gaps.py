@@ -1,6 +1,6 @@
-"""FAC 112 gaps: face value in the ratio statement, partly paid NAV, thinly traded market price.
+"""Valuation rules: face value in the ratio statement, partly paid NAV, thinly traded market price.
 
-Expected values come from the notes' rules and hand-computed inputs, not from the report output.
+Expected values come from the rules and hand-computed inputs, not from the report output.
 """
 import unittest
 

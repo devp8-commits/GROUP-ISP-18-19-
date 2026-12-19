@@ -1,4 +1,4 @@
-"""Valuation methods, following the FAC 112 chapter notes (see docs/valuation-rules.md).
+"""Valuation methods (rules in docs/valuation-rules.md).
 
 Each method returns (value per share in INR, workings text).
 """
@@ -63,7 +63,7 @@ def dcf(c):
 
 
 def nav(c):
-    """Net asset value per share, following the notes (section 3).
+    """Net asset value per share.
 
     Net assets = realisable assets - external liabilities + notional calls - preference capital.
     Fully paid value per share = net assets / total shares.
