@@ -8,7 +8,7 @@ This is a single-page website for FinValue, an AI co-pilot that helps Registered
 
 1. **Sign in.** Work email and password (Supabase Auth), with a forgot-password link.
 2. **KYC.** PAN, IBBI registration number and mobile OTP. Nothing else opens until KYC is verified. The PAN is stored only masked and hashed.
-3. **Find the case.** Search by case, account or registration number.
+3. **Find or create the case.** Search by case, account or registration number, or create a new case. To create one, upload both companies' annual reports: FinValue reads the financial statements in the browser, shows each figure it found with its page number for the valuer to check, and works out the value per share by NAV, earnings capitalisation and comparable companies (plus market price if a VWAP is entered). Values can also be entered by hand.
 4. **Case file.** Every required document must be attached, or the run stays locked.
 5. **Checks and values.** Six consistency checks and value per share by five methods (MP, CCM, DCF, ECV, NAV).
 6. **Approve weights (Gate 1).** Weights are suggested from the 20 most similar real merger valuations, with reasons. The valuer approves.
@@ -23,6 +23,7 @@ The Overview, How it works, Trust and Team pages are public.
 - `index.html`: the whole site (three.js, supabase-js, jsPDF and qrcodejs are loaded from CDNs).
 - `cases/`: 20 real published Indian merger valuations, one CSV each.
 - `finvalue_template.csv`: the template for uploading a new case.
+- `samples/`: two synthetic annual reports (Orion Polymers Ltd, Nova Plastics Ltd) for trying the annual report reader.
 
 ## Deploying
 
