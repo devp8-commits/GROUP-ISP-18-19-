@@ -945,12 +945,13 @@ const FEAT_W = { listed:2, infrequent:2, proj:2, peers:1.5, holding:3, loss:2, f
 const FEAT_TXT = { listed:"listed", infrequent:"thinly traded", proj:"has projections", peers:"has listed peers", holding:"holding company", loss:"loss-making", fin:"financial sector" };
 function featOf(c, co){
   const i = co==="a"?0:1, has = m => c.rows[m] && c.rows[m][i]!=null, k = c[co] || {};
-  return { listed: has("MP") && !k.unlisted, infrequent: !!k.infrequent, proj: has("DCF")||has("ECV"), peers: has("CCM"), holding: !!k.holding, loss: !!k.loss, fin: !!k.fin };
+  return { listed: has("MP") && !k.unlisted, infrequent: !!k.infrequent, proj: has("DCF"), peers: has("CCM"), holding: !!k.holding, loss: !!k.loss, fin: !!k.fin };
 }
 const fDist = (f,g) => Object.keys(FEAT_W).reduce((s,k) => s + (f[k]!==g[k] ? FEAT_W[k] : 0), 0);
 const sugCache = new Map();
 function suggestFor(c, co){
   const key = c.id+"|"+co; if (sugCache.has(key)) return sugCache.get(key);
+  if (c.arx) { const out = factSuggest(c, co); sugCache.set(key, out); return out; }
   const i = co==="a"?0:1, availM = ORDER.map(m => c.rows[m] && c.rows[m][i]!=null), f = featOf(c, co), pool = [];
   LIBRARY.forEach(t => { if (t.id===c.id) return; ["a","b"].forEach(tc => { const w = ORDER.map(m => t.rows[m]?.[tc==="a"?2:3] ?? 0);
     pool.push({ t, tc, w, d: fDist(f, featOf(t, tc)) + (w.some((x,j)=>x>0 && !availM[j]) ? 1 : 0) }); }); });
@@ -963,7 +964,84 @@ function suggestFor(c, co){
   const out = { w, nb, f, conf: meanD < 1 ? "High" : meanD < 3 ? "Medium" : "Low" }; sugCache.set(key, out); return out;
 }
 function suggest(co){ return suggestFor(D, co).w; }
+/* Annual-report cases: weights and reasons come from the two companies' own facts, not from precedent cases.
+   Rules (common Indian swap-ratio practice, see ICAI Valuation Standard 301 and published reports):
+   1. Listed, traded shares: market price carries 50%, the income/market methods share the other 50%.
+   2. Otherwise the income/market methods (earnings capitalisation, comparables, DCF) share 100% equally.
+   3. Net asset value gets 0% when the business carries on after the merger (going concern) and an earnings method has a value;
+      it carries weight only when no earnings-based method has a value.
+   The same rule runs for both companies, so methods both companies have are weighted alike. */
+function arFacts(c, co){
+  const i = co==="a"?0:1, x = c.arx || {}, g = k => x.figs?.[k]?.[i] ?? null, pg = k => (x.figs?.[k]?.[i+2] || "").replace(/^not found.*/,"");
+  const cin = (c[co].cin || "").toUpperCase(), cap = x.assume?.cap;
+  const f = { name: c[co].name, cin, listed: /^L/.test(cin) || (c.rows.MP?.[i] != null && !c[co].unlisted), unlistedKnown: !!c[co].unlisted,
+    pat: g("pat"), patPrev: g("patPrev"), pbt: g("pbt"), fin: g("fin"), dep: g("dep"), oi: g("oi"), equity: g("equity"), debt: g("debt"), cash: g("cash"), shares: g("shares"), eps: g("eps"),
+    pgPat: pg("pat"), pgEq: pg("equity"), cap, unit: x.unit?.[i] || "₹ crore" };
+  f.fmp = f.pat != null ? (f.patPrev != null ? (f.pat + f.patPrev)/2 : f.pat) : null;
+  f.growth = f.pat != null && f.patPrev > 0 ? f.pat / f.patPrev - 1 : null;
+  f.roe = f.pat != null && f.equity > 0 ? f.pat / f.equity : null;
+  f.de = f.debt != null && f.equity > 0 ? f.debt / f.equity : null;
+  f.ebitda = [f.pbt, f.fin, f.dep].every(v => v != null) ? f.pbt + f.fin + f.dep - (f.oi || 0) : null;
+  f.oneOff = f.pat != null && f.pbt != null && f.pat > f.pbt * 1.15;   /* profit after tax above profit before tax: exceptional or discontinued items */
+  return f;
+}
+function factSuggest(c, co){
+  const i = co==="a"?0:1, has = m => c.rows[m]?.[i] != null, f = arFacts(c, co);
+  const earn = ["CCM","DCF","ECV"].filter(has), w = ORDER.map(() => 0), set = (m, v) => { w[ORDER.indexOf(m)] = v; };
+  let rule;
+  if (has("MP") && earn.length) { set("MP", 50); earn.forEach(m => set(m, 50/earn.length)); rule = "mp+earn"; }
+  else if (has("MP")) { set("MP", has("NAV") ? 50 : 100); if (has("NAV")) set("NAV", 50); rule = "mp-only"; }
+  else if (earn.length) { earn.forEach(m => set(m, 100/earn.length)); rule = "earn"; }
+  else if (has("NAV")) { set("NAV", 100); rule = "nav-only"; }
+  const r = w.map(x => Math.round(x/5)*5), d = 100 - sum(r); if (d && sum(r)) r[r.indexOf(Math.max(...r))] += d;
+  const n = ORDER.filter(has).filter(m => r[ORDER.indexOf(m)] > 0).length;
+  const conf = n >= 3 ? "High" : n === 2 ? "Medium" : "Low (one method carries all the weight)";
+  const profile = [f.listed ? "listed" : f.unlistedKnown ? "unlisted" : null, f.pat > 0 ? "profitable" : f.pat != null ? "loss-making" : null,
+    "going concern", f.oneOff ? "one-off items in profit" : null, has("DCF") ? "has projections" : "no projections"].filter(Boolean).join(", ");
+  return { w: r, f: {}, facts: f, rule, conf, profile, nb: [], byRule: true };
+}
+const crf = x => x == null ? "NA" : "₹" + x.toLocaleString("en-IN", { maximumFractionDigits: 0 }) + " cr";
+const pct = x => (x*100).toLocaleString("en-IN", { maximumFractionDigits: 1 }) + "%";
+function factReason(m, co){
+  const i = co==="a"?0:1, s = suggestFor(D, co), f = s.facts, j = ORDER.indexOf(m), wt = s.w[j], v = D.rows[m]?.[i];
+  const oc = co==="a"?"b":"a", of = arFacts(D, oc), nm = f.name, earnNames = ["ECV","CCM","DCF"].filter(x => D.rows[x]?.[i] != null).map(x => METH[x].replace(/ method.*/,""));
+  const share = wt ? `Weight ${wt}%: ` : "Weight 0%: ";
+  const pages = p => p ? ` (annual report ${p})` : "";
+  if (m === "MP") {
+    if (v != null) return `${share}${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""} and its shares trade on the exchanges, so the price investors actually pay is the most direct, independent evidence of value. Using the higher of the 90-day and 10-day volume-weighted average price (VWAP ₹${fmt(v)}) smooths out daily swings and short-term spikes. For listed companies, Indian swap-ratio reports normally give market price the largest single weight, so it carries half and the earnings-based methods share the rest.`;
+    return f.listed ? `Not used. ${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""}, so market price would normally be one of the main methods, but no NSE/BSE share price history was provided and FinValue never makes up a price. Adding the price CSV in step 4 brings it in at 50%. Without it, the ratio rests on book figures only, so treat it as a first estimate.`
+      : `Not used. No share price history was provided for ${nm}. If its shares are listed and traded, add the NSE/BSE price CSV in step 4: market price would then normally be one of the main methods (50%). If it is unlisted, there is no market price and this method doesn't apply.`;
+  }
+  if (m === "DCF") return v != null ? `${share}Discounted cash flow values the business on its own future cash flows, the most complete income method when management projections are available.`
+    : `Not used. Discounted cash flow needs management's cash-flow projections for the next 3 to 5 years. An annual report gives only past results, and FinValue doesn't invent forecasts.`;
+  if (m === "CCM") {
+    if (v != null) return `${share}EBITDA ${crf(f.ebitda)} (profit before tax + finance costs + depreciation − other income) × the peer EV/EBITDA multiple, less borrowings ${crf(f.debt)}, plus cash ${crf(f.cash)}. This shows what investors pay for similar listed businesses, which is a market check on the earnings method.`;
+    return `Not used. No peer EV/EBITDA multiple was given.${f.ebitda > 0 ? ` The report gives an EBITDA of ${crf(f.ebitda)}, so one industry multiple is all this method needs.` : ""}`;
+  }
+  if (m === "ECV") {
+    if (v == null) return f.pat != null && f.pat <= 0 ? `Not used. ${nm} made a loss (${crf(f.pat)}), so there are no earnings to capitalise.` : "Not used. Profit for the year or the capitalisation rate is missing.";
+    const parts = [];
+    parts.push(`${nm} made a profit of ${crf(f.pat)}${f.patPrev != null ? ` this year and ${crf(f.patPrev)} last year` : ""}${pages(f.pgPat)}.`);
+    parts.push(`Both companies carry on their businesses after the merger, so what each company's shares are worth to the other's shareholders depends mainly on the profit it brings in.`);
+    parts.push(`Maintainable profit ${crf(f.fmp)}${f.patPrev != null ? " (two-year average, so one good or bad year doesn't swing the ratio)" : ""} is capitalised at ${f.cap}%, giving ₹${fmt(v)} per share.`);
+    parts.push(`The same ${f.cap}% rate is applied to both companies, so the comparison is like for like.`);
+    if (f.growth != null && Math.abs(f.growth) >= 0.2) parts.push(`Profit ${f.growth > 0 ? "rose" : "fell"} ${pct(Math.abs(f.growth))} in one year, another reason to average the two years.`);
+    if (f.oneOff) parts.push(`Check before approving: profit after tax (${crf(f.pat)}) is higher than profit before tax (${crf(f.pbt)}). This usually means exceptional items or profit from discontinued operations (for example a demerger). If so, replace the profit with the continuing figure, because one-off profit isn't maintainable.`);
+    parts.push(s.rule === "mp+earn" ? `It shares the 50% not given to market price${earnNames.length > 1 ? " equally with "+earnNames.filter(x => !/^Earnings/.test(x)).join(" and ") : ""}.`
+      : earnNames.length > 1 ? `It is weighted equally with ${earnNames.filter(x => !/^Earnings/.test(x)).join(" and ")}, the other earnings-based method${earnNames.length > 2 ? "s" : ""} with a value.`
+      : `It is the only earnings-based method with a value for ${nm}, so it carries ${wt}%. Add the price history or a peer multiple to spread the weight across more methods.`);
+    return share + parts.join(" ");
+  }
+  if (m === "NAV") {
+    if (v == null) return "Not used. Total equity was not found or is not positive.";
+    const ecv = D.rows.ECV?.[i], cmp = ecv != null && f.roe != null && f.cap ? ` ${nm} earns ${pct(f.roe)} on its equity, ${f.roe*100 < f.cap ? "below" : "above"} the ${f.cap}% capitalisation rate, which is why book value per share (₹${fmt(v)}) is ${v > ecv ? "higher" : "lower"} than the earnings value (₹${fmt(ecv)}).` : "";
+    if (wt) return `${share}No earnings-based method has a value for ${nm}, so book value (total equity ${crf(f.equity)} ÷ ${fmt(f.shares)} cr shares) is the only basis available.${cmp}`;
+    return `${share}Book value per share = total equity ${crf(f.equity)}${pages(f.pgEq)} ÷ ${fmt(f.shares)} cr shares. Both companies carry on as going concerns and none of their assets are being sold, so book value shows what was spent on the assets, not what they will earn for shareholders. Indian valuers usually leave it at 0% in such mergers and show it only as a cross-check.${cmp}`;
+  }
+  return "";
+}
 function reason(m, co){
+  if (suggestFor(D, co).byRule) return factReason(m, co);
   const i = co==="a"?0:1, v = D.rows[m]?.[i], s = suggestFor(D, co), j = ORDER.indexOf(m), wt = s.w[j];
   if (v==null) return "No value in the input" + (D.notes?.[m] ? ": "+String(D.notes[m]).replace(/[.\s]+$/,"")+"." : ".") + " FinValue never fills in a missing value.";
   const sh = x => x.replace(/\s*\(.*?\)|\s+(Ltd|Limited|Pvt|Private|India|of India|Company|The)\b\.?/gi,"").replace(/^The\s+/,"").trim(), oth = n => n.t[n.tc==="a"?"b":"a"].name;
@@ -1044,7 +1122,7 @@ function loadCase(d, how, found){
   $("rvAl").textContent = "Relative value · "+D.a.name; $("rvBl").textContent = "Relative value · "+D.b.name;
   $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td><td class="num">${fmt(val(m,"a"))}</td><td class="num">${fmt(val(m,"b"))}</td></tr>`).join("");
   const rw = co => reportW(co);
-  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">· suggestion confidence ${suggestFor(D,co).conf} · profile: ${Object.entries(suggestFor(D,co).f).filter(([,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"unlisted, no peers or projections"}</span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><br><span class="small mute">${esc(reason(m,co))}</span></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
+  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">· suggestion confidence ${suggestFor(D,co).conf} · profile: ${suggestFor(D,co).byRule ? esc(suggestFor(D,co).profile) : Object.entries(suggestFor(D,co).f).filter(([,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"unlisted, no peers or projections"}</span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><br><span class="small mute">${esc(reason(m,co))}</span></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
   $("wTables").innerHTML = wT("a") + wT("b");
   if (found) log(`Opened ${how||"case"}: ${D.b.name} → ${D.a.name}`);
   paint(); replay();
@@ -1303,7 +1381,8 @@ async function readStatements(file, onProgress){
   }
   for (let n = 1; n <= Math.min(3, N); n++) await read(n);   /* cover: company name */
   for (let n = 1; n <= Math.min(40, N) && !cins.size; n += 8) { await Promise.all([...Array(8)].map((_, j) => n + j).filter(x => x <= Math.min(40, N)).map(read)); }   /* CIN is usually in the first pages */
-  meta.cin = [...cins].sort((a,b) => b[1]-a[1])[0]?.[0] || "";
+  /* a listed company's report always carries its own L… CIN; U… CINs in it are usually subsidiaries' */
+  const ranked = [...cins].sort((a,b) => b[1]-a[1]); meta.cin = (ranked.find(([c]) => c[0] === "L") || ranked[0])?.[0] || "";
   /* statement pages plus their continuation pages (a balance sheet or P&L often runs onto a second page) */
   const all = [...seen.values()].sort((a,b) => a.n - b.n), picked = [];
   all.forEach(p => { if (p.cls) picked.push({ n: p.n, lines: p.lines, ...p.cls });
@@ -1612,7 +1691,8 @@ function buildPdf(){
   h1("1. Background of the companies");
   table(["", D.a.name, D.b.name], [["Role in the scheme","Transferee: issues shares","Transferor: merges in and is dissolved"],["Face value per share", `INR ${D.a.face}`, `INR ${D.b.face}`],
     ["Listed and frequently traded", D.a.traded!==false && val("MP","a")!=null ? "Yes" : "No", D.b.traded!==false && val("MP","b")!=null ? "Yes" : "No"],
-    ["Profile used for matching precedents", Object.entries(suggestFor(D,"a").f).filter(([,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"-", Object.entries(suggestFor(D,"b").f).filter(([,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"-"]],
+    ...(suggestFor(D,"a").byRule ? [["Facts the weights are based on", suggestFor(D,"a").profile, suggestFor(D,"b").profile]]
+      : [["Profile used for matching precedents", Object.entries(suggestFor(D,"a").f).filter(([,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"-", Object.entries(suggestFor(D,"b").f).filter(([,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"-"]])],
     { columnStyles:{0:{cellWidth:150,fontStyle:"bold"}} });
   h2("2. Purpose, basis and premise");
   para(`The share exchange ratio is the number of equity shares of ${D.a.name} to be issued to the shareholders of ${D.b.name} for the shares they hold. It is arrived at on a relative basis: what matters is the value of one share of each company compared with the other, not the absolute value of either. Both companies are valued as going concerns at the same valuation date, in the same currency, using consistent approaches.`);
@@ -1626,7 +1706,9 @@ function buildPdf(){
 
   /* 4 weights and reasons */
   h1("4. Basis of weights: why each weight was taken");
-  para("For each company FinValue suggests weights from the five most similar companies in its library of 20 published Indian merger valuations, leaving the case being valued out. The Registered Valuer approves or changes each weight at Gate 1. The reasons below combine the precedents' valuers' reasoning and, for published cases, this case's own report.", 9.2, mute);
+  para(suggestFor(D,"a").byRule
+    ? "The weights below follow from the two companies' own facts, taken from their annual reports: whether the shares are listed and a market price was provided, which earnings-based methods have a value, whether each business carries on after the merger, and what the profit and equity figures show. The same rule is applied to both companies so that methods both have are weighted alike. The Registered Valuer approves or changes each weight at Gate 1."
+    : "For each company FinValue suggests weights from the five most similar companies in its library of 20 published Indian merger valuations, leaving the case being valued out. The Registered Valuer approves or changes each weight at Gate 1. The reasons below combine the precedents' valuers' reasoning and, for published cases, this case's own report.", 9.2, mute);
   ["a","b"].forEach(co => { const s = suggestFor(D, co), wv = co==="a"?st.wA:st.wB;
     h2(`${co==="a"?"4.1":"4.2"} ${D[co].name} (${co==="a"?"transferee":"transferor"}) - suggestion confidence ${s.conf}`);
     table(["Method","Suggested","Approved","Reason for the weight"], ORDER.map((m,j) => [METH[m], val(m,co)==null ? "-" : s.w[j]+"%", val(m,co)==null ? "NA" : wv[j]+"%", reason(m,co)]),
@@ -1700,11 +1782,20 @@ function buildPdf(){
   table(["Change","Shares per share","Ratio","Change in ratio"], sens, { columnStyles:{1:{halign:"right"},2:{halign:"right"},3:{halign:"right"}} });
 
   /* Annexure 4: AI weight suggestions */
+  if (suggestFor(D,"a").byRule) {
+    h1("Annexure 4: How the weights were suggested");
+    para("1. Listed shares with a market price: market price 50%, the earnings-based methods (earnings capitalisation, comparable companies, DCF) share the other 50% equally. 2. No market price: the earnings-based methods share 100% equally. 3. Net asset value: 0% while the business carries on after the merger and an earnings-based method has a value; it is used only when no earnings-based method has one. 4. A method with no value always gets 0%; FinValue never fills in a missing value.", 9);
+    table(["Key figure (₹ crore unless stated)", D.a.name, D.b.name], (() => { const A = arFacts(D,"a"), B = arFacts(D,"b"), r = x => x==null ? "-" : x.toLocaleString("en-IN",{maximumFractionDigits:2}), p = x => x==null ? "-" : (x*100).toFixed(1)+"%";
+      return [["Profit for the year", r(A.pat), r(B.pat)], ["Profit, previous year", r(A.patPrev), r(B.patPrev)], ["Change in profit", p(A.growth), p(B.growth)], ["Profit before tax", r(A.pbt), r(B.pbt)],
+        ["Total equity", r(A.equity), r(B.equity)], ["Return on equity", p(A.roe), p(B.roe)], ["Borrowings ÷ equity", A.de==null?"-":A.de.toFixed(2)+"×", B.de==null?"-":B.de.toFixed(2)+"×"], ["EBITDA", r(A.ebitda), r(B.ebitda)], ["Listed", A.listed?"Yes":"No", B.listed?"Yes":"No"]]; })(),
+      { columnStyles:{0:{cellWidth:170,fontStyle:"bold"}}, styles:{...body, fontSize:8.3} });
+  } else {
   h1("Annexure 4: AI weight suggestions and precedents");
   para("Similarity distance counts how many of a company's facts differ from a precedent's (listed, thinly traded, projections, peers, holding company, loss-making, financial sector), with weights 2, 2, 2, 1.5, 3, 2 and 1. Lower is more similar.", 9, mute);
   ["a","b"].forEach(co => { const s = suggestFor(D, co);
     h2(`${D[co].name}: suggested ${wf(s.w)} (confidence ${s.conf})`);
     table(["Precedent company (case)","Distance","Valuer's weights in that case"], s.nb.map(n => [`${n.t[n.tc].name} (${n.t.b.name} into ${n.t.a.name}, ${n.t.year})`, n.d.toFixed(1), wf(n.w)]), { columnStyles:{1:{halign:"right",cellWidth:55}}, styles:{...body, fontSize:8.3} }); });
+  }
 
   /* Annexure 5: fairness */
   h2("Annexure 5: AI fairness review (not the statutory fairness opinion)");
