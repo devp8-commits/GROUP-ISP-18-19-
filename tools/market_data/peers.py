@@ -12,7 +12,11 @@ peers_universe.json it:
 The site then picks the peers in the company's sector, computes market cap = closing price on the valuation
 date x shares, EV = market cap + borrowings + minority interest - cash, and takes the median EV/EBITDA.
 
-Figures are Yahoo's consolidated statements, in Rs crore (1 crore = 10 million).
+Figures are Yahoo's consolidated statements, in Rs crore (1 crore = 10 million). For accuracy:
+  - borrowings exclude lease liabilities, to match 'borrowings' in the annual reports the site reads;
+  - shares are today's count (market cap uses a recent price), cross-checked with the year-end count;
+  - EBITDA and market cap are cross-checked against Yahoo's own figures, and old financials are flagged;
+    a peer whose data looks wrong is marked 'exclude:' in the quality column and the site leaves it out.
 EBITDA = profit before tax + finance costs + depreciation - other (non-operating) income, the same formula the
 site uses for the companies being valued.
 
@@ -25,7 +29,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 CRORE = 1e7
 HEADER = ["isin", "company", "sector", "fy_end", "shares_cr", "borrowings_cr", "cash_cr", "ebitda_cr",
-          "minority_interest_cr", "source"]
+          "minority_interest_cr", "lease_liabilities_cr", "quality", "source"]
 COMMENT = ("# FinValue peers dataset, fetched automatically by tools/market_data/peers.py. Rs crore; shares in crore. "
            "EBITDA = profit before tax + finance costs + depreciation - other income. Consolidated figures, latest full year (Yahoo Finance).")
 NSE_LIST = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
@@ -67,47 +71,112 @@ def first(df, names, col):
     return None
 
 
-def fundamentals(tk):
-    """Latest full-year figures in Rs crore from a yfinance Ticker, or raises ValueError with the reason."""
+def fundamentals(tk, today=None):
+    """Latest full-year figures in Rs crore from a yfinance Ticker, with data-quality checks.
+
+    Raises ValueError when the peer can't be used at all. Returns the figures plus 'quality': a list of notes;
+    a note starting with 'exclude:' makes the website leave the peer out of the multiple.
+    """
+    today = today or dt.date.today()
+    try:
+        info = tk.info or {}
+    except Exception:
+        info = {}
+    cur = (info.get("financialCurrency") or "INR").upper()
+    if cur != "INR":
+        raise ValueError(f"statements are in {cur}, not INR")
     inc, bs = tk.income_stmt, tk.balance_sheet
     if inc is None or inc.empty or bs is None or bs.empty:
         raise ValueError("no annual statements on Yahoo")
     col = max(inc.columns)                                   # latest financial year
     bcol = col if col in bs.columns else max(bs.columns)
+    quality = []
+
+    # EBITDA, defined as on the site: PBT + finance costs + depreciation - other (non-operating) income
     pbt = first(inc, ["Pretax Income"], col)
     fin = first(inc, ["Interest Expense", "Interest Expense Non Operating"], col)
     dep = first(inc, ["Reconciled Depreciation", "Depreciation And Amortization In Income Statement",
                       "Depreciation Amortization Depletion"], col)
+    yahoo_ebitda = first(inc, ["EBITDA", "Normalized EBITDA"], col)
     if pbt is not None and dep is not None:
         oi = sum(max(first(inc, [n], col) or 0, 0) for n in ["Interest Income Non Operating", "Other Non Operating Income Expenses"])
         ebitda = pbt + abs(fin or 0) + abs(dep) - oi
         how = "PBT + finance costs + depreciation - other income"
+        if yahoo_ebitda and ebitda > 0:
+            gap = abs(ebitda / yahoo_ebitda - 1)
+            if gap > 0.5:
+                quality.append(f"exclude: EBITDA Rs {ebitda/CRORE:,.0f} cr is {gap:.0%} away from Yahoo's own EBITDA Rs {yahoo_ebitda/CRORE:,.0f} cr")
+            elif gap > 0.2:
+                quality.append(f"EBITDA {gap:.0%} away from Yahoo's own figure (other income is large or exceptional items)")
     else:
-        ebitda, how = first(inc, ["EBITDA", "Normalized EBITDA"], col), "Yahoo EBITDA"
+        ebitda, how = yahoo_ebitda, "Yahoo EBITDA"
     if ebitda is None:
         raise ValueError("EBITDA not available")
-    shares = first(bs, ["Ordinary Shares Number", "Share Issued"], bcol)
-    if not shares:
+    if ebitda <= 0:
+        quality.append("exclude: EBITDA not positive")
+
+    # financial year: the multiple should use the same year as the companies being valued
+    fy = col.date() if hasattr(col, "date") else dt.date.fromisoformat(str(col)[:10])
+    age = (today - fy).days
+    if age > 550:
+        quality.append(f"exclude: latest financials are for the year to {fy}, over 18 months old")
+    elif age > 400:
+        quality.append(f"financials are for the year to {fy}; a newer year may be out")
+
+    # shares: today's count, because market cap uses a recent price; year-end count as a cross-check
+    ye_shares = first(bs, ["Ordinary Shares Number", "Share Issued"], bcol)
+    now_shares = None
+    for k in ("sharesOutstanding", "impliedSharesOutstanding"):
         try:
-            shares = float(tk.info.get("sharesOutstanding") or 0) or None
-        except Exception:
-            shares = None
+            now_shares = float(info.get(k) or 0) or None
+        except (TypeError, ValueError):
+            now_shares = None
+        if now_shares:
+            break
+    shares = now_shares or ye_shares
     if not shares:
         raise ValueError("number of shares not available")
-    debt = first(bs, ["Total Debt"], bcol)
-    if debt is None:
-        debt = (first(bs, ["Long Term Debt And Capital Lease Obligation", "Long Term Debt"], bcol) or 0) + \
-               (first(bs, ["Current Debt And Capital Lease Obligation", "Current Debt"], bcol) or 0)
+    # market cap cross-check: shares x last price against Yahoo's own market cap
+    try:
+        px = float(info.get("currentPrice") or info.get("regularMarketPrice") or 0)
+        mc = float(info.get("marketCap") or 0)
+    except (TypeError, ValueError):
+        px = mc = 0
+    mc_gap = abs(shares * px / mc - 1) if px and mc else None
+    if mc_gap is not None and mc_gap > 0.25:
+        quality.append(f"exclude: shares x price is {mc_gap:.0%} away from Yahoo's market cap")
+    elif mc_gap is not None and mc_gap > 0.05:
+        quality.append(f"shares x price is {mc_gap:.0%} away from Yahoo's market cap")
+    if now_shares and ye_shares:
+        ch = now_shares / ye_shares - 1
+        if abs(ch) > 0.5 and mc_gap is None:      # a split or bonus can't be confirmed against the market cap
+            quality.append(f"exclude: share count {now_shares/CRORE:,.2f} cr today vs {ye_shares/CRORE:,.2f} cr at year end, and no market cap to confirm it")
+        elif abs(ch) > 0.02:
+            quality.append(f"share count changed {ch:+.1%} since year end (issue, buyback, split or bonus); today's count used, confirmed against market cap" if mc_gap is not None and mc_gap <= 0.05
+                           else f"share count changed {ch:+.1%} since year end (issue, buyback, split or bonus); today's count used")
+
+    # borrowings without lease liabilities, to match 'borrowings' in the annual reports FinValue reads
+    leases = first(bs, ["Capital Lease Obligations"], bcol)
+    if leases is None:
+        parts = [first(bs, [n], bcol) for n in ["Long Term Capital Lease Obligation", "Current Capital Lease Obligation"]]
+        leases = sum(v for v in parts if v) if any(parts) else 0
+    total = first(bs, ["Total Debt"], bcol)
+    if total is not None:
+        debt = max(total - (leases or 0), 0)
+    else:
+        debt = (first(bs, ["Long Term Debt"], bcol) or 0) + (first(bs, ["Current Debt"], bcol) or 0)
     cash = first(bs, ["Cash And Cash Equivalents", "Cash Cash Equivalents And Short Term Investments"], bcol) or 0
     mi = first(bs, ["Minority Interest"], bcol) or 0
     return {
-        "fy_end": str(col.date()) if hasattr(col, "date") else str(col)[:10],
+        "fy_end": str(fy),
         "shares_cr": round(shares / CRORE, 4),
         "borrowings_cr": round(debt / CRORE, 2),
+        "lease_liabilities_cr": round((leases or 0) / CRORE, 2),
         "cash_cr": round(cash / CRORE, 2),
         "ebitda_cr": round(ebitda / CRORE, 2),
         "minority_interest_cr": round(mi / CRORE, 2),
         "how": how,
+        "quality": quality,
     }
 
 
@@ -177,9 +246,11 @@ def main():
             rows[isin] = {"isin": isin, "company": p["name"], "sector": sector, "fy_end": f["fy_end"],
                           "shares_cr": f["shares_cr"], "borrowings_cr": f["borrowings_cr"], "cash_cr": f["cash_cr"],
                           "ebitda_cr": f["ebitda_cr"], "minority_interest_cr": f["minority_interest_cr"],
+                          "lease_liabilities_cr": f["lease_liabilities_cr"], "quality": "; ".join(f["quality"]),
                           "source": f"Yahoo Finance {sym}.NS, consolidated, year to {f['fy_end']}; EBITDA = {f['how']}; fetched {now:%Y-%m-%d}"}
             ok += 1
-            print(f"{sector}: {p['name']} {isin} EBITDA Rs {f['ebitda_cr']:,.0f} cr, shares {f['shares_cr']} cr")
+            print(f"{sector}: {p['name']} {isin} EBITDA Rs {f['ebitda_cr']:,.0f} cr, shares {f['shares_cr']} cr"
+                  + (f" | {'; '.join(f['quality'])}" if f["quality"] else ""))
             ppath = os.path.join(pdir, isin + ".csv")
             if not os.path.exists(ppath):
                 try:
