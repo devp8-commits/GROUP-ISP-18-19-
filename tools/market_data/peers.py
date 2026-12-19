@@ -28,10 +28,12 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CRORE = 1e7
-HEADER = ["isin", "company", "sector", "fy_end", "shares_cr", "borrowings_cr", "cash_cr", "ebitda_cr",
+HEADER = ["isin", "company", "sector", "fy_end", "shares_cr", "ye_shares_cr", "borrowings_cr", "cash_cr", "ebitda_cr",
           "minority_interest_cr", "lease_liabilities_cr", "quality", "source"]
 COMMENT = ("# FinValue peers dataset, fetched automatically by tools/market_data/peers.py. Rs crore; shares in crore. "
-           "EBITDA = profit before tax + finance costs + depreciation - other income. Consolidated figures, latest full year (Yahoo Finance).")
+           "EBITDA = profit before tax + finance costs + depreciation - other income. Consolidated figures, latest full year (Yahoo Finance; US-dollar reporters converted to rupees). "
+           "Borrowings exclude lease liabilities. shares_cr is today's count, ye_shares_cr the year-end count (used for dates before a split or bonus). "
+           "quality: data checks; the site leaves out a peer marked 'exclude:'.")
 NSE_LIST = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
       "Referer": "https://www.nseindia.com/"}
@@ -71,6 +73,18 @@ def first(df, names, col):
     return None
 
 
+def fx_rates(fy, ccy):
+    """(average rate over the financial year, rate at year end) in INR per unit of ccy, from Yahoo's daily rates."""
+    import yfinance as yf
+    h = yf.Ticker(f"{ccy}INR=X").history(start=str(fy - dt.timedelta(days=365)), end=str(fy + dt.timedelta(days=5)), interval="1d")
+    if h is None or h.empty:
+        raise ValueError(f"no {ccy}/INR rate for the year to {fy}")
+    closes = h["Close"].dropna()
+    closes.index = [d.date() for d in closes.index]
+    upto = closes[[d <= fy for d in closes.index]]
+    return float(closes.mean()), float((upto if len(upto) else closes).iloc[-1])
+
+
 def fundamentals(tk, today=None):
     """Latest full-year figures in Rs crore from a yfinance Ticker, with data-quality checks.
 
@@ -83,8 +97,6 @@ def fundamentals(tk, today=None):
     except Exception:
         info = {}
     cur = (info.get("financialCurrency") or "INR").upper()
-    if cur != "INR":
-        raise ValueError(f"statements are in {cur}, not INR")
     inc, bs = tk.income_stmt, tk.balance_sheet
     if inc is None or inc.empty or bs is None or bs.empty:
         raise ValueError("no annual statements on Yahoo")
@@ -105,7 +117,7 @@ def fundamentals(tk, today=None):
         if yahoo_ebitda and ebitda > 0:
             gap = abs(ebitda / yahoo_ebitda - 1)
             if gap > 0.5:
-                quality.append(f"exclude: EBITDA Rs {ebitda/CRORE:,.0f} cr is {gap:.0%} away from Yahoo's own EBITDA Rs {yahoo_ebitda/CRORE:,.0f} cr")
+                quality.append(f"exclude: EBITDA is {gap:.0%} away from Yahoo's own EBITDA figure")
             elif gap > 0.2:
                 quality.append(f"EBITDA {gap:.0%} away from Yahoo's own figure (other income is large or exceptional items)")
     else:
@@ -122,6 +134,13 @@ def fundamentals(tk, today=None):
         quality.append(f"exclude: latest financials are for the year to {fy}, over 18 months old")
     elif age > 400:
         quality.append(f"financials are for the year to {fy}; a newer year may be out")
+
+    # some Indian companies (Infosys, HCL) report to Yahoo in US dollars: convert to rupees at the year's
+    # average rate for profit figures and the year-end rate for balance sheet figures (as in Ind AS 21)
+    r_inc = r_bs = 1.0
+    if cur != "INR":
+        r_inc, r_bs = fx_rates(fy, cur)
+        quality.append(f"converted from {cur}: profit at the year's average {r_inc:.2f}, balance sheet at the year-end {r_bs:.2f} INR per {cur}")
 
     # shares: today's count, because market cap uses a recent price; year-end count as a cross-check
     ye_shares = first(bs, ["Ordinary Shares Number", "Share Issued"], bcol)
@@ -170,11 +189,12 @@ def fundamentals(tk, today=None):
     return {
         "fy_end": str(fy),
         "shares_cr": round(shares / CRORE, 4),
-        "borrowings_cr": round(debt / CRORE, 2),
-        "lease_liabilities_cr": round((leases or 0) / CRORE, 2),
-        "cash_cr": round(cash / CRORE, 2),
-        "ebitda_cr": round(ebitda / CRORE, 2),
-        "minority_interest_cr": round(mi / CRORE, 2),
+        "ye_shares_cr": round((ye_shares or shares) / CRORE, 4),
+        "borrowings_cr": round(debt * r_bs / CRORE, 2),
+        "lease_liabilities_cr": round((leases or 0) * r_bs / CRORE, 2),
+        "cash_cr": round(cash * r_bs / CRORE, 2),
+        "ebitda_cr": round(ebitda * r_inc / CRORE, 2),
+        "minority_interest_cr": round(mi * r_bs / CRORE, 2),
         "how": how,
         "quality": quality,
     }
@@ -244,7 +264,7 @@ def main():
             except Exception as e:
                 failed.append(f"{p['name']} ({sym}): {e}"); continue
             rows[isin] = {"isin": isin, "company": p["name"], "sector": sector, "fy_end": f["fy_end"],
-                          "shares_cr": f["shares_cr"], "borrowings_cr": f["borrowings_cr"], "cash_cr": f["cash_cr"],
+                          "shares_cr": f["shares_cr"], "ye_shares_cr": f["ye_shares_cr"], "borrowings_cr": f["borrowings_cr"], "cash_cr": f["cash_cr"],
                           "ebitda_cr": f["ebitda_cr"], "minority_interest_cr": f["minority_interest_cr"],
                           "lease_liabilities_cr": f["lease_liabilities_cr"], "quality": "; ".join(f["quality"]),
                           "source": f"Yahoo Finance {sym}.NS, consolidated, year to {f['fy_end']}; EBITDA = {f['how']}; fetched {now:%Y-%m-%d}"}
