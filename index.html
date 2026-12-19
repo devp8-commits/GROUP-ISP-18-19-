@@ -390,17 +390,17 @@ footer{background:#070708}
         <p class="small mute">Enter both companies and the value per share each method gives. Leave a method blank (NA) if it wasn't used: FinValue never fills in a missing value. The case gets its own case number and is kept in this browser only.</p>
         <div class="arbox">
           <h4>Start from the annual reports <span class="small mute">(recommended)</span></h4>
-          <p class="small mute">Upload both companies' annual reports (PDF). FinValue reads the financial statements, pulls out the figures each method needs, and works out the value per share. You check the figures before anything is used. Then FinValue suggests the weights (step 6) and the ratio (step 7). Text PDFs only: a scanned report can't be read.</p>
+          <p class="small mute">Just upload both companies' annual reports (PDF). FinValue reads them as soon as both are chosen, extracts the figures each method needs into a CSV, and works out the value per share. You check the figures before anything is used. Then FinValue suggests the weights (step 6) and the ratio (step 7). Full 300–400 page reports are fine: FinValue jumps to the standalone financial statements (using the PDF's bookmarks when it has them) instead of reading every page. Text PDFs only: a scanned report can't be read.</p>
           <div class="arup">
             <label class="arfile"><span>Transferee's annual report <span class="mute">(issues shares)</span></span><input type="file" id="arFileA" accept="application/pdf,.pdf"></label>
             <label class="arfile"><span>Transferor's annual report <span class="mute">(merges in)</span></span><input type="file" id="arFileB" accept="application/pdf,.pdf"></label>
           </div>
-          <div class="up" style="margin-top:10px"><button type="button" class="btn" id="arRead">Read annual reports</button><a class="btn ghost" href="samples/Orion_Polymers_Annual_Report_2025-26.pdf" download>Sample: transferee report</a><a class="btn ghost" href="samples/Nova_Plastics_Annual_Report_2025-26.pdf" download>Sample: transferor report</a></div>
+          <div class="up" style="margin-top:10px"><button type="button" class="btn" id="arRead">Read again</button><a class="btn ghost" href="samples/Orion_Polymers_Annual_Report_2025-26.pdf" download>Sample: transferee report (379 pages)</a><a class="btn ghost" href="samples/Nova_Plastics_Annual_Report_2025-26.pdf" download>Sample: transferor report (319 pages)</a></div>
           <p id="arMsg" class="small" role="status" style="margin-top:10px"></p>
           <div id="arReview" hidden>
             <p class="small" style="margin:14px 0 6px"><b>Check the figures FinValue found.</b> Correct anything that's wrong: every number can be edited, and the page it came from is shown.</p>
             <div class="scroll"><table class="art2"><thead><tr><th>Figure</th><th id="arHA">Transferee</th><th id="arHB">Transferor</th></tr></thead><tbody><tr><td>Units in the statements</td><td data-l="Transferee"><input type="text" id="arA_unit" readonly aria-label="Units in the statements, transferee"><span class="arpg small mute" id="arA_unit_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_unit" readonly aria-label="Units in the statements, transferor"><span class="arpg small mute" id="arB_unit_pg"></span></td></tr><tr><td>Statements used</td><td data-l="Transferee"><input type="text" id="arA_basis" readonly aria-label="Statements used, transferee"><span class="arpg small mute" id="arA_basis_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_basis" readonly aria-label="Statements used, transferor"><span class="arpg small mute" id="arB_basis_pg"></span></td></tr><tr><td>Total equity (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferee"><span class="arpg small mute" id="arA_equity_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferor"><span class="arpg small mute" id="arB_equity_pg"></span></td></tr><tr><td>Profit for the year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferee"><span class="arpg small mute" id="arA_pat_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferor"><span class="arpg small mute" id="arB_pat_pg"></span></td></tr><tr><td>Profit for the previous year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferee"><span class="arpg small mute" id="arA_patPrev_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferor"><span class="arpg small mute" id="arB_patPrev_pg"></span></td></tr><tr><td>Profit before tax (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferee"><span class="arpg small mute" id="arA_pbt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferor"><span class="arpg small mute" id="arB_pbt_pg"></span></td></tr><tr><td>Finance costs (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferee"><span class="arpg small mute" id="arA_fin_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferor"><span class="arpg small mute" id="arB_fin_pg"></span></td></tr><tr><td>Depreciation and amortisation (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferee"><span class="arpg small mute" id="arA_dep_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferor"><span class="arpg small mute" id="arB_dep_pg"></span></td></tr><tr><td>Other income (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferee"><span class="arpg small mute" id="arA_oi_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferor"><span class="arpg small mute" id="arB_oi_pg"></span></td></tr><tr><td>Borrowings, total (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferee"><span class="arpg small mute" id="arA_debt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferor"><span class="arpg small mute" id="arB_debt_pg"></span></td></tr><tr><td>Cash and cash equivalents (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferee"><span class="arpg small mute" id="arA_cash_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferor"><span class="arpg small mute" id="arB_cash_pg"></span></td></tr><tr><td>Basic EPS (₹)</td><td data-l="Transferee"><input type="text" id="arA_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferee"><span class="arpg small mute" id="arA_eps_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferor"><span class="arpg small mute" id="arB_eps_pg"></span></td></tr><tr><td>Shares outstanding (crore)</td><td data-l="Transferee"><input type="text" id="arA_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferee"><span class="arpg small mute" id="arA_shares_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferor"><span class="arpg small mute" id="arB_shares_pg"></span></td></tr></tbody></table></div>
-            <p class="small" style="margin:16px 0 6px"><b>Assumptions the annual report can't give.</b> Leave a box blank and that method stays NA.</p>
+            <p class="small" style="margin:16px 0 6px"><b>Assumptions the annual report can't give.</b> Optional: leave a box blank and that method stays NA. Values update as you type.</p>
             <div class="ncg3">
               <div><label class="f" for="arCap">Capitalisation rate for ECV (%)</label><input type="text" inputmode="decimal" id="arCap" value="12"></div>
               <div><label class="f" for="arMultA">Peer EV/EBITDA multiple · transferee</label><input type="text" inputmode="decimal" id="arMultA" placeholder="e.g. 11.5"></div>
@@ -408,7 +408,7 @@ footer{background:#070708}
               <div><label class="f" for="arVwapA">90-day VWAP · transferee (₹, if listed)</label><input type="text" inputmode="decimal" id="arVwapA" placeholder="NA if unlisted"></div>
               <div><label class="f" for="arVwapB">90-day VWAP · transferor (₹, if listed)</label><input type="text" inputmode="decimal" id="arVwapB" placeholder="NA if unlisted"></div>
             </div>
-            <div class="up" style="margin-top:14px"><button type="button" class="btn" id="arCalc">Calculate values per share →</button></div>
+            <div class="up" style="margin-top:14px"><button type="button" class="btn ghost" id="arCalc">Recalculate</button></div>
             <div id="arOut" class="small" style="margin-top:12px"></div>
           </div>
         </div>
@@ -441,7 +441,7 @@ footer{background:#070708}
       <div class="scroll"><table class="dtab"><thead><tr><th>Document</th><th>Status</th><th></th></tr></thead><tbody id="docRows"></tbody></table></div>
       <p id="runLock" style="font-weight:600;margin-top:12px"></p>
       <div class="up" style="margin-top:8px">
-        <label class="btn ghost" for="csvIn" style="cursor:pointer">Upload inputs CSV (new case)</label><input type="file" id="csvIn" accept=".csv,text/csv" hidden>
+        <button class="btn ghost" id="toAR" type="button">New case from annual reports (PDF)</button><label class="btn ghost" for="csvIn" style="cursor:pointer">Upload inputs CSV (new case)</label><input type="file" id="csvIn" accept=".csv,text/csv" hidden>
         <button class="btn ghost" id="dlTpl" type="button">Download template</button>
         <button class="btn ghost" id="dlCase" type="button">Download this case</button>
       </div>
@@ -980,7 +980,7 @@ function docsFor(c){
   const listed = ["a","b"].some(co => c.rows.MP && c.rows.MP[co==="a"?0:1]!=null), peers = ["a","b"].some(co => c.rows.CCM && c.rows.CCM[co==="a"?0:1]!=null);
   const pre = c.kind==="public" ? "Published valuation report" : c.kind==="synthetic" ? "Synthetic sample file" : null;
   return [
-    { k:"inputs", label: c.created ? "Valuation inputs: value per share by method" : "Valuation inputs: value per share by method (CSV)", req:true, have: c.kind==="upload" ? (c.ars ? "Calculated from the annual reports" : c.created ? "Entered in step 3" : "Uploaded CSV") : pre },
+    { k:"inputs", label: c.created ? "Valuation inputs: value per share by method" : "Valuation inputs: value per share by method (CSV)", req:true, have: c.kind==="upload" ? (c.ars ? "Extracted from the annual reports (CSV)" : c.created ? "Entered in step 3" : "Uploaded CSV") : pre },
     { k:"wA", label:`${c.a.name}: ${c.ars ? "annual report and valuation workings" : "valuation workings"}`, req:true, have: c.ars?.a ? `Annual report ${c.ars.a} + FinValue workings` : pre },
     { k:"wB", label:`${c.b.name}: ${c.ars ? "annual report and valuation workings" : "valuation workings"}`, req:true, have: c.ars?.b ? `Annual report ${c.ars.b} + FinValue workings` : pre },
     { k:"price", label:"Share price data for VWAP (NSE/BSE)", req:listed, have: pre },
@@ -1125,7 +1125,8 @@ function toCSV(d){
     ["meta","name",d.a.name,d.b.name], ["meta","face_value",d.a.face,d.b.face], ["meta","valuation_date",d.a.date,d.b.date], ["meta","currency",d.a.cur,d.b.cur],
     ["meta","frequently_traded",d.a.traded?"yes":"no",d.b.traded?"yes":"no"], ["meta","unlisted",d.a.unlisted?"yes":"no",d.b.unlisted?"yes":"no"], ["meta","holding_company",d.a.holding?"yes":"no",d.b.holding?"yes":"no"], ["meta","loss_making",d.a.loss?"yes":"no",d.b.loss?"yes":"no"], ["meta","financial_sector",d.a.fin?"yes":"no",d.b.fin?"yes":"no"],
     ["meta","ratio_form",d.form,""], ["meta","ratio_basis",d.basis,""], ["meta","published_ratio",d.published?d.published.join(":"):"",""], ["meta","source",d.source||"",""],
-    ...ORDER.map(m => { const r = d.rows[m]||[]; return ["value",m,r[0],r[1],r[2]??"",r[3]??"",d.notes?.[m]||""]; })
+    ...ORDER.map(m => { const r = d.rows[m]||[]; return ["value",m,r[0],r[1],r[2]??"",r[3]??"",d.notes?.[m]||""]; }),
+    ...(d.arx ? arCsvRows(d.arx) : [])
   ].map(r => Array.isArray(r) ? r.map(q).join(",") : r);
   return L.join("\n")+"\n";
 }
@@ -1185,8 +1186,7 @@ function ncOpen(on){ $("ncForm").hidden = !on; $("ncOpen").setAttribute("aria-ex
 $("ncOpen").addEventListener("click", () => ncOpen($("ncForm").hidden));
 $("ncCancel").addEventListener("click", () => { ncOpen(false); $("ncErr").hidden = true; });
 ["A","B"].forEach(c => $("nc"+c+"name").addEventListener("input", e => { $("ncH"+c).textContent = e.target.value.trim() || (c==="A" ? "Issuing company" : "Merging company"); }));
-$("ncForm").addEventListener("submit", e => {
-  e.preventDefault();
+function ncCollect(){
   const v = id => $(id).value.trim(), errs = [], rows = {}, notes = {};
   const nA = v("ncAname"), nB = v("ncBname");
   if (nA.length < 3) errs.push("Enter the issuing company's name");
@@ -1203,17 +1203,21 @@ $("ncForm").addEventListener("submit", e => {
   if (!ORDER.some(m => rows[m][0]!=null && rows[m][1]!=null)) errs.push("At least one method needs a value for both companies");
   ["A","B"].forEach(c => { if ($("nc"+c+"unl").checked && $("nc"+c+"inf").checked) errs.push(`${c==="A"?"Issuing":"Merging"} company: choose unlisted or infrequently traded, not both`);
     if ($("nc"+c+"unl").checked && rows.MP[c==="A"?0:1]!=null) errs.push(`${c==="A"?"Issuing":"Merging"} company is marked unlisted but has a market price value`); });
-  const box = $("ncErr");
-  if (errs.length) { box.hidden = false; box.innerHTML = `<b>Can't create the case yet: fix and retry</b><ul class="small">${errs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; box.scrollIntoView({behavior:"smooth", block:"center"}); return; }
-  box.hidden = true;
-  const yr = v("ncDate").slice(0,4), seq = myCases().length + 1;
+  const yr = (v("ncDate") || new Date().toISOString()).slice(0,4), seq = myCases().length + 1;
   const mk = c => { const unl = $("nc"+c+"unl").checked, inf = $("nc"+c+"inf").checked;
     return { name: v("nc"+c+"name"), cin: v("nc"+c+"cin").toUpperCase(), face: c==="A"?fA:fB, date: v("ncDate"), cur: v("ncCur"), traded: !unl && !inf, infrequent: inf, unlisted: unl, holding: $("nc"+c+"hold").checked, loss: $("nc"+c+"loss").checked, fin: $("nc"+c+"fin").checked }; };
   const [form, basis] = v("ncForm2").split(":");
   const d = { id: "new"+Date.now(), caseNo: `FV-${yr}-N${String(seq).padStart(3,"0")}`, kind: "upload", created: new Date().toISOString(), createdBy: user?.email || "",
     form, basis: +basis, published: null, source: "", valuer: kyc?.full_name ? `${kyc.full_name}${kyc.ibbi_reg_no && /^IBBI/.test(kyc.ibbi_reg_no) ? ", "+kyc.ibbi_reg_no : ""}` : "",
-    a: mk("A"), b: mk("B"), rows, notes, ars: arState.used ? { a: arState.files.A, b: arState.files.B } : null };
+    a: mk("A"), b: mk("B"), rows, notes, ars: arState.used ? { a: arState.files.A, b: arState.files.B } : null, arx: arState.used ? arExtract() : null };
   d.label = `${d.caseNo} · ${d.b.name} → ${d.a.name} (new)`;
+  return { d, errs };
+}
+$("ncForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const { d, errs } = ncCollect(), box = $("ncErr");
+  if (errs.length) { box.hidden = false; box.innerHTML = `<b>Can't create the case yet: fix and retry</b><ul class="small">${errs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; box.scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  box.hidden = true;
   CASES.push(d); saveMyCases([...myCases(), d]); sugCache.clear(); caseOpts(); $("caseSel").value = CASES.indexOf(d);
   $("ncForm").reset(); ["A","B"].forEach(c => $("ncH"+c).textContent = c==="A" ? "Issuing company" : "Merging company"); ncOpen(false);
   $("arReview").hidden = true; $("arOut").innerHTML = ""; $("arMsg").textContent = ""; arState.A = arState.B = null; arState.used = false; arState.files = {};
@@ -1233,63 +1237,102 @@ function loadPdfJs(){
     s.onerror = () => { pdfjsReady = null; bad(new Error("Couldn't load the PDF reader. Check your internet connection and try again.")); }; document.head.append(s); });
   return pdfjsReady;
 }
-/* text of every page, grouped into lines by position */
-async function pdfLines(file, onPage){
-  const lib = await loadPdfJs(), doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise, pages = [];
-  for (let n = 1; n <= doc.numPages; n++){
-    const tc = await (await doc.getPage(n)).getTextContent(), rows = [];
-    tc.items.filter(i => i.str && i.str.trim()).forEach(i => { const y = i.transform[5], x = i.transform[4];
-      let r = rows.find(r => Math.abs(r.y - y) < 3); if (!r) rows.push(r = { y, parts: [] }); r.parts.push([x, i.str]); });
-    rows.sort((a,b) => b.y - a.y);
-    pages.push(rows.map(r => r.parts.sort((a,b) => a[0]-b[0]).map(p => p[1].trim()).join(" ").replace(/\s+/g," ").trim()));
-    if (onPage) onPage(n, doc.numPages);
+/* text of one page, grouped into lines by position */
+async function pageLines(doc, n){
+  const tc = await (await doc.getPage(n)).getTextContent(), rows = [];
+  tc.items.filter(i => i.str && i.str.trim()).forEach(i => { const y = i.transform[5], x = i.transform[4];
+    let r = rows.find(r => Math.abs(r.y - y) < 3); if (!r) rows.push(r = { y, parts: [] }); r.parts.push([x, i.str]); });
+  rows.sort((a,b) => b.y - a.y);
+  return rows.map(r => r.parts.sort((a,b) => a[0]-b[0]).map(p => p[1].trim()).join(" ").replace(/\s+/g," ").trim());
+}
+/* what kind of page is this? Only the statements themselves count: not notes, cash flows, the auditor's report or highlights */
+function classifyPage(lines){
+  const head = lines.slice(0, 12).join(" "), numeric = lines.filter(l => arNums(l).length >= 2).length;
+  if (/notes? (forming part|to the)|auditor'?s'? report|cash flows?|changes in equity|highlights|ten[- ]year|five[- ]year|key ratios/i.test(head)) return null;
+  const k = /balance sheet\s*(as\s*)?(at|on)\b|\bbalance sheet\s*\(contd/i.test(head) ? "bs" : /statement of profit\s*(and|&)\s*loss|profit\s*(and|&)\s*loss (statement|account)/i.test(head) ? "pl" : null;
+  if (!k || numeric < 4) return null;
+  return { k, cons: /consolidated/i.test(head), sa: /standalone/i.test(head) || !/consolidated/i.test(head), cont: /contd|continued/i.test(head) };
+}
+/* find the statement pages in a 300-400 page report without reading every page:
+   1) use the PDF's bookmarks if it has them, 2) otherwise scan in parallel batches and stop once the standalone statements are found */
+async function readStatements(file, onProgress){
+  const lib = await loadPdfJs(), doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise, N = doc.numPages;
+  const seen = new Map(), meta = { cin: "", name: "", face: null };
+  const read = async n => { if (seen.has(n)) return seen.get(n); const lines = await pageLines(doc, n), all = lines.join(" ");
+    if (!meta.cin) { const m = all.match(/\b[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}\b/); if (m) meta.cin = m[0]; }
+    if (!meta.face) { const m = all.match(/face value (of )?(₹|rs\.?|inr|re\.?)\s*(\d+(\.\d+)?)/i); if (m) meta.face = +m[3]; }
+    if (!meta.name && n <= 3) { const nm = lines.find(l => /\b(limited|ltd\.?)\s*$/i.test(l) && l.length < 80 && !/^(cin|registered)/i.test(l)); if (nm) meta.name = nm.trim(); }
+    const c = { n, lines, cls: classifyPage(lines) }; seen.set(n, c); return c; };
+  let order = [], how = "scan";
+  try {
+    const flat = [], walk = items => (items || []).forEach(it => { flat.push(it); walk(it.items); }); walk(await doc.getOutline());
+    const hit = flat.find(it => /standalone/i.test(it.title) && /financial statements|balance sheet|financials/i.test(it.title))
+             || flat.find(it => /balance sheet/i.test(it.title) && !/consolidated/i.test(it.title));
+    if (hit && hit.dest) { const dest = typeof hit.dest === "string" ? await doc.getDestination(hit.dest) : hit.dest;
+      const start = (await doc.getPageIndex(dest[0])) + 1; how = "bookmark";
+      for (let n = start; n <= Math.min(N, start + 30); n++) order.push(n); }
+  } catch (e) { /* no usable bookmarks: scan instead */ }
+  for (let n = 1; n <= N; n++) if (!order.includes(n)) order.push(n);
+  const done = () => { const st = [...seen.values()].filter(p => p.cls && p.cls.sa && !p.cls.cons);
+    if (!st.some(p => p.cls.k === "bs") || !st.some(p => p.cls.k === "pl")) return false;
+    const last = Math.max(...st.map(p => p.n)); return seen.has(last + 1) && seen.has(last + 2); };
+  let count = 0;
+  for (let i = 0; i < order.length && !done(); i += 8) {
+    await Promise.all(order.slice(i, i + 8).map(read)); count = seen.size;
+    if (onProgress) onProgress(count, N, how);
   }
-  return pages;
+  for (let n = 1; n <= Math.min(3, N); n++) await read(n);   /* cover: company name */
+  for (let n = 1; n <= Math.min(40, N) && !meta.cin; n += 8) { await Promise.all([...Array(8)].map((_, j) => n + j).filter(x => x <= Math.min(40, N)).map(read)); }   /* CIN is usually in the first pages */
+  /* statement pages plus their continuation pages (a balance sheet or P&L often runs onto a second page) */
+  const all = [...seen.values()].sort((a,b) => a.n - b.n), picked = [];
+  all.forEach(p => { if (p.cls) picked.push({ n: p.n, lines: p.lines, ...p.cls });
+    else { const prev = picked[picked.length - 1]; if (prev && prev.n === p.n - 1 && !prev.isCont && p.lines.filter(l => arNums(l).length >= 2).length >= 4 && !/notes? (forming part|to the)|cash flows?|auditor/i.test(p.lines.slice(0,12).join(" ")))
+      picked.push({ ...prev, n: p.n, lines: p.lines, isCont: true }); } });
+  return { pages: picked, total: N, read: seen.size, how, meta };
 }
 const AR_RX = {
-  equity: [/^total equity(?! and)\b/i, /^total shareholders'? funds\b/i],
-  pat: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?(for|after tax for) the (year|period)\b/i, /^profit after tax\b/i],
-  pbt: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?before (exceptional items and )?tax\b/i],
-  fin: [/^finance (costs?|charges)\b/i],
-  dep: [/^depreciation(,)? (and|&) amorti[sz]ation( expenses?)?\b/i],
+  equity: [/^total equity(?! and)\b/i, /^total shareholders'? funds\b/i, /^equity attributable to (the )?(owners|equity holders)/i],
+  pat: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?(for|after tax for) the (year|period)\b(?!.*(attributable|non[- ]controlling))/i, /^profit after tax\b/i, /^(net )?profit\s*\/\s*\(loss\)\s*after tax/i],
+  pbt: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?before tax\b/i, /^(net )?profit\s*(\/\s*\(loss\)\s*)?before exceptional items and tax\b/i],
+  fin: [/^finance (costs?|charges)\b/i, /^interest (expense|and finance charges)\b/i],
+  dep: [/^depreciation(,)? (and|&) amorti[sz]ation( expenses?)?\b/i, /^depreciation\b/i],
   oi: [/^other income\b/i],
-  cash: [/^cash and cash equivalents\b/i],
-  borrow: [/^(long[- ]term |short[- ]term )?borrowings\b/i],
-  eps: [/^(\(?[a-z]\)\s*)?basic\b/i, /^earnings per (equity )?share.*\bbasic\b/i],
+  cash: [/^cash and cash equivalents\b/i, /^cash and bank balances\b/i],
+  borrow: [/^(long[- ]term |short[- ]term |non[- ]current |current )?borrowings\b/i],
+  eps: [/^basic\b/i, /^earnings per (equity )?share.*\bbasic\b/i, /^basic and diluted\b/i],
   cap: [/^(equity )?share capital\b/i]
 };
-const UNIT = [[/in\s*crores?|crore/i, 1, "₹ crore"], [/in\s*(lakhs?|lacs?)|lakhs?/i, 0.01, "₹ lakh"], [/in\s*millions?|₹\s*mn|rs\.?\s*mn|million/i, 0.1, "₹ million"], [/in\s*thousands?|'000|’000/i, 0.0001, "₹ thousand"]];
+const UNIT = [[/crores?|\bcr\.?\b/i, 1, "₹ crore"], [/lakhs?|lacs?/i, 0.01, "₹ lakh"], [/millions?|\bmn\b/i, 0.1, "₹ million"], [/thousands?|'000|’000/i, 0.0001, "₹ thousand"]];
+/* strip dates, years and "face value ₹10" so they aren't read as amounts */
+function arClean(s){
+  return s.replace(/face value[^)]*\)?/gi, " ").replace(/\b\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*,?\s+\d{4}\b/gi, " ")
+    .replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+\d{4}\b/gi, " ").replace(/\b(fy\s*)?20\d\d\s*[-–/]\s*\d{2,4}\b/gi, " ").replace(/\((₹|rs\.?|inr|in ₹|in rs\.?)\)/gi, " ");
+}
 function arNums(s){
-  const toks = (s.match(/\(?-?\d[\d,]*(\.\d+)?\)?/g) || []).filter(t => /\d/.test(t));
+  const toks = (arClean(s).match(/\(?-?\d[\d,]*(\.\d+)?\)?/g) || []).filter(t => /\d/.test(t));
   let v = toks.map(t => ({ raw: t, n: (/^\(.*\)$/.test(t) || t.startsWith("-") ? -1 : 1) * Number(t.replace(/[(),\-]/g,"")) }));
-  if (v.length >= 3 && /^\d{1,2}(\.\d)?$/.test(v[0].raw)) v = v.slice(1);   /* drop the note number column */
+  if (v.length >= 3 && /^\(?\d{1,2}(\.\d{1,2})?\)?$/.test(v[0].raw) && !/[.,]\d{2}\)?$/.test(v[0].raw)) v = v.slice(1);   /* note number column */
+  else if (v.length >= 3 && /^\d{1,2}\.\d{1,2}$/.test(v[0].raw) && v.length > 3) v = v.slice(1);
   return v.map(x => x.n).filter(n => isFinite(n));
 }
-function arLabel(line){ const i = line.search(/\(?-?\d[\d,]*(\.\d+)?\)?(\s|$)/); return (i < 0 ? line : line.slice(0, i)).replace(/^[\s•\-–(]*([ivx]+|[a-z]|\d+)[).]\s+/i, "").trim(); }
-function parseAnnualReport(pages){
-  const kind = t => /balance sheet/i.test(t) ? "bs" : /profit (and|&) loss|statement of profit/i.test(t) ? "pl" : null;
-  const st = pages.map((lines, i) => { const head = lines.slice(0, 8).join(" "), all = lines.join(" ");
-    return { i, lines, k: kind(head), cons: /consolidated/i.test(head), sa: /standalone/i.test(head) || !/consolidated/i.test(head), unit: UNIT.find(u => u[0].test(head)) || UNIT.find(u => u[0].test(all.slice(0, 600))) }; }).filter(p => p.k && p.lines.some(l => arNums(l).length >= 2));
-  const pick = st.some(p => p.sa && !p.cons) ? st.filter(p => p.sa && !p.cons) : st;
-  const out = { basis: pick.length ? (pick.some(p=>p.cons) ? "Consolidated" : "Standalone") : "", pg: {} };
-  const unitP = pick.find(p => p.unit); const factor = unitP ? unitP.unit[1] : 1e-7; out.unit = unitP ? unitP.unit[2] : "₹ (rupees)";
-  const find = (key, kinds, all) => { const hits = [];
-    for (const p of pick.filter(p => kinds.includes(p.k))) for (const l of p.lines) { const lab = arLabel(l), ns = arNums(l);
-      if (ns.length && AR_RX[key].some(rx => rx.test(lab))) { hits.push({ cur: ns[0], prev: ns[1], page: p.i + 1 }); if (!all) return hits; } }
-    return hits; };
-  const one = (key, kinds, scale = true) => { const h = find(key, kinds)[0]; if (!h) return null; out.pg[key] = h.page; return { cur: scale ? h.cur*factor : h.cur, prev: h.prev==null ? null : scale ? h.prev*factor : h.prev }; };
-  const r = k => { const v = one(k.key, k.kinds, k.scale); return v; };
-  const eq = r({key:"equity", kinds:["bs"]}), pat = r({key:"pat", kinds:["pl"]}), pbt = r({key:"pbt", kinds:["pl"]}), fin = r({key:"fin", kinds:["pl"]}),
-    dep = r({key:"dep", kinds:["pl"]}), oi = r({key:"oi", kinds:["pl"]}), cash = r({key:"cash", kinds:["bs"]}), eps = r({key:"eps", kinds:["pl"], scale:false}), cap = r({key:"cap", kinds:["bs"]});
-  const bh = find("borrow", ["bs"], true); if (bh.length) out.pg.debt = bh[0].page;
+function arLabel(line){ const s = arClean(line), i = s.search(/\(?-?\d[\d,]*(\.\d+)?\)?(\s|$)/); return (i < 0 ? s : s.slice(0, i)).replace(/^[\s•\-–(]*([ivx]+|[a-z]|\d+)[).]\s+/i, "").replace(/\s+/g," ").trim(); }
+function parseAnnualReport(st){
+  const pages = st.pages, pick = pages.some(p => p.sa && !p.cons) ? pages.filter(p => p.sa && !p.cons) : pages;
+  const out = { basis: pick.length ? (pick.some(p => p.cons) ? "Consolidated" : "Standalone") : "", pg: {}, pagesUsed: [...new Set(pick.map(p => p.n))] };
+  const unitOf = p => UNIT.find(u => u[0].test(p.lines.slice(0, 14).join(" ")));
+  const uP = pick.map(unitOf).find(Boolean); const factor = uP ? uP[1] : 1e-7; out.unit = uP ? uP[2] : "₹ (rupees)";
+  const hits = (key, kind) => { const res = [];
+    for (const rx of AR_RX[key]) { for (const p of pick.filter(p => p.k === kind)) for (const l of p.lines) { const ns = arNums(l);
+      if (ns.length && rx.test(arLabel(l))) res.push({ cur: ns[0], prev: ns.length > 1 ? ns[1] : null, page: p.n }); }
+      if (res.length) return res; }
+    return res; };
+  const one = (key, kind, scale = true) => { const h = hits(key, kind)[0]; if (!h) return null; out.pg[key] = h.page; const f = scale ? factor : 1; return { cur: h.cur*f, prev: h.prev==null ? null : h.prev*f }; };
+  const eq = one("equity","bs"), pat = one("pat","pl"), pbt = one("pbt","pl"), fin = one("fin","pl"), dep = one("dep","pl"), oi = one("oi","pl"), cash = one("cash","bs"), eps = one("eps","pl",false), cap = one("cap","bs");
+  const bh = hits("borrow","bs"); if (bh.length) out.pg.debt = bh[0].page;
   Object.assign(out, { equity: eq?.cur, pat: pat?.cur, patPrev: pat?.prev, pbt: pbt?.cur, fin: fin?.cur, dep: dep?.cur, oi: oi?.cur, cash: cash?.cur, eps: eps?.cur, cap: cap?.cur,
-    debt: bh.length ? bh.reduce((s,h) => s + h.cur*factor, 0) : null });
-  const allText = pages.flat().join(" ");
-  const face = allText.match(/face value (of )?(₹|rs\.?|inr|re\.?)\s*(\d+(\.\d+)?)/i); out.face = face ? +face[3] : null;
-  if (out.pat && out.eps) { out.shares = out.pat / out.eps; out.pg.shares = out.pg.eps; out.sharesHow = "profit for the year ÷ basic EPS"; }
+    debt: bh.length ? bh.reduce((s,h) => s + h.cur*factor, 0) : null, cin: st.meta.cin, name: st.meta.name, face: st.meta.face });
+  if (out.pat && out.eps && out.eps > 0) { out.shares = out.pat / out.eps; out.pg.shares = out.pg.eps; out.sharesHow = "profit for the year ÷ basic EPS"; }
   else if (out.cap && out.face) { out.shares = out.cap / out.face; out.pg.shares = out.pg.cap; out.sharesHow = "share capital ÷ face value"; }
-  const cin = allText.match(/\b[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}\b/); out.cin = cin ? cin[0] : "";
-  const nm = pages[0]?.find(l => /\b(limited|ltd\.?)\s*$/i.test(l) && l.length < 80) || pages.flat().slice(0, 40).find(l => /\b(limited|ltd\.?)\s*$/i.test(l) && l.length < 80); out.name = nm ? nm.trim() : "";
   return out;
 }
 function arValues(f, o){
@@ -1317,10 +1360,12 @@ const AR_KEYS = ["equity","pat","patPrev","pbt","fin","dep","oi","debt","cash","
 function arFill(c, f, fileName){
   const fx = x => x == null ? "" : String(Math.round(x*100)/100);
   $(`ar${c}_unit`).value = f.unit || ""; $(`ar${c}_basis`).value = f.basis ? `${f.basis} · ${fileName}` : fileName;
+  $(`ar${c}_unit_pg`).textContent = f.readInfo || ""; $(`ar${c}_basis_pg`).textContent = f.basis ? `${f.basis.toLowerCase()} statements, p.${(f.pagesUsed||[]).join(", ")}` : "";
   AR_KEYS.forEach(k => { $(`ar${c}_${k}`).value = k==="shares" && f.shares != null ? String(Math.round(f.shares*10000)/10000) : fx(f[k]);
     $(`ar${c}_${k}_pg`).textContent = f[k] == null ? "not found: enter it" : k==="shares" ? (f.sharesHow ? `${f.sharesHow}, p.${f.pg.shares}` : "") : k==="patPrev" ? (f.pg.pat ? `p.${f.pg.pat}, previous-year column` : "") : f.pg[k] ? `p.${f.pg[k]}` : "";
     $(`ar${c}_${k}_pg`).classList.toggle("fail", f[k] == null); });
 }
+["arFileA","arFileB"].forEach(id => $(id).addEventListener("change", () => { if ($("arFileA").files[0] && $("arFileB").files[0]) $("arRead").click(); }));
 $("arRead").addEventListener("click", async () => {
   const m = $("arMsg"), fa = $("arFileA").files[0], fb = $("arFileB").files[0];
   const say = (c, t) => { m.className = "small " + c; m.textContent = t; };
@@ -1329,9 +1374,11 @@ $("arRead").addEventListener("click", async () => {
   $("arRead").disabled = true;
   try {
     for (const [c, f] of [["A", fa], ["B", fb]]) {
-      const pages = await pdfLines(f, (n, t) => say("", `Reading the ${c==="A" ? "transferee's" : "transferor's"} report: page ${n} of ${t}…`));
-      if (!pages.some(p => p.length)) throw new Error(`${f.name} has no readable text. It may be a scanned PDF: enter the figures by hand instead.`);
-      const r = parseAnnualReport(pages); if (!r.basis) throw new Error(`Couldn't find a balance sheet and a statement of profit and loss in ${f.name}. Enter the figures by hand instead.`);
+      const t0 = performance.now();
+      const st = await readStatements(f, (n, t, how) => say("", `${c==="A" ? "Transferee" : "Transferor"}'s report (${t} pages): ${how==="bookmark" ? "jumped to the financial statements using its bookmarks, " : ""}looking for the standalone statements… ${n} of ${t} pages checked`));
+      const r = parseAnnualReport(st);
+      if (!r.basis) throw new Error(`Couldn't find the balance sheet and statement of profit and loss in ${f.name} (${st.total} pages). If it's a scanned PDF it has no text to read: enter the figures by hand instead.`);
+      r.readInfo = `${st.total} pages, ${st.read} checked in ${((performance.now()-t0)/1000).toFixed(1)} s${st.how==="bookmark" ? " via bookmarks" : ""}; statements on p.${r.pagesUsed.join(", ")}`;
       arState[c] = r; arState.files[c] = f.name; arFill(c, r, f.name);
       if (r.name && !$(`nc${c}name`).value.trim()) { $(`nc${c}name`).value = r.name; $(`nc${c}name`).dispatchEvent(new Event("input")); }
       if (r.cin && !$(`nc${c}cin`).value.trim()) $(`nc${c}cin`).value = r.cin;
@@ -1340,19 +1387,20 @@ $("arRead").addEventListener("click", async () => {
     }
     const miss = ["A","B"].flatMap(c => AR_KEYS.filter(k => arState[c][k] == null).map(k => k));
     $("arReview").hidden = false;
-    say(miss.length ? "" : "pass", miss.length ? `Read both reports. ${miss.length} figure${miss.length>1?"s weren't":" wasn't"} found: fill ${miss.length>1?"them":"it"} in below, then check the rest.` : "Read both reports. Check the figures below, then calculate.");
+    say(miss.length ? "" : "pass", miss.length ? `Read both reports. ${miss.length} figure${miss.length>1?"s weren't":" wasn't"} found: fill ${miss.length>1?"them":"it"} in below and the values update. Check the rest too.` : "Read both reports and worked out the values. Check the figures below.");
     log(`Read annual reports: ${fa.name}, ${fb.name}`);
+    arCalculate(false);
   } catch (err) { say("fail", err.message || String(err)); }
   $("arRead").disabled = false;
 });
-$("arCalc").addEventListener("click", () => {
+function arCalculate(scroll){
   const out = $("arOut"), errs = [], vals = {};
   ["A","B"].forEach(c => { const f = {};
     AR_KEYS.forEach(k => { const n = arNum($(`ar${c}_${k}`).value); if (Number.isNaN(n)) errs.push(`${c==="A"?"Transferee":"Transferor"}: "${$(`ar${c}_${k}`).value}" is not a number`); f[k] = Number.isNaN(n) ? null : n; });
     if (!(f.shares > 0)) errs.push(`${c==="A"?"Transferee":"Transferor"}: enter shares outstanding (in crore)`);
     vals[c] = arValues(f, { cap: arNum($("arCap").value), mult: arNum($(`arMult${c}`).value), vwap: arNum($(`arVwap${c}`).value) });
     vals[c].f = f; });
-  if (errs.length) { out.innerHTML = `<div class="note warn"><b>Fix these first</b><ul class="small">${errs.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`; return; }
+  if (errs.length) { arState.used = false; out.innerHTML = `<div class="note warn"><b>Fix these first</b><ul class="small">${errs.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`; return; }
   ORDER.forEach(m => { const a = vals.A.res[m], b = vals.B.res[m];
     $(`nc${m}a`).value = a ?? ""; $(`nc${m}b`).value = b ?? "";
     const tw = s => String(s).replace(/\.+$/,""); $(`nc${m}n`).value = `${a!=null||b!=null ? "From annual reports. " : ""}Transferee: ${tw(vals.A.why[m])}. Transferor: ${tw(vals.B.why[m])}`.slice(0, 400); });
@@ -1360,10 +1408,33 @@ $("arCalc").addEventListener("click", () => {
   const both = ORDER.filter(m => vals.A.res[m] != null && vals.B.res[m] != null);
   out.innerHTML = `<div class="note ${both.length ? "" : "warn"}"><b>${both.length ? `Values per share worked out for ${both.length} method${both.length>1?"s":""} (${both.join(", ")}).` : "No method has a value for both companies yet."}</b>
     <div class="scroll"><table><thead><tr><th>Method</th><th class="num">${esc($("ncAname").value || "Transferee")}</th><th class="num">${esc($("ncBname").value || "Transferor")}</th></tr></thead><tbody>${ORDER.map(m => `<tr><td>${METH[m]}</td><td class="num">${vals.A.res[m] ?? "NA"}</td><td class="num">${vals.B.res[m] ?? "NA"}</td></tr>`).join("")}</tbody></table></div>
-    <p class="small mute" style="margin:8px 0 0">The values are filled into the table below with how each was worked out. Check them, then press <b>Create case</b>: FinValue then suggests the weights (step 6) and the ratio (step 7) for you to approve.</p></div>`;
+    <p class="small mute" style="margin:8px 0 0">These values, every extracted figure and its page are in the CSV below and filled into the form. Press <b>Create case</b>: FinValue then suggests the weights (step 6) and the ratio (step 7) for you to approve.</p>
+    <div class="up" style="margin-top:10px"><button type="button" class="btn ghost" id="arCsvBtn">Download extracted data (CSV)</button></div></div>`;
   arState.used = true; log(`Calculated values per share from the annual reports (${both.join(", ") || "none for both"})`);
-  $("ncCreateRow").scrollIntoView({ behavior: "smooth", block: "center" });
-});
+  if (scroll) $("ncCreateRow").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+$("arCalc").addEventListener("click", () => arCalculate(true));
+$("toAR").addEventListener("click", () => { ncOpen(true); $("s3").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("arFileA").focus(), 400); });
+/* re-calculate whenever a checked figure or an assumption changes */
+let arT = null;
+$("arReview").addEventListener("input", e => { if (e.target.matches("input") && arState.A && arState.B) { clearTimeout(arT); arT = setTimeout(() => arCalculate(false), 500); } });
+$("arOut").addEventListener("click", e => { if (e.target.id !== "arCsvBtn") return;
+  const { d } = ncCollect(), slug = s => (s||"company").replace(/\b(ltd|limited|pvt|private)\b\.?/gi,"").trim().replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"");
+  download(`FinValue_extracted_${slug(d.a.name)}_${slug(d.b.name)}.csv`, "\uFEFF" + toCSV(d), "text/csv;charset=utf-8"); log("Downloaded the extracted data CSV"); });
+function arExtract(){
+  const g = (c,k) => { const n = arNum($(`ar${c}_${k}`).value); return Number.isNaN(n) ? null : n; }, pg = (c,k) => $(`ar${c}_${k}_pg`).textContent;
+  return { files: { A: arState.files.A, B: arState.files.B }, unit: [$("arA_unit").value, $("arB_unit").value], basis: [$("arA_basis").value, $("arB_basis").value],
+    figs: Object.fromEntries(AR_KEYS.map(k => [k, [g("A",k), g("B",k), pg("A",k), pg("B",k)]])),
+    assume: { cap: arNum($("arCap").value), multA: arNum($("arMultA").value), multB: arNum($("arMultB").value), vwapA: arNum($("arVwapA").value), vwapB: arNum($("arVwapB").value) } };
+}
+const AR_CSV_KEY = { equity:"total_equity_cr", pat:"profit_for_year_cr", patPrev:"profit_previous_year_cr", pbt:"profit_before_tax_cr", fin:"finance_costs_cr", dep:"depreciation_amortisation_cr", oi:"other_income_cr", debt:"borrowings_total_cr", cash:"cash_and_equivalents_cr", eps:"basic_eps_rs", shares:"shares_outstanding_crore" };
+function arCsvRows(x){
+  const nz = v => v==null || Number.isNaN(v) ? "" : v, A = x.assume || {};
+  return [["meta","ar_source_file",x.files?.A||"",x.files?.B||"","","","Annual reports read by FinValue; figures checked by the valuer"],
+    ["meta","ar_statements",x.basis?.[0]||"",x.basis?.[1]||""], ["meta","ar_units",x.unit?.[0]||"",x.unit?.[1]||"","","","Figures below are in Rs crore"],
+    ...AR_KEYS.map(k => { const f = x.figs?.[k] || []; return ["meta","ar_"+AR_CSV_KEY[k], nz(f[0]), nz(f[1]), "", "", [f[2] && "A: "+f[2], f[3] && "B: "+f[3]].filter(Boolean).join("; ")]; }),
+    ["meta","ar_capitalisation_rate_pct",nz(A.cap),nz(A.cap)], ["meta","ar_peer_ev_ebitda_multiple",nz(A.multA),nz(A.multB)], ["meta","ar_vwap_90d_rs",nz(A.vwapA),nz(A.vwapB)]];
+}
 
 /* ---------- final PDF: registered-valuer report format with full workings and the reasons for every weight ---------- */
 function inWords(n){ n = Math.round(n); if (!n) return "Zero";
