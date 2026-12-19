@@ -396,6 +396,7 @@ footer{background:#070708}
             <label class="arfile"><span>Transferor's annual report <span class="mute">(merges in)</span></span><input type="file" id="arFileB" accept="application/pdf,.pdf"></label>
           </div>
           <p class="small mute" style="margin:12px 0 0">Listed companies, optional: add each company's share price history (the CSV you download from the NSE or BSE website, at least the last 90 trading days). FinValue works out the VWAP itself and uses the market price method. Leave it out and market price is not used, with the reason written into the report.</p>
+          <p class="small mute" id="pxDates" style="margin:6px 0 0"></p>
           <div class="arup">
             <label class="arfile"><span>Transferee's share prices <span class="mute">(NSE/BSE CSV, optional)</span></span><input type="file" id="pxFileA" accept=".csv,text/csv"><span class="small mute" id="pxMsgA"></span></label>
             <label class="arfile"><span>Transferor's share prices <span class="mute">(NSE/BSE CSV, optional)</span></span><input type="file" id="pxFileB" accept=".csv,text/csv"><span class="small mute" id="pxMsgB"></span></label>
@@ -415,7 +416,10 @@ footer{background:#070708}
             <div class="scroll"><table class="art2"><thead><tr><th>Figure</th><th id="arHA">Transferee</th><th id="arHB">Transferor</th></tr></thead><tbody><tr><td>Units in the statements</td><td data-l="Transferee"><input type="text" id="arA_unit" readonly aria-label="Units in the statements, transferee"><span class="arpg small mute" id="arA_unit_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_unit" readonly aria-label="Units in the statements, transferor"><span class="arpg small mute" id="arB_unit_pg"></span></td></tr><tr><td>Statements used</td><td data-l="Transferee"><input type="text" id="arA_basis" readonly aria-label="Statements used, transferee"><span class="arpg small mute" id="arA_basis_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_basis" readonly aria-label="Statements used, transferor"><span class="arpg small mute" id="arB_basis_pg"></span></td></tr><tr><td>Total equity (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferee"><span class="arpg small mute" id="arA_equity_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferor"><span class="arpg small mute" id="arB_equity_pg"></span></td></tr><tr><td>Profit for the year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferee"><span class="arpg small mute" id="arA_pat_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferor"><span class="arpg small mute" id="arB_pat_pg"></span></td></tr><tr><td>Profit for the previous year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferee"><span class="arpg small mute" id="arA_patPrev_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferor"><span class="arpg small mute" id="arB_patPrev_pg"></span></td></tr><tr><td>Profit before tax (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferee"><span class="arpg small mute" id="arA_pbt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferor"><span class="arpg small mute" id="arB_pbt_pg"></span></td></tr><tr><td>Finance costs (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferee"><span class="arpg small mute" id="arA_fin_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferor"><span class="arpg small mute" id="arB_fin_pg"></span></td></tr><tr><td>Depreciation and amortisation (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferee"><span class="arpg small mute" id="arA_dep_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferor"><span class="arpg small mute" id="arB_dep_pg"></span></td></tr><tr><td>Other income (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferee"><span class="arpg small mute" id="arA_oi_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferor"><span class="arpg small mute" id="arB_oi_pg"></span></td></tr><tr><td>Borrowings, total (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferee"><span class="arpg small mute" id="arA_debt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferor"><span class="arpg small mute" id="arB_debt_pg"></span></td></tr><tr><td>Cash and cash equivalents (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferee"><span class="arpg small mute" id="arA_cash_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferor"><span class="arpg small mute" id="arB_cash_pg"></span></td></tr><tr><td>Basic EPS (₹)</td><td data-l="Transferee"><input type="text" id="arA_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferee"><span class="arpg small mute" id="arA_eps_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferor"><span class="arpg small mute" id="arB_eps_pg"></span></td></tr><tr><td>Shares outstanding (crore)</td><td data-l="Transferee"><input type="text" id="arA_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferee"><span class="arpg small mute" id="arA_shares_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferor"><span class="arpg small mute" id="arB_shares_pg"></span></td></tr></tbody></table></div>
             <p class="small" style="margin:16px 0 6px"><b>Assumptions the annual report can't give.</b> Optional: leave a box blank and that method stays NA. Values update as you type.</p>
             <div class="ncg3">
-              <div><label class="f" for="arCap">Capitalisation rate for ECV (%)</label><input type="text" inputmode="decimal" id="arCap" value="12"></div>
+              <div><label class="f" for="arCap">Capitalisation rate for ECV, also cost of equity (%)</label><input type="text" inputmode="decimal" id="arCap" value="12"></div>
+              <div><label class="f" for="arG">DCF growth, next 5 years (%)</label><input type="text" inputmode="decimal" id="arG" value="6"></div>
+              <div><label class="f" for="arGT">DCF growth after year 5 (%)</label><input type="text" inputmode="decimal" id="arGT" value="4"></div>
+              <div><label class="f" for="arTax">Tax rate for DCF (%)</label><input type="text" inputmode="decimal" id="arTax" value="25.17"></div>
               <div><label class="f" for="arMultA">Peer EV/EBITDA multiple · transferee</label><input type="text" inputmode="decimal" id="arMultA" placeholder="e.g. 11.5"></div>
               <div><label class="f" for="arMultB">Peer EV/EBITDA multiple · transferor</label><input type="text" inputmode="decimal" id="arMultB" placeholder="e.g. 9.0"></div>
               <div><label class="f" for="arVwapA">90-day VWAP · transferee (₹, if listed)</label><input type="text" inputmode="decimal" id="arVwapA" placeholder="NA if unlisted"></div>
@@ -981,7 +985,7 @@ function suggest(co){ return suggestFor(D, co).w; }
    The same rule runs for both companies, so methods both companies have are weighted alike. */
 function arFacts(c, co){
   const i = co==="a"?0:1, x = c.arx || {}, g = k => x.figs?.[k]?.[i] ?? null, pg = k => (x.figs?.[k]?.[i+2] || "").replace(/^not found.*/,"");
-  const cin = (c[co].cin || "").toUpperCase(), cap = x.assume?.cap;
+  const cin0 = (c[co].cin || "").toUpperCase(), cin = /^L/.test(cin0) ? cin0 : "", cap = x.assume?.cap;
   const f = { name: c[co].name, cin, listed: /^L/.test(cin) || (c.rows.MP?.[i] != null && !c[co].unlisted), unlistedKnown: !!c[co].unlisted,
     pat: g("pat"), patPrev: g("patPrev"), pbt: g("pbt"), fin: g("fin"), dep: g("dep"), oi: g("oi"), equity: g("equity"), debt: g("debt"), cash: g("cash"), shares: g("shares"), eps: g("eps"),
     pgPat: pg("pat"), pgEq: pg("equity"), cap, unit: x.unit?.[i] || "₹ crore" };
@@ -997,19 +1001,58 @@ function arFacts(c, co){
   f.thin = f.turnover != null && f.px.n240 >= 240 ? f.turnover < 0.10 : c[co].infrequent ? true : null;   /* profit after tax above profit before tax: exceptional or discontinued items */
   return f;
 }
+/* what's still missing for a complete valuation (annual-report cases): every method is either used or shows what it needs */
+/* the price window to download for a valuation date: about one calendar year covers the 240 trading days of SEBI's frequently-traded test;
+   the 90-trading-day VWAP covers about 4½ months, the 10-day VWAP about 2 weeks */
+function vwapWindow(date){
+  const d = date ? new Date(date + "T00:00:00Z") : null; if (!d || isNaN(d)) return null;
+  const f = x => x.toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric", timeZone:"UTC" });
+  const back = days => { const x = new Date(d); x.setUTCDate(x.getUTCDate() - days); return f(x); };
+  return { to: back(1), from: back(366), v90: back(132), v10: back(15) };
+}
+function vwapHint(date){ const w = vwapWindow(date); if (!w) return "";
+  return `Download daily prices from <b>${w.from}</b> to <b>${w.to}</b> (the day before the valuation date). FinValue uses the last 90 trading days (about ${w.v90} to ${w.to}) and the last 10 (about ${w.v10} to ${w.to}) for the VWAP, and the full year for SEBI's frequently-traded test. If the merger was announced earlier, end the range on the day before the announcement instead, so the deal itself doesn't move the price.`; }
+function priceRowInfo(){
+  const px = D.arx?.px || {}, line = (c, co) => { const p = px[c];
+    return `<li>${esc(D[co].name)}: ${p ? `✓ ${esc(p.file)}: 90-day VWAP ₹${fmt(p.v90)}, 10-day ₹${fmt(p.v10)}, used ₹${fmt(p.used)} (${p.from} to ${p.to})${p.warn ? "; "+esc(p.warn) : ""}` : "not added yet"}</li>`; };
+  return `<div class="small mute" style="margin-top:6px;font-weight:400">${vwapHint(D.a?.date)}<ul style="margin:4px 0 0">${line("A","a")}${line("B","b")}</ul></div>`;
+}
+function peersRowInfo(){
+  const sec = D.arx?.sector || {}, pe = D.arx?.pe || {}, first = Object.keys(SECTOR_PEERS)[0], opts = sel => Object.keys(SECTOR_PEERS).map(k => `<option${k===sel?" selected":""}>${esc(k)}</option>`).join("");
+  const byName = n => { const hit = SECTOR_RX.find(([, rx]) => { rx.lastIndex = 0; const t = rx.test(String(n||"")); rx.lastIndex = 0; return t; }); return hit ? hit[0] : null; };
+  const one = (c, co) => { const fromName = !sec[c] && byName(D[co].name), g = sec[c] || fromName, g2 = sec[c+"2"], p = pe[c];
+    return `<div style="margin-top:8px"><b>${esc(D[co].name)}</b>: ${g ? `${fromName ? "its name suggests" : "its annual report reads most like"} <b>${esc(g)}</b>${g2 ? ` (also ${esc(g2)})` : ""}` : "sector not detected; pick one"}.
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px"><select data-sec="${c}" style="max-width:260px">${opts(g || first)}</select>
+      <button type="button" class="btn ghost" data-tpl="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Download peers file</button></div>
+      <span data-seclist="${c}">Suggested peers: ${esc(SECTOR_PEERS[g || first].join(", "))}</span>
+      ${p ? `<br>✓ ${esc(p.file)}: median ${fmt(p.mult)}× from ${p.n} peers (${esc(p.peers.map(x => x.name).join(", "))})` : ""}</div>`; };
+  return `<div class="small mute" style="margin-top:6px;font-weight:400">Pick 4 to 8 listed companies in the same business and of similar size. FinValue suggests a starting set from each company's sector: download the file, fill in each peer's market cap on the valuation date, borrowings, cash and EBITDA (from their annual reports or screener.in), delete any that aren't really comparable, and attach it.${one("A","a")}${one("B","b")}</div>`;
+}
+function gapPanel(){
+  if (!suggestFor(D,"a").byRule || st.g1) return "";
+  const has = m => D.rows[m]?.[0] != null && D.rows[m]?.[1] != null, need = [];
+  const btn = (attr, co, txt) => `<label class="btn ghost" style="min-height:34px;padding:0 10px;cursor:pointer;font-size:13px">${txt}<input type="file" accept=".csv,text/csv" ${attr}="${co}" hidden></label>`;
+  if (!has("MP")) need.push(`<li><b>Market price (VWAP)</b>: add each listed company's NSE/BSE price history (1 year). ${["A","B"].filter((c,i) => D.rows.MP?.[i] == null).map(c => btn("data-px", c, (c==="A"?"Transferee":"Transferor")+" prices")).join(" ")}</li>`);
+  if (!has("CCM")) need.push(`<li><b>Comparable companies (EV/EBITDA)</b>: add a peers file of 4 to 8 listed companies in the same business. ${["A","B"].filter((c,i) => D.rows.CCM?.[i] == null).map(c => btn("data-pe", c, (c==="A"?"Transferee":"Transferor")+" peers")).join(" ")}</li>`);
+  if (!has("DCF")) need.push(`<li><b>DCF</b>: couldn't be built for ${["a","b"].filter((co,i) => D.rows.DCF?.[i] == null).map(co => esc(D[co].name)).join(" and ")}; the reason is under the method below.</li>`);
+  if (!need.length) return `<div class="note" style="margin:10px 0"><b>All four value methods have values for both companies.</b> <span class="small">Net asset value is shown as a cross-check; its reason explains its weight.</span></div>`;
+  return `<div class="note warn" style="margin:10px 0"><b>For a complete valuation, add:</b><ul class="small" style="margin:6px 0 0">${need.join("")}</ul><p class="small mute" style="margin:6px 0 0">See "Where to get the share price and peers files" in step 3 for sources. The suggested weights update as soon as a file is added.</p></div>`;
+}
 function factSuggest(c, co){
-  const i = co==="a"?0:1, has = m => c.rows[m]?.[i] != null, f = arFacts(c, co);
-  const earn = ["CCM","DCF","ECV"].filter(has), w = ORDER.map(() => 0), set = (m, v) => { w[ORDER.indexOf(m)] = v; };
+  /* only methods with a value for BOTH companies are weighted, and both get the same weights, so the ratio compares like with like */
+  const i = co==="a"?0:1, has = m => c.rows[m]?.[0] != null && c.rows[m]?.[1] != null, f = arFacts(c, co), of = arFacts(c, co==="a"?"b":"a");
+  const earn = ["DCF","ECV","CCM"].filter(has), w = ORDER.map(() => 0), set = (m, v) => { w[ORDER.indexOf(m)] = v; };
   let rule;
-  const mpW = f.thin ? 25 : 50;   /* thinly traded shares: the price is less reliable, so it carries less */
+  const mpW = f.thin || of.thin ? 25 : 50;   /* thinly traded shares (either company): the price is less reliable, so it carries less */
   if (has("MP") && earn.length) { set("MP", mpW); earn.forEach(m => set(m, (100-mpW)/earn.length)); rule = "mp+earn"; }
   else if (has("MP")) { set("MP", has("NAV") ? 50 : 100); if (has("NAV")) set("NAV", 50); rule = "mp-only"; }
   else if (earn.length) { earn.forEach(m => set(m, 100/earn.length)); rule = "earn"; }
   else if (has("NAV")) { set("NAV", 100); rule = "nav-only"; }
-  const r = w.map(x => Math.round(x/5)*5), d = 100 - sum(r); if (d && sum(r)) r[r.indexOf(Math.max(...r))] += d;
+  /* whole percentages; any rounding remainder goes to the first earnings-based method (DCF, then ECV), never to market price */
+  const r = w.map(x => Math.floor(x)), d = 100 - sum(r); if (d && sum(r)) { const k = ["DCF","ECV","CCM","MP","NAV"].map(m => ORDER.indexOf(m)).find(j => r[j] > 0); r[k] += d; }
   const n = ORDER.filter(has).filter(m => r[ORDER.indexOf(m)] > 0).length;
   const conf = n >= 3 ? "High" : n === 2 ? "Medium" : "Low (one method carries all the weight)";
-  const profile = [f.listed ? "listed" : f.unlistedKnown ? "unlisted" : null, f.pat > 0 ? "profitable" : f.pat != null ? "loss-making" : null,
+  const profile = [f.listed ? (f.thin ? "listed, thinly traded" : "listed") : f.unlistedKnown ? "unlisted" : null, f.pat > 0 ? "profitable" : f.pat != null ? "loss-making" : null,
     "going concern", f.oneOff ? "one-off items in profit" : null, has("DCF") ? "has projections" : "no projections"].filter(Boolean).join(", ");
   return { w: r, f: {}, facts: f, rule, conf, profile, nb: [], byRule: true };
 }
@@ -1019,6 +1062,8 @@ function factReason(m, co){
   const i = co==="a"?0:1, s = suggestFor(D, co), f = s.facts, j = ORDER.indexOf(m), wt = s.w[j], v = D.rows[m]?.[i];
   const oc = co==="a"?"b":"a", of = arFacts(D, oc), nm = f.name, earnNames = ["ECV","CCM","DCF"].filter(x => D.rows[x]?.[i] != null).map(x => METH[x].replace(/ method.*/,""));
   const share = wt ? `Weight ${wt}%: ` : "Weight 0%: ";
+  const ov = D.rows[m]?.[co==="a"?1:0];
+  if (v != null && ov == null && m !== "NAV") return `Weight 0% for now: ${nm} has a value here (₹${fmt(v)}), but ${of.name} doesn't yet. The same methods have to be used for both companies so the ratio compares like with like. ${m === "MP" ? "Add " + of.name + "'s NSE/BSE price history" : m === "CCM" ? "Add a peers file for " + of.name : "Check " + of.name + "'s figures"} and this method is weighted for both.`;
   const pages = p => p ? ` (annual report ${p})` : "";
   if (m === "MP") {
     if (v != null) {
@@ -1031,8 +1076,17 @@ function factReason(m, co){
     return f.listed ? `Not used. ${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""}, so market price would normally be one of the main methods, but no NSE/BSE share price history was provided and FinValue never makes up a price. Adding the NSE/BSE price CSV in step 4 brings it in at 50% (25% if the shares turn out to be thinly traded). Without it, the ratio rests on book figures only, so treat it as a first estimate.`
       : `Not used. No share price history was provided for ${nm}. If its shares are listed and traded, add the NSE/BSE price CSV in step 4: market price would then normally be one of the main methods (50%). If it is unlisted, there is no market price and this method doesn't apply.`;
   }
-  if (m === "DCF") return v != null ? `${share}Discounted cash flow values the business on its own future cash flows, the most complete income method when management projections are available.`
-    : `Not used. Discounted cash flow needs management's cash-flow projections for the next 3 to 5 years. An annual report gives only past results, and FinValue doesn't invent forecasts.`;
+  if (m === "DCF") {
+    const fg = D.arx ? Object.fromEntries(Object.entries(D.arx.figs).map(([k, x]) => [k, x[i]])) : null;
+    const r = fg ? arValues(fg, { cap: D.arx.assume?.cap, vwap: D.rows.MP?.[i], dcf: D.arx.assume }) : null, d = r?.dcf;
+    if (v == null) return `Not used. ${r?.why?.DCF ? String(r.why.DCF).replace(/\.?$/, ".") : "Free cash flow couldn't be built from the report."} Management projections, if the companies share them, would give a fuller DCF.`;
+    const pc = x => (x*100).toLocaleString("en-IN", { maximumFractionDigits: 1 }) + "%";
+    return `${share}A DCF values ${nm} on the cash it will generate, which is what a buyer is really paying for, and it is the only method here that accounts for growth and for the investment growth needs. `
+      + (d ? `No management projections are public, so FinValue starts from this year's report: operating profit (profit before tax + finance costs) ${crf(d.ebit)}, ${crf(d.nopat)} after ${pc(d.tx)} tax. ${nm} earns ${pc(d.roic)} on the capital invested in it (equity + borrowings − cash). New investment is assumed to earn ${pc(d.ronic)}${d.ronic > d.roic ? " (its WACC: new projects are assumed to at least cover their cost of capital)" : " (its current return)"}, so growing at ${pc(d.g)} a year means reinvesting ${pc(d.rrG)} of profit; only the rest is free cash flow. After 5 years growth settles at ${pc(d.gT)}. Cash flows are discounted at a WACC of ${pc(d.wacc)}: cost of equity ${pc(d.ke)} (the same rate as earnings capitalisation) and cost of debt ${pc(d.kd)} before tax (finance costs ÷ borrowings), weighted by ${d.mkt ? "market value of equity (VWAP × shares)" : "book equity, because no share price was given"} and borrowings. Enterprise value ${crf(d.ev)}, less borrowings, plus cash, gives ₹${fmt(v)} per share. `
+         + (d.roic < d.wacc ? `Its current return on capital is below its WACC, so growth adds little value and the DCF lands close to the earnings value. ` : `Its return on capital is above its WACC, so growth adds value, which is why the DCF is above the earnings value. `)
+         + `These growth and discount rates are FinValue's defaults (editable when you read the reports); the valuer should confirm them or replace them with management projections.` : "")
+      + (s.rule === "mp+earn" ? " It shares the weight not given to market price equally with the other earnings-based methods." : " It is weighted equally with the other earnings-based methods that have a value.");
+  }
   if (m === "CCM") {
     if (v != null) { const pe = f.pe, mult = D.arx?.assume?.["mult"+(co==="a"?"A":"B")];
       const peerTxt = pe ? ` The ${fmt(pe.mult)}× multiple is the median of ${pe.n} listed peers (${pe.peers.map(x => `${x.name} ${fmt(x.m,1)}×`).join(", ")})${pe.dropped.length ? `; left out: ${pe.dropped.map(d => `${d.name} (${d.why})`).join(", ")}` : ""}. The median is used because one unusual peer can't move it much.${pe.warn ? " Caution: "+pe.warn+"." : ""}` : "";
@@ -1095,7 +1149,8 @@ function docRowsHTML(){
   if (!st.found) return '<tr><td colspan="3" class="mute">No case open yet.</td></tr>';
   return docsFor(D).map(d => { const got = st.docs[d.k] || d.have;
     if ((d.k === "price" || d.k === "peers") && D.ars && D.kind === "upload" && !st.g1) { const attr = d.k === "price" ? "data-px" : "data-pe", pb = co => `<label class="btn ghost" style="min-height:36px;padding:0 12px;cursor:pointer;font-size:13.5px">${co==="A" ? "Transferee" : "Transferor"} CSV<input type="file" accept=".csv,text/csv" ${attr}="${co}" hidden></label>`;
-      return `<tr><td>${esc(d.label)}${d.req?"":` <span class="mute small">(optional: adds the ${d.k === "price" ? "market price" : "comparable companies"} method)</span>`}</td><td class="${got?"pass":d.req?"fail":"na"}">${got ? "✓ "+esc(got) : d.req ? "Missing" : "Not attached"}</td><td><div class="up" style="gap:6px">${pb("A")}${pb("B")}</div></td></tr>`; }
+      const extra = d.k === "price" ? priceRowInfo() : peersRowInfo();
+      return `<tr><td>${esc(d.label)}${d.req?"":` <span class="mute small">(optional: adds the ${d.k === "price" ? "market price" : "comparable companies"} method)</span>`}${extra}</td><td class="${got?"pass":d.req?"fail":"na"}">${got ? "✓ "+esc(got) : d.req ? "Missing" : "Not attached"}</td><td><div class="up" style="gap:6px">${pb("A")}${pb("B")}</div></td></tr>`; }
     return `<tr><td>${esc(d.label)}${d.req?"":' <span class="mute small">(optional)</span>'}</td><td class="${got?"pass":d.req?"fail":"na"}">${got ? "✓ "+esc(got) : d.req ? "Missing" : "Not attached"}</td><td>${!got || st.docs[d.k] ? `<label class="btn ghost" style="min-height:36px;padding:0 12px;cursor:pointer;font-size:13.5px">Attach<input type="file" data-doc="${d.k}" hidden></label>` : ""}</td></tr>`; }).join(""); }
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.doc || !t.files[0]) return; st.docs[t.dataset.doc] = t.files[0].name; log(`Attached ${t.files[0].name} to the case file`); paint(); });
 /* step 3: find the case by case no., company name or registration no. */
@@ -1144,7 +1199,7 @@ function loadCase(d, how, found){
   $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td><td class="num">${fmt(val(m,"a"))}</td><td class="num">${fmt(val(m,"b"))}</td></tr>`).join("");
   const rw = co => reportW(co);
   const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">· suggestion confidence ${suggestFor(D,co).conf} · profile: ${suggestFor(D,co).byRule ? esc(suggestFor(D,co).profile) : Object.entries(suggestFor(D,co).f).filter(([,v])=>v).map(([k])=>FEAT_TXT[k]).join(", ")||"unlisted, no peers or projections"}</span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><br><span class="small mute">${esc(reason(m,co))}</span></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
-  $("wTables").innerHTML = wT("a") + wT("b");
+  $("wTables").innerHTML = gapPanel() + wT("a") + wT("b");
   if (found) log(`Opened ${how||"case"}: ${D.b.name} → ${D.a.name}`);
   paint(); replay();
 }
@@ -1315,7 +1370,7 @@ function ncCollect(){
   const [form, basis] = v("ncForm2").split(":");
   const d = { id: "new"+Date.now(), caseNo: `FV-${yr}-N${String(seq).padStart(3,"0")}`, kind: "upload", created: new Date().toISOString(), createdBy: user?.email || "",
     form, basis: +basis, published: null, source: "", valuer: kyc?.full_name ? `${kyc.full_name}${kyc.ibbi_reg_no && /^IBBI/.test(kyc.ibbi_reg_no) ? ", "+kyc.ibbi_reg_no : ""}` : "",
-    a: mk("A"), b: mk("B"), rows, notes, ars: arState.used ? { a: arState.files.A, b: arState.files.B, pa: arState.px.A?.file, pb: arState.px.B?.file } : null, arx: arState.used ? arExtract() : null };
+    a: mk("A"), b: mk("B"), rows, notes, ars: arState.used ? { a: arState.files.A, b: arState.files.B, pa: arState.px.A?.file, pb: arState.px.B?.file, ca: arState.pe.A?.file, cb: arState.pe.B?.file } : null, arx: arState.used ? arExtract() : null };
   d.label = `${d.caseNo} · ${d.b.name} → ${d.a.name} (new)`;
   return { d, errs };
 }
@@ -1340,7 +1395,11 @@ function loadPdfJs(){
   if (pdfjsReady) return pdfjsReady;
   pdfjsReady = new Promise((ok, bad) => { const s = document.createElement("script"); s.src = PDFJS_URL; s.crossOrigin = "anonymous";
     s.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_URL.replace("pdf.min.js","pdf.worker.min.js"); ok(window.pdfjsLib); };
-    s.onerror = () => { pdfjsReady = null; bad(new Error("Couldn't load the PDF reader. Check your internet connection and try again.")); }; document.head.append(s); });
+    s.onerror = () => { const alt = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js";
+      if (s.src !== alt) { const t = document.createElement("script"); t.src = alt; t.crossOrigin = "anonymous";
+        t.onload = () => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = alt.replace("pdf.min.js","pdf.worker.min.js"); ok(window.pdfjsLib); };
+        t.onerror = () => { pdfjsReady = null; bad(new Error("Couldn't load the PDF reader. Check your internet connection and try again.")); }; document.head.append(t); return; }
+      pdfjsReady = null; bad(new Error("Couldn't load the PDF reader. Check your internet connection and try again.")); }; document.head.append(s); });
   return pdfjsReady;
 }
 /* text of one page, grouped into lines by position */
@@ -1365,8 +1424,9 @@ function classifyPage(lines){
   const top = lines.slice(0, 16), head = top.join(" "), numeric = lines.filter(l => arNums(l).length >= 2).length;
   if (/notes? (forming part|to the)|auditor'?s'? report|cash flows?|changes in equity|highlights|ten[- ]year|five[- ]year|key ratios|annexure/i.test(lines.slice(0, 5).join(" "))) return null;
   /* the statement's own heading starts a line ("Balance Sheet", "Standalone Statement of Profit and Loss"); a mention inside a sentence doesn't count */
-  const isBs = top.some(l => /^(standalone |consolidated )?balance sheet\b/i.test(l)) && /\bas (at|on)\b|\(contd|continued/i.test(head),
-        isPl = top.some(l => /^(standalone |consolidated )?((balance sheet|financial statements)\s+)?(statement of profit\s*(and|&)\s*loss|profit\s*(and|&)\s*loss (statement|account))/i.test(l));
+  const heading = l => l.length <= 110 && !/\b(strong|healthy|robust|solid|our|its|recycled|reclassified|transferred|recognised|forming part|referred|comprise)\b/i.test(l);
+  const isBs = top.some(l => heading(l) && /\bbalance sheet\b/i.test(l)) && /\bas (at|on)\b|\(contd|continued/i.test(head),
+        isPl = top.some(l => heading(l) && /statement of profit\s*(and|&)\s*loss|profit\s*(and|&)\s*loss (statement|account)/i.test(l));
   const k = isBs && isPl ? "both" : isBs ? "bs" : isPl ? "pl" : null;   /* "both": balance sheet and P&L printed side by side on one page */
   if (!k || numeric < 4) return null;
   return { k, cons: /consolidated/i.test(head), sa: /standalone/i.test(head) || !/consolidated/i.test(head), cont: /contd|continued/i.test(head) };
@@ -1374,10 +1434,19 @@ function classifyPage(lines){
 /* find the statement pages in a 300-400 page report without reading every page:
    1) use the PDF's bookmarks if it has them, 2) otherwise scan in parallel batches and stop once the standalone statements are found */
 async function readStatements(file, onProgress){
-  const lib = await loadPdfJs(), doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise, N = doc.numPages;
-  const seen = new Map(), meta = { cin: "", name: "", face: null }, cins = new Map();
+  const lib = await loadPdfJs();
+  let doc;
+  try { doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise; }
+  catch (e) { const n = e?.name || "";
+    throw new Error(n === "PasswordException" ? `${file.name} is password-protected. Open it, save a copy without the password, and upload that.`
+      : n === "InvalidPDFException" ? `${file.name} isn't a readable PDF (it may be damaged or only partly downloaded). Download it again and retry.`
+      : /memory|allocation/i.test(String(e?.message)) ? `The browser ran out of memory reading ${file.name}. Close other tabs, reload this page and try again.`
+      : `Couldn't open ${file.name}: ${e?.message || e}`); }
+  const N = doc.numPages;
+  const seen = new Map(), meta = { cin: "", name: "", face: null, kw: {} }, cins = new Map();
   const read = async n => { if (seen.has(n)) return seen.get(n); const lines = await pageLines(doc, n), all = lines.join(" ");
     /* the company's own CIN is printed next to a "CIN" label; subsidiaries' CINs appear in tables without one */
+    for (const [sec, rx] of SECTOR_RX) { const k = (all.match(rx) || []).length; if (k) meta.kw[sec] = (meta.kw[sec] || 0) + k; }
     for (const m of all.matchAll(/(CIN\b[^A-Z0-9]{0,12})?\b([LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6})\b/g)) cins.set(m[2], (cins.get(m[2]) || 0) + (m[1] ? 10 : 1) + (m[2][0] === "L" ? 0.5 : 0));   /* ties go to the listed (L…) CIN */
     if (!meta.face) { const m = all.match(/face value (of )?(₹|rs\.?|inr|re\.?|[A-Z`]\s)?\s*(\d+(\.\d+)?)\s*(\/-\s*)?(each|per share)/i); if (m && +m[3] > 0 && +m[3] <= 1000) meta.face = +m[3]; }
     if (!meta.name && n <= 3) { const nm = lines.find(l => /\b(limited|ltd\.?)\s*$/i.test(l) && l.length < 80 && !/^(cin|registered)/i.test(l)); if (nm) meta.name = nm.trim(); }
@@ -1409,6 +1478,7 @@ async function readStatements(file, onProgress){
   all.forEach(p => { if (p.cls) picked.push({ n: p.n, lines: p.lines, ...p.cls });
     else { const prev = picked[picked.length - 1]; if (prev && prev.n === p.n - 1 && !prev.isCont && p.lines.filter(l => arNums(l).length >= 2).length >= 4 && !/notes? (forming part|to the)|cash flows?|auditor/i.test(p.lines.slice(0,12).join(" ")))
       picked.push({ ...prev, n: p.n, lines: p.lines, isCont: true }); } });
+  try { await doc.destroy(); } catch (e) { }   /* free the PDF: big reports read several times otherwise run the browser out of memory */
   return { pages: picked, total: N, read: seen.size, how, meta };
 }
 const AR_RX = {
@@ -1452,6 +1522,8 @@ function parseAnnualReport(st){
   const bh = hits("borrow","bs"); if (bh.length) out.pg.debt = bh[0].page;
   Object.assign(out, { equity: eq?.cur, pat: pat?.cur, patPrev: pat?.prev, pbt: pbt?.cur, fin: fin?.cur, dep: dep?.cur, oi: oi?.cur, cash: cash?.cur, eps: eps?.cur, cap: cap?.cur,
     debt: bh.length ? bh.reduce((s,h) => s + h.cur*factor, 0) : null, cin: st.meta.cin, name: st.meta.name, face: st.meta.face });
+  const kw = Object.entries(st.meta.kw || {}).sort((a,b) => b[1]-a[1]);
+  out.sector = kw[0]?.[0] || null; out.sector2 = kw[1] && kw[1][1] >= kw[0][1] * 0.5 ? kw[1][0] : null;   /* a second business when it is at least half as prominent */
   if (out.cap > 0 && out.face > 0) { out.shares = out.cap / out.face; out.pg.shares = out.pg.cap; out.sharesHow = "equity share capital ÷ face value"; }
   else if (out.pat && out.eps && out.eps > 0) { out.shares = out.pat / out.eps; out.pg.shares = out.pg.eps; out.sharesHow = "profit for the year ÷ basic EPS"; }
   return out;
@@ -1477,8 +1549,33 @@ function arValues(f, o){
   res.MP = o.vwap > 0 ? r2(o.vwap) : null;
   why.MP = px ? `Higher of the 90-trading-day VWAP ₹${px.v90} and the 10-day VWAP ₹${px.v10}, from ${px.file} (${px.from} to ${px.to}${px.warn ? "; "+px.warn : ""})`
     : o.vwap > 0 ? `VWAP ₹${o.vwap} entered by the valuer` : "Market price method not used: no NSE/BSE share price history was provided";
-  res.DCF = null; why.DCF = "An annual report has no projections, so DCF is left NA";
-  return { res, why, ebitda };
+  /* DCF without management projections: free cash flow to the firm built from this year's figures.
+     Operating profit (EBIT) = profit before tax + finance costs; NOPAT = EBIT × (1 − tax).
+     Growth has to be paid for: the share of NOPAT reinvested = growth ÷ return on invested capital (capped at 90%).
+     WACC = cost of equity (the capitalisation rate) and post-tax cost of debt (finance costs ÷ borrowings, kept within 6–14%),
+     weighted by market value of equity when a VWAP is known, otherwise book equity. Equity = EV − borrowings + cash. */
+  const dA = o.dcf || {}, tx = (dA.tax > 0 ? dA.tax : 25.17)/100, g = (dA.g ?? 6)/100, gT = (dA.gT ?? 4)/100, ke = (o.cap > 0 ? o.cap : 12)/100;
+  res.DCF = null; why.DCF = "Profit before tax, finance costs or total equity is missing, so free cash flow can't be built";
+  if (f.pbt != null && f.fin != null && f.equity > 0) {
+    const ebit = f.pbt + f.fin, nopat = ebit * (1 - tx), Dt = f.debt || 0, Cs = f.cash || 0, ic = f.equity + Dt - Cs, roic = ic > 0 ? nopat / ic : null;
+    const kd = Dt > 0 && f.fin > 0 ? Math.min(0.14, Math.max(0.06, f.fin / Dt)) : 0.09, E = o.vwap > 0 ? o.vwap * sh : f.equity, wacc = (ke * E + kd * (1 - tx) * Dt) / (E + Dt);
+    const pc = x => (x*100).toLocaleString("en-IN", { maximumFractionDigits: 1 }) + "%";
+    if (!(nopat > 0)) why.DCF = `Operating profit after tax is not positive (₹${cr(nopat)} cr), so there is no free cash flow to discount`;
+    else if (!(roic > 0)) why.DCF = "Invested capital (equity + borrowings − cash) is not positive, so the reinvestment needed for growth can't be worked out";
+    else if (!(wacc > gT + 0.01)) why.DCF = `WACC ${pc(wacc)} is not at least 1 point above the long-term growth ${pc(gT)}; lower the growth`;
+    else {
+      /* return on new investment: the higher of today's return on capital and WACC (new projects are assumed to at least earn their cost) */
+      const ronic = Math.max(roic, wacc), rr = x => Math.min(0.9, Math.max(0, x / ronic)); let pv = 0, n = nopat;
+      for (let y = 1; y <= 5; y++) { n *= 1 + g; pv += n * (1 - rr(g)) / Math.pow(1 + wacc, y); }
+      const tv = n * (1 + gT) * (1 - rr(gT)) / (wacc - gT), ev = pv + tv / Math.pow(1 + wacc, 5), eq = ev - Dt + Cs;
+      res.dcfInfo = { ebit, nopat, roic, ronic, wacc, kd, ke, g, gT, tx, ev, rrG: rr(g), rrT: rr(gT), mkt: o.vwap > 0 };
+      if (eq > 0) { res.DCF = r2(eq / sh);
+        why.DCF = `No management projections, so free cash flow is built from this year's report: operating profit (PBT + finance costs) ₹${cr(ebit)} cr, after ${pc(tx)} tax ₹${cr(nopat)} cr; return on capital ${pc(roic)}; growth ${pc(g)} a year for 5 years then ${pc(gT)}, with ${pc(rr(g))} of profit reinvested to pay for it (growth ÷ ${pc(ronic)} return on new investment); discounted at WACC ${pc(wacc)}. Enterprise value ₹${cr(ev)} cr − borrowings ₹${cr(Dt)} cr + cash ₹${cr(Cs)} cr, ÷ ${cr(sh)} cr shares`; }
+      else why.DCF = `Enterprise value ₹${cr(ev)} cr is less than net borrowings, so the DCF gives no value to equity`;
+    }
+  }
+  const info = res.dcfInfo; delete res.dcfInfo;
+  return { res, why, ebitda, dcf: info };
 }
 /* share price history (NSE or BSE CSV) -> VWAP. Uses turnover ÷ volume over the last 90 and 10 trading days up to the valuation date,
    and takes the higher of the two (the SEBI ICDR convention many swap-ratio reports follow). */
@@ -1556,6 +1653,24 @@ function parsePeersCSV(text){
   return { mult, n: keep.length, peers: keep, dropped, lo: Math.min(...vals), hi: Math.max(...vals),
     warn: keep.length < 3 ? "fewer than 3 peers: a single company sets the multiple" : keep.length > 10 ? "more than 10 peers: check every one is really comparable" : "" };
 }
+/* words that mark each sector in an annual report (used to suggest a peer set; the valuer confirms) */
+const SECTOR_RX = [
+  ["Oil refining & petrochemicals", /\b(refiner(y|ies|ing)|petrochemicals?|crude (oil )?throughput|polyester|oil[- ]to[- ]chemicals|O2C|gross refining margin)\b/gi],
+  ["Oil & gas exploration", /\b(exploration and production|upstream|hydrocarbons?|oil and gas (block|field)s?|KG[- ]D6|E&P)\b/gi],
+  ["Metals: aluminium, zinc, copper", /\b(aluminium|alumina|smelter|zinc|copper cathode|silver|lead)\b/gi],
+  ["Steel", /\b(steel|blast furnace|crude steel|hot[- ]rolled)\b/gi],
+  ["Mining: iron ore, coal", /\b(iron ore|coal (mine|mining|production)|mining lease|overburden)\b/gi],
+  ["Power generation", /\b(power generation|power plants?|thermal power|installed capacity of [\d,]+ ?MW|transmission lines?|renewable energy capacity)\b/gi],
+  ["Telecom", /\b(telecom|spectrum|subscribers|ARPU|mobile network|5G)\b/gi],
+  ["Retail", /\b(retail stores?|footfalls?|store network|same[- ]store sales|omnichannel)\b/gi],
+  ["Cement", /\b(cement|clinker)\b/gi],
+  ["IT services", /\b(IT services|software services|digital transformation|deal wins|offshore delivery|attrition)\b/gi],
+  ["FMCG", /\b(FMCG|personal care|home care|packaged foods|distribution reach)\b/gi],
+  ["Pharmaceuticals", /\b(pharmaceuticals?|formulations|USFDA|ANDA|active pharmaceutical ingredients?|APIs)\b/gi],
+  ["Specialty chemicals", /\b(specialty chemicals?|fluorochemicals?|agrochemical intermediates?|chemical intermediates)\b/gi],
+  ["Plastics & pipes", /\b(PVC|pipes and fittings|plastic products|plastics|polymer processing|polymers?|moulded furniture)\b/gi],
+  ["Automobiles", /\b(passenger vehicles?|commercial vehicles?|two[- ]wheelers?|dealerships?|vehicle sales)\b/gi]
+];
 const SECTOR_PEERS = {
   "Oil refining & petrochemicals": ["Indian Oil Corporation","Bharat Petroleum Corporation","Hindustan Petroleum Corporation","Mangalore Refinery and Petrochemicals","Chennai Petroleum Corporation"],
   "Oil & gas exploration": ["Oil and Natural Gas Corporation","Oil India"],
@@ -1631,6 +1746,7 @@ async function applyPx(c, f, say){
     if (ac && D === ac && !st.g1) {
       const i = c==="A" ? 0 : 1, co = c==="A" ? "a" : "b";
       D.rows.MP[i] = px.used; D[co].unlisted = false; D[co].traded = !D[co].infrequent;
+      if (D.arx && D.rows.DCF) { const fg = Object.fromEntries(Object.entries(D.arx.figs).map(([k, v]) => [k, v[i]])); D.rows.DCF[i] = arValues(fg, { cap: D.arx.assume?.cap, vwap: px.used, dcf: D.arx.assume }).res.DCF ?? null; }
       D.ars = { ...(D.ars || {}), ["p"+co]: f.name }; if (D.arx) D.arx.px = { ...(D.arx.px || {}), [c]: px };
       D.notes.MP = [D.notes.MP && !/not used: no NSE/.test(D.notes.MP) ? D.notes.MP : "", `${who}: higher of the 90-trading-day VWAP ₹${px.v90} and the 10-day VWAP ₹${px.v10}, from ${f.name} (${px.from} to ${px.to})`].filter(Boolean).join(" ");
       saveMyCases(myCases().map(x => x.id === D.id ? D : x)); sugCache.clear();
@@ -1658,7 +1774,7 @@ async function applyPeers(c, f, say){
     const ac = arState.autoCase;
     if (ac && D === ac && !st.g1 && D.arx) {
       const i = c==="A" ? 0 : 1, co = c==="A" ? "a" : "b", fg = Object.fromEntries(Object.entries(D.arx.figs).map(([k, v]) => [k, v[i]]));
-      const r = arValues(fg, { cap: D.arx.assume?.cap, mult: pe.mult, vwap: D.rows.MP?.[i] });
+      const r = arValues(fg, { cap: D.arx.assume?.cap, mult: pe.mult, vwap: D.rows.MP?.[i], dcf: D.arx.assume });
       if (r.res.CCM == null) throw new Error(r.why.CCM || "The comparable companies value couldn't be worked out.");
       D.rows.CCM[i] = r.res.CCM; D.arx.assume = { ...(D.arx.assume || {}), ["mult"+c]: pe.mult }; D.arx.pe = { ...(D.arx.pe || {}), [c]: pe };
       D.ars = { ...(D.ars || {}), ["c"+co]: f.name };
@@ -1674,8 +1790,20 @@ async function applyPeers(c, f, say){
   const msg = $("peMsg"+c); applyPeers(c, e.target.files[0], (cls, t) => { msg.className = "small " + cls; msg.textContent = t; }); }));
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.pe || !t.files[0]) return;
   arState.autoCase = D; applyPeers(t.dataset.pe, t.files[0], () => {}); });
+$("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.sec) return;
+  const l = document.querySelector(`[data-seclist="${t.dataset.sec}"]`); if (l) l.textContent = "Suggested peers: " + SECTOR_PEERS[t.value].join(", "); });
+$("docRows").addEventListener("click", e => { const b = e.target.closest("[data-tpl]"); if (!b) return; const c = b.dataset.tpl, co = c==="A" ? "a" : "b";
+  const sec = document.querySelector(`select[data-sec="${c}"]`)?.value || Object.keys(SECTOR_PEERS)[0], nm = String(D[co].name).replace(/[^A-Za-z0-9 ]/g,"").trim();
+  download(`FinValue peers - ${nm} - ${sec.replace(/[^A-Za-z0-9 ]/g,"").replace(/\s+/g," ")}.csv`, peersTemplate(sec), "text/csv"); });
+$("wTables").addEventListener("change", e => { const t = e.target; if (!t.files?.[0]) return;
+  if (t.dataset?.px) { arState.autoCase = D; applyPx(t.dataset.px, t.files[0], () => {}); }
+  else if (t.dataset?.pe) { arState.autoCase = D; applyPeers(t.dataset.pe, t.files[0], () => {}); } });
+const showPxDates = () => { $("pxDates").innerHTML = vwapHint($("ncDate").value || new Date().toISOString().slice(0,10)); };
+$("ncDate").addEventListener("change", showPxDates); $("ncDate").addEventListener("input", showPxDates); showPxDates();
 renderDataGuide();
-["arFileA","arFileB"].forEach(id => $(id).addEventListener("change", () => { if ($("arFileA").files[0] && $("arFileB").files[0]) $("arRead").click(); }));
+["arFileA","arFileB"].forEach(id => $(id).addEventListener("change", () => { if (!($("arFileA").files[0] && $("arFileB").files[0])) return;
+  if ($("arRead").disabled) arState.again = true; else $("arRead").click(); }));
+["arG","arGT","arTax"].forEach(id => $(id).addEventListener("change", () => { if (arState.A && arState.B) arCalculate(false); }));
 $("arRead").addEventListener("click", async () => {
   const m = $("arMsg"), fa = $("arFileA").files[0], fb = $("arFileB").files[0];
   const say = (c, t) => { m.className = "small " + c; m.textContent = t; };
@@ -1710,17 +1838,19 @@ $("arRead").addEventListener("click", async () => {
         say("pass", "Read both reports, worked out the values and created the case. Check the suggested weights below and approve them.");
         $("ncForm").requestSubmit(); arState.autoCase = D;
         setTimeout(() => $("gate1").scrollIntoView({ behavior: "smooth", block: "start" }), 600);
-      }
-    }
-  } catch (err) { say("fail", err.message || String(err)); }
+      } else say("", `Read both reports. To create the case: ${errs.join("; ")}. Then press "Create case".`);
+    } else if (!arState.used) say("fail", "Read both reports, but no value per share could be worked out for both companies. Check the figures below (especially shares outstanding).");
+  } catch (err) { say("fail", err.message || String(err)); console.error("FinValue read error", err); }
   $("arRead").disabled = false;
+  if (arState.again) { arState.again = false; $("arRead").click(); }
 });
+const arDcfIn = () => ({ g: arNum($("arG").value), gT: arNum($("arGT").value), tax: arNum($("arTax").value) });
 function arCalculate(scroll){
   const out = $("arOut"), errs = [], vals = {};
   ["A","B"].forEach(c => { const f = {};
     AR_KEYS.forEach(k => { const n = arNum($(`ar${c}_${k}`).value); if (Number.isNaN(n)) errs.push(`${c==="A"?"Transferee":"Transferor"}: "${$(`ar${c}_${k}`).value}" is not a number`); f[k] = Number.isNaN(n) ? null : n; });
     if (!(f.shares > 0)) errs.push(`${c==="A"?"Transferee":"Transferor"}: enter shares outstanding (in crore)`);
-    vals[c] = arValues(f, { cap: arNum($("arCap").value), mult: arNum($(`arMult${c}`).value), vwap: arNum($(`arVwap${c}`).value), px: arState.px[c], pe: arState.pe[c] });
+    vals[c] = arValues(f, { cap: arNum($("arCap").value), mult: arNum($(`arMult${c}`).value), vwap: arNum($(`arVwap${c}`).value), px: arState.px[c], pe: arState.pe[c], dcf: arDcfIn() });
     vals[c].f = f; });
   if (errs.length) { arState.used = false; out.innerHTML = `<div class="note warn"><b>Fix these first</b><ul class="small">${errs.map(e=>`<li>${esc(e)}</li>`).join("")}</ul></div>`; return; }
   ORDER.forEach(m => { const a = vals.A.res[m], b = vals.B.res[m];
@@ -1747,7 +1877,7 @@ function arExtract(){
   const g = (c,k) => { const n = arNum($(`ar${c}_${k}`).value); return Number.isNaN(n) ? null : n; }, pg = (c,k) => $(`ar${c}_${k}_pg`).textContent;
   return { files: { A: arState.files.A, B: arState.files.B }, unit: [$("arA_unit").value, $("arB_unit").value], basis: [$("arA_basis").value, $("arB_basis").value],
     figs: Object.fromEntries(AR_KEYS.map(k => [k, [g("A",k), g("B",k), pg("A",k), pg("B",k)]])),
-    assume: { cap: arNum($("arCap").value), multA: arNum($("arMultA").value), multB: arNum($("arMultB").value), vwapA: arNum($("arVwapA").value), vwapB: arNum($("arVwapB").value) }, px: { ...arState.px }, pe: { ...arState.pe } };
+    assume: { cap: arNum($("arCap").value), multA: arNum($("arMultA").value), multB: arNum($("arMultB").value), vwapA: arNum($("arVwapA").value), vwapB: arNum($("arVwapB").value), ...arDcfIn() }, sector: { A: arState.A?.sector || null, B: arState.B?.sector || null, A2: arState.A?.sector2 || null, B2: arState.B?.sector2 || null }, px: { ...arState.px }, pe: { ...arState.pe } };
 }
 const AR_CSV_KEY = { equity:"total_equity_cr", pat:"profit_for_year_cr", patPrev:"profit_previous_year_cr", pbt:"profit_before_tax_cr", fin:"finance_costs_cr", dep:"depreciation_amortisation_cr", oi:"other_income_cr", debt:"borrowings_total_cr", cash:"cash_and_equivalents_cr", eps:"basic_eps_rs", shares:"shares_outstanding_crore" };
 function arCsvRows(x){
