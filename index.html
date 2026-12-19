@@ -1241,15 +1241,27 @@ function loadPdfJs(){
 async function pageLines(doc, n){
   const tc = await (await doc.getPage(n)).getTextContent(), rows = [];
   tc.items.filter(i => i.str && i.str.trim()).forEach(i => { const y = i.transform[5], x = i.transform[4];
-    let r = rows.find(r => Math.abs(r.y - y) < 3); if (!r) rows.push(r = { y, parts: [] }); r.parts.push([x, i.str]); });
+    let r = rows.find(r => Math.abs(r.y - y) < 3); if (!r) rows.push(r = { y, parts: [] }); r.parts.push({ x, w: i.width || 0, s: i.str.trim() }); });
   rows.sort((a,b) => b.y - a.y);
-  return rows.map(r => r.parts.sort((a,b) => a[0]-b[0]).map(p => p[1].trim()).join(" ").replace(/\s+/g," ").trim());
+  /* Many annual reports print two columns side by side (assets | equity and liabilities, or balance sheet | profit and loss).
+     Split a printed row into separate lines where a new label starts after a number, or after a wide gap. */
+  const isNum = s => /^\(?-?[\d,]+(\.\d+)?\)?$|^[-–—]$/.test(s), isWord = s => /^[A-Za-z(‘'"]/.test(s) && /[A-Za-z]{2}/.test(s);
+  const out = [];
+  rows.forEach(r => { let seg = [], prevEnd = null, prevNum = false;
+    r.parts.sort((a,b) => a.x - b.x).forEach(p => {
+      if (seg.length && isWord(p.s) && (prevNum || (prevEnd != null && p.x - prevEnd > 40))) { out.push(seg.join(" ")); seg = []; }
+      seg.push(p.s); prevEnd = p.x + p.w; prevNum = isNum(p.s) || /\d\)?$/.test(p.s) && /^\(?-?[\d,]/.test(p.s); });
+    if (seg.length) out.push(seg.join(" ")); });
+  return out.map(l => l.replace(/\s+/g," ").trim()).filter(Boolean);
 }
 /* what kind of page is this? Only the statements themselves count: not notes, cash flows, the auditor's report or highlights */
 function classifyPage(lines){
-  const head = lines.slice(0, 12).join(" "), numeric = lines.filter(l => arNums(l).length >= 2).length;
-  if (/notes? (forming part|to the)|auditor'?s'? report|cash flows?|changes in equity|highlights|ten[- ]year|five[- ]year|key ratios/i.test(head)) return null;
-  const k = /balance sheet\s*(as\s*)?(at|on)\b|\bbalance sheet\s*\(contd/i.test(head) ? "bs" : /statement of profit\s*(and|&)\s*loss|profit\s*(and|&)\s*loss (statement|account)/i.test(head) ? "pl" : null;
+  const top = lines.slice(0, 16), head = top.join(" "), numeric = lines.filter(l => arNums(l).length >= 2).length;
+  if (/notes? (forming part|to the)|auditor'?s'? report|cash flows?|changes in equity|highlights|ten[- ]year|five[- ]year|key ratios|annexure/i.test(lines.slice(0, 5).join(" "))) return null;
+  /* the statement's own heading starts a line ("Balance Sheet", "Standalone Statement of Profit and Loss"); a mention inside a sentence doesn't count */
+  const isBs = top.some(l => /^(standalone |consolidated )?balance sheet\b/i.test(l)) && /\bas (at|on)\b|\(contd|continued/i.test(head),
+        isPl = top.some(l => /^(standalone |consolidated )?((balance sheet|financial statements)\s+)?(statement of profit\s*(and|&)\s*loss|profit\s*(and|&)\s*loss (statement|account))/i.test(l));
+  const k = isBs && isPl ? "both" : isBs ? "bs" : isPl ? "pl" : null;   /* "both": balance sheet and P&L printed side by side on one page */
   if (!k || numeric < 4) return null;
   return { k, cons: /consolidated/i.test(head), sa: /standalone/i.test(head) || !/consolidated/i.test(head), cont: /contd|continued/i.test(head) };
 }
@@ -1257,10 +1269,11 @@ function classifyPage(lines){
    1) use the PDF's bookmarks if it has them, 2) otherwise scan in parallel batches and stop once the standalone statements are found */
 async function readStatements(file, onProgress){
   const lib = await loadPdfJs(), doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise, N = doc.numPages;
-  const seen = new Map(), meta = { cin: "", name: "", face: null };
+  const seen = new Map(), meta = { cin: "", name: "", face: null }, cins = new Map();
   const read = async n => { if (seen.has(n)) return seen.get(n); const lines = await pageLines(doc, n), all = lines.join(" ");
-    if (!meta.cin) { const m = all.match(/\b[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}\b/); if (m) meta.cin = m[0]; }
-    if (!meta.face) { const m = all.match(/face value (of )?(₹|rs\.?|inr|re\.?)\s*(\d+(\.\d+)?)/i); if (m) meta.face = +m[3]; }
+    /* the company's own CIN is printed next to a "CIN" label; subsidiaries' CINs appear in tables without one */
+    for (const m of all.matchAll(/(CIN\b[^A-Z0-9]{0,12})?\b([LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6})\b/g)) cins.set(m[2], (cins.get(m[2]) || 0) + (m[1] ? 10 : 1) + (m[2][0] === "L" ? 0.5 : 0));   /* ties go to the listed (L…) CIN */
+    if (!meta.face) { const m = all.match(/face value (of )?(₹|rs\.?|inr|re\.?|[A-Z`]\s)?\s*(\d+(\.\d+)?)\s*(\/-\s*)?(each|per share)/i); if (m && +m[3] > 0 && +m[3] <= 1000) meta.face = +m[3]; }
     if (!meta.name && n <= 3) { const nm = lines.find(l => /\b(limited|ltd\.?)\s*$/i.test(l) && l.length < 80 && !/^(cin|registered)/i.test(l)); if (nm) meta.name = nm.trim(); }
     const c = { n, lines, cls: classifyPage(lines) }; seen.set(n, c); return c; };
   let order = [], how = "scan";
@@ -1274,7 +1287,7 @@ async function readStatements(file, onProgress){
   } catch (e) { /* no usable bookmarks: scan instead */ }
   for (let n = 1; n <= N; n++) if (!order.includes(n)) order.push(n);
   const done = () => { const st = [...seen.values()].filter(p => p.cls && p.cls.sa && !p.cls.cons);
-    if (!st.some(p => p.cls.k === "bs") || !st.some(p => p.cls.k === "pl")) return false;
+    if (!st.some(p => p.cls.k !== "pl") || !st.some(p => p.cls.k !== "bs")) return false;
     const last = Math.max(...st.map(p => p.n)); return seen.has(last + 1) && seen.has(last + 2); };
   let count = 0;
   for (let i = 0; i < order.length && !done(); i += 8) {
@@ -1282,7 +1295,8 @@ async function readStatements(file, onProgress){
     if (onProgress) onProgress(count, N, how);
   }
   for (let n = 1; n <= Math.min(3, N); n++) await read(n);   /* cover: company name */
-  for (let n = 1; n <= Math.min(40, N) && !meta.cin; n += 8) { await Promise.all([...Array(8)].map((_, j) => n + j).filter(x => x <= Math.min(40, N)).map(read)); }   /* CIN is usually in the first pages */
+  for (let n = 1; n <= Math.min(40, N) && !cins.size; n += 8) { await Promise.all([...Array(8)].map((_, j) => n + j).filter(x => x <= Math.min(40, N)).map(read)); }   /* CIN is usually in the first pages */
+  meta.cin = [...cins].sort((a,b) => b[1]-a[1])[0]?.[0] || "";
   /* statement pages plus their continuation pages (a balance sheet or P&L often runs onto a second page) */
   const all = [...seen.values()].sort((a,b) => a.n - b.n), picked = [];
   all.forEach(p => { if (p.cls) picked.push({ n: p.n, lines: p.lines, ...p.cls });
@@ -1292,14 +1306,14 @@ async function readStatements(file, onProgress){
 }
 const AR_RX = {
   equity: [/^total equity(?! and)\b/i, /^total shareholders'? funds\b/i, /^equity attributable to (the )?(owners|equity holders)/i],
-  pat: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?(for|after tax for) the (year|period)\b(?!.*(attributable|non[- ]controlling))/i, /^profit after tax\b/i, /^(net )?profit\s*\/\s*\(loss\)\s*after tax/i],
+  pat: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?(for|after tax for) the (year|period)\b(?!.*(attributable|non[- ]controlling))/i, /^(net )?profit after tax(\s*\([a-z]\))?$/i, /^profit after tax\b/i, /^(net )?profit\s*\/\s*\(loss\)\s*after tax/i, /^net profit after tax\b/i],
   pbt: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?before tax\b/i, /^(net )?profit\s*(\/\s*\(loss\)\s*)?before exceptional items and tax\b/i],
   fin: [/^finance (costs?|charges)\b/i, /^interest (expense|and finance charges)\b/i],
   dep: [/^depreciation(,)? (and|&) amorti[sz]ation( expenses?)?\b/i, /^depreciation\b/i],
   oi: [/^other income\b/i],
   cash: [/^cash and cash equivalents\b/i, /^cash and bank balances\b/i],
   borrow: [/^(long[- ]term |short[- ]term |non[- ]current |current )?borrowings\b/i],
-  eps: [/^basic\b/i, /^earnings per (equity )?share.*\bbasic\b/i, /^basic and diluted\b/i],
+  eps: [/^basic\b/i, /^(income |expenses? )?basic(\s*(and|&)\s*diluted)?\b/i, /^earnings per (equity )?share.*\bbasic\b/i, /^basic and diluted\b/i],
   cap: [/^(equity )?share capital\b/i]
 };
 const UNIT = [[/crores?|\bcr\.?\b/i, 1, "₹ crore"], [/lakhs?|lacs?/i, 0.01, "₹ lakh"], [/millions?|\bmn\b/i, 0.1, "₹ million"], [/thousands?|'000|’000/i, 0.0001, "₹ thousand"]];
@@ -1315,14 +1329,14 @@ function arNums(s){
   else if (v.length >= 3 && /^\d{1,2}\.\d{1,2}$/.test(v[0].raw) && v.length > 3) v = v.slice(1);
   return v.map(x => x.n).filter(n => isFinite(n));
 }
-function arLabel(line){ const s = arClean(line), i = s.search(/\(?-?\d[\d,]*(\.\d+)?\)?(\s|$)/); return (i < 0 ? s : s.slice(0, i)).replace(/^[\s•\-–(]*([ivx]+|[a-z]|\d+)[).]\s+/i, "").replace(/\s+/g," ").trim(); }
+function arLabel(line){ const s = arClean(line), i = s.search(/\(?-?\d[\d,]*(\.\d+)?\)?(\s|$)/); return (i < 0 ? s : s.slice(0, i)).replace(/^[\s•\-–—]+(?=[A-Za-z])/, "").replace(/^[\s•\-–(]*([ivx]+|[a-z]|\d+)[).]\s+/i, "").replace(/\s+/g," ").trim(); }
 function parseAnnualReport(st){
   const pages = st.pages, pick = pages.some(p => p.sa && !p.cons) ? pages.filter(p => p.sa && !p.cons) : pages;
   const out = { basis: pick.length ? (pick.some(p => p.cons) ? "Consolidated" : "Standalone") : "", pg: {}, pagesUsed: [...new Set(pick.map(p => p.n))] };
   const unitOf = p => UNIT.find(u => u[0].test(p.lines.slice(0, 14).join(" ")));
   const uP = pick.map(unitOf).find(Boolean); const factor = uP ? uP[1] : 1e-7; out.unit = uP ? uP[2] : "₹ (rupees)";
   const hits = (key, kind) => { const res = [];
-    for (const rx of AR_RX[key]) { for (const p of pick.filter(p => p.k === kind)) for (const l of p.lines) { const ns = arNums(l);
+    for (const rx of AR_RX[key]) { for (const p of pick.filter(p => p.k === kind || p.k === "both")) for (const l of p.lines) { const ns = arNums(l);
       if (ns.length && rx.test(arLabel(l))) res.push({ cur: ns[0], prev: ns.length > 1 ? ns[1] : null, page: p.n }); }
       if (res.length) return res; }
     return res; };
@@ -1331,8 +1345,8 @@ function parseAnnualReport(st){
   const bh = hits("borrow","bs"); if (bh.length) out.pg.debt = bh[0].page;
   Object.assign(out, { equity: eq?.cur, pat: pat?.cur, patPrev: pat?.prev, pbt: pbt?.cur, fin: fin?.cur, dep: dep?.cur, oi: oi?.cur, cash: cash?.cur, eps: eps?.cur, cap: cap?.cur,
     debt: bh.length ? bh.reduce((s,h) => s + h.cur*factor, 0) : null, cin: st.meta.cin, name: st.meta.name, face: st.meta.face });
-  if (out.pat && out.eps && out.eps > 0) { out.shares = out.pat / out.eps; out.pg.shares = out.pg.eps; out.sharesHow = "profit for the year ÷ basic EPS"; }
-  else if (out.cap && out.face) { out.shares = out.cap / out.face; out.pg.shares = out.pg.cap; out.sharesHow = "share capital ÷ face value"; }
+  if (out.cap > 0 && out.face > 0) { out.shares = out.cap / out.face; out.pg.shares = out.pg.cap; out.sharesHow = "equity share capital ÷ face value"; }
+  else if (out.pat && out.eps && out.eps > 0) { out.shares = out.pat / out.eps; out.pg.shares = out.pg.eps; out.sharesHow = "profit for the year ÷ basic EPS"; }
   return out;
 }
 function arValues(f, o){
@@ -1389,7 +1403,19 @@ $("arRead").addEventListener("click", async () => {
     $("arReview").hidden = false;
     say(miss.length ? "" : "pass", miss.length ? `Read both reports. ${miss.length} figure${miss.length>1?"s weren't":" wasn't"} found: fill ${miss.length>1?"them":"it"} in below and the values update. Check the rest too.` : "Read both reports and worked out the values. Check the figures below.");
     log(`Read annual reports: ${fa.name}, ${fb.name}`);
+    if (!$("ncDate").value) $("ncDate").value = new Date().toISOString().slice(0,10);
     arCalculate(false);
+    /* automatic flow: when every figure was found and at least one method has a value for both companies,
+       create the case straight away; FinValue then attaches the reports, runs the checks and suggests the weights.
+       The valuer still approves the weights (Gate 1) and signs off (Gate 2). */
+    if (!miss.length && arState.used) {
+      const { errs } = ncCollect();
+      if (!errs.length) {
+        say("pass", "Read both reports, worked out the values and created the case. Check the suggested weights below and approve them.");
+        $("ncForm").requestSubmit();
+        setTimeout(() => $("gate1").scrollIntoView({ behavior: "smooth", block: "start" }), 600);
+      }
+    }
   } catch (err) { say("fail", err.message || String(err)); }
   $("arRead").disabled = false;
 });
