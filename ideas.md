@@ -52,7 +52,13 @@
 
 **What a human must still decide:** the method weights, key assumptions and the final ratio, which the registered valuer signs and the boards approve.
 
-**Data:** made-up financials and share prices for two companies; public swap-ratio reports from past Indian mergers as format examples.
+**Data:** made-up financials and share prices for two companies for the demo; for the pilot, public listed-company data (BSE/NSE filings, annual reports, price history) plus public swap-ratio reports from past Indian mergers as format examples.
+
+**Decisions so far:**
+- Positioning: the agent drafts the report and workings; a registered valuer reviews, owns and signs it (Companies Act Section 247).
+- Weights: the agent runs consistency checks on assumptions and shows a sensitivity range for the swap ratio; the human chooses the weights.
+- First buyer: boutique registered valuer firms.
+- Next step: interview five valuers to test whether the pain and the market gap are real before building.
 
 **Competition:** swap ratios are prepared by registered valuers and Big 4 firms, often with a separate fairness opinion. Nobody yet clearly offers an agent that builds the multi-method valuation and drafts the report for smaller valuers (to verify).
 
