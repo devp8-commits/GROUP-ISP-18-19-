@@ -11,6 +11,9 @@ on:
       backfill_days:
         description: "Calendar days to download on the first run"
         default: "380"
+      peers_max_age_days:
+        description: "Refresh the peers' financials if older than this many days (0 = refresh now)"
+        default: "7"
 
 permissions:
   contents: write
@@ -35,16 +38,27 @@ jobs:
           fi
 
       - name: Download missing trading days
+        continue-on-error: true   # if NSE refuses, the peers step below still runs and the branch is still published
         run: python3 tools/market_data/update.py store --backfill "${{ github.event.inputs.backfill_days || '380' }}"
+
+      - name: Fetch peer companies' financials (shares, borrowings, cash, EBITDA) for comparable companies
+        continue-on-error: true
+        run: |
+          pip install --quiet yfinance
+          python3 tools/market_data/peers.py store --max-age-days "${{ github.event.inputs.peers_max_age_days || '7' }}"
 
       - name: Publish (one commit that replaces the branch, so the repository doesn't grow every day)
         working-directory: store
         run: |
           cat > README.md <<'EOF'
           Daily NSE end-of-day prices (BSE for BSE-only shares), one CSV per ISIN, about one year.
-          Written by .github/workflows/market-data.yml on main. Source: public exchange bhavcopy files.
+          Written by .github/workflows/market-data.yml on main. Source: public exchange bhavcopy files
+          (Yahoo Finance for a peer the bhavcopy job hasn't covered yet).
           Columns: Date, close, VOLUME (shares traded), VALUE (turnover in rupees), exchange.
+          peers_fundamentals.csv: each peer's shares, borrowings, cash and EBITDA (Rs crore, Yahoo Finance),
+          used by the site's comparable companies method.
           EOF
+          ls prices >/dev/null 2>&1 || { echo "No data to publish"; exit 1; }
           git init -q -b market-data
           git add -A
           git -c user.name="FinValue data bot" -c user.email="actions@users.noreply.github.com" commit -q -m "Market data up to $(python3 -c "import json;print(json.load(open('state.json')).get('last_date'))")"
