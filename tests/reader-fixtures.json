@@ -1,0 +1,177 @@
+[
+ {
+  "name": "Adani Enterprises FY26: balance sheet and P&L side by side on one page, note pairs '3 & 5', 'Cash & Cash Equivalents', exceptional gain, discontinued operations",
+  "unit": "( ` in Crore) ( ` in Crore)",
+  "pages": [
+   {
+    "n": 229,
+    "k": "both",
+    "lines": [
+     "Balance Sheet",
+     "Statement of Profit and Loss",
+     "as at March 31, 2026",
+     "( ` in Crore) ( ` in Crore)",
+     "Other Income 36 2,601.26 1,604.07",
+     "Finance Costs 40 1,747.51 1,008.57",
+     "(h) Income Tax Assets (net) 11 37.60 40.72",
+     "Depreciation and Amortisation Expense 3 & 5 188.30 154.85",
+     "Profit before exceptional items and tax 2,559.84 3,034.04",
+     "Add/(Less) : Exceptional items 42 9,599.64 3,870.04",
+     "Profit before tax from Continuing Operations 12,159.48 6,904.08",
+     "(iii) Cash & Cash Equivalents 16 2,512.07 237.37",
+     "Current Tax 693.31 835.29",
+     "Deferred Tax 88.11 15.60",
+     "Total Tax Expense 781.42 850.89",
+     "Profit for the year from Continuing Operations 11,378.06 6,053.19",
+     "Loss before tax from Discontinued Operations - (17.32)",
+     "(a) Equity Share Capital 21 129.24 115.42",
+     "Less: Tax Expense of Discontinued Operations - (4.36)",
+     "Loss for the year from Discontinued Operations - (12.96)",
+     "Total Equity 62,778.99 26,698.89",
+     "Profit for the year 11,378.06 6,040.23",
+     "(i) Borrowings 23 6,979.77 9,462.19",
+     "(i) Borrowings 27 3,840.45 3,218.34"
+    ]
+   }
+  ],
+  "expect": {
+   "equity": 62778.99,
+   "pat": 11378.06,
+   "patPrev": 6040.23,
+   "pbt": 12159.48,
+   "pbtPrev": 6904.08,
+   "exc": 9599.64,
+   "excPrev": 3870.04,
+   "fin": 1747.51,
+   "dep": 188.3,
+   "oi": 2601.26,
+   "debt": 10820.22,
+   "cash": 2512.07,
+   "cap": 129.24
+  }
+ },
+ {
+  "name": "Reliance Industries FY26: two-column balance sheet (assets | equity and liabilities), rupee sign printed as 'H'",
+  "unit": "( H in crore) ( H in crore)",
+  "pages": [
+   {
+    "n": 58,
+    "k": "bs",
+    "lines": [
+     "Standalone Financial Statements",
+     "Balance Sheet",
+     "As at 31 st March, 2026",
+     "( H in crore) ( H in crore)",
+     "Equity Share capital 13 13,532 13,532",
+     "Other Equity 14 5,52,703 5,29,555",
+     "Total Equity 5,66,235 5,43,087",
+     "Borrowings 15 1,88,070 1,72,025",
+     "Cash and Cash Equivalents 9 1,08,179 82,471",
+     "Borrowings 20 43,311 26,788"
+    ]
+   },
+   {
+    "n": 59,
+    "k": "pl",
+    "lines": [
+     "Standalone Financial Statements",
+     "Statement of Profit and Loss",
+     "( H in crore) Notes 2025-26 2024-25",
+     "Basic (in H ) 32 32.40 26.06",
+     "Other Income 27 23,674 16,094",
+     "Finance Costs 30 6,904 10,054",
+     "Depreciation / Amortisation and Depletion Expense 1 17,105 17,981",
+     "Profit Before Tax 54,076 46,128",
+     "Current Tax 11 7,872 9,399",
+     "Deferred Tax 11 2,353 1,467",
+     "Profit for the Year 43,851 35,262"
+    ]
+   }
+  ],
+  "expect": {
+   "equity": 566235,
+   "pat": 43851,
+   "patPrev": 35262,
+   "pbt": 54076,
+   "exc": 0,
+   "fin": 6904,
+   "dep": 17105,
+   "oi": 23674,
+   "debt": 231381,
+   "cash": 108179,
+   "eps": 32.4,
+   "cap": 13532
+  },
+  "checks": {
+   "pat": "✓",
+   "equity": "✓"
+  }
+ },
+ {
+  "name": "Vedanta FY26: balance sheet and P&L side by side, alphanumeric notes (6A, 17A), demerger (discontinued operations)",
+  "unit": "( ` in Crore) ( ` in Crore, except otherwise stated)",
+  "pages": [
+   {
+    "n": 304,
+    "k": "both",
+    "lines": [
+     "Corporate Overview Statutory Reports Financial Statements Standalone",
+     "Balance Sheet Statement of Profit and Loss",
+     "As at 31 March 2026 For the year ended 31 March 2026",
+     "( ` in Crore) ( ` in Crore, except otherwise stated)",
+     "Other income 30 3,219 8,726",
+     "Finance costs 32 1,515 1,961",
+     "Depreciation, depletion and amortisation expense 5 38 35",
+     "Profit before tax 5,954 8,610",
+     "Cash and cash equivalents 12 237 2,622",
+     "Net tax benefit (274) (291)",
+     "Net profit after tax from continuing operations 6,228 8,901",
+     "Net profit after tax from discontinued operations 11,498 9,027",
+     "Net profit after tax (A) 17,726 17,928",
+     "Equity share capital 14 391 391",
+     "Borrowings 17A 9,222 29,724",
+     "Borrowings 17B 1,426 13,097",
+     "- Basic & Diluted 45.34 46.53"
+    ]
+   }
+  ],
+  "expect": {
+   "pat": 6228,
+   "patPrev": 8901,
+   "pbt": 5954,
+   "fin": 1515,
+   "dep": 38,
+   "oi": 3219,
+   "debt": 10648,
+   "cash": 237,
+   "cap": 391
+  },
+  "checks": {
+   "pat": "✓"
+  }
+ },
+ {
+  "name": "Synthetic sample: exceptional items line with a nil dash ('31 (8.00) -')",
+  "unit": "(Rs. in crore)",
+  "pages": [
+   {
+    "n": 234,
+    "k": "pl",
+    "lines": [
+     "Statement of Profit and Loss for the year ended 31 March, 2026",
+     "(Rs. in crore)",
+     "Profit before exceptional items and tax 373.80 329.22",
+     "Exceptional items 31 (8.00) -",
+     "Profit before tax 365.80 321.90",
+     "Tax expense 32 91.45 82.30",
+     "Profit for the year ended 31 March, 2026 274.35 241.10"
+    ]
+   }
+  ],
+  "expect": {
+   "pbt": 365.8,
+   "exc": -8.0,
+   "pat": 274.35
+  }
+ }
+]

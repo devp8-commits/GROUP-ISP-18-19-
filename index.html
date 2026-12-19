@@ -395,7 +395,7 @@ footer{background:#070708}
             <label class="arfile"><span>Transferee's annual report <span class="mute">(issues shares)</span></span><input type="file" id="arFileA" accept="application/pdf,.pdf"></label>
             <label class="arfile"><span>Transferor's annual report <span class="mute">(merges in)</span></span><input type="file" id="arFileB" accept="application/pdf,.pdf"></label>
           </div>
-          <p class="small mute" style="margin:12px 0 0">Listed companies, optional: add each company's share price history (the CSV you download from the NSE or BSE website, at least the last 90 trading days). FinValue works out the VWAP itself and uses the market price method. Leave it out and market price is not used, with the reason written into the report.</p>
+          <p class="small mute" style="margin:12px 0 0">Share prices are fetched automatically from the company's ISIN when the reports are read. To use your own instead, add each company's share price history (the CSV you download from the NSE or BSE website, at least the last 90 trading days). FinValue works out the VWAP itself and uses the market price method. Leave it out and market price is not used, with the reason written into the report.</p>
           <p class="small mute" id="pxDates" style="margin:6px 0 0"></p>
           <div class="arup">
             <label class="arfile"><span>Transferee's share prices <span class="mute">(NSE/BSE CSV, optional)</span></span><input type="file" id="pxFileA" accept=".csv,text/csv"><span class="small mute" id="pxMsgA"></span></label>
@@ -413,7 +413,7 @@ footer{background:#070708}
           <p id="arMsg" class="small" role="status" style="margin-top:10px"></p>
           <div id="arReview" hidden>
             <p class="small" style="margin:14px 0 6px"><b>Check the figures FinValue found.</b> Correct anything that's wrong: every number can be edited, and the page it came from is shown.</p>
-            <div class="scroll"><table class="art2"><thead><tr><th>Figure</th><th id="arHA">Transferee</th><th id="arHB">Transferor</th></tr></thead><tbody><tr><td>Units in the statements</td><td data-l="Transferee"><input type="text" id="arA_unit" readonly aria-label="Units in the statements, transferee"><span class="arpg small mute" id="arA_unit_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_unit" readonly aria-label="Units in the statements, transferor"><span class="arpg small mute" id="arB_unit_pg"></span></td></tr><tr><td>Statements used</td><td data-l="Transferee"><input type="text" id="arA_basis" readonly aria-label="Statements used, transferee"><span class="arpg small mute" id="arA_basis_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_basis" readonly aria-label="Statements used, transferor"><span class="arpg small mute" id="arB_basis_pg"></span></td></tr><tr><td>Total equity (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferee"><span class="arpg small mute" id="arA_equity_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferor"><span class="arpg small mute" id="arB_equity_pg"></span></td></tr><tr><td>Profit for the year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferee"><span class="arpg small mute" id="arA_pat_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferor"><span class="arpg small mute" id="arB_pat_pg"></span></td></tr><tr><td>Profit for the previous year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferee"><span class="arpg small mute" id="arA_patPrev_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferor"><span class="arpg small mute" id="arB_patPrev_pg"></span></td></tr><tr><td>Profit before tax (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferee"><span class="arpg small mute" id="arA_pbt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferor"><span class="arpg small mute" id="arB_pbt_pg"></span></td></tr><tr><td>Finance costs (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferee"><span class="arpg small mute" id="arA_fin_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferor"><span class="arpg small mute" id="arB_fin_pg"></span></td></tr><tr><td>Depreciation and amortisation (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferee"><span class="arpg small mute" id="arA_dep_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferor"><span class="arpg small mute" id="arB_dep_pg"></span></td></tr><tr><td>Other income (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferee"><span class="arpg small mute" id="arA_oi_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferor"><span class="arpg small mute" id="arB_oi_pg"></span></td></tr><tr><td>Borrowings, total (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferee"><span class="arpg small mute" id="arA_debt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferor"><span class="arpg small mute" id="arB_debt_pg"></span></td></tr><tr><td>Cash and cash equivalents (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferee"><span class="arpg small mute" id="arA_cash_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferor"><span class="arpg small mute" id="arB_cash_pg"></span></td></tr><tr><td>Basic EPS (₹)</td><td data-l="Transferee"><input type="text" id="arA_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferee"><span class="arpg small mute" id="arA_eps_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferor"><span class="arpg small mute" id="arB_eps_pg"></span></td></tr><tr><td>Shares outstanding (crore)</td><td data-l="Transferee"><input type="text" id="arA_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferee"><span class="arpg small mute" id="arA_shares_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferor"><span class="arpg small mute" id="arB_shares_pg"></span></td></tr></tbody></table></div>
+            <div class="scroll"><table class="art2"><thead><tr><th>Figure</th><th id="arHA">Transferee</th><th id="arHB">Transferor</th></tr></thead><tbody><tr><td>Units in the statements</td><td data-l="Transferee"><input type="text" id="arA_unit" readonly aria-label="Units in the statements, transferee"><span class="arpg small mute" id="arA_unit_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_unit" readonly aria-label="Units in the statements, transferor"><span class="arpg small mute" id="arB_unit_pg"></span></td></tr><tr><td>Statements used</td><td data-l="Transferee"><input type="text" id="arA_basis" readonly aria-label="Statements used, transferee"><span class="arpg small mute" id="arA_basis_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_basis" readonly aria-label="Statements used, transferor"><span class="arpg small mute" id="arB_basis_pg"></span></td></tr><tr><td>Total equity (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferee"><span class="arpg small mute" id="arA_equity_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_equity" inputmode="decimal" aria-label="Total equity (₹ cr), transferor"><span class="arpg small mute" id="arB_equity_pg"></span></td></tr><tr><td>Profit for the year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferee"><span class="arpg small mute" id="arA_pat_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pat" inputmode="decimal" aria-label="Profit for the year (₹ cr), transferor"><span class="arpg small mute" id="arB_pat_pg"></span></td></tr><tr><td>Profit for the previous year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferee"><span class="arpg small mute" id="arA_patPrev_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_patPrev" inputmode="decimal" aria-label="Profit for the previous year (₹ cr), transferor"><span class="arpg small mute" id="arB_patPrev_pg"></span></td></tr><tr><td>Profit before tax (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferee"><span class="arpg small mute" id="arA_pbt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pbt" inputmode="decimal" aria-label="Profit before tax (₹ cr), transferor"><span class="arpg small mute" id="arB_pbt_pg"></span></td></tr><tr><td>Profit before tax, previous year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_pbtPrev" inputmode="decimal" aria-label="Profit before tax, previous year (₹ cr), transferee"><span class="arpg small mute" id="arA_pbtPrev_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_pbtPrev" inputmode="decimal" aria-label="Profit before tax, previous year (₹ cr), transferor"><span class="arpg small mute" id="arB_pbtPrev_pg"></span></td></tr><tr><td>Exceptional items, this year (₹ cr; gain +, loss −)</td><td data-l="Transferee"><input type="text" id="arA_exc" inputmode="decimal" aria-label="Exceptional items, this year (₹ cr; gain +, loss −), transferee"><span class="arpg small mute" id="arA_exc_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_exc" inputmode="decimal" aria-label="Exceptional items, this year (₹ cr; gain +, loss −), transferor"><span class="arpg small mute" id="arB_exc_pg"></span></td></tr><tr><td>Exceptional items, previous year (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_excPrev" inputmode="decimal" aria-label="Exceptional items, previous year (₹ cr), transferee"><span class="arpg small mute" id="arA_excPrev_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_excPrev" inputmode="decimal" aria-label="Exceptional items, previous year (₹ cr), transferor"><span class="arpg small mute" id="arB_excPrev_pg"></span></td></tr><tr><td>Finance costs (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferee"><span class="arpg small mute" id="arA_fin_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_fin" inputmode="decimal" aria-label="Finance costs (₹ cr), transferor"><span class="arpg small mute" id="arB_fin_pg"></span></td></tr><tr><td>Depreciation and amortisation (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferee"><span class="arpg small mute" id="arA_dep_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_dep" inputmode="decimal" aria-label="Depreciation and amortisation (₹ cr), transferor"><span class="arpg small mute" id="arB_dep_pg"></span></td></tr><tr><td>Other income (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferee"><span class="arpg small mute" id="arA_oi_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_oi" inputmode="decimal" aria-label="Other income (₹ cr), transferor"><span class="arpg small mute" id="arB_oi_pg"></span></td></tr><tr><td>Borrowings, total (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferee"><span class="arpg small mute" id="arA_debt_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_debt" inputmode="decimal" aria-label="Borrowings, total (₹ cr), transferor"><span class="arpg small mute" id="arB_debt_pg"></span></td></tr><tr><td>Cash and cash equivalents (₹ cr)</td><td data-l="Transferee"><input type="text" id="arA_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferee"><span class="arpg small mute" id="arA_cash_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_cash" inputmode="decimal" aria-label="Cash and cash equivalents (₹ cr), transferor"><span class="arpg small mute" id="arB_cash_pg"></span></td></tr><tr><td>Basic EPS (₹)</td><td data-l="Transferee"><input type="text" id="arA_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferee"><span class="arpg small mute" id="arA_eps_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_eps" inputmode="decimal" aria-label="Basic EPS (₹), transferor"><span class="arpg small mute" id="arB_eps_pg"></span></td></tr><tr><td>Shares outstanding (crore)</td><td data-l="Transferee"><input type="text" id="arA_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferee"><span class="arpg small mute" id="arA_shares_pg"></span></td><td data-l="Transferor"><input type="text" id="arB_shares" inputmode="decimal" aria-label="Shares outstanding (crore), transferor"><span class="arpg small mute" id="arB_shares_pg"></span></td></tr></tbody></table></div>
             <p class="small" style="margin:16px 0 6px"><b>Assumptions the annual report can't give.</b> Optional: leave a box blank and that method stays NA. Values update as you type.</p>
             <div class="ncg3">
               <div><label class="f" for="arCap">Capitalisation rate for ECV, also cost of equity (%)</label><input type="text" inputmode="decimal" id="arCap" value="12"></div>
@@ -1028,6 +1028,84 @@ function peersRowInfo(){
       ${p ? `<br>✓ ${esc(p.file)}: median ${fmt(p.mult)}× from ${p.n} peers (${esc(p.peers.map(x => x.name).join(", "))})` : ""}</div>`; };
   return `<div class="small mute" style="margin-top:6px;font-weight:400">Pick 4 to 8 listed companies in the same business and of similar size. FinValue suggests a starting set from each company's sector: download the file, fill in each peer's market cap on the valuation date, borrowings, cash and EBITDA (from their annual reports or screener.in), delete any that aren't really comparable, and attach it.${one("A","a")}${one("B","b")}</div>`;
 }
+/* ---------- automatic share prices and peers (free) ----------
+   Prices: a GitHub Action on main (.github/workflows/market-data.yml) downloads NSE's public end-of-day bhavcopy every weekday
+   and keeps about a year of prices per ISIN on the market-data branch; the page reads them by the ISIN in the annual report.
+   Peers: data/peers_fundamentals.csv (built with the peers dataset builder below) gives each peer's shares, borrowings, cash and EBITDA;
+   market cap = closing price on the valuation date × shares. */
+const MD_BASE = "https://raw.githubusercontent.com/devp8-commits/GROUP-ISP-18-19-/market-data/";
+let mdSymCache = null, peersDsCache = null;
+async function mdSymbols(){ if (mdSymCache) return mdSymCache;
+  try { const r = await fetch(MD_BASE + "symbols.json", { cache: "no-cache" }); mdSymCache = r.ok ? await r.json() : {}; } catch (e) { mdSymCache = {}; } return mdSymCache; }
+const normCo = n => String(n||"").toUpperCase().replace(/&/g," AND ").replace(/\b(LIMITED|LTD|THE|COMPANY|CO|CORPORATION|CORP)\b\.?/g," ").replace(/[^A-Z0-9]+/g," ").trim();
+async function mdPrices(isin){ const r = await fetch(MD_BASE + "prices/" + isin + ".csv", { cache: "no-cache" }); return r.ok ? r.text() : null; }
+function lastClose(text, upto){ const lim = upto ? Date.parse(upto) : Infinity; let best = null;
+  text.split(/\r?\n/).slice(1).forEach(l => { const [d, c] = l.split(","); const t = Date.parse(d); if (t <= lim && +c > 0 && (!best || t > best.t)) best = { t, d, c: +c }; }); return best; }
+async function autoPrices(c, r, date){
+  const msg = $("pxMsg"+c), say = (cls, t) => { msg.className = "small " + cls; msg.textContent = t; }, who = c==="A" ? "transferee" : "transferor";
+  if (arState.px[c] && !arState.px[c].auto) return;                 /* a file the valuer chose wins */
+  let isin = r.isin, how = "from the annual report";
+  if (!isin) { const sy = await mdSymbols(), want = normCo(r.name); const hit = Object.entries(sy).find(([, v]) => normCo(v.name) === want); if (hit) { isin = hit[0]; how = "matched by company name"; } }
+  if (!isin) return say("", `No ISIN found in the ${who}'s report, so prices weren't fetched automatically. If it is listed, add its NSE/BSE price file.`);
+  try {
+    const text = await mdPrices(isin);
+    if (!text) return say("", `No exchange price data for ISIN ${isin} (${how}). It may be unlisted, or the daily data job hasn't run yet. If it is listed, add its price file.`);
+    const px = { ...parsePriceCSV(text, date), file: `NSE/BSE daily prices for ISIN ${isin} (fetched automatically)`, auto: true, isin };
+    const lag = (Date.parse(date) - Date.parse(px.to)) / 864e5;
+    if (lag > 7) px.warn = [px.warn, `prices end ${px.to}, ${Math.round(lag)} days before the valuation date`].filter(Boolean).join("; ");
+    arState.px[c] = px; $(`arVwap${c}`).value = px.used;
+    say("pass", `Fetched automatically (ISIN ${isin}, ${how}): VWAP ₹${px.used}, higher of 90-day ₹${px.v90} and 10-day ₹${px.v10} (${px.from} to ${px.to})${px.warn ? "; "+px.warn : ""}`);
+    log(`Fetched ${who} share prices automatically: ISIN ${isin}, VWAP ₹${px.used}`);
+  } catch (e) { say("fail", `Couldn't fetch prices for ISIN ${isin}: ${e.message || e}`); }
+}
+async function peersDataset(){ if (peersDsCache) return peersDsCache;
+  try { const r = await fetch("data/peers_fundamentals.csv", { cache: "no-cache" }); const t = r.ok ? await r.text() : "";
+    const lines = t.split(/\r?\n/).filter(l => l.trim() && !/^\s*#/.test(l)); const h = lines.length ? csvSplit(lines[0]).map(x => x.trim().toLowerCase()) : [];
+    peersDsCache = lines.slice(1).map(l => { const v = csvSplit(l), o = {}; h.forEach((k, i) => o[k] = v[i]); return o; }).filter(o => o.isin && o.company); }
+  catch (e) { peersDsCache = []; } return peersDsCache; }
+async function autoPeers(c, r, date){
+  const msg = $("peMsg"+c), say = (cls, t) => { msg.className = "small " + cls; msg.textContent = t; }, who = c==="A" ? "transferee" : "transferor";
+  if (arState.pe[c] && !arState.pe[c].auto) return;
+  const byName = n => { const hit = SECTOR_RX.find(([, rx]) => { rx.lastIndex = 0; const t = rx.test(String(n||"")); rx.lastIndex = 0; return t; }); return hit ? hit[0] : null; };
+  const sector = r.sector || byName(r.name);
+  if (!sector) return say("", `Couldn't tell the ${who}'s sector from its report, so peers weren't picked automatically. Add a peers file.`);
+  const ds = await peersDataset(), me = normCo(r.name);
+  let cand = ds.filter(x => x.sector === sector && x.isin !== r.isin && normCo(x.company) !== me);
+  if (cand.length < 3) return say("", `Peers: the ${who} looks like ${sector}, but the peers dataset has only ${cand.length} compan${cand.length===1?"y":"ies"} in that sector (at least 3 needed). Add peers with the dataset builder in the guide, or attach a peers file.`);
+  const target = [r.pbt, r.fin, r.dep].every(v => v != null) ? r.pbt + r.fin + r.dep - (r.oi || 0) : null;
+  if (target > 0) cand.sort((a, b) => Math.abs(Math.log(+a.ebitda_cr / target)) - Math.abs(Math.log(+b.ebitda_cr / target)));   /* closest in size first */
+  cand = cand.slice(0, 8);
+  const rows = [], noPrice = [];
+  for (const x of cand) { const t = await mdPrices(x.isin).catch(() => null), lc = t && lastClose(t, date);
+    if (!lc || !(+x.shares_cr > 0)) { noPrice.push(x.company); continue; }
+    rows.push(`"${x.company.replace(/"/g,'""')}",${(lc.c * +x.shares_cr).toFixed(2)},${+x.borrowings_cr || 0},${+x.cash_cr || 0},${+x.ebitda_cr},${+x.minority_interest_cr || 0}`); }
+  try {
+    const pe = { ...parsePeersCSV("company,market_cap_cr,borrowings_cr,cash_cr,ebitda_cr,minority_interest_cr\n" + rows.join("\n")),
+      file: `Peers dataset, ${sector} (picked automatically)`, auto: true, sector };
+    noPrice.forEach(n => pe.dropped.push({ name: n, why: "no price on the valuation date" }));
+    arState.pe[c] = pe; $(`arMult${c}`).value = pe.mult;
+    say("pass", `Peers picked automatically (${sector}, closest in size): median EV/EBITDA ${pe.mult}× from ${pe.n} (${pe.peers.map(p => p.name + " " + p.m + "×").join(", ")})${pe.dropped.length ? `; left out ${pe.dropped.map(d => d.name + " (" + d.why + ")").join(", ")}` : ""}. Check they really fit.`);
+    log(`Picked ${who} peers automatically: ${sector}, median ${pe.mult}×`);
+  } catch (e) { say("", `Peers (${sector}): ${e.message || e}`); }
+}
+/* peers dataset builder: read peers' annual reports and produce rows for data/peers_fundamentals.csv */
+async function buildPeers(files, sector, out){
+  const ds = await peersDataset(), rows = [];
+  for (const f of files) { out.textContent = `Reading ${f.name}…`;
+    try { const r = parseAnnualReport(await readStatements(f)); const e = [r.pbt, r.fin, r.dep].every(v => v != null) ? r.pbt + r.fin + r.dep - (r.oi || 0) : null;
+      rows.push({ isin: r.isin, company: r.name || f.name.replace(/\.pdf$/i,""), sector, fy_end: "", shares_cr: r.shares, borrowings_cr: r.debt ?? 0, cash_cr: r.cash ?? 0, ebitda_cr: e, minority_interest_cr: 0,
+        source: `${f.name}, ${r.basis || ""} p.${(r.pagesUsed || []).join("/")}`, ok: !!(r.isin && r.shares > 0 && e != null) }); }
+    catch (err) { rows.push({ company: f.name, sector, ok: false, source: err.message || String(err) }); } }
+  const H = ["isin","company","sector","fy_end","shares_cr","borrowings_cr","cash_cr","ebitda_cr","minority_interest_cr","source"];
+  const cell = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g,'""')}"` : String(typeof v === "number" ? Math.round(v*100)/100 : v);
+  const keep = ds.filter(x => !rows.some(r => r.ok && r.isin === x.isin));
+  const csv = ["# FinValue peers dataset. ₹ crore; shares in crore. EBITDA = profit before tax + finance costs + depreciation − other income. Standalone figures, latest full year.", H.join(","),
+    ...keep.map(x => H.map(k => cell(x[k])).join(",")), ...rows.filter(r => r.ok).map(r => H.map(k => cell(r[k])).join(","))].join("\n");
+  out.innerHTML = `<table class="small" style="margin-top:8px"><tr><th>Company</th><th>ISIN</th><th>Shares (cr)</th><th>EBITDA (₹ cr)</th><th>Borrowings</th><th>Cash</th><th></th></tr>${rows.map(r =>
+    `<tr><td>${esc(r.company)}</td><td>${esc(r.isin || "not found")}</td><td>${r.shares_cr ? fmt(r.shares_cr) : "-"}</td><td>${r.ebitda_cr != null ? fmt(r.ebitda_cr) : "-"}</td><td>${r.borrowings_cr != null ? fmt(r.borrowings_cr) : "-"}</td><td>${r.cash_cr != null ? fmt(r.cash_cr) : "-"}</td><td class="${r.ok ? "pass" : "fail"}">${r.ok ? "added" : "skipped: " + esc(r.ok === false && !r.isin ? "no ISIN or figures missing" : r.source)}</td></tr>`).join("")}</table>
+    <p style="margin:8px 0 0">${rows.filter(r => r.ok).length} added; the file below has ${keep.length + rows.filter(r => r.ok).length} companies. Commit it to the repo as <code>data/peers_fundamentals.csv</code> on the gh-pages branch, and every new case will use it.</p>`;
+  return csv;
+}
 function gapPanel(){
   if (!suggestFor(D,"a").byRule || st.g1) return "";
   const has = m => D.rows[m]?.[0] != null && D.rows[m]?.[1] != null, need = [];
@@ -1443,9 +1521,12 @@ async function readStatements(file, onProgress){
       : /memory|allocation/i.test(String(e?.message)) ? `The browser ran out of memory reading ${file.name}. Close other tabs, reload this page and try again.`
       : `Couldn't open ${file.name}: ${e?.message || e}`); }
   const N = doc.numPages;
-  const seen = new Map(), meta = { cin: "", name: "", face: null, kw: {} }, cins = new Map();
+  const seen = new Map(), meta = { cin: "", name: "", face: null, kw: {} }, cins = new Map(), isins = new Map();
+  /* the company's equity ISIN (INE… with security type 01), labelled "ISIN" in the shareholder information section */
+  const isinScan = all => { for (const m of all.matchAll(/(ISIN[^A-Z0-9]{0,30})?\b(INE[A-Z0-9]{4}01[A-Z0-9]{2}\d)\b/g)) isins.set(m[2], (isins.get(m[2]) || 0) + (m[1] ? 10 : 1)); };
   const read = async n => { if (seen.has(n)) return seen.get(n); const lines = await pageLines(doc, n), all = lines.join(" ");
     /* the company's own CIN is printed next to a "CIN" label; subsidiaries' CINs appear in tables without one */
+    isinScan(all);
     for (const [sec, rx] of SECTOR_RX) { const k = (all.match(rx) || []).length; if (k) meta.kw[sec] = (meta.kw[sec] || 0) + k; }
     for (const m of all.matchAll(/(CIN\b[^A-Z0-9]{0,12})?\b([LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6})\b/g)) cins.set(m[2], (cins.get(m[2]) || 0) + (m[1] ? 10 : 1) + (m[2][0] === "L" ? 0.5 : 0));   /* ties go to the listed (L…) CIN */
     if (!meta.face) { const m = all.match(/face value (of )?(₹|rs\.?|inr|re\.?|[A-Z`]\s)?\s*(\d+(\.\d+)?)\s*(\/-\s*)?(each|per share)/i); if (m && +m[3] > 0 && +m[3] <= 1000) meta.face = +m[3]; }
@@ -1472,6 +1553,9 @@ async function readStatements(file, onProgress){
   for (let n = 1; n <= Math.min(3, N); n++) await read(n);   /* cover: company name */
   for (let n = 1; n <= Math.min(40, N) && !cins.size; n += 8) { await Promise.all([...Array(8)].map((_, j) => n + j).filter(x => x <= Math.min(40, N)).map(read)); }   /* CIN is usually in the first pages */
   /* a listed company's report always carries its own L… CIN; U… CINs in it are usually subsidiaries' */
+  /* no ISIN on the pages read: look through the rest of the report for it (text only, quick) */
+  for (let n = 1; n <= N && !isins.size; n += 12) { await Promise.all([...Array(12)].map((_, j) => n + j).filter(x => x <= N && !seen.has(x)).map(async x => isinScan((await pageLines(doc, x)).join(" ")))); }
+  meta.isin = [...isins].sort((a,b) => b[1]-a[1])[0]?.[0] || "";
   const ranked = [...cins].sort((a,b) => b[1]-a[1]); meta.cin = (ranked.find(([c]) => c[0] === "L") || ranked[0])?.[0] || "";
   /* statement pages plus their continuation pages (a balance sheet or P&L often runs onto a second page) */
   const all = [...seen.values()].sort((a,b) => a.n - b.n), picked = [];
@@ -1483,24 +1567,33 @@ async function readStatements(file, onProgress){
 }
 const AR_RX = {
   equity: [/^total equity(?! and)\b/i, /^total shareholders'? funds\b/i, /^equity attributable to (the )?(owners|equity holders)/i],
-  pat: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?(for|after tax for) the (year|period)\b(?!.*(attributable|non[- ]controlling))/i, /^(net )?profit after tax(\s*\([a-z]\))?$/i, /^profit after tax\b/i, /^(net )?profit\s*\/\s*\(loss\)\s*after tax/i, /^net profit after tax\b/i],
+  pat: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?(for|after tax for) the (year|period)(\s*\([a-z+\s]+\))?\s*$/i,   /* the total line first, e.g. "Profit for the year" */
+        /^(net )?profit\s*(\/\s*\(loss\)\s*)?(for|after tax for) the (year|period)\b(?!.*(attributable|non[- ]controlling|continuing|discontinued))/i,
+        /^(net )?profit\s*(\/\s*\(loss\)\s*)?(for|after tax for) the (year|period)\b(?!.*(attributable|non[- ]controlling))/i, /^(net )?profit after tax(\s*\([a-z]\))?$/i, /^profit after tax\b/i, /^(net )?profit\s*\/\s*\(loss\)\s*after tax/i, /^net profit after tax\b/i],
   pbt: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?before tax\b/i, /^(net )?profit\s*(\/\s*\(loss\)\s*)?before exceptional items and tax\b/i],
   fin: [/^finance (costs?|charges)\b/i, /^interest (expense|and finance charges)\b/i],
   dep: [/^depreciation(,)? (and|&) amorti[sz]ation( expenses?)?\b/i, /^depreciation\b/i],
   oi: [/^other income\b/i],
-  cash: [/^cash and cash equivalents\b/i, /^cash and bank balances\b/i],
+  cash: [/^cash\s*(and|&)\s*cash equivalents\b/i, /^cash\s*(and|&)\s*bank balances\b/i],
+  pbtx: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?before exceptional items?\s*(and|&)\s*tax\b/i],
+  excl: [/^(add\s*\/?\s*\(?less\)?\s*:?\s*)?(net\s+)?exceptional (items?|gains?|loss(es)?|income)\b(?!.*\b(and|&) tax)/i, /^net exceptional\b/i],
   borrow: [/^(long[- ]term |short[- ]term |non[- ]current |current )?borrowings\b/i],
   eps: [/^basic\b/i, /^(income |expenses? )?basic(\s*(and|&)\s*diluted)?\b/i, /^earnings per (equity )?share.*\bbasic\b/i, /^basic and diluted\b/i],
-  cap: [/^(equity )?share capital\b/i]
+  cap: [/^(equity )?share capital\b/i],
+  taxT: [/^total tax expenses?\b/i, /^(total )?income tax expenses?\b/i, /^tax expenses?\s*(\(net\)|\/\s*\(credit\)|\/\s*\(benefit\))?\s*$/i, /^net tax (expense|benefit)\b/i],
+  taxC: [/^current tax\b/i], taxD: [/^deferred tax( charge| credit| expense)?( \/ \(credit\))?\s*$/i, /^deferred tax\b(?!.*(assets|liabilit))/i],
+  oeq: [/^other equity\b/i]
 };
 const UNIT = [[/crores?|\bcr\.?\b/i, 1, "₹ crore"], [/lakhs?|lacs?/i, 0.01, "₹ lakh"], [/millions?|\bmn\b/i, 0.1, "₹ million"], [/thousands?|'000|’000/i, 0.0001, "₹ thousand"]];
 /* strip dates, years and "face value ₹10" so they aren't read as amounts */
 function arClean(s){
-  return s.replace(/face value[^)]*\)?/gi, " ").replace(/\b\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*,?\s+\d{4}\b/gi, " ")
+  return s.replace(/(^|\s)\d{1,2}(\.\d)?[A-Z]?\s*(&|and)\s*\d{1,2}(\.\d)?[A-Z]?(?=\s)/g, " ").replace(/face value[^)]*\)?/gi, " ").replace(/\b\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*,?\s+\d{4}\b/gi, " ")
     .replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+\d{4}\b/gi, " ").replace(/\b(fy\s*)?20\d\d\s*[-–/]\s*\d{2,4}\b/gi, " ").replace(/\((₹|rs\.?|inr|in ₹|in rs\.?)\)/gi, " ");
 }
 function arNums(s){
-  const toks = (arClean(s).match(/\(?-?\d[\d,]*(\.\d+)?\)?/g) || []).filter(t => /\d/.test(t));
+  /* a dash among the figures means nil: count it as 0 so the columns stay aligned (only after the first figure, never in the label) */
+  const cs = arClean(s), fd = cs.search(/\(?-?\d/);
+  const toks = fd < 0 ? [] : (cs.slice(fd).match(/\(?-?\d[\d,]*(\.\d+)?\)?|(?<![\w\d])[-–—](?![\w\d])/g) || []).map(t => /\d/.test(t) ? t : "0");
   let v = toks.map(t => ({ raw: t, n: (/^\(.*\)$/.test(t) || t.startsWith("-") ? -1 : 1) * Number(t.replace(/[(),\-]/g,"")) }));
   if (v.length >= 3 && /^\(?\d{1,2}(\.\d{1,2})?\)?$/.test(v[0].raw) && !/[.,]\d{2}\)?$/.test(v[0].raw)) v = v.slice(1);   /* note number column */
   else if (v.length >= 3 && /^\d{1,2}\.\d{1,2}$/.test(v[0].raw) && v.length > 3) v = v.slice(1);
@@ -1519,13 +1612,40 @@ function parseAnnualReport(st){
     return res; };
   const one = (key, kind, scale = true) => { const h = hits(key, kind)[0]; if (!h) return null; out.pg[key] = h.page; const f = scale ? factor : 1; return { cur: h.cur*f, prev: h.prev==null ? null : h.prev*f }; };
   const eq = one("equity","bs"), pat = one("pat","pl"), pbt = one("pbt","pl"), fin = one("fin","pl"), dep = one("dep","pl"), oi = one("oi","pl"), cash = one("cash","bs"), eps = one("eps","pl",false), cap = one("cap","bs");
+  /* exceptional items (gain +, loss −): PBT − profit before exceptional items is the most reliable sign; the "Exceptional items" line checks it */
+  const pbtx = one("pbtx","pl"), excl = one("excl","pl"), near = (a, b) => Math.abs(a - b) <= Math.max(1, Math.abs(b) * 0.01);
+  const excOf = (p, x, l) => { const diff = p != null && x != null ? p - x : null;
+    if (diff != null && l != null) return { v: diff, ok: near(diff, l) || near(diff, -l) };   /* the arithmetic wins; a mismatch is flagged */
+    if (diff != null) return { v: diff, ok: true }; if (l != null) return { v: l, ok: false }; return { v: 0, ok: true, none: true }; };
+  const e1 = excOf(pbt?.cur, pbtx?.cur, excl?.cur), e0 = excOf(pbt?.prev, pbtx?.prev, excl?.prev);
+  out.exc = e1.v; out.excPrev = e0.v; out.excCheck = !(e1.ok && e0.ok); out.excNone = e1.none && e0.none;
+  if (!out.excNone) out.pg.exc = out.pg.pbtx || out.pg.excl;
   const bh = hits("borrow","bs"); if (bh.length) out.pg.debt = bh[0].page;
-  Object.assign(out, { equity: eq?.cur, pat: pat?.cur, patPrev: pat?.prev, pbt: pbt?.cur, fin: fin?.cur, dep: dep?.cur, oi: oi?.cur, cash: cash?.cur, eps: eps?.cur, cap: cap?.cur,
+  out.isin = st.meta.isin || "";
+  Object.assign(out, { equity: eq?.cur, pat: pat?.cur, patPrev: pat?.prev, pbt: pbt?.cur, pbtPrev: pbt?.prev, fin: fin?.cur, dep: dep?.cur, oi: oi?.cur, cash: cash?.cur, eps: eps?.cur, cap: cap?.cur,
     debt: bh.length ? bh.reduce((s,h) => s + h.cur*factor, 0) : null, cin: st.meta.cin, name: st.meta.name, face: st.meta.face });
   const kw = Object.entries(st.meta.kw || {}).sort((a,b) => b[1]-a[1]);
   out.sector = kw[0]?.[0] || null; out.sector2 = kw[1] && kw[1][1] >= kw[0][1] * 0.5 ? kw[1][0] : null;   /* a second business when it is at least half as prominent */
   if (out.cap > 0 && out.face > 0) { out.shares = out.cap / out.face; out.pg.shares = out.pg.cap; out.sharesHow = "equity share capital ÷ face value"; }
   else if (out.pat && out.eps && out.eps > 0) { out.shares = out.pat / out.eps; out.pg.shares = out.pg.eps; out.sharesHow = "profit for the year ÷ basic EPS"; }
+  /* cross-checks: different reports lay out their statements differently, so FinValue tests what it read against accounting identities.
+     Where a figure has several candidate lines, the one that passes is kept; anything that doesn't add up is marked "check". */
+  out.chk = {};
+  const ok = (a, b, tol = 0.01) => a != null && b != null && Math.abs(a - b) <= Math.max(1, Math.abs(b) * tol);
+  const tT = one("taxT","pl"), tC = one("taxC","pl"), tD = one("taxD","pl"), tax = tT?.cur ?? (tC || tD ? (tC?.cur || 0) + (tD?.cur || 0) : null);
+  if (out.pbt != null && tax != null) {
+    const want = out.pbt - tax;
+    const all = []; for (const rx of AR_RX.pat) for (const p of pick.filter(p => p.k === "pl" || p.k === "both")) for (const l of p.lines) { const ns = arNums(l); if (ns.length && rx.test(arLabel(l))) all.push({ cur: ns[0]*factor, prev: ns.length > 1 ? ns[1]*factor : null, page: p.n }); }
+    const hit = all.find(h => ok(h.cur, want));
+    if (ok(out.pat, want)) out.chk.pat = "✓ = PBT − tax";
+    else if (hit) { out.pat = hit.cur; out.patPrev = hit.prev; out.pg.pat = hit.page; out.chk.pat = "✓ = PBT − tax (chosen from several profit lines)"; }
+    else out.chk.pat = `check: PBT − tax = ₹${want.toFixed(2)} cr, not ₹${(out.pat ?? 0).toFixed(2)} cr; the difference may be discontinued operations or a share of associates`;
+  }
+  const oeq = one("oeq","bs");
+  if (out.equity != null && out.cap != null && oeq) out.chk.equity = ok(out.cap + oeq.cur, out.equity) ? "✓ = share capital + other equity" : `check: share capital + other equity = ₹${(out.cap + oeq.cur).toFixed(2)} cr`;
+  if (out.cap > 0 && out.face > 0 && out.pat && out.eps > 0) { const a = out.cap / out.face, b = out.pat / out.eps;
+    out.chk.shares = Math.abs(a / b - 1) <= 0.15 ? "✓ close to profit ÷ EPS" : `check: profit ÷ EPS gives ${b.toFixed(2)} cr shares (share capital ÷ face value gives ${a.toFixed(2)}); shares may have changed during the year`; }
+  if (out.dep != null && out.dep > 0 && out.dep < 10 && out.pbt > 1000) out.chk.dep = "check: very small next to profit; it may be a note number";
   return out;
 }
 function arValues(f, o){
@@ -1535,13 +1655,19 @@ function arValues(f, o){
   if (!(sh > 0)) return { res: {}, why: {}, err: "Shares outstanding is missing, so no value per share can be worked out." };
   res.NAV = f.equity > 0 ? r2(f.equity / sh) : null;
   why.NAV = f.equity > 0 ? `Total equity ₹${cr(f.equity)} cr ÷ ${cr(sh)} cr shares` : "Total equity not found or not positive";
-  const fmp = f.patPrev != null ? (f.pat + f.patPrev) / 2 : f.pat;
+  /* exceptional items are one-offs: maintainable profit = (profit before tax − exceptional items) taxed at the normal rate, for each year that had them */
+  const txN = ((o.dcf?.tax > 0 ? o.dcf.tax : 25.17))/100, exc = f.exc || 0, excP = f.excPrev || 0;
+  const norm = (pat, pbt, e) => e && pbt != null ? (pbt - e) * (1 - txN) : pat;
+  const p1 = norm(f.pat, f.pbt, exc), p0 = f.patPrev != null ? norm(f.patPrev, f.pbtPrev, excP) : null;
+  const fmp = p1 == null ? null : p0 != null ? (p1 + p0) / 2 : p1;
   res.ECV = fmp > 0 && o.cap > 0 ? r2(fmp / (o.cap/100) / sh) : null;
-  why.ECV = fmp > 0 && o.cap > 0 ? `Maintainable profit ₹${cr(fmp)} cr (${f.patPrev != null ? "average of two years" : "latest year"}) ÷ ${o.cap}% ÷ ${cr(sh)} cr shares` : fmp > 0 ? "No capitalisation rate given" : "Profit is not positive, so the earnings method isn't used";
-  const ebitda = [f.pbt, f.fin, f.dep].every(x => x != null) ? f.pbt + f.fin + f.dep - (f.oi || 0) : null;
+  const excTxt = exc || excP ? ` after removing exceptional items (₹${cr(exc)} cr this year${excP ? `, ₹${cr(excP)} cr last year` : ""}) and taxing the rest at ${(txN*100).toFixed(2)}%` : "";
+  why.ECV = fmp > 0 && o.cap > 0 ? `Maintainable profit ₹${cr(fmp)} cr (${p0 != null ? "average of two years" : "latest year"}${excTxt}) ÷ ${o.cap}% ÷ ${cr(sh)} cr shares` : fmp > 0 ? "No capitalisation rate given" : "Profit is not positive, so the earnings method isn't used";
+  const pbtOp = f.pbt != null ? f.pbt - exc : null;   /* operating figures exclude one-offs */
+  const ebitda = [pbtOp, f.fin, f.dep].every(x => x != null) ? pbtOp + f.fin + f.dep - (f.oi || 0) : null;
   res.CCM = ebitda > 0 && o.mult > 0 ? r2((ebitda * o.mult - (f.debt || 0) + (f.cash || 0)) / sh) : null;
   why.CCM = ebitda == null ? "EBITDA couldn't be built (profit before tax, finance costs or depreciation missing)" : !(o.mult > 0) ? "No peer EV/EBITDA multiple given" :
-    `EBITDA ₹${cr(ebitda)} cr (PBT + finance costs + depreciation − other income) × ${o.mult} − borrowings ₹${cr(f.debt || 0)} cr + cash ₹${cr(f.cash || 0)} cr, ÷ ${cr(sh)} cr shares`;
+    `EBITDA ₹${cr(ebitda)} cr (PBT${exc ? " excluding exceptional items" : ""} + finance costs + depreciation − other income) × ${o.mult} − borrowings ₹${cr(f.debt || 0)} cr + cash ₹${cr(f.cash || 0)} cr, ÷ ${cr(sh)} cr shares`;
   if (res.CCM != null && res.CCM <= 0) { res.CCM = null; why.CCM += " gives a negative equity value, so the method isn't used"; }
   const pe = o.pe && o.pe.mult === o.mult ? o.pe : null;
   if (pe && res.CCM != null) why.CCM += ` (median of ${pe.n} peers: ${pe.peers.map(x => x.name).join(", ")})`;
@@ -1556,8 +1682,8 @@ function arValues(f, o){
      weighted by market value of equity when a VWAP is known, otherwise book equity. Equity = EV − borrowings + cash. */
   const dA = o.dcf || {}, tx = (dA.tax > 0 ? dA.tax : 25.17)/100, g = (dA.g ?? 6)/100, gT = (dA.gT ?? 4)/100, ke = (o.cap > 0 ? o.cap : 12)/100;
   res.DCF = null; why.DCF = "Profit before tax, finance costs or total equity is missing, so free cash flow can't be built";
-  if (f.pbt != null && f.fin != null && f.equity > 0) {
-    const ebit = f.pbt + f.fin, nopat = ebit * (1 - tx), Dt = f.debt || 0, Cs = f.cash || 0, ic = f.equity + Dt - Cs, roic = ic > 0 ? nopat / ic : null;
+  if (pbtOp != null && f.fin != null && f.equity > 0) {
+    const ebit = pbtOp + f.fin, nopat = ebit * (1 - tx), Dt = f.debt || 0, Cs = f.cash || 0, ic = f.equity + Dt - Cs, roic = ic > 0 ? nopat / ic : null;
     const kd = Dt > 0 && f.fin > 0 ? Math.min(0.14, Math.max(0.06, f.fin / Dt)) : 0.09, E = o.vwap > 0 ? o.vwap * sh : f.equity, wacc = (ke * E + kd * (1 - tx) * Dt) / (E + Dt);
     const pc = x => (x*100).toLocaleString("en-IN", { maximumFractionDigits: 1 }) + "%";
     if (!(nopat > 0)) why.DCF = `Operating profit after tax is not positive (₹${cr(nopat)} cr), so there is no free cash flow to discount`;
@@ -1570,7 +1696,7 @@ function arValues(f, o){
       const tv = n * (1 + gT) * (1 - rr(gT)) / (wacc - gT), ev = pv + tv / Math.pow(1 + wacc, 5), eq = ev - Dt + Cs;
       res.dcfInfo = { ebit, nopat, roic, ronic, wacc, kd, ke, g, gT, tx, ev, rrG: rr(g), rrT: rr(gT), mkt: o.vwap > 0 };
       if (eq > 0) { res.DCF = r2(eq / sh);
-        why.DCF = `No management projections, so free cash flow is built from this year's report: operating profit (PBT + finance costs) ₹${cr(ebit)} cr, after ${pc(tx)} tax ₹${cr(nopat)} cr; return on capital ${pc(roic)}; growth ${pc(g)} a year for 5 years then ${pc(gT)}, with ${pc(rr(g))} of profit reinvested to pay for it (growth ÷ ${pc(ronic)} return on new investment); discounted at WACC ${pc(wacc)}. Enterprise value ₹${cr(ev)} cr − borrowings ₹${cr(Dt)} cr + cash ₹${cr(Cs)} cr, ÷ ${cr(sh)} cr shares`; }
+        why.DCF = `No management projections, so free cash flow is built from this year's report: operating profit (PBT${exc ? " excluding exceptional items" : ""} + finance costs) ₹${cr(ebit)} cr, after ${pc(tx)} tax ₹${cr(nopat)} cr; return on capital ${pc(roic)}; growth ${pc(g)} a year for 5 years then ${pc(gT)}, with ${pc(rr(g))} of profit reinvested to pay for it (growth ÷ ${pc(ronic)} return on new investment); discounted at WACC ${pc(wacc)}. Enterprise value ₹${cr(ev)} cr − borrowings ₹${cr(Dt)} cr + cash ₹${cr(Cs)} cr, ÷ ${cr(sh)} cr shares`; }
       else why.DCF = `Enterprise value ₹${cr(ev)} cr is less than net borrowings, so the DCF gives no value to equity`;
     }
   }
@@ -1713,23 +1839,38 @@ function renderDataGuide(){
     <li><b>Keep it consistent:</b> same financial year as the company being valued; EBITDA defined the same way (profit before tax + finance costs + depreciation − other income); EV = market cap + borrowings + minority interest − cash.</li>
     <li><b>Groups and conglomerates:</b> if a company runs several different businesses, pick peers for the businesses that are in the figures being valued. For example, Reliance's standalone accounts are mainly oil-to-chemicals and oil &amp; gas (its retail and digital businesses sit in subsidiaries), so refining and exploration peers fit those figures. For Vedanta, check which businesses remain in its standalone accounts after its demerger and use metals and mining peers for those.</li>
   </ul>
+  <h4 style="margin:14px 0 4px">3. Automatic (free)</h4>
+  <ul>
+    <li><b>Share prices:</b> when you upload the annual reports, FinValue reads each company's ISIN and fetches about a year of daily NSE prices (BSE for BSE-only shares) that a GitHub Action in this project downloads every weekday from the exchanges' public end-of-day files. A price file you add yourself always takes priority.</li>
+    <li><b>Peers:</b> FinValue detects each company's sector and picks up to 8 companies of the closest size from the project's peers dataset; their market cap is the closing price on the valuation date × shares. The dataset is built from the peers' own annual reports with the builder below and refreshed once a year after results.</li>
+  </ul>
+  <p style="margin:10px 0 4px"><b>Peers dataset builder</b>: upload peers' annual reports (PDF, several at once) and pick their sector. FinValue reads each one and gives you the updated dataset file to commit.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="bSector" style="max-width:280px">${opts}</select><input type="file" id="bFiles" accept="application/pdf,.pdf" multiple><button type="button" class="btn ghost" id="bRun" style="min-height:36px">Read and build</button><button type="button" class="btn ghost" id="bDl" style="min-height:36px" hidden>Download peers_fundamentals.csv</button></div>
+  <div id="bOut" class="small mute"></div>
   <p style="margin:10px 0 4px"><b>Starting list of peers by sector</b> (check each one's business mix before keeping it):</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="sectorSel" style="max-width:320px">${opts}</select><button type="button" class="btn ghost" id="peersTpl" style="min-height:36px">Download peers template for this sector</button></div>
   <p class="mute" id="sectorList" style="margin:6px 0 0"></p>`;
   const show = () => { $("sectorList").textContent = SECTOR_PEERS[$("sectorSel").value].join(" · "); };
   $("sectorSel").addEventListener("change", show); show();
+  let built = "";
+  $("bRun").addEventListener("click", async () => { const fs = [...$("bFiles").files]; if (!fs.length) { $("bOut").textContent = "Choose one or more peer annual reports first."; return; }
+    $("bRun").disabled = true; try { built = await buildPeers(fs, $("bSector").value, $("bOut")); peersDsCache = null; $("bDl").hidden = false; } catch (e) { $("bOut").textContent = e.message || String(e); } $("bRun").disabled = false; });
+  $("bDl").addEventListener("click", () => download("peers_fundamentals.csv", built, "text/csv"));
   $("peersTpl").addEventListener("click", () => download(`FinValue peers - ${$("sectorSel").value.replace(/[^A-Za-z0-9 ]/g,"").replace(/\s+/g," ").trim()}.csv`, peersTemplate($("sectorSel").value), "text/csv"));
 }
 const arState = { A: null, B: null, files: {}, px: {}, pe: {} };
 const arNum = s => { s = String(s ?? "").replace(/[₹,\s]/g,""); if (s === "" || /^na$/i.test(s)) return null; const n = Number(s.replace(/^\((.*)\)$/,"-$1")); return isFinite(n) ? n : NaN; };
-const AR_KEYS = ["equity","pat","patPrev","pbt","fin","dep","oi","debt","cash","eps","shares"];
+const AR_KEYS = ["equity","pat","patPrev","pbt","pbtPrev","exc","excPrev","fin","dep","oi","debt","cash","eps","shares"];
+const AR_OPTIONAL = ["pbtPrev","exc","excPrev"];   /* may be blank without stopping the automatic flow */
 function arFill(c, f, fileName){
   const fx = x => x == null ? "" : String(Math.round(x*100)/100);
   $(`ar${c}_unit`).value = f.unit || ""; $(`ar${c}_basis`).value = f.basis ? `${f.basis} · ${fileName}` : fileName;
   $(`ar${c}_unit_pg`).textContent = f.readInfo || ""; $(`ar${c}_basis_pg`).textContent = f.basis ? `${f.basis.toLowerCase()} statements, p.${(f.pagesUsed||[]).join(", ")}` : "";
   AR_KEYS.forEach(k => { $(`ar${c}_${k}`).value = k==="shares" && f.shares != null ? String(Math.round(f.shares*10000)/10000) : fx(f[k]);
-    $(`ar${c}_${k}_pg`).textContent = f[k] == null ? "not found: enter it" : k==="shares" ? (f.sharesHow ? `${f.sharesHow}, p.${f.pg.shares}` : "") : k==="patPrev" ? (f.pg.pat ? `p.${f.pg.pat}, previous-year column` : "") : f.pg[k] ? `p.${f.pg[k]}` : "";
-    $(`ar${c}_${k}_pg`).classList.toggle("fail", f[k] == null); });
+    $(`ar${c}_${k}_pg`).textContent = f[k] == null ? "not found: enter it" : k==="shares" ? (f.sharesHow ? `${f.sharesHow}, p.${f.pg.shares}` : "") : k==="patPrev" ? (f.pg.pat ? `p.${f.pg.pat}, previous-year column` : "") : k==="pbtPrev" ? (f.pg.pbt ? `p.${f.pg.pbt}, previous-year column` : "") : (k==="exc" || k==="excPrev") ? (f.excNone ? "none in the statement" : `p.${f.pg.exc || "?"}${k==="excPrev" ? ", previous-year column" : ""}${f.excCheck ? "; check: the line and PBT − profit before exceptional items don't agree" : "; = PBT − profit before exceptional items"}`) : f.pg[k] ? `p.${f.pg[k]}` : "";
+    if (f[k] == null && AR_OPTIONAL.includes(k)) $(`ar${c}_${k}_pg`).textContent = "not found (optional)";
+    const ck = f.chk?.[k]; if (ck) $(`ar${c}_${k}_pg`).textContent += ` · ${ck}`;
+    $(`ar${c}_${k}_pg`).classList.toggle("fail", (f[k] == null && !AR_OPTIONAL.includes(k)) || /^check/.test(f.chk?.[k] || "") || (k === "exc" && f.excCheck)); });
 }
 /* share price CSVs: work out the VWAP as soon as a file is chosen. Before the reports are read it fills the VWAP box;
    after FinValue has created the case it adds market price to that case (until the weights are approved). */
@@ -1823,7 +1964,11 @@ $("arRead").addEventListener("click", async () => {
       if (r.face) $(`nc${c}face`).value = r.face;
       $(`arH${c}`).textContent = r.name || (c==="A" ? "Transferee" : "Transferor");
     }
-    const miss = ["A","B"].flatMap(c => AR_KEYS.filter(k => arState[c][k] == null).map(k => k));
+    if (!$("ncDate").value) $("ncDate").value = new Date().toISOString().slice(0,10);
+    say("", "Read both reports. Fetching share prices and picking peers…");
+    for (const c of ["A","B"]) await autoPrices(c, arState[c], $("ncDate").value);
+    for (const c of ["A","B"]) await autoPeers(c, arState[c], $("ncDate").value);
+    const miss = ["A","B"].flatMap(c => AR_KEYS.filter(k => !AR_OPTIONAL.includes(k) && arState[c][k] == null).map(k => k));
     $("arReview").hidden = false;
     say(miss.length ? "" : "pass", miss.length ? `Read both reports. ${miss.length} figure${miss.length>1?"s weren't":" wasn't"} found: fill ${miss.length>1?"them":"it"} in below and the values update. Check the rest too.` : "Read both reports and worked out the values. Check the figures below.");
     log(`Read annual reports: ${fa.name}, ${fb.name}`);
@@ -1879,7 +2024,7 @@ function arExtract(){
     figs: Object.fromEntries(AR_KEYS.map(k => [k, [g("A",k), g("B",k), pg("A",k), pg("B",k)]])),
     assume: { cap: arNum($("arCap").value), multA: arNum($("arMultA").value), multB: arNum($("arMultB").value), vwapA: arNum($("arVwapA").value), vwapB: arNum($("arVwapB").value), ...arDcfIn() }, sector: { A: arState.A?.sector || null, B: arState.B?.sector || null, A2: arState.A?.sector2 || null, B2: arState.B?.sector2 || null }, px: { ...arState.px }, pe: { ...arState.pe } };
 }
-const AR_CSV_KEY = { equity:"total_equity_cr", pat:"profit_for_year_cr", patPrev:"profit_previous_year_cr", pbt:"profit_before_tax_cr", fin:"finance_costs_cr", dep:"depreciation_amortisation_cr", oi:"other_income_cr", debt:"borrowings_total_cr", cash:"cash_and_equivalents_cr", eps:"basic_eps_rs", shares:"shares_outstanding_crore" };
+const AR_CSV_KEY = { equity:"total_equity_cr", pat:"profit_for_year_cr", patPrev:"profit_previous_year_cr", pbt:"profit_before_tax_cr", pbtPrev:"profit_before_tax_previous_year_cr", exc:"exceptional_items_cr", excPrev:"exceptional_items_previous_year_cr", fin:"finance_costs_cr", dep:"depreciation_amortisation_cr", oi:"other_income_cr", debt:"borrowings_total_cr", cash:"cash_and_equivalents_cr", eps:"basic_eps_rs", shares:"shares_outstanding_crore" };
 function arCsvRows(x){
   const nz = v => v==null || Number.isNaN(v) ? "" : v, A = x.assume || {};
   return [["meta","ar_source_file",x.files?.A||"",x.files?.B||"","","","Annual reports read by FinValue; figures checked by the valuer"],
