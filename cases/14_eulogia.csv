@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Praveg Ltd,Eulogia Inn Pvt Ltd
+meta,face_value,10,10
+meta,valuation_date,2023-10-25,2023-10-25
+meta,currency,INR,INR
+meta,frequently_traded,yes,no
+meta,unlisted,no,yes
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,187,
+meta,published_ratio,27:187,
+meta,source,https://www.dizcoverpraveg.com/scheme_of_arrangement/eulogia_with_praveg/Annex_A_Revised_Valuation_Report_Final.pdf,
+value,MP,554.52,NA,100,0,Praveg valued at the higher of 90-day and 10-day VWAP; Eulogia is unlisted.
+value,CCM,NA,81.01,0,50,Eulogia: peer price-to-book less a 15% discount for lack of marketability.
+value,DCF,NA,79.12,0,50,
+value,ECV,NA,NA,0,0,
+value,NAV,NA,NA,0,0,

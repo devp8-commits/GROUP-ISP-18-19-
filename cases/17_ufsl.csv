@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Ujjivan Small Finance Bank Ltd,Ujjivan Financial Services Ltd
+meta,face_value,10,10
+meta,valuation_date,2022-10-14,2022-10-14
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,yes
+meta,loss_making,no,no
+meta,financial_sector,yes,yes
+meta,ratio_form,fixB,
+meta,ratio_basis,10,
+meta,published_ratio,116:10,
+meta,source,https://www.ujjivansfb.in/sites/default/files/2023-10/Annexure-18-USFB-JBPR-Valuation-Report-14Oct2022.pdf,
+value,MP,21.95,188.7,50,45,
+value,CCM,17.17,NA,50,0,"Holding company's value comes from assets, not earnings."
+value,DCF,NA,NA,0,0,Listed bank: projections are price-sensitive; holding company has no operations.
+value,ECV,NA,NA,0,0,
+value,NAV,NA,258.29,0,55,"Pure holding company: bank shares are about 93% of its assets, so net assets got 55%."

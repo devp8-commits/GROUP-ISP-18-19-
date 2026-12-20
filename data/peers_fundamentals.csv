@@ -1,0 +1,3 @@
+# FinValue peers dataset. ₹ crore; shares in crore. EBITDA = profit before tax + finance costs + depreciation − other income. Standalone figures, latest full year.
+# Build or extend it with the "Peers dataset builder" in the site guide, then commit the downloaded file here.
+isin,company,sector,fy_end,shares_cr,borrowings_cr,cash_cr,ebitda_cr,minority_interest_cr,source

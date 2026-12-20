@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,UNO Minda Ltd,Minda Onkyo India Pvt Ltd
+meta,face_value,2,10
+meta,valuation_date,2026-06-30,2026-06-30
+meta,currency,INR,INR
+meta,frequently_traded,yes,no
+meta,unlisted,no,yes
+meta,holding_company,no,no
+meta,loss_making,no,yes
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,10000,
+meta,published_ratio,6:10000,
+meta,source,https://www.unominda.com/uploads/investor/Valuation%20report.pdf,
+value,MP,1158.69,NA,100,0,UNO Minda at the ICDR price (higher of 90-day and 10-day VWAP).
+value,CCM,937.29,5.42,0,0,"Minda Onkyo's EBITDA is negative, so EV/EBITDA can't be applied."
+value,DCF,671.64,0.68,0,100,Best reflection of the loss-making company's going-concern value.
+value,ECV,NA,NA,0,0,
+value,NAV,125.73,3.5,0,0,"Break-up value, not going-concern value."
