@@ -79,3 +79,5 @@ Each figure that is still missing says why:
 ## Reports covered by the tests
 
 Adani Enterprises, Reliance Industries, Vedanta, Tata Power, Waaree Energies, Eicher Motors, KSH International (all FY26), and the synthetic sample. Run `node tests/run-reader-tests.js`.
+
+What happens to the figures next (values per share, weights, checks, ratio) is in `CALCULATION_RULES.md`.
