@@ -2,12 +2,13 @@
    The page calls POST /api/agent with the signed-in user's Supabase token; this function checks the token,
    limits how often each user can call it, asks the AI, and returns structured JSON.
 
-   Vercel → Project → Settings → Environment Variables (set ONE of the two keys):
-     GEMINI_API_KEY      Google Gemini key from aistudio.google.com (free tier)
-     ANTHROPIC_API_KEY   Claude key from console.anthropic.com (paid)
-     AI_PROVIDER         (optional) "gemini" or "claude"; only needed if both keys are set
-     FINVALUE_MODEL      (optional) model for reading reports and reviews (default gemini-3.8-flash / claude-sonnet-5-5)
-     FINVALUE_CHAT_MODEL (optional) model for the assistant chat (default gemini-3.8-flash / claude-haiku-5-5)
+   Vercel → Project → Settings → Environment Variables (set at least one key; every key set becomes a backup for the one before):
+     GEMINI_API_KEY      Google Gemini key from aistudio.google.com (free tier)            - tried first
+     ANTHROPIC_API_KEY   Claude key from console.anthropic.com (paid)                       - tried next
+     GROQ_API_KEY        Groq key from console.groq.com (free tier, smaller limits)         - backup, tried last
+     AI_PROVIDER         (optional) "gemini", "claude" or "groq": which one to try first
+     FINVALUE_MODEL / FINVALUE_CHAT_MODEL   (optional) model of the first provider (defaults below)
+     GROQ_MODEL          (optional) Groq model, default openai/gpt-oss-120b
      ALLOWED_ORIGINS     (optional) extra sites allowed to call this, comma-separated (the Vercel site itself is always allowed)
      SUPABASE_URL, SUPABASE_ANON_KEY (optional) default to the project in index.html
 
@@ -16,13 +17,18 @@
 
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://xbrtxspsyzhjjrldkcrv.supabase.co";
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhicnR4c3BzeXpoampybGRrY3J2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1Nzc3MDYsImV4cCI6MjExMzE1MzcwNn0.xLpW7PGyedGaf88UUl5THct4edHDg3ntpBgFsdCFDuo";
-const PROVIDER = () => { const p = String(process.env.AI_PROVIDER || "").toLowerCase();
-  return p === "gemini" || p === "claude" ? p : process.env.GEMINI_API_KEY && !process.env.ANTHROPIC_API_KEY ? "gemini" : "claude"; };
-const KEY = () => PROVIDER() === "gemini" ? process.env.GEMINI_API_KEY : process.env.ANTHROPIC_API_KEY;
-const MODEL = () => process.env.FINVALUE_MODEL || (PROVIDER() === "gemini" ? "gemini-3.8-flash" : "claude-sonnet-5-5");
-const CHAT_MODEL = () => process.env.FINVALUE_CHAT_MODEL || (PROVIDER() === "gemini" ? "gemini-3.8-flash" : "claude-haiku-5-5");
+/* providers in the order they are tried; one that has no key is skipped */
+const P = {
+  gemini: { name: "Gemini", key: () => process.env.GEMINI_API_KEY, main: "gemini-3.8-flash", chat: "gemini-3.8-flash" },
+  claude: { name: "Claude", key: () => process.env.ANTHROPIC_API_KEY, main: "claude-sonnet-5-5", chat: "claude-haiku-5-5" },
+  groq:   { name: "Groq",   key: () => process.env.GROQ_API_KEY, main: process.env.GROQ_MODEL || "openai/gpt-oss-120b", chat: process.env.GROQ_MODEL || "openai/gpt-oss-120b" }
+};
+const CHAIN = () => { const first = String(process.env.AI_PROVIDER || "").toLowerCase();
+  return [...new Set([first, "gemini", "claude", "groq"])].filter(k => P[k] && P[k].key()); };
+const modelFor = (k, kind, isFirst) => isFirst && k !== "groq" && process.env[kind === "chat" ? "FINVALUE_CHAT_MODEL" : "FINVALUE_MODEL"] || P[k][kind];
 const GEMINI_FALLBACK = "gemini-2.5-flash";   /* used if the default model isn't available to the key */
-const NAME = () => PROVIDER() === "gemini" ? "Gemini" : "Claude";
+const GROQ_FALLBACK = "llama-3.3-70b-versatile";
+const GROQ_MAX_CHARS = 14000;                  /* Groq's free tier allows ~8k tokens a minute, so it gets a shorter prompt */
 const ORIGINS = ["https://devp8-commits.github.io", "https://raw.githack.com", "http://localhost:3000", "http://localhost:8000",
   ...String(process.env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean)];
 const LIMIT = { calls: 40, windowMs: 10 * 60 * 1000 };   /* per user, per server instance */
@@ -112,7 +118,47 @@ function allowed(id) {
 }
 
 const off = msg => Object.assign(new Error(msg), { code: 503, off: true });
-async function ai(args) { return PROVIDER() === "gemini" ? gemini(args) : claude(args); }
+/* try each configured provider in turn; the answer says which one replied */
+async function ai({ kind, compact, ...args }) {
+  const chain = CHAIN(); let lastErr = null, allOff = true;
+  for (let i = 0; i < chain.length; i++) {
+    const k = chain[i], fn = { gemini, claude, groq }[k];
+    try {
+      const out = await fn({ ...args, ...(k === "groq" && compact ? { messages: compact } : {}), model: modelFor(k, kind, i === 0) });
+      return { out, by: P[k].name, backup: i > 0 };
+    } catch (e) { console.error(`${P[k].name} failed:`, e.message); lastErr = e; allOff = allOff && !!e.off; }
+  }
+  if (chain.length > 1 && lastErr) throw Object.assign(new Error(`${lastErr.message} (all AI services failed: ${chain.map(k => P[k].name).join(", ")})`), { code: allOff ? 503 : 502, off: allOff });
+  throw lastErr || off("No AI API key is set on the server.");
+}
+
+/* Groq (OpenAI-compatible): JSON schema output, falling back to JSON object mode, then to a second model */
+async function groq({ model, system, messages, tool, maxTokens }) {
+  const sys = tool ? `${system}\n\nReply ONLY with a JSON object for "${tool.name}" (${tool.description}) matching this JSON schema:\n${JSON.stringify(tool.input_schema)}` : system;
+  const formats = tool ? [{ type: "json_schema", json_schema: { name: tool.name, strict: false, schema: tool.input_schema } }, { type: "json_object" }] : [null];
+  const models = [model, ...(model !== GROQ_FALLBACK && !process.env.GROQ_MODEL ? [GROQ_FALLBACK] : [])];
+  let last = "";
+  models: for (const mdl of models) for (const fmt of formats) for (let attempt = 0; attempt < 2; attempt++) {
+    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST",
+      headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, "content-type": "application/json" },
+      body: JSON.stringify({ model: mdl, messages: [{ role: "system", content: sys }, ...messages], temperature: 0.2, max_completion_tokens: Math.max(maxTokens * 2, 6000), ...(fmt ? { response_format: fmt } : {}) }) });
+    if (r.ok) {
+      const j = await r.json(), text = String(j.choices?.[0]?.message?.content || "").trim();
+      if (!text) { last = "empty answer"; break; }
+      if (!tool) return text;
+      try { return JSON.parse(text.replace(/^```(json)?\s*|\s*```$/g, "")); } catch (e) { last = "the AI's JSON couldn't be read"; break; }
+    }
+    const txt = (await r.text()).slice(0, 400); last = `${r.status} ${txt}`;
+    if (r.status === 401 || r.status === 403) throw off("The Groq API key on the server is invalid. Replace GROQ_API_KEY in Vercel.");
+    if (r.status === 413 || /too large|reduce your message size/i.test(txt)) throw new Error("Groq's free tier can't take a request this large.");
+    if (r.status === 429 && /per day|\bTPD\b|\bRPD\b|daily/i.test(txt)) throw off("The free Groq quota for today is used up.");
+    if (r.status === 404 || /model.*(not found|does not exist|decommissioned)/i.test(txt)) continue models;
+    if (r.status === 400) break;                                          /* format not accepted: next format */
+    if (![429, 500, 502, 503, 504].includes(r.status)) throw new Error(`Groq API error ${last}`);
+    if (attempt < 1) await new Promise(ok => setTimeout(ok, 2500)); else throw new Error(`Groq is busy or down (${r.status})`);
+  }
+  throw new Error(`Groq API error ${last}`);
+}
 
 /* Google Gemini: structured output via a JSON schema. The REST field names changed over time, so it tries the
    current format, then the older one, then plain JSON mode with the schema in the prompt. */
@@ -141,8 +187,8 @@ async function gemini({ model, system, messages, tool, maxTokens }) {
     if (r.status === 404) continue models;                                /* model not available: next model */
     if (r.status === 400) break;                                          /* format not accepted: next format */
     if (![429, 500, 502, 503, 504].includes(r.status)) throw new Error(`Gemini API error ${last}`);
-    if (attempt < 2) await new Promise(ok => setTimeout(ok, 2000 * (attempt + 1)));
-    else break;
+    if (attempt < 1) await new Promise(ok => setTimeout(ok, 2000));
+    else throw new Error(`Gemini is busy or down (${r.status})`);           /* overloaded: hand over to the backup now */
   }
   throw new Error(`Gemini API error ${last}`);
 }
@@ -175,24 +221,27 @@ const clip = (s, n) => String(s ?? "").slice(0, n);
 
 async function run(task, b) {
   if (task === "read") {
-    const pages = (Array.isArray(b.pages) ? b.pages : []).slice(0, 16).map(p => `=== PAGE ${parseInt(p.n, 10)} ===\n${clip(p.text, 12000)}`).join("\n\n");
-    if (!pages) throw Object.assign(new Error("No pages to read"), { code: 400 });
-    const hints = b.hints ? `\n\nRule-based reader's figures (hints, may be wrong or missing):\n${clip(JSON.stringify(b.hints), 4000)}` : "";
-    return ai({ model: MODEL(), system: SYSTEM.read, tool: TOOLS.read, maxTokens: 4000,
-      messages: [{ role: "user", content: `Annual report: ${clip(b.file, 200)}${hints}\n\nPages:\n\n${pages}` }] });
+    const list = (Array.isArray(b.pages) ? b.pages : []).slice(0, 16);
+    const join = per => list.map(p => `=== PAGE ${parseInt(p.n, 10)} ===\n${clip(p.text, per)}`).join("\n\n");
+    if (!list.length) throw Object.assign(new Error("No pages to read"), { code: 400 });
+    const hints = b.hints ? `\n\nRule-based reader's figures (hints, may be wrong or missing):\n${clip(JSON.stringify(b.hints), 1500)}` : "";
+    const msg = pages => [{ role: "user", content: `Annual report: ${clip(b.file, 200)}${hints}\n\nPages:\n\n${pages}` }];
+    return ai({ kind: "main", system: SYSTEM.read, tool: TOOLS.read, maxTokens: 4000, messages: msg(join(12000)),
+      compact: msg(join(Math.floor(GROQ_MAX_CHARS / list.length)).slice(0, GROQ_MAX_CHARS)) });
   }
   if (task === "reasons" || task === "fairness") {
-    return ai({ model: MODEL(), system: SYSTEM[task], tool: TOOLS[task], maxTokens: task === "reasons" ? 2500 : 2000,
-      messages: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), 30000)}` }] });
+    return ai({ kind: "main", system: SYSTEM[task], tool: TOOLS[task], maxTokens: task === "reasons" ? 2500 : 2000,
+      messages: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), 30000)}` }],
+      compact: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), GROQ_MAX_CHARS)}` }] });
   }
   if (task === "chat") {
     const msgs = (Array.isArray(b.messages) ? b.messages : []).slice(-16)
       .filter(m => (m.role === "user" || m.role === "assistant") && m.content).map(m => ({ role: m.role, content: clip(m.content, 4000) }));
     while (msgs.length && msgs[0].role !== "user") msgs.shift();
     if (!msgs.length || msgs[msgs.length - 1].role !== "user") throw Object.assign(new Error("Ask a question first"), { code: 400 });
-    const reply = await ai({ model: CHAT_MODEL(), maxTokens: 1000, messages: msgs,
-      system: `${SYSTEM.chat}\n\nCurrent case data (JSON):\n${clip(JSON.stringify(b.context), 30000)}` });
-    return { reply };
+    const r = await ai({ kind: "chat", maxTokens: 1000, messages: msgs, compact: msgs.slice(-6),
+      system: `${SYSTEM.chat}\n\nCurrent case data (JSON):\n${clip(JSON.stringify(b.context), 20000)}` });
+    return { out: { reply: r.out }, by: r.by, backup: r.backup };
   }
   throw Object.assign(new Error("Unknown task"), { code: 400 });
 }
@@ -200,10 +249,11 @@ async function run(task, b) {
 module.exports = async (req, res) => {
   const originOk = cors(req, res);
   if (req.method === "OPTIONS") { res.statusCode = originOk ? 204 : 403; return res.end(); }
-  if (req.method === "GET") return send(res, 200, { ok: true, configured: !!KEY(), provider: NAME(), model: MODEL() });
+  if (req.method === "GET") { const c = CHAIN();
+    return send(res, 200, { ok: true, configured: c.length > 0, provider: c.length ? P[c[0]].name : null, backups: c.slice(1).map(k => P[k].name), model: c.length ? modelFor(c[0], "main", true) : null }); }
   if (req.method !== "POST") return send(res, 405, { error: "Use POST" });
   if (!originOk) return send(res, 403, { error: "This site is not allowed to call the FinValue agent. Add it to ALLOWED_ORIGINS." });
-  if (!KEY()) return send(res, 503, { error: `The AI agent isn't set up: add ${PROVIDER() === "gemini" ? "GEMINI_API_KEY" : "GEMINI_API_KEY (free) or ANTHROPIC_API_KEY"} in Vercel's environment variables.`, offline: true });
+  if (!CHAIN().length) return send(res, 503, { error: "The AI agent isn't set up: add GEMINI_API_KEY (free), GROQ_API_KEY (free) or ANTHROPIC_API_KEY in Vercel's environment variables.", offline: true });
   try {
     const id = await userOf(String(req.headers.authorization || "").replace(/^Bearer\s+/i, ""));
     if (!id) return send(res, 401, { error: "Sign in to use the AI agent." });
@@ -211,7 +261,8 @@ module.exports = async (req, res) => {
     let b = req.body;
     if (typeof b === "string") { if (b.length > MAX_BODY) return send(res, 413, { error: "Too much text sent to the AI agent." }); b = JSON.parse(b || "{}"); }
     else if (JSON.stringify(b || {}).length > MAX_BODY) return send(res, 413, { error: "Too much text sent to the AI agent." });
-    return send(res, 200, await run(String(b?.task || ""), b || {}));
+    const r = await run(String(b?.task || ""), b || {});
+    return send(res, 200, { ...r.out, _by: r.by, _backup: r.backup });
   } catch (e) {
     console.error("agent error", e);
     return send(res, e.code || 502, { error: e.code ? e.message : `The AI agent couldn't answer: ${String(e.message || e).slice(0, 200)}`, offline: !!e.off });
