@@ -90,6 +90,9 @@ Be short and concrete (under 150 words unless asked for more). Show arithmetic w
 };
 
 const seen = new Map(), calls = new Map();
+const { AsyncLocalStorage } = require("node:async_hooks");
+const TR = new AsyncLocalStorage();   /* timings of this request's outside calls, returned as _t so slow answers can be diagnosed */
+const timed = async (label, p) => { const t = Date.now(), TRACE = TR.getStore(); try { const r = await p; TRACE?.push(`${label} ${r.status} ${Date.now() - t}ms`); return r; } catch (e) { TRACE?.push(`${label} ERR ${Date.now() - t}ms`); throw e; } };
 
 function cors(req, res) {
   const o = req.headers.origin || "", host = req.headers.host || "";
@@ -105,7 +108,7 @@ const send = (res, code, obj) => { res.statusCode = code; res.setHeader("Content
 async function userOf(token) {
   if (!token) return null;
   const hit = seen.get(token); if (hit && hit.until > Date.now()) return hit.id;
-  const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` } });
+  const r = await timed("auth", fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` } }));
   if (!r.ok) return null;
   const u = await r.json(); if (!u?.id) return null;
   seen.set(token, { id: u.id, until: Date.now() + 5 * 60 * 1000 }); if (seen.size > 2000) seen.clear();
@@ -139,9 +142,9 @@ async function groq({ model, system, messages, tool, maxTokens }) {
   const models = [model, ...(model !== GROQ_FALLBACK && !process.env.GROQ_MODEL ? [GROQ_FALLBACK] : [])];
   let last = "";
   models: for (const mdl of models) for (const fmt of formats) for (let attempt = 0; attempt < 2; attempt++) {
-    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST",
+    const r = await timed(`groq ${mdl} ${fmt?.type || "text"}`, fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST",
       headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, "content-type": "application/json" },
-      body: JSON.stringify({ model: mdl, messages: [{ role: "system", content: sys }, ...messages], temperature: 0.2, max_completion_tokens: Math.max(maxTokens * 2, 6000), ...(fmt ? { response_format: fmt } : {}) }) });
+      body: JSON.stringify({ model: mdl, messages: [{ role: "system", content: sys }, ...messages], temperature: 0.2, max_completion_tokens: Math.max(maxTokens * 2, 6000), ...(fmt ? { response_format: fmt } : {}) }) }));
     if (r.ok) {
       const j = await r.json(), text = String(j.choices?.[0]?.message?.content || "").trim();
       if (!text) { last = "empty answer"; break; }
@@ -172,10 +175,10 @@ async function gemini({ model, system, messages, tool, maxTokens }) {
   const models = [model, ...(model !== GEMINI_FALLBACK && !process.env.FINVALUE_MODEL ? [GEMINI_FALLBACK] : [])];
   let last = "", think = true;   /* low thinking keeps answers fast enough for Vercel's time limit; dropped if a model rejects it */
   models: for (const mdl of models) for (let f = 0; f < formats.length; f++) for (let attempt = 0; attempt < 3; attempt++) {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`, { method: "POST",
+    const r = await timed(`gemini ${mdl} f${f}${think ? " low" : ""}`, fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`, { method: "POST",
       headers: { "x-goog-api-key": process.env.GEMINI_API_KEY, "content-type": "application/json" },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { maxOutputTokens: Math.max(maxTokens * 2, 8192), temperature: 0.2,
-        ...(think ? { thinkingConfig: { thinkingLevel: "low" } } : {}), ...formats[f] } }) });
+        ...(think ? { thinkingConfig: { thinkingLevel: "low" } } : {}), ...formats[f] } }) }));
     if (r.ok) {
       const j = await r.json(), text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
       if (!text) { last = `empty answer (${j.candidates?.[0]?.finishReason || j.promptFeedback?.blockReason || "no reason"})`; break; }
@@ -200,8 +203,8 @@ async function claude({ model, system, messages, tool, maxTokens }) {
   if (tool) { body.tools = [tool]; body.tool_choice = { type: "tool", name: tool.name }; }
   let last = "";
   for (let attempt = 0; attempt < 3; attempt++) {
-    const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
-      headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" }, body: JSON.stringify(body) });
+    const r = await timed(`claude ${model}`, fetch("https://api.anthropic.com/v1/messages", { method: "POST",
+      headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" }, body: JSON.stringify(body) }));
     if (r.ok) {
       const j = await r.json();
       if (tool) { const t = (j.content || []).find(c => c.type === "tool_use"); if (!t) throw new Error("The AI gave no structured answer"); return t.input; }
@@ -248,7 +251,8 @@ async function run(task, b) {
   throw Object.assign(new Error("Unknown task"), { code: 400 });
 }
 
-module.exports = async (req, res) => {
+module.exports = (req, res) => TR.run([], () => handle(req, res));
+async function handle(req, res) {
   const originOk = cors(req, res);
   if (req.method === "OPTIONS") { res.statusCode = originOk ? 204 : 403; return res.end(); }
   if (req.method === "GET") { const c = CHAIN();
@@ -256,6 +260,7 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") return send(res, 405, { error: "Use POST" });
   if (!originOk) return send(res, 403, { error: "This site is not allowed to call the FinValue agent. Add it to ALLOWED_ORIGINS." });
   if (!CHAIN().length) return send(res, 503, { error: "The AI agent isn't set up: add GEMINI_API_KEY (free), GROQ_API_KEY (free) or ANTHROPIC_API_KEY in Vercel's environment variables.", offline: true });
+  const TRACE = TR.getStore(), t0 = Date.now();
   try {
     const id = await userOf(String(req.headers.authorization || "").replace(/^Bearer\s+/i, ""));
     if (!id) return send(res, 401, { error: "Sign in to use the AI agent." });
@@ -264,11 +269,12 @@ module.exports = async (req, res) => {
     if (typeof b === "string") { if (b.length > MAX_BODY) return send(res, 413, { error: "Too much text sent to the AI agent." }); b = JSON.parse(b || "{}"); }
     else if (JSON.stringify(b || {}).length > MAX_BODY) return send(res, 413, { error: "Too much text sent to the AI agent." });
     const r = await run(String(b?.task || ""), b || {});
-    return send(res, 200, { ...r.out, _by: r.by, _backup: r.backup });
+    console.log(`task ${b?.task} by ${r.by} in ${Date.now() - t0}ms: ${TRACE.join("; ")}`);
+    return send(res, 200, { ...r.out, _by: r.by, _backup: r.backup, _t: TRACE });
   } catch (e) {
-    console.error("agent error", e);
+    console.error("agent error", e.message, `after ${Date.now() - t0}ms: ${(TRACE || []).join("; ")}`);
     return send(res, e.code || 502, { error: e.code ? e.message : `The AI agent couldn't answer: ${String(e.message || e).slice(0, 200)}`, offline: !!e.off });
   }
-};
+}
 module.exports.config = { maxDuration: 60 };
 module.exports._test = { run, TOOLS, SYSTEM };
