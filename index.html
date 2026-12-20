@@ -656,6 +656,7 @@ footer{border-color:var(--line)}
       <div class="scroll"><table><thead><tr><th>Weight set (A · B)</th><th class="num">Shares of A per share of B</th><th class="num">Ratio</th></tr></thead><tbody id="scRows"></tbody></table></div>
       <h3 style="margin-top:28px">AI fairness review <span class="small" id="verdict"></span></h3>
       <p class="small mute">Not the statutory fairness opinion.</p>
+      <p id="aiFairSum" style="margin:8px 0"></p><p class="small mute" id="aiFairMsg"></p>
       <table><tbody id="fairRows"></tbody></table>
     </div>
 
@@ -675,7 +676,10 @@ footer{border-color:var(--line)}
     </div>
   </div>
   <aside class="side">
-    <div class="card"><h3 style="font-size:16px">FinValue assistant <span class="small mute">· rule-based</span></h3><div id="assist"></div></div>
+    <div class="card"><h3 style="font-size:16px">FinValue assistant <span class="small mute" data-aibadge>· rule-based</span></h3><div id="assist"></div>
+      <div id="aiChatLog" class="small"></div>
+      <form id="aiChatForm" style="display:flex;gap:6px;margin-top:8px"><input id="aiChatIn" type="text" maxlength="1000" placeholder="Ask about this case…" aria-label="Ask the FinValue AI about this case" style="flex:1;min-width:0"><button class="btn ghost" style="min-height:36px">Ask</button></form>
+      <p class="small mute" id="aiChatHint" style="margin:6px 0 0"></p></div>
     <div class="card"><h3 style="font-size:16px">Decision log</h3><div class="log" id="log"></div></div>
   </aside>
   </div>
@@ -812,7 +816,10 @@ const CONFIG = {
   repo: "https://github.com/devp8-commits/GROUP-ISP-18-19-",
   slides: "https://drive.google.com/file/d/1oWf0ZeOZcVS7lnGLjxizLXRECWluUDI4/view",
   email: "dev.p8@ahduni.edu.in",
-  siteUrl: "https://devp8-commits.github.io/GROUP-ISP-18-19-/"
+  siteUrl: "https://devp8-commits.github.io/GROUP-ISP-18-19-/",
+  /* AI agent (Claude). Leave "" when the site is served from Vercel (it uses /api/agent).
+     If the site is served from GitHub Pages, put the Vercel address here, e.g. "https://finvalue.vercel.app/api/agent". */
+  agentUrl: ""
 };
 
 const $ = id => document.getElementById(id);
@@ -854,6 +861,37 @@ addEventListener("hashchange", route);
 const configured = !!(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && window.supabase);
 const sb = configured ? window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey) : null;
 let user = null, signup = false, kyc = null;
+/* ---------- AI agent: Claude, reached through the Vercel function api/agent.js, which holds the API key ----------
+   Every AI step has the rule-based result as its fallback, so FinValue keeps working when the agent is offline or not set up. */
+const AI = { url: CONFIG.agentUrl || "/api/agent", state: null, why: "", probe: null };
+function aiReady(){
+  if (AI.state !== null) return Promise.resolve(AI.state);
+  return AI.probe || (AI.probe = (async () => {
+    try { const r = await fetch(AI.url, { method: "GET", cache: "no-store" }); const j = r.ok ? await r.json().catch(() => null) : null;
+      AI.state = !!j?.configured; AI.why = !j ? "the agent isn't deployed with this copy of the site" : j.configured ? "" : "the Claude API key isn't set on the server"; }
+    catch (e) { AI.state = false; AI.why = "the agent can't be reached"; }
+    paintAiBadges(); return AI.state; })());
+}
+async function aiCall(task, payload, timeoutMs = 75000){
+  if (!(await aiReady())) throw new Error(`AI agent offline (${AI.why}).`);
+  const tok = sb ? (await sb.auth.getSession()).data.session?.access_token : null;
+  if (!tok) throw new Error("Sign in to use the AI agent.");
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    const r = await fetch(AI.url, { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify({ task, ...payload }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { if (j.offline || r.status === 503) { AI.state = false; AI.why = String(j.error || "the AI service is unavailable").replace(/\.$/, ""); paintAiBadges(); }   /* e.g. credits used up: stop calling for this session */
+      throw new Error(j.error || `AI agent error ${r.status}.`); }
+    return j;
+  } catch (e) { if (e.name === "AbortError") throw new Error("The AI agent took too long to answer."); throw e; }
+  finally { clearTimeout(t); }
+}
+function paintAiBadges(){
+  document.querySelectorAll("[data-aibadge]").forEach(el => { el.textContent = AI.state ? "· AI (Claude) + rules" : AI.state === false ? "· rule-based (AI offline)" : "· rule-based"; el.title = AI.state === false ? "AI agent offline: " + AI.why : ""; });
+  const f = document.getElementById("aiChatForm"); if (f) { f.querySelectorAll("input,button").forEach(x => x.disabled = AI.state === false);
+    const h = document.getElementById("aiChatHint"); if (h) h.textContent = AI.state === false ? `AI chat is offline: ${AI.why}.` : ""; }
+}
+setTimeout(() => aiReady(), 0);
 /* ---------- the 9-step flow: sign in → KYC → find case → case file → checks → Gate 1 → ratio → Gate 2 → report ---------- */
 const FLOW = ["Sign in","KYC","Find the case","Case file","Checks and values","Approve weights (Gate 1)","Ratio and fairness","Details and sign-off (Gate 2)","Report"];
 function flowState(){ let s = {}; try { s = st || {}; } catch(e) {} const kOk = kyc?.status==="approved";
@@ -1394,6 +1432,12 @@ function shortReason(m, co){
   return t;
 }
 function reason(m, co){
+  const ai = D.ai?.reasons?.[co]?.[m];
+  if (ai) { const wt = suggestFor(D, co).w[ORDER.indexOf(m)], rule = ruleReason(m, co);
+    return `${val(m,co)==null ? "No value in the input." : wt ? "Suggested "+wt+"%." : "Not adopted."} ${String(ai).trim().replace(/([^.!?])$/, "$1.")} (AI) Rule basis: ${rule}`; }
+  return ruleReason(m, co);
+}
+function ruleReason(m, co){
   if (suggestFor(D, co).byRule) return factReason(m, co);
   const i = co==="a"?0:1, v = D.rows[m]?.[i], s = suggestFor(D, co), j = ORDER.indexOf(m), wt = s.w[j];
   if (v==null) return "No value in the input" + (D.notes?.[m] ? ": "+String(D.notes[m]).replace(/[.\s]+$/,"")+"." : ".") + " FinValue never fills in a missing value.";
@@ -1476,10 +1520,10 @@ function loadCase(d, how, found){
   $("rvAl").textContent = "Relative value · "+D.a.name; $("rvBl").textContent = "Relative value · "+D.b.name;
   $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td><td class="num">${fmt(val(m,"a"))}</td><td class="num">${fmt(val(m,"b"))}</td></tr>`).join("");
   const rw = co => reportW(co);
-  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">confidence ${suggestFor(D,co).conf}</span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><span class="why">${esc(shortReason(m,co))}</span></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
+  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">confidence ${suggestFor(D,co).conf}</span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><span class="why" data-why="${co}:${m}">${esc(shortReason(m,co))}</span></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
   $("wTables").innerHTML = gapPanel() + wT("a") + wT("b");
   if (found) log(`Opened ${how||"case"}: ${D.b.name} → ${D.a.name}`);
-  paint(); replay();
+  paint(); replay(); aiReasons();
 }
 
 function assist(){
@@ -1528,11 +1572,15 @@ function paint(){
     const wfmt = w => w.map(v=>Math.round(v)).join("/");
     $("scRows").innerHTML = rows.map(x=>`<tr${x.n==="approved"?' style="font-weight:600"':""}><td>${esc(x.n)} · ${wfmt(x.wa)}${x.wa.join()!==x.wb.join()?" & "+wfmt(x.wb):""}</td><td class="num">${x.r.toFixed(4)}</td><td class="num">${ratioStr(x.r)}</td></tr>`).join("");
     const inRange = r>=lo-1e-9 && r<=hi+1e-9, fair = ck.every(c=>c[1]) && (pubMatch!==false);
-    $("verdict").textContent = fair ? "· Fair · confidence High" : "· Review · confidence Medium"; $("verdict").style.color = fair ? "var(--ok)" : "var(--warn)";
+    const aiF = st.aiFair, aiV = aiF ? (fair ? aiF.verdict : "Review") : null;   /* a failed rule check always means Review */
+    $("verdict").textContent = aiF ? `· ${aiV} · confidence ${aiF.confidence} · AI (Claude) + rules` : fair ? "· Fair · confidence High · rule-based" : "· Review · confidence Medium · rule-based";
+    $("verdict").style.color = (aiF ? aiV === "Fair" : fair) ? "var(--ok)" : "var(--warn)";
+    $("aiFairSum").textContent = aiF?.summary ? "AI summary: " + aiF.summary : "";
     const fr = [["Arithmetic", true, `Relative values ${fmt(B)} / ${fmt(A)} = ${r.toFixed(4)}; every value traces to a line in the input.`],
       ["Consistent assumptions", ck[0][1]&&ck[1][1]&&ck[4][1], "Same valuation date and currency; methods available for both companies weighted alike."],
       ["Ratio within scenario range", inRange, `Approved ratio ${r.toFixed(4)} sits in ${lo.toFixed(4)}–${hi.toFixed(4)}.`]];
     if (D.published) fr.push(["Matches the published ratio", pubMatch, `Published ${D.published[0]} : ${D.published[1]}; FinValue ${x} : ${y}.`]);
+    if (aiF) (aiF.points || []).slice(0, 8).forEach(p => fr.push(["AI: " + p.title, !!p.ok, p.detail]));
     $("fairRows").innerHTML = fr.map(([t,ok,d])=>`<tr><td style="width:80px" class="${ok?"pass":"fail"}">${ok?"Pass":"Review"}</td><td><b>${esc(t)}</b><br><span class="small mute">${esc(d)}</span></td></tr>`).join("");
   }
   const chks = [...document.querySelectorAll(".chk")]; chks.forEach(c => c.disabled = st.g2);
@@ -1543,10 +1591,61 @@ function paint(){
     const S = ids.map((id,i) => [id, lab[i], f[i] ? 1 : (f.indexOf(false)===i ? 0 : -1)]);
     const cur = S.findIndex(s=>s[2]===0);
     $("stepper").innerHTML = S.map(([id,l,s],i)=>`<button type="button" data-t="${id}" class="${s===1?"done":""} ${i===cur?"cur":""} ${l.includes("◆")?"gate":""}">${s===1?"✓ ":""}${l}</button>`).join(""); }
-  $("assist").innerHTML = assist(); renderFlow("flow9"); renderFlow("flow9b");
+  $("assist").innerHTML = assist(); paintChat(); renderFlow("flow9"); renderFlow("flow9b");
   $("log").innerHTML = st.log.length ? st.log.map(x=>`<div>${esc(x)}</div>`).join("") : '<div class="mute">No decisions yet.</div>';
 }
 function log(t){ st.log.unshift(new Date().toLocaleTimeString()+" · "+t); }
+/* the case as the AI sees it: facts, values, weights, checks and ratio (no personal data) */
+function caseContext(){
+  if (!D || !st) return {};
+  const co = c => { const s = suggestFor(D, c), w = c==="a" ? st.wA : st.wB;
+    return { name: D[c].name, face_value: D[c].face, valuation_date: D[c].date, currency: D[c].cur, frequently_traded: !!D[c].traded, infrequently_traded: !!D[c].infrequent, unlisted: !!D[c].unlisted,
+      holding_company: !!D[c].holding, loss_making: !!D[c].loss, financial_sector: !!D[c].fin, value_per_share: Object.fromEntries(ORDER.map(m => [m, val(m,c)])),
+      suggested_weights: Object.fromEntries(ORDER.map((m,i) => [m, suggest(c)[i]])), current_weights: Object.fromEntries(ORDER.map((m,i) => [m, w[i]])), suggestion_confidence: s.conf,
+      nearest_precedents: (s.nb || []).slice(0, 3).map(n => ({ case: `${n.t.b.name} into ${n.t.a.name} (${n.t.year})`, weights: Object.fromEntries(ORDER.map((m,i) => [m, n.w[i]])) })) }; };
+  const A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A, ok = isFinite(r) && r > 0;
+  return { case_no: D.caseNo || null, kind: D.kind || null, methods: METH, transferee_issues_shares: co("a"), transferor_merges_in: co("b"), method_notes: D.notes || {},
+    checks: checks().map(([t,ok,d]) => ({ check: t, pass: ok, detail: d })), relative_values: ok ? { transferee: +A.toFixed(2), transferor: +B.toFixed(2) } : null,
+    ratio: ok ? { shares_of_transferee_per_transferor_share: +r.toFixed(4), stated_as: ratioStr(r) } : null,
+    scenarios: ok ? scenarios().map(([n,wa,wb]) => ({ name: n, ratio: +ratioOf(wa,wb).toFixed(4) })).filter(x => isFinite(x.ratio)) : [],
+    published_ratio: D.published || null, gate1_weights_approved: !!st.g1, signed_off: !!st.g2,
+    annual_report_figures_cr: D.arx?.figs ? Object.fromEntries(Object.entries(D.arx.figs).map(([k,v]) => [k, { transferee: v[0], transferor: v[1] }])) : null };
+}
+const saveCaseAi = d => { if (d?.id && myCases().some(x => x.id === d.id)) saveMyCases(myCases().map(x => x.id === d.id ? d : x)); };
+function applyReasons(){ document.querySelectorAll("[data-why]").forEach(el => { const [co, m] = el.dataset.why.split(":"); el.textContent = shortReason(m, co); }); }
+async function aiReasons(){
+  const d = D, key = JSON.stringify([d.rows, suggest("a"), suggest("b")]);
+  if (d.ai?.reasonsKey === key) { applyReasons(); return; }
+  if (d.ai?.reasons) { d.ai = { ...d.ai, reasons: null }; applyReasons(); }
+  if (!(await aiReady()) || !user) return;
+  try { const out = await aiCall("reasons", { context: caseContext() });
+    if (!out?.a || !out?.b) return;
+    d.ai = { ...(d.ai || {}), reasons: { a: out.a, b: out.b }, reasonsKey: key }; saveCaseAi(d);
+    if (D === d) { applyReasons(); log("AI (Claude) wrote the reasons for the suggested weights"); paint(); } }
+  catch (e) { console.warn("AI reasons:", e.message); }
+}
+async function aiFairness(){
+  if (!st.g1) return;
+  const run = st, msg = $("aiFairMsg");
+  if (!(await aiReady())) { msg.textContent = `AI review not run: agent offline (${AI.why}). The rule-based review below applies.`; return; }
+  msg.textContent = "The AI agent (Claude) is reviewing the ratio…";
+  try { const out = await aiCall("fairness", { context: caseContext() });
+    if (st !== run) return; st.aiFair = out; msg.textContent = ""; log(`AI fairness review: ${out.verdict} (confidence ${out.confidence})`); paint(); }
+  catch (e) { if (st === run) msg.textContent = `AI review not run: ${e.message} The rule-based review below applies.`; }
+}
+/* assistant chat */
+const chat = { msgs: [], key: null, busy: false };
+function paintChat(){
+  const k = D?.id || D?.caseNo || D?.label; if (chat.key !== k) { chat.msgs = []; chat.key = k; }
+  $("aiChatLog").innerHTML = chat.msgs.map(m => `<div class="note" style="white-space:pre-wrap;margin:8px 0 0"><b>${m.role === "user" ? "You" : "FinValue AI"}:</b> ${esc(m.content)}</div>`).join("") + (chat.busy ? '<div class="mute" style="margin-top:6px">Thinking…</div>' : "");
+}
+$("aiChatForm").addEventListener("submit", async e => {
+  e.preventDefault(); const q = $("aiChatIn").value.trim(); if (!q || chat.busy) return;
+  paintChat(); chat.msgs.push({ role: "user", content: q }); $("aiChatIn").value = ""; chat.busy = true; paintChat(); $("aiChatHint").textContent = "";
+  try { const { reply } = await aiCall("chat", { messages: chat.msgs, context: caseContext() }); chat.msgs.push({ role: "assistant", content: reply || "(no answer)" }); }
+  catch (err) { chat.msgs.pop(); $("aiChatIn").value = q; $("aiChatHint").textContent = err.message; }
+  chat.busy = false; paintChat();
+});
 
 function reportHTML(short){
   const A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A, [x,y] = ratioPair(r);
@@ -1769,8 +1868,13 @@ async function readStatements(file, onProgress){
   all.forEach(p => { if (p.cls) picked.push({ n: p.n, lines: p.lines, ...p.cls });
     else { const prev = picked[picked.length - 1]; if (prev && prev.n === p.n - 1 && !prev.isCont && p.lines.filter(l => arNums(l).length >= 2).length >= 4 && !/notes? (forming part|to the)|cash flows?|auditor/i.test(p.lines.slice(0,12).join(" ")))
       picked.push({ ...prev, n: p.n, lines: p.lines, isCont: true }); } });
+  /* pages that look like statements but the rules didn't take (with the page after each): the AI reads these when the rules fall short */
+  const used = new Set(picked.map(p => p.n)), isCons = p => /consolidated/i.test(p.lines.slice(0, 12).join(" "));
+  const looks = all.filter(p => !used.has(p.n) && /balance sheet|profit\s*(and|&)\s*loss/i.test(p.lines.slice(0, 25).join(" ")) && p.lines.filter(l => arNums(l).length >= 2).length >= 6
+    && !/notes? (forming part|to the)|cash flows?|auditor'?s'? report/i.test(p.lines.slice(0, 6).join(" "))).sort((a, b) => (isCons(a) - isCons(b)) || a.n - b.n).slice(0, 5);
+  const cands = []; looks.forEach(p => [p, seen.get(p.n + 1)].forEach(q => { if (q && !used.has(q.n) && !cands.some(x => x.n === q.n)) cands.push({ n: q.n, lines: q.lines }); }));
   try { await doc.destroy(); } catch (e) { }   /* free the PDF: big reports read several times otherwise run the browser out of memory */
-  return { pages: picked, total: N, read: seen.size, how, meta };
+  return { pages: picked, cands, total: N, read: seen.size, how, meta };
 }
 const AR_RX = {
   equity: [/^total equity(?! and)\b/i, /^total shareholders'? funds\b/i, /^equity attributable to (the )?(owners|equity holders)/i],
@@ -2069,6 +2173,70 @@ const arState = { A: null, B: null, files: {}, px: {}, pe: {} };
 const arNum = s => { s = String(s ?? "").replace(/[₹,\s]/g,""); if (s === "" || /^na$/i.test(s)) return null; const n = Number(s.replace(/^\((.*)\)$/,"-$1")); return isFinite(n) ? n : NaN; };
 const AR_KEYS = ["equity","pat","patPrev","pbt","pbtPrev","exc","excPrev","fin","dep","oi","debt","cash","eps","shares"];
 const AR_OPTIONAL = ["pbtPrev","exc","excPrev"];   /* may be blank without stopping the automatic flow */
+/* AI reading: Claude reads the statement pages (and, when the rules fell short, other pages that look like statements).
+   A figure from the AI is used only if its number is printed on the line it quotes, on the page it cites; otherwise it is dropped.
+   Rules + AI: a missing figure is filled from the AI, a figure both found is marked "AI agrees", a disagreement is flagged for the valuer. */
+const AI_UNIT = { crore: [1, "₹ crore"], lakh: [0.01, "₹ lakh"], million: [0.1, "₹ million"], thousand: [0.0001, "₹ thousand"], rupees: [1e-7, "₹ (rupees)"] };
+async function aiRead(r, st, fileName){
+  r.ai = {}; r.aiIssues = [];
+  if (!(await aiReady())) { r.aiInfo = `AI check not run: agent offline (${AI.why}). Rule-based figures only.`; return; }
+  const need = AR_KEYS.filter(k => !AR_OPTIONAL.includes(k) && r[k] == null), byN = new Map();
+  [...st.pages, ...(need.length || !r.basis ? (st.cands || []) : [])].forEach(p => { if (!byN.has(p.n)) byN.set(p.n, p); });
+  const pages = [...byN.values()].sort((a, b) => a.n - b.n).slice(0, 14);
+  if (!pages.length) { r.aiInfo = "AI check not run: no statement-like pages were found in the PDF."; return; }
+  const hints = { note: "rule-based figures in ₹ crore (EPS in ₹), null = not found", basis: r.basis, unit: r.unit, ...Object.fromEntries(["equity","cap","pat","pbt","exc","fin","dep","oi","debt","cash","eps"].map(k => [k, r[k] ?? null])) };
+  let a;
+  try { a = await aiCall("read", { file: fileName, hints, pages: pages.map(p => ({ n: p.n, text: p.lines.join("\n") })) }); }
+  catch (e) { r.aiInfo = `AI check not run: ${e.message} Rule-based figures only.`; return; }
+  const U = AI_UNIT[a.unit]; if (!U) { r.aiInfo = "AI check: the unit couldn't be read, so its figures weren't used."; return; }
+  const norm = x => String(x || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  const toks = t => (t.match(/\d[\d,]*(\.\d+)?/g) || []).map(x => Number(x.replace(/,/g, "")));
+  let dropped = 0;
+  const trace = f => { if (!f || f.cur == null || !f.page || !byN.has(f.page)) { if (f && f.cur != null) dropped++; return null; }
+    const L = byN.get(f.page).lines, want = norm(f.line).slice(0, 40);
+    const i = want.length >= 4 ? L.findIndex(l => { const n = norm(l); return n.length >= 4 && (n.includes(want) || want.includes(n.slice(0, 40))); }) : -1;
+    if (i < 0) { dropped++; return null; }
+    const txt = [L[i], L[i + 1] || ""].join(" "), ns = toks(txt);
+    const has = v => ns.some(n => Math.abs(n - Math.abs(v)) <= Math.max(0.005, Math.abs(v) * 1e-6)) || (v === 0 && /(^|\s)[-–—](\s|$)/.test(txt));   /* a dash prints nil */
+    if (!has(f.cur)) { dropped++; return null; }
+    return { ...f, prev: f.prev != null && has(f.prev) ? f.prev : null }; };
+  const sc = (f, scale = true) => f && { cur: f.cur * (scale ? U[0] : 1), prev: f.prev == null ? null : f.prev * (scale ? U[0] : 1), page: f.page };
+  const F = a.figures || {}, T = k => sc(trace(F[k]), k !== "eps");
+  const got = Object.fromEntries(["equity","cap","pat","pbt","pbtx","fin","dep","oi","cash","eps"].map(k => [k, T(k)]));
+  const bor = (a.borrowings || []).map(trace).filter(Boolean);
+  if (bor.length) got.debt = { cur: bor.reduce((s, f) => s + f.cur * U[0], 0), prev: null, page: bor[0].page };
+  if (got.pbt && got.pbtx) got.exc = { cur: got.pbt.cur - got.pbtx.cur, prev: got.pbt.prev != null && got.pbtx.prev != null ? got.pbt.prev - got.pbtx.prev : null, page: got.pbtx.page };
+  const close = (x, y) => Math.abs(x - y) <= Math.max(0.05, Math.abs(y) * 0.005), num = x => (Math.round(x * 100) / 100).toLocaleString("en-IN");
+  let filled = 0, agree = 0, differ = 0;
+  if (!r.basis && Object.values(got).some(Boolean)) {   /* the rules found no statements: take the AI's */
+    r.basis = a.basis === "consolidated" ? "Consolidated" : "Standalone"; r.unit = U[1];
+    r.pagesUsed = [...new Set(Object.values(got).filter(Boolean).map(g => g.page))].sort((x, y) => x - y); r.excNone = true; r.exc = r.excPrev = 0; }
+  const merge = (k, g, prevK) => { if (!g || g.cur == null) return;
+    if (r[k] == null) { r[k] = g.cur; r.pg[k] = g.page; r.ai[k] = { t: `read by AI (p.${g.page})` }; filled++;
+      if (prevK && r[prevK] == null && g.prev != null) { r[prevK] = g.prev; r.ai[prevK] = { t: "read by AI" }; } }
+    else if (close(r[k], g.cur)) { r.ai[k] = { t: "✓ AI agrees" }; agree++; }
+    else { r.ai[k] = { t: `check: AI reads ${num(g.cur)} on p.${g.page}`, bad: true }; differ++; } };
+  merge("equity", got.equity); merge("cap", got.cap); merge("pat", got.pat, "patPrev"); merge("pbt", got.pbt, "pbtPrev");
+  merge("fin", got.fin); merge("dep", got.dep); merge("oi", got.oi); merge("cash", got.cash); merge("eps", got.eps); merge("debt", got.debt);
+  if (got.exc && r.excNone) { r.exc = got.exc.cur; r.excPrev = got.exc.prev ?? 0; r.excNone = false; r.pg.exc = r.pg.pbtx = got.exc.page; r.ai.exc = { t: "read by AI" }; filled++; }
+  else if (got.exc && !r.excNone) { if (close(r.exc, got.exc.cur)) r.ai.exc = { t: "✓ AI agrees" }; else r.ai.exc = { t: `check: AI reads ${num(got.exc.cur)}`, bad: true }; }
+  if (!(r.face > 0) && a.face_value > 0 && a.face_value <= 1000) r.face = a.face_value;
+  if (!r.name && a.company_name) r.name = String(a.company_name).slice(0, 120);
+  if (a.sector && SECTOR_PEERS[a.sector] && a.sector !== r.sector) { r.sector2 = r.sector2 || null; r.sector = a.sector; }
+  if (r.shares == null || r.ai.cap || r.ai.eps) {
+    if (r.cap > 0 && r.face > 0) { r.shares = r.cap / r.face; r.pg.shares = r.pg.cap; r.sharesHow = "equity share capital ÷ face value"; }
+    else if (r.pat && r.eps > 0) { r.shares = r.pat / r.eps; r.pg.shares = r.pg.eps; r.sharesHow = "profit for the year ÷ basic EPS"; } }
+  if (r.basis && U[1] !== r.unit && !(a.unit === "rupees" && /rupees/.test(r.unit))) r.aiIssues.push({ figure: "Unit", severity: "error", note: `The rules read the unit as ${r.unit}; the AI reads ${U[1]}. Check the statement header.` });
+  r.aiIssues.push(...(a.issues || []).slice(0, 10));
+  r.aiInfo = `AI (Claude) read ${pages.length} page${pages.length > 1 ? "s" : ""}: filled ${filled}, agrees on ${agree}, disagrees on ${differ}${dropped ? `; ${dropped} AI figure${dropped > 1 ? "s" : ""} not matched to the printed page and ignored` : ""}.`;
+}
+function arAiPanel(){
+  let el = $("arAi"); if (!el) { el = document.createElement("div"); el.id = "arAi"; $("arReview").prepend(el); }
+  const part = c => { const r = arState[c]; if (!r) return "";
+    return `<p class="small" style="margin:8px 0 2px"><b>${esc(r.name || (c === "A" ? "Transferee" : "Transferor"))}:</b> ${esc(r.aiInfo || "")}</p>` +
+      ((r.aiIssues || []).length ? `<ul class="small" style="margin:2px 0 0">${r.aiIssues.map(i => `<li class="${i.severity === "error" ? "fail" : i.severity === "info" ? "mute" : ""}">${esc(i.figure)}: ${esc(i.note)}</li>`).join("")}</ul>` : ""); };
+  el.innerHTML = `<div class="note"><b>AI check of the figures</b> <span class="small mute">Claude reads the statement pages. A figure from the AI is used only if its number is printed on the page it cites. You still check every figure.</span>${part("A")}${part("B")}</div>`;
+}
 function arFill(c, f, fileName){
   const fx = x => x == null ? "" : String(Math.round(x*100)/100);
   $(`ar${c}_unit`).value = f.unit || ""; $(`ar${c}_basis`).value = f.basis ? `${f.basis} · ${fileName}` : fileName;
@@ -2077,7 +2245,8 @@ function arFill(c, f, fileName){
     $(`ar${c}_${k}_pg`).textContent = f[k] == null ? "not found: enter it" : k==="shares" ? (f.sharesHow ? `${f.sharesHow}, p.${f.pg.shares}` : "") : k==="patPrev" ? (f.pg.pat ? `p.${f.pg.pat}, previous-year column` : "") : k==="pbtPrev" ? (f.pg.pbt ? `p.${f.pg.pbt}, previous-year column` : "") : (k==="exc" || k==="excPrev") ? (f.excNone ? "none in the statement" : `p.${f.pg.exc || "?"}${k==="excPrev" ? ", previous-year column" : ""}${f.excCheck ? "; check: the line and PBT − profit before exceptional items don't agree" : "; = PBT − profit before exceptional items"}`) : f.pg[k] ? `p.${f.pg[k]}` : "";
     if (f[k] == null && AR_OPTIONAL.includes(k)) $(`ar${c}_${k}_pg`).textContent = "not found (optional)";
     const ck = f.chk?.[k]; if (ck) $(`ar${c}_${k}_pg`).textContent += ` · ${ck}`;
-    $(`ar${c}_${k}_pg`).classList.toggle("fail", (f[k] == null && !AR_OPTIONAL.includes(k)) || /^check/.test(f.chk?.[k] || "") || (k === "exc" && f.excCheck)); });
+    const ai = f.ai?.[k]; if (ai) $(`ar${c}_${k}_pg`).textContent += ` · ${ai.t}`;
+    $(`ar${c}_${k}_pg`).classList.toggle("fail", (f[k] == null && !AR_OPTIONAL.includes(k)) || /^check/.test(f.chk?.[k] || "") || (k === "exc" && f.excCheck) || !!ai?.bad); });
 }
 /* share price CSVs: work out the VWAP as soon as a file is chosen. Before the reports are read it fills the VWAP box;
    after FinValue has created the case it adds market price to that case (until the weights are approved). */
@@ -2192,9 +2361,11 @@ $("arRead").addEventListener("click", async () => {
       const t0 = performance.now();
       const st = await readStatements(f, (n, t, how) => say("", `${c==="A" ? "Transferee" : "Transferor"}'s report (${t} pages): ${how==="bookmark" ? "jumped to the financial statements using its bookmarks, " : ""}looking for the standalone statements… ${n} of ${t} pages checked`));
       const r = parseAnnualReport(st);
+      if (AI.state !== false) say("", `${c==="A" ? "Transferee" : "Transferor"}'s report: the AI agent is reading and checking the statements…`);
+      await aiRead(r, st, f.name);
       if (!r.basis) throw new Error(`Couldn't find the balance sheet and statement of profit and loss in ${f.name} (${st.total} pages). If it's a scanned PDF it has no text to read: enter the figures by hand instead.`);
       r.readInfo = `${st.total} pages, ${st.read} checked in ${((performance.now()-t0)/1000).toFixed(1)} s${st.how==="bookmark" ? " via bookmarks" : ""}; statements on p.${r.pagesUsed.join(", ")}`;
-      arState[c] = r; arState.files[c] = f.name; arFill(c, r, f.name);
+      arState[c] = r; arState.files[c] = f.name; arFill(c, r, f.name); arAiPanel();
       /* fill the name and CIN from the report unless the valuer typed their own (a value FinValue filled from an earlier report is replaced) */
       const nmEl = $(`nc${c}name`), cinEl = $(`nc${c}cin`);
       if (!nmEl.value.trim() || nmEl.dataset.auto === nmEl.value) { nmEl.value = r.name || ""; nmEl.dataset.auto = nmEl.value; nmEl.dispatchEvent(new Event("input")); }
@@ -2579,6 +2750,7 @@ function buildPdf(){
 
   /* Annexure 5: fairness */
   h2("Annexure 5: AI fairness review (not the statutory fairness opinion)");
+  if (st.aiFair?.summary) para(`AI (Claude) review: ${st.aiFair.verdict}, confidence ${st.aiFair.confidence}. ${st.aiFair.summary}`, 9);
   table(["Result","Check and finding"], [...$("fairRows").querySelectorAll("tr")].map(tr => [tr.cells[0].textContent, tr.cells[1].innerText.replace(/\n+/g," - ")]), { columnStyles:{0:{cellWidth:56}} });
 
   /* Annexure 6: case file and audit trail */
@@ -2613,7 +2785,7 @@ $("wTables").addEventListener("input", e => {
   paint();
 });
 $("g1name").addEventListener("input", paint); $("g1tick").addEventListener("change", paint);
-$("g1btn").addEventListener("click", () => { st.g1 = true; st.by = $("g1name").value.trim(); log(`Gate 1 approved by ${st.by}: ${D.a.name} ${st.wA.join("/")}, ${D.b.name} ${st.wB.join("/")}`); paint(); $("step4").scrollIntoView({behavior:"smooth"}); });
+$("g1btn").addEventListener("click", () => { st.g1 = true; st.by = $("g1name").value.trim(); log(`Gate 1 approved by ${st.by}: ${D.a.name} ${st.wA.join("/")}, ${D.b.name} ${st.wB.join("/")}`); paint(); aiFairness(); $("step4").scrollIntoView({behavior:"smooth"}); });
 document.querySelectorAll(".chk").forEach(c => c.addEventListener("change", paint));
 $("g2btn").addEventListener("click", () => { st.g2 = true; log(`Gate 2 signed by ${st.by}: final ratio ${$("ratioBig").textContent}. Run locked.`); paint(); $("step6").scrollIntoView({behavior:"smooth"}); });
 $("reset").addEventListener("click", () => { loadCase(D, "again"); $("gate1").scrollIntoView({behavior:"smooth"}); });

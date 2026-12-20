@@ -1,0 +1,178 @@
+/* FinValue AI agent: the only place the Claude API key lives.
+   The page calls POST /api/agent with the signed-in user's Supabase token; this function checks the token,
+   limits how often each user can call it, asks Claude, and returns structured JSON.
+
+   Vercel → Project → Settings → Environment Variables:
+     ANTHROPIC_API_KEY   (required) your Claude API key
+     FINVALUE_MODEL      (optional) model for reading reports and reviews, default claude-sonnet-5-5
+     FINVALUE_CHAT_MODEL (optional) model for the assistant chat, default claude-haiku-5-5
+     ALLOWED_ORIGINS     (optional) extra sites allowed to call this, comma-separated (the Vercel site itself is always allowed)
+     SUPABASE_URL, SUPABASE_ANON_KEY (optional) default to the project in index.html
+
+   Tasks: read (figures from annual-report statement pages + checks), reasons (why each method gets its weight),
+          fairness (AI fairness review), chat (assistant). */
+
+const SUPABASE_URL = process.env.SUPABASE_URL || "https://xbrtxspsyzhjjrldkcrv.supabase.co";
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhicnR4c3BzeXpoampybGRrY3J2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1Nzc3MDYsImV4cCI6MjExMzE1MzcwNn0.xLpW7PGyedGaf88UUl5THct4edHDg3ntpBgFsdCFDuo";
+const MODEL = process.env.FINVALUE_MODEL || "claude-sonnet-5-5";
+const CHAT_MODEL = process.env.FINVALUE_CHAT_MODEL || "claude-haiku-5-5";
+const ORIGINS = ["https://devp8-commits.github.io", "https://raw.githack.com", "http://localhost:3000", "http://localhost:8000",
+  ...String(process.env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean)];
+const LIMIT = { calls: 40, windowMs: 10 * 60 * 1000 };   /* per user, per server instance */
+const MAX_BODY = 400000;                                   /* characters */
+
+const SECTORS = ["Oil refining & petrochemicals", "Oil & gas exploration", "Metals: aluminium, zinc, copper", "Steel", "Mining: iron ore, coal", "Power generation",
+  "Telecom", "Retail", "Cement", "IT services", "FMCG", "Pharmaceuticals", "Specialty chemicals", "Plastics & pipes", "Automobiles", "Other"];
+const NUM = { type: ["number", "null"] };
+const FIG = { type: "object", properties: { cur: NUM, prev: NUM, page: { type: ["integer", "null"] }, line: { type: "string", description: "the printed line, copied exactly from the page text" } }, required: ["cur", "prev", "page", "line"] };
+const FIG_KEYS = {
+  equity: "Total equity (share capital + other equity) from the balance sheet",
+  cap: "Equity share capital from the balance sheet",
+  pat: "Profit for the year (total, before other comprehensive income)",
+  pbt: "Profit before tax",
+  pbtx: "Profit before exceptional items and tax (null if the statement has no exceptional items)",
+  fin: "Finance costs", dep: "Depreciation and amortisation expense", oi: "Other income",
+  cash: "Cash and cash equivalents (balance sheet)", eps: "Basic earnings per equity share (in rupees, not scaled)"
+};
+
+const TOOLS = {
+  read: { name: "report_figures", description: "Return the figures read from the financial statements, and any problems found.",
+    input_schema: { type: "object", required: ["basis", "unit", "company_name", "face_value", "sector", "figures", "borrowings", "issues"], properties: {
+      basis: { type: "string", enum: ["standalone", "consolidated", "not found"] },
+      unit: { type: "string", enum: ["crore", "lakh", "million", "thousand", "rupees"], description: "the unit the statement's amounts are printed in" },
+      company_name: { type: "string" }, face_value: { ...NUM, description: "face (nominal) value of one equity share in rupees" },
+      sector: { type: "string", enum: SECTORS, description: "the main business in these statements" },
+      figures: { type: "object", required: Object.keys(FIG_KEYS), properties: Object.fromEntries(Object.entries(FIG_KEYS).map(([k, d]) => [k, { ...FIG, description: d }])) },
+      borrowings: { type: "array", description: "every borrowings line on the balance sheet (non-current and current), excluding lease liabilities", items: FIG },
+      issues: { type: "array", items: { type: "object", required: ["figure", "severity", "note"], properties: {
+        figure: { type: "string" }, severity: { type: "string", enum: ["error", "warning", "info"] }, note: { type: "string" } } } } } } },
+  reasons: { name: "weight_reasons", description: "Give the reason for each method's suggested weight, for both companies.",
+    input_schema: { type: "object", required: ["a", "b"], properties: Object.fromEntries(["a", "b"].map(co => [co, { type: "object", required: ["MP", "CCM", "DCF", "ECV", "NAV"],
+      properties: Object.fromEntries(["MP", "CCM", "DCF", "ECV", "NAV"].map(m => [m, { type: "string" }])) }])) } },
+  fairness: { name: "fairness_review", description: "Return the fairness review of the share exchange ratio.",
+    input_schema: { type: "object", required: ["verdict", "confidence", "summary", "points"], properties: {
+      verdict: { type: "string", enum: ["Fair", "Review", "Not fair"] }, confidence: { type: "string", enum: ["High", "Medium", "Low"] },
+      summary: { type: "string", description: "2 to 4 sentences" },
+      points: { type: "array", items: { type: "object", required: ["title", "ok", "detail"], properties: { title: { type: "string" }, ok: { type: "boolean" }, detail: { type: "string" } } } } } } }
+};
+
+const SYSTEM = {
+  read: `You read Indian company annual reports (Ind AS financial statements) for a merger share-exchange-ratio tool used by a Registered Valuer.
+You get the text of some pages; each page starts with "=== PAGE n ===". Lines are as extracted from the PDF.
+Rules:
+- Use the STANDALONE statements if they are among the pages; use consolidated only if no standalone statements are given. Never mix the two.
+- Report every amount exactly as printed on the line (same unit as the statement, no rounding, no conversion); brackets mean negative. "cur" is the current-year column, "prev" the previous-year column.
+- "line" must be copied exactly from the page text and "page" must be the page it is on. If a figure is not on the pages, give cur null, page null and line "".
+- Note numbers (e.g. "21", "6A", "3 & 5") are not amounts. Dates and years are not amounts.
+- EPS is in rupees per share as printed. Face value may be printed as "face value ₹10 each" or "nominal value per share ₹10".
+- You may get figures found by a rule-based reader; treat them only as hints and say in issues where you disagree.
+- In issues, check: total equity = share capital + other equity; profit before tax − total tax = profit for the year (explain discontinued operations or associates if not); profit ÷ EPS ≈ equity shares outstanding (share capital ÷ face value); the unit is consistent; anything unusual (exceptional items, a demerger, losses, very large other income). Keep each note to one sentence.`,
+  reasons: `You assist a Registered Valuer in India who is fixing method weights for a merger share exchange ratio (methods: MP market price/VWAP, CCM comparable companies EV/EBITDA, DCF, ECV earnings capitalisation, NAV net asset value).
+For each company and method, write ONE sentence (max 35 words) explaining why the suggested weight fits this company: listing and trading frequency, profitability, asset-heaviness, holding company, data quality, closeness to precedents. If the weight is 0 say why the method is not adopted. If the method has no value, say so. Plain English, no hedging, no invented facts: use only what the case data says.`,
+  fairness: `You review a share exchange ratio computed for an Indian merger, as an assistant to a Registered Valuer. This is NOT the statutory fairness opinion (that comes from a SEBI-registered merchant banker).
+Judge from the case data only: arithmetic, consistency of dates/currency/methods between the two companies, whether the approved weights are reasonable for each company's facts, the spread of method values, where the ratio sits in the scenario range, the published ratio if any, and anything the valuer should double-check.
+Give 3 to 6 points, each with a short title, ok true/false, and one or two sentences of detail. Verdict "Fair" only if nothing material needs review.`,
+  chat: `You are the FinValue assistant inside a merger valuation workspace used by a Registered Valuer in India. Answer questions about the current case using the case data given, and general questions on Indian merger valuation (Companies Act 2013 s.230-232, Valuation Rules 2017, SEBI ICDR VWAP, ICAI Valuation Standards).
+Be short and concrete (under 150 words unless asked for more). Show arithmetic when you use numbers. If the case data doesn't contain something, say so rather than guessing. You assist the valuer: you never approve weights or sign off, and you are not giving a fairness opinion or financial advice.`
+};
+
+const seen = new Map(), calls = new Map();
+
+function cors(req, res) {
+  const o = req.headers.origin || "", host = req.headers.host || "";
+  const ok = !o || ORIGINS.includes(o) || /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(o) || o === `https://${host}`;
+  if (o && ok) { res.setHeader("Access-Control-Allow-Origin", o); res.setHeader("Vary", "Origin"); }
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "authorization, content-type");
+  res.setHeader("Cache-Control", "no-store");
+  return ok;
+}
+const send = (res, code, obj) => { res.statusCode = code; res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(obj)); };
+
+async function userOf(token) {
+  if (!token) return null;
+  const hit = seen.get(token); if (hit && hit.until > Date.now()) return hit.id;
+  const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` } });
+  if (!r.ok) return null;
+  const u = await r.json(); if (!u?.id) return null;
+  seen.set(token, { id: u.id, until: Date.now() + 5 * 60 * 1000 }); if (seen.size > 2000) seen.clear();
+  return u.id;
+}
+function allowed(id) {
+  const now = Date.now(), list = (calls.get(id) || []).filter(t => now - t < LIMIT.windowMs);
+  if (list.length >= LIMIT.calls) { calls.set(id, list); return false; }
+  list.push(now); calls.set(id, list); return true;
+}
+
+async function claude({ model, system, messages, tool, maxTokens }) {
+  const body = { model, max_tokens: maxTokens, system, messages };
+  if (tool) { body.tools = [tool]; body.tool_choice = { type: "tool", name: tool.name }; }
+  let last = "";
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
+      headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" }, body: JSON.stringify(body) });
+    if (r.ok) {
+      const j = await r.json();
+      if (tool) { const t = (j.content || []).find(c => c.type === "tool_use"); if (!t) throw new Error("The AI gave no structured answer"); return t.input; }
+      return (j.content || []).filter(c => c.type === "text").map(c => c.text).join("\n").trim();
+    }
+    const txt = (await r.text()).slice(0, 400); last = `${r.status} ${txt}`;
+    /* out of credits / billing or key problems: tell the page to stop using the AI and fall back to the rules */
+    if (/credit balance|billing|purchase credits|spend limit|usage limit/i.test(txt) || r.status === 402)
+      throw Object.assign(new Error("AI credits are used up. Top up the Claude API account (or raise its spend limit); FinValue uses its rule-based results until then."), { code: 503, off: true });
+    if (r.status === 401 || r.status === 403)
+      throw Object.assign(new Error("The Claude API key on the server is invalid or disabled. Replace ANTHROPIC_API_KEY in Vercel."), { code: 503, off: true });
+    if (![429, 500, 502, 503, 504, 529].includes(r.status)) break;
+    if (attempt < 2) await new Promise(ok => setTimeout(ok, 1500 * (attempt + 1)));
+  }
+  throw new Error(`Claude API error ${last}`);
+}
+
+const clip = (s, n) => String(s ?? "").slice(0, n);
+
+async function run(task, b) {
+  if (task === "read") {
+    const pages = (Array.isArray(b.pages) ? b.pages : []).slice(0, 16).map(p => `=== PAGE ${parseInt(p.n, 10)} ===\n${clip(p.text, 12000)}`).join("\n\n");
+    if (!pages) throw Object.assign(new Error("No pages to read"), { code: 400 });
+    const hints = b.hints ? `\n\nRule-based reader's figures (hints, may be wrong or missing):\n${clip(JSON.stringify(b.hints), 4000)}` : "";
+    return claude({ model: MODEL, system: SYSTEM.read, tool: TOOLS.read, maxTokens: 4000,
+      messages: [{ role: "user", content: `Annual report: ${clip(b.file, 200)}${hints}\n\nPages:\n\n${pages}` }] });
+  }
+  if (task === "reasons" || task === "fairness") {
+    return claude({ model: MODEL, system: SYSTEM[task], tool: TOOLS[task], maxTokens: task === "reasons" ? 2500 : 2000,
+      messages: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), 30000)}` }] });
+  }
+  if (task === "chat") {
+    const msgs = (Array.isArray(b.messages) ? b.messages : []).slice(-16)
+      .filter(m => (m.role === "user" || m.role === "assistant") && m.content).map(m => ({ role: m.role, content: clip(m.content, 4000) }));
+    while (msgs.length && msgs[0].role !== "user") msgs.shift();
+    if (!msgs.length || msgs[msgs.length - 1].role !== "user") throw Object.assign(new Error("Ask a question first"), { code: 400 });
+    const reply = await claude({ model: CHAT_MODEL, maxTokens: 1000, messages: msgs,
+      system: `${SYSTEM.chat}\n\nCurrent case data (JSON):\n${clip(JSON.stringify(b.context), 30000)}` });
+    return { reply };
+  }
+  throw Object.assign(new Error("Unknown task"), { code: 400 });
+}
+
+module.exports = async (req, res) => {
+  const originOk = cors(req, res);
+  if (req.method === "OPTIONS") { res.statusCode = originOk ? 204 : 403; return res.end(); }
+  if (req.method === "GET") return send(res, 200, { ok: true, configured: !!process.env.ANTHROPIC_API_KEY, model: MODEL });
+  if (req.method !== "POST") return send(res, 405, { error: "Use POST" });
+  if (!originOk) return send(res, 403, { error: "This site is not allowed to call the FinValue agent. Add it to ALLOWED_ORIGINS." });
+  if (!process.env.ANTHROPIC_API_KEY) return send(res, 503, { error: "The AI agent isn't set up: add ANTHROPIC_API_KEY in Vercel's environment variables." });
+  try {
+    const id = await userOf(String(req.headers.authorization || "").replace(/^Bearer\s+/i, ""));
+    if (!id) return send(res, 401, { error: "Sign in to use the AI agent." });
+    if (!allowed(id)) return send(res, 429, { error: "Too many AI requests. Wait a few minutes and try again." });
+    let b = req.body;
+    if (typeof b === "string") { if (b.length > MAX_BODY) return send(res, 413, { error: "Too much text sent to the AI agent." }); b = JSON.parse(b || "{}"); }
+    else if (JSON.stringify(b || {}).length > MAX_BODY) return send(res, 413, { error: "Too much text sent to the AI agent." });
+    return send(res, 200, await run(String(b?.task || ""), b || {}));
+  } catch (e) {
+    console.error("agent error", e);
+    return send(res, e.code || 502, { error: e.code ? e.message : `The AI agent couldn't answer: ${String(e.message || e).slice(0, 200)}`, offline: !!e.off });
+  }
+};
+module.exports.config = { maxDuration: 60 };
+module.exports._test = { run, TOOLS, SYSTEM };
