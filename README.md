@@ -25,6 +25,15 @@ A figure from the AI is used only if its number is printed on the page and line 
 
 The free quota resets daily (midnight Pacific time); until then FinValue runs rule-based. Default model `gemini-3.8-flash` (falls back to `gemini-2.5-flash`); change with `FINVALUE_MODEL`.
 
+### Add Groq as a free backup
+1. Go to https://console.groq.com, sign in, open **API Keys** → **Create API Key**, and copy it. No card needed.
+2. Vercel → Settings → Environment Variables: add `GROQ_API_KEY`. Redeploy.
+3. `/api/agent` should now show `"backups":["Groq"]`.
+
+If Gemini is busy, down or out of its daily free quota, the agent asks Groq instead (model `openai/gpt-oss-120b`, falling back to `llama-3.3-70b-versatile`; change with `GROQ_MODEL`).
+Groq's free tier allows only a few thousand tokens a minute, so it gets a shorter version of long report pages and may read fewer figures than Gemini.
+Order tried: Gemini → Claude → Groq, skipping any without a key (`AI_PROVIDER` picks which goes first). Only when every one fails does FinValue fall back to its rule-based results.
+
 ### Switch to Claude later (paid)
 Add `ANTHROPIC_API_KEY` from https://console.anthropic.com (add credits and set a spend limit there) and set `AI_PROVIDER=claude`, then redeploy.
 Defaults: `claude-sonnet-5-5` for reading and reviews, `claude-haiku-5-5` for chat.

@@ -868,7 +868,7 @@ function aiReady(){
   if (AI.state !== null) return Promise.resolve(AI.state);
   return AI.probe || (AI.probe = (async () => {
     try { const r = await fetch(AI.url, { method: "GET", cache: "no-store" }); const j = r.ok ? await r.json().catch(() => null) : null;
-      AI.state = !!j?.configured; AI.name = j?.provider || "AI"; AI.why = !j ? "the agent isn't deployed with this copy of the site" : j.configured ? "" : "no AI API key is set on the server"; }
+      AI.state = !!j?.configured; AI.name = j?.provider || "AI"; AI.backups = j?.backups || []; AI.why = !j ? "the agent isn't deployed with this copy of the site" : j.configured ? "" : "no AI API key is set on the server"; }
     catch (e) { AI.state = false; AI.why = "the agent can't be reached"; }
     paintAiBadges(); return AI.state; })());
 }
@@ -880,6 +880,7 @@ async function aiCall(task, payload, timeoutMs = 75000){
   try {
     const r = await fetch(AI.url, { method: "POST", signal: ctl.signal, headers: { "content-type": "application/json", authorization: "Bearer " + tok }, body: JSON.stringify({ task, ...payload }) });
     const j = await r.json().catch(() => ({}));
+    if (r.ok && j._by && j._by !== AI.name) { AI.name = j._by; paintAiBadges(); }   /* a backup service answered */
     if (!r.ok) { if (j.offline || r.status === 503) { AI.state = false; AI.why = String(j.error || "the AI service is unavailable").replace(/\.$/, ""); paintAiBadges(); }   /* e.g. credits used up: stop calling for this session */
       throw new Error(j.error || `AI agent error ${r.status}.`); }
     return j;
@@ -887,7 +888,7 @@ async function aiCall(task, payload, timeoutMs = 75000){
   finally { clearTimeout(t); }
 }
 function paintAiBadges(){
-  document.querySelectorAll("[data-aibadge]").forEach(el => { el.textContent = AI.state ? `· AI (${AI.name}) + rules` : AI.state === false ? "· rule-based (AI offline)" : "· rule-based"; el.title = AI.state === false ? "AI agent offline: " + AI.why : ""; });
+  document.querySelectorAll("[data-aibadge]").forEach(el => { el.textContent = AI.state ? `· AI (${AI.name}${AI.backups?.filter(x => x !== AI.name).length ? ", backup " + AI.backups.filter(x => x !== AI.name).join(", ") : ""}) + rules` : AI.state === false ? "· rule-based (AI offline)" : "· rule-based"; el.title = AI.state === false ? "AI agent offline: " + AI.why : ""; });
   const f = document.getElementById("aiChatForm"); if (f) { f.querySelectorAll("input,button").forEach(x => x.disabled = AI.state === false);
     const h = document.getElementById("aiChatHint"); if (h) h.textContent = AI.state === false ? `AI chat is offline: ${AI.why}.` : ""; }
 }
