@@ -1703,8 +1703,10 @@ function classifyPage(lines){
   if (/notes? (forming part|to the)|auditor'?s'? report|cash flows?|changes in equity|highlights|ten[- ]year|five[- ]year|key ratios|annexure/i.test(lines.slice(0, 5).join(" "))) return null;
   /* the statement's own heading starts a line ("Balance Sheet", "Standalone Statement of Profit and Loss"); a mention inside a sentence doesn't count */
   const heading = l => l.length <= 110 && !/\b(strong|healthy|robust|solid|our|its|recycled|reclassified|transferred|recognised|forming part|referred|comprise)\b/i.test(l);
-  const isBs = top.some(l => heading(l) && /\bbalance sheet\b/i.test(l)) && /\bas (at|on)\b|\(contd|continued/i.test(head),
-        isPl = top.some(l => heading(l) && /statement of profit\s*(and|&)\s*loss|profit\s*(and|&)\s*loss (statement|account)/i.test(l));
+  /* headings can wrap ("Standalone Statement of" / "Profit and Loss"), so each line is also tried joined with the next */
+  const cand = top.flatMap((l, i) => i + 1 < top.length ? [l, l + " " + top[i + 1]] : [l]);
+  const isBs = cand.some(l => heading(l) && /^((standalone|consolidated)\s+)?balance sheet\b(?!\s+date)/i.test(l)) && /\bas (at|on)\b|\(contd|continued/i.test(head),
+        isPl = cand.some(l => heading(l) && /^(((standalone|consolidated)\s+)?balance sheet\s+)?((standalone|consolidated)\s+)?(statement of profit\s*(and|&)\s*loss|profit\s*(and|&)\s*loss (statement|account))/i.test(l));
   const k = isBs && isPl ? "both" : isBs ? "bs" : isPl ? "pl" : null;   /* "both": balance sheet and P&L printed side by side on one page */
   if (!k || numeric < 4) return null;
   return { k, cons: /consolidated/i.test(head), sa: /standalone/i.test(head) || !/consolidated/i.test(head), cont: /contd|continued/i.test(head) };
@@ -1729,8 +1731,12 @@ async function readStatements(file, onProgress){
     isinScan(all);
     for (const [sec, rx] of SECTOR_RX) { const k = (all.match(rx) || []).length; if (k) meta.kw[sec] = (meta.kw[sec] || 0) + k; }
     for (const m of all.matchAll(/(CIN\b[^A-Z0-9]{0,12})?\b([LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6})\b/g)) cins.set(m[2], (cins.get(m[2]) || 0) + (m[1] ? 10 : 1) + (m[2][0] === "L" ? 0.5 : 0));   /* ties go to the listed (L…) CIN */
-    if (!meta.face) { const m = all.match(/face value (of )?(₹|rs\.?|inr|re\.?|[A-Z`]\s)?\s*(\d+(\.\d+)?)\s*(\/-\s*)?(each|per share)/i); if (m && +m[3] > 0 && +m[3] <= 1000) meta.face = +m[3]; }
-    if (!meta.name && n <= 3) { const nm = lines.find(l => /\b(limited|ltd\.?)\s*$/i.test(l) && l.length < 80 && !/^(cin|registered)/i.test(l)); if (nm) meta.name = nm.trim(); }
+    if (!meta.face) { const m1 = all.match(/face value (of )?(₹|rs\.?|inr|re\.?|[A-Z`]\s)?\s*(\d+(\.\d+)?)\s*(\/-\s*)?(each|per share)/i),
+        m2 = all.match(/(face|nominal|par) value per (equity )?share:?\s*(of\s*)?(₹|rs\.?|inr|re\.?|[A-Z`]\s)?\s*(\d+(\.\d+)?)\b/i);   /* "Nominal value per share ₹10" */
+      const v = m1 ? +m1[3] : m2 ? +m2[5] : 0; if (v > 0 && v <= 1000) meta.face = v; }
+    /* company name: a short line ending in "Limited" near the top of the cover or of a statement page (not "For and on behalf of … Limited") */
+    const nmKey = n <= 3 ? "name" : "name2";   /* the cover's spelling wins; a statement page's heading is the fallback */
+    if (!meta[nmKey] && (n <= 3 || classifyPage(lines))) { const nm = lines.slice(0, 10).find(l => /^[A-Za-z][A-Za-z0-9&.,'()\- ]*\b(limited|ltd\.?)\s*$/i.test(l) && l.length < 70 && !/^(for|on behalf|cin|registered|the board|signed)\b/i.test(l)); if (nm) meta[nmKey] = nm.trim(); }
     const c = { n, lines, cls: classifyPage(lines) }; seen.set(n, c); return c; };
   let order = [], how = "scan";
   try {
@@ -1755,6 +1761,7 @@ async function readStatements(file, onProgress){
   /* a listed company's report always carries its own L… CIN; U… CINs in it are usually subsidiaries' */
   /* no ISIN on the pages read: look through the rest of the report for it (text only, quick) */
   for (let n = 1; n <= N && !isins.size; n += 12) { await Promise.all([...Array(12)].map((_, j) => n + j).filter(x => x <= N && !seen.has(x)).map(async x => isinScan((await pageLines(doc, x)).join(" ")))); }
+  meta.name = meta.name || meta.name2 || "";
   meta.isin = [...isins].sort((a,b) => b[1]-a[1])[0]?.[0] || "";
   const ranked = [...cins].sort((a,b) => b[1]-a[1]); meta.cin = (ranked.find(([c]) => c[0] === "L") || ranked[0])?.[0] || "";
   /* statement pages plus their continuation pages (a balance sheet or P&L often runs onto a second page) */
@@ -1799,7 +1806,7 @@ function arNums(s){
   else if (v.length >= 3 && /^\d{1,2}\.\d{1,2}$/.test(v[0].raw) && v.length > 3) v = v.slice(1);
   return v.map(x => x.n).filter(n => isFinite(n));
 }
-function arLabel(line){ const s = arClean(line), i = s.search(/\(?-?\d[\d,]*(\.\d+)?\)?(\s|$)/); return (i < 0 ? s : s.slice(0, i)).replace(/^[\s•\-–—]+(?=[A-Za-z])/, "").replace(/^[\s•\-–(]*([ivx]+|[a-z]|\d+)[).]\s+/i, "").replace(/\s+/g," ").trim(); }
+function arLabel(line){ const s = arClean(line), i = s.search(/\(?-?\d[\d,]*(\.\d+)?\)?(\s|$)/); return (i < 0 ? s : s.slice(0, i)).replace(/^[\s•\-–—]+(?=[A-Za-z])/, "").replace(/^[\s•\-–(]*([ivx]+|[a-z]|\d+)[).]\s+/i, "").replace(/^(I{1,3}|IV|VI{0,3}|IX|XI{0,3}|XIV|XV)\s+(?=[A-Z])/, "").replace(/\s+/g," ").trim(); }
 function parseAnnualReport(st){
   const pages = st.pages, pick = pages.some(p => p.sa && !p.cons) ? pages.filter(p => p.sa && !p.cons) : pages;
   const out = { basis: pick.length ? (pick.some(p => p.cons) ? "Consolidated" : "Standalone") : "", pg: {}, pagesUsed: [...new Set(pick.map(p => p.n))] };
@@ -1983,7 +1990,7 @@ function parsePeersCSV(text){
 const SECTOR_RX = [
   ["Oil refining & petrochemicals", /\b(refiner(y|ies|ing)|petrochemicals?|crude (oil )?throughput|polyester|oil[- ]to[- ]chemicals|O2C|gross refining margin)\b/gi],
   ["Oil & gas exploration", /\b(exploration and production|upstream|hydrocarbons?|oil and gas (block|field)s?|KG[- ]D6|E&P)\b/gi],
-  ["Metals: aluminium, zinc, copper", /\b(aluminium|alumina|smelter|zinc|copper cathode|silver|lead)\b/gi],
+  ["Metals: aluminium, zinc, copper", /\b(alumina|aluminium (smelter|rolling|production|ingots?)|smelters?|zinc|copper cathodes?|silver (production|output)|lead (metal|ingots?|smelter))\b/gi],
   ["Steel", /\b(steel|blast furnace|crude steel|hot[- ]rolled)\b/gi],
   ["Mining: iron ore, coal", /\b(iron ore|coal (mine|mining|production)|mining lease|overburden)\b/gi],
   ["Power generation", /\b(power generation|power plants?|thermal power|installed capacity of [\d,]+ ?MW|transmission lines?|renewable energy capacity)\b/gi],
@@ -1995,7 +2002,7 @@ const SECTOR_RX = [
   ["Pharmaceuticals", /\b(pharmaceuticals?|formulations|USFDA|ANDA|active pharmaceutical ingredients?|APIs)\b/gi],
   ["Specialty chemicals", /\b(specialty chemicals?|fluorochemicals?|agrochemical intermediates?|chemical intermediates)\b/gi],
   ["Plastics & pipes", /\b(PVC|pipes and fittings|plastic products|plastics|polymer processing|polymers?|moulded furniture)\b/gi],
-  ["Automobiles", /\b(passenger vehicles?|commercial vehicles?|two[- ]wheelers?|dealerships?|vehicle sales)\b/gi]
+  ["Automobiles", /\b(passenger vehicles?|commercial vehicles?|light commercial|utility vehicles?|SUVs?|vans?|tractors?|motorcycles?|two[- ]wheelers?|dealerships?|vehicle sales|automotive|automobiles?|OEMs?|engines? (assembly|plant|production))\b/gi]
 ];
 const SECTOR_PEERS = {
   "Oil refining & petrochemicals": ["Indian Oil Corporation","Bharat Petroleum Corporation","Hindustan Petroleum Corporation","Mangalore Refinery and Petrochemicals","Chennai Petroleum Corporation"],
@@ -2188,8 +2195,10 @@ $("arRead").addEventListener("click", async () => {
       if (!r.basis) throw new Error(`Couldn't find the balance sheet and statement of profit and loss in ${f.name} (${st.total} pages). If it's a scanned PDF it has no text to read: enter the figures by hand instead.`);
       r.readInfo = `${st.total} pages, ${st.read} checked in ${((performance.now()-t0)/1000).toFixed(1)} s${st.how==="bookmark" ? " via bookmarks" : ""}; statements on p.${r.pagesUsed.join(", ")}`;
       arState[c] = r; arState.files[c] = f.name; arFill(c, r, f.name);
-      if (r.name && !$(`nc${c}name`).value.trim()) { $(`nc${c}name`).value = r.name; $(`nc${c}name`).dispatchEvent(new Event("input")); }
-      if (r.cin && !$(`nc${c}cin`).value.trim()) $(`nc${c}cin`).value = r.cin;
+      /* fill the name and CIN from the report unless the valuer typed their own (a value FinValue filled from an earlier report is replaced) */
+      const nmEl = $(`nc${c}name`), cinEl = $(`nc${c}cin`);
+      if (!nmEl.value.trim() || nmEl.dataset.auto === nmEl.value) { nmEl.value = r.name || ""; nmEl.dataset.auto = nmEl.value; nmEl.dispatchEvent(new Event("input")); }
+      if (r.cin && (!cinEl.value.trim() || cinEl.dataset.auto === cinEl.value)) { cinEl.value = r.cin; cinEl.dataset.auto = r.cin; }
       if (r.face) $(`nc${c}face`).value = r.face;
       $(`arH${c}`).textContent = r.name || (c==="A" ? "Transferee" : "Transferor");
     }
