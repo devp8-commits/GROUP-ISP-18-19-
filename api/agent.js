@@ -1,11 +1,13 @@
-/* FinValue AI agent: the only place the Claude API key lives.
+/* FinValue AI agent: the only place the AI API key lives. Works with Google Gemini (free tier) or Claude.
    The page calls POST /api/agent with the signed-in user's Supabase token; this function checks the token,
-   limits how often each user can call it, asks Claude, and returns structured JSON.
+   limits how often each user can call it, asks the AI, and returns structured JSON.
 
-   Vercel → Project → Settings → Environment Variables:
-     ANTHROPIC_API_KEY   (required) your Claude API key
-     FINVALUE_MODEL      (optional) model for reading reports and reviews, default claude-sonnet-5-5
-     FINVALUE_CHAT_MODEL (optional) model for the assistant chat, default claude-haiku-5-5
+   Vercel → Project → Settings → Environment Variables (set ONE of the two keys):
+     GEMINI_API_KEY      Google Gemini key from aistudio.google.com (free tier)
+     ANTHROPIC_API_KEY   Claude key from console.anthropic.com (paid)
+     AI_PROVIDER         (optional) "gemini" or "claude"; only needed if both keys are set
+     FINVALUE_MODEL      (optional) model for reading reports and reviews (default gemini-3.8-flash / claude-sonnet-5-5)
+     FINVALUE_CHAT_MODEL (optional) model for the assistant chat (default gemini-3.8-flash / claude-haiku-5-5)
      ALLOWED_ORIGINS     (optional) extra sites allowed to call this, comma-separated (the Vercel site itself is always allowed)
      SUPABASE_URL, SUPABASE_ANON_KEY (optional) default to the project in index.html
 
@@ -14,8 +16,13 @@
 
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://xbrtxspsyzhjjrldkcrv.supabase.co";
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhicnR4c3BzeXpoampybGRrY3J2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1Nzc3MDYsImV4cCI6MjExMzE1MzcwNn0.xLpW7PGyedGaf88UUl5THct4edHDg3ntpBgFsdCFDuo";
-const MODEL = process.env.FINVALUE_MODEL || "claude-sonnet-5-5";
-const CHAT_MODEL = process.env.FINVALUE_CHAT_MODEL || "claude-haiku-5-5";
+const PROVIDER = () => { const p = String(process.env.AI_PROVIDER || "").toLowerCase();
+  return p === "gemini" || p === "claude" ? p : process.env.GEMINI_API_KEY && !process.env.ANTHROPIC_API_KEY ? "gemini" : "claude"; };
+const KEY = () => PROVIDER() === "gemini" ? process.env.GEMINI_API_KEY : process.env.ANTHROPIC_API_KEY;
+const MODEL = () => process.env.FINVALUE_MODEL || (PROVIDER() === "gemini" ? "gemini-3.8-flash" : "claude-sonnet-5-5");
+const CHAT_MODEL = () => process.env.FINVALUE_CHAT_MODEL || (PROVIDER() === "gemini" ? "gemini-3.8-flash" : "claude-haiku-5-5");
+const GEMINI_FALLBACK = "gemini-2.5-flash";   /* used if the default model isn't available to the key */
+const NAME = () => PROVIDER() === "gemini" ? "Gemini" : "Claude";
 const ORIGINS = ["https://devp8-commits.github.io", "https://raw.githack.com", "http://localhost:3000", "http://localhost:8000",
   ...String(process.env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean)];
 const LIMIT = { calls: 40, windowMs: 10 * 60 * 1000 };   /* per user, per server instance */
@@ -104,6 +111,42 @@ function allowed(id) {
   list.push(now); calls.set(id, list); return true;
 }
 
+const off = msg => Object.assign(new Error(msg), { code: 503, off: true });
+async function ai(args) { return PROVIDER() === "gemini" ? gemini(args) : claude(args); }
+
+/* Google Gemini: structured output via a JSON schema. The REST field names changed over time, so it tries the
+   current format, then the older one, then plain JSON mode with the schema in the prompt. */
+async function gemini({ model, system, messages, tool, maxTokens }) {
+  const contents = messages.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
+  const sys = tool ? `${system}\n\nReply ONLY with a JSON object for "${tool.name}" (${tool.description}) matching this JSON schema:\n${JSON.stringify(tool.input_schema)}` : system;
+  const formats = tool ? [
+    { responseFormat: { text: { mimeType: "application/json", schema: tool.input_schema } } },
+    { responseMimeType: "application/json", responseJsonSchema: tool.input_schema },
+    { responseMimeType: "application/json" } ] : [{}];
+  const models = [model, ...(model !== GEMINI_FALLBACK && !process.env.FINVALUE_MODEL ? [GEMINI_FALLBACK] : [])];
+  let last = "";
+  models: for (const mdl of models) for (let f = 0; f < formats.length; f++) for (let attempt = 0; attempt < 3; attempt++) {
+    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`, { method: "POST",
+      headers: { "x-goog-api-key": process.env.GEMINI_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { maxOutputTokens: Math.max(maxTokens * 2, 8192), temperature: 0.2, ...formats[f] } }) });
+    if (r.ok) {
+      const j = await r.json(), text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+      if (!text) { last = `empty answer (${j.candidates?.[0]?.finishReason || j.promptFeedback?.blockReason || "no reason"})`; break; }
+      if (!tool) return text;
+      try { return JSON.parse(text.replace(/^```(json)?\s*|\s*```$/g, "")); } catch (e) { last = "the AI's JSON couldn't be read"; break; }
+    }
+    const txt = (await r.text()).slice(0, 500); last = `${r.status} ${txt}`;
+    if (/API[_ ]?key not valid|API_KEY_INVALID|PERMISSION_DENIED|has been suspended/i.test(txt)) throw off("The Gemini API key on the server is invalid or disabled. Replace GEMINI_API_KEY in Vercel.");
+    if (r.status === 429 && /per ?day|PerDay|daily|quota.*exhausted|billing/i.test(txt)) throw off("The free Gemini quota for today is used up. FinValue uses its rule-based results until it resets (midnight Pacific time).");
+    if (r.status === 404) continue models;                                /* model not available: next model */
+    if (r.status === 400) break;                                          /* format not accepted: next format */
+    if (![429, 500, 502, 503, 504].includes(r.status)) throw new Error(`Gemini API error ${last}`);
+    if (attempt < 2) await new Promise(ok => setTimeout(ok, 2000 * (attempt + 1)));
+    else break;
+  }
+  throw new Error(`Gemini API error ${last}`);
+}
+
 async function claude({ model, system, messages, tool, maxTokens }) {
   const body = { model, max_tokens: maxTokens, system, messages };
   if (tool) { body.tools = [tool]; body.tool_choice = { type: "tool", name: tool.name }; }
@@ -119,9 +162,9 @@ async function claude({ model, system, messages, tool, maxTokens }) {
     const txt = (await r.text()).slice(0, 400); last = `${r.status} ${txt}`;
     /* out of credits / billing or key problems: tell the page to stop using the AI and fall back to the rules */
     if (/credit balance|billing|purchase credits|spend limit|usage limit/i.test(txt) || r.status === 402)
-      throw Object.assign(new Error("AI credits are used up. Top up the Claude API account (or raise its spend limit); FinValue uses its rule-based results until then."), { code: 503, off: true });
+      throw off("AI credits are used up. Top up the Claude API account (or raise its spend limit); FinValue uses its rule-based results until then.");
     if (r.status === 401 || r.status === 403)
-      throw Object.assign(new Error("The Claude API key on the server is invalid or disabled. Replace ANTHROPIC_API_KEY in Vercel."), { code: 503, off: true });
+      throw off("The Claude API key on the server is invalid or disabled. Replace ANTHROPIC_API_KEY in Vercel.");
     if (![429, 500, 502, 503, 504, 529].includes(r.status)) break;
     if (attempt < 2) await new Promise(ok => setTimeout(ok, 1500 * (attempt + 1)));
   }
@@ -135,11 +178,11 @@ async function run(task, b) {
     const pages = (Array.isArray(b.pages) ? b.pages : []).slice(0, 16).map(p => `=== PAGE ${parseInt(p.n, 10)} ===\n${clip(p.text, 12000)}`).join("\n\n");
     if (!pages) throw Object.assign(new Error("No pages to read"), { code: 400 });
     const hints = b.hints ? `\n\nRule-based reader's figures (hints, may be wrong or missing):\n${clip(JSON.stringify(b.hints), 4000)}` : "";
-    return claude({ model: MODEL, system: SYSTEM.read, tool: TOOLS.read, maxTokens: 4000,
+    return ai({ model: MODEL(), system: SYSTEM.read, tool: TOOLS.read, maxTokens: 4000,
       messages: [{ role: "user", content: `Annual report: ${clip(b.file, 200)}${hints}\n\nPages:\n\n${pages}` }] });
   }
   if (task === "reasons" || task === "fairness") {
-    return claude({ model: MODEL, system: SYSTEM[task], tool: TOOLS[task], maxTokens: task === "reasons" ? 2500 : 2000,
+    return ai({ model: MODEL(), system: SYSTEM[task], tool: TOOLS[task], maxTokens: task === "reasons" ? 2500 : 2000,
       messages: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), 30000)}` }] });
   }
   if (task === "chat") {
@@ -147,7 +190,7 @@ async function run(task, b) {
       .filter(m => (m.role === "user" || m.role === "assistant") && m.content).map(m => ({ role: m.role, content: clip(m.content, 4000) }));
     while (msgs.length && msgs[0].role !== "user") msgs.shift();
     if (!msgs.length || msgs[msgs.length - 1].role !== "user") throw Object.assign(new Error("Ask a question first"), { code: 400 });
-    const reply = await claude({ model: CHAT_MODEL, maxTokens: 1000, messages: msgs,
+    const reply = await ai({ model: CHAT_MODEL(), maxTokens: 1000, messages: msgs,
       system: `${SYSTEM.chat}\n\nCurrent case data (JSON):\n${clip(JSON.stringify(b.context), 30000)}` });
     return { reply };
   }
@@ -157,10 +200,10 @@ async function run(task, b) {
 module.exports = async (req, res) => {
   const originOk = cors(req, res);
   if (req.method === "OPTIONS") { res.statusCode = originOk ? 204 : 403; return res.end(); }
-  if (req.method === "GET") return send(res, 200, { ok: true, configured: !!process.env.ANTHROPIC_API_KEY, model: MODEL });
+  if (req.method === "GET") return send(res, 200, { ok: true, configured: !!KEY(), provider: NAME(), model: MODEL() });
   if (req.method !== "POST") return send(res, 405, { error: "Use POST" });
   if (!originOk) return send(res, 403, { error: "This site is not allowed to call the FinValue agent. Add it to ALLOWED_ORIGINS." });
-  if (!process.env.ANTHROPIC_API_KEY) return send(res, 503, { error: "The AI agent isn't set up: add ANTHROPIC_API_KEY in Vercel's environment variables." });
+  if (!KEY()) return send(res, 503, { error: `The AI agent isn't set up: add ${PROVIDER() === "gemini" ? "GEMINI_API_KEY" : "GEMINI_API_KEY (free) or ANTHROPIC_API_KEY"} in Vercel's environment variables.`, offline: true });
   try {
     const id = await userOf(String(req.headers.authorization || "").replace(/^Bearer\s+/i, ""));
     if (!id) return send(res, 401, { error: "Sign in to use the AI agent." });

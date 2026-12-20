@@ -817,7 +817,7 @@ const CONFIG = {
   slides: "https://drive.google.com/file/d/1oWf0ZeOZcVS7lnGLjxizLXRECWluUDI4/view",
   email: "dev.p8@ahduni.edu.in",
   siteUrl: "https://devp8-commits.github.io/GROUP-ISP-18-19-/",
-  /* AI agent (Claude). Leave "" when the site is served from Vercel (it uses /api/agent).
+  /* AI agent (Gemini or Claude, set on the server). Leave "" when the site is served from Vercel (it uses /api/agent).
      If the site is served from GitHub Pages, put the Vercel address here, e.g. "https://finvalue.vercel.app/api/agent". */
   agentUrl: ""
 };
@@ -861,14 +861,14 @@ addEventListener("hashchange", route);
 const configured = !!(CONFIG.supabaseUrl && CONFIG.supabaseAnonKey && window.supabase);
 const sb = configured ? window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey) : null;
 let user = null, signup = false, kyc = null;
-/* ---------- AI agent: Claude, reached through the Vercel function api/agent.js, which holds the API key ----------
+/* ---------- AI agent: Gemini or Claude, reached through the Vercel function api/agent.js, which holds the API key ----------
    Every AI step has the rule-based result as its fallback, so FinValue keeps working when the agent is offline or not set up. */
-const AI = { url: CONFIG.agentUrl || "/api/agent", state: null, why: "", probe: null };
+const AI = { url: CONFIG.agentUrl || "/api/agent", state: null, why: "", probe: null, name: "AI" };
 function aiReady(){
   if (AI.state !== null) return Promise.resolve(AI.state);
   return AI.probe || (AI.probe = (async () => {
     try { const r = await fetch(AI.url, { method: "GET", cache: "no-store" }); const j = r.ok ? await r.json().catch(() => null) : null;
-      AI.state = !!j?.configured; AI.why = !j ? "the agent isn't deployed with this copy of the site" : j.configured ? "" : "the Claude API key isn't set on the server"; }
+      AI.state = !!j?.configured; AI.name = j?.provider || "AI"; AI.why = !j ? "the agent isn't deployed with this copy of the site" : j.configured ? "" : "no AI API key is set on the server"; }
     catch (e) { AI.state = false; AI.why = "the agent can't be reached"; }
     paintAiBadges(); return AI.state; })());
 }
@@ -887,7 +887,7 @@ async function aiCall(task, payload, timeoutMs = 75000){
   finally { clearTimeout(t); }
 }
 function paintAiBadges(){
-  document.querySelectorAll("[data-aibadge]").forEach(el => { el.textContent = AI.state ? "· AI (Claude) + rules" : AI.state === false ? "· rule-based (AI offline)" : "· rule-based"; el.title = AI.state === false ? "AI agent offline: " + AI.why : ""; });
+  document.querySelectorAll("[data-aibadge]").forEach(el => { el.textContent = AI.state ? `· AI (${AI.name}) + rules` : AI.state === false ? "· rule-based (AI offline)" : "· rule-based"; el.title = AI.state === false ? "AI agent offline: " + AI.why : ""; });
   const f = document.getElementById("aiChatForm"); if (f) { f.querySelectorAll("input,button").forEach(x => x.disabled = AI.state === false);
     const h = document.getElementById("aiChatHint"); if (h) h.textContent = AI.state === false ? `AI chat is offline: ${AI.why}.` : ""; }
 }
@@ -1573,7 +1573,7 @@ function paint(){
     $("scRows").innerHTML = rows.map(x=>`<tr${x.n==="approved"?' style="font-weight:600"':""}><td>${esc(x.n)} · ${wfmt(x.wa)}${x.wa.join()!==x.wb.join()?" & "+wfmt(x.wb):""}</td><td class="num">${x.r.toFixed(4)}</td><td class="num">${ratioStr(x.r)}</td></tr>`).join("");
     const inRange = r>=lo-1e-9 && r<=hi+1e-9, fair = ck.every(c=>c[1]) && (pubMatch!==false);
     const aiF = st.aiFair, aiV = aiF ? (fair ? aiF.verdict : "Review") : null;   /* a failed rule check always means Review */
-    $("verdict").textContent = aiF ? `· ${aiV} · confidence ${aiF.confidence} · AI (Claude) + rules` : fair ? "· Fair · confidence High · rule-based" : "· Review · confidence Medium · rule-based";
+    $("verdict").textContent = aiF ? `· ${aiV} · confidence ${aiF.confidence} · AI (${AI.name}) + rules` : fair ? "· Fair · confidence High · rule-based" : "· Review · confidence Medium · rule-based";
     $("verdict").style.color = (aiF ? aiV === "Fair" : fair) ? "var(--ok)" : "var(--warn)";
     $("aiFairSum").textContent = aiF?.summary ? "AI summary: " + aiF.summary : "";
     const fr = [["Arithmetic", true, `Relative values ${fmt(B)} / ${fmt(A)} = ${r.toFixed(4)}; every value traces to a line in the input.`],
@@ -1621,14 +1621,14 @@ async function aiReasons(){
   try { const out = await aiCall("reasons", { context: caseContext() });
     if (!out?.a || !out?.b) return;
     d.ai = { ...(d.ai || {}), reasons: { a: out.a, b: out.b }, reasonsKey: key }; saveCaseAi(d);
-    if (D === d) { applyReasons(); log("AI (Claude) wrote the reasons for the suggested weights"); paint(); } }
+    if (D === d) { applyReasons(); log(`AI (${AI.name}) wrote the reasons for the suggested weights`); paint(); } }
   catch (e) { console.warn("AI reasons:", e.message); }
 }
 async function aiFairness(){
   if (!st.g1) return;
   const run = st, msg = $("aiFairMsg");
   if (!(await aiReady())) { msg.textContent = `AI review not run: agent offline (${AI.why}). The rule-based review below applies.`; return; }
-  msg.textContent = "The AI agent (Claude) is reviewing the ratio…";
+  msg.textContent = `The AI agent (${AI.name}) is reviewing the ratio…`;
   try { const out = await aiCall("fairness", { context: caseContext() });
     if (st !== run) return; st.aiFair = out; msg.textContent = ""; log(`AI fairness review: ${out.verdict} (confidence ${out.confidence})`); paint(); }
   catch (e) { if (st === run) msg.textContent = `AI review not run: ${e.message} The rule-based review below applies.`; }
@@ -2173,7 +2173,7 @@ const arState = { A: null, B: null, files: {}, px: {}, pe: {} };
 const arNum = s => { s = String(s ?? "").replace(/[₹,\s]/g,""); if (s === "" || /^na$/i.test(s)) return null; const n = Number(s.replace(/^\((.*)\)$/,"-$1")); return isFinite(n) ? n : NaN; };
 const AR_KEYS = ["equity","pat","patPrev","pbt","pbtPrev","exc","excPrev","fin","dep","oi","debt","cash","eps","shares"];
 const AR_OPTIONAL = ["pbtPrev","exc","excPrev"];   /* may be blank without stopping the automatic flow */
-/* AI reading: Claude reads the statement pages (and, when the rules fell short, other pages that look like statements).
+/* AI reading: the AI reads the statement pages (and, when the rules fell short, other pages that look like statements).
    A figure from the AI is used only if its number is printed on the line it quotes, on the page it cites; otherwise it is dropped.
    Rules + AI: a missing figure is filled from the AI, a figure both found is marked "AI agrees", a disagreement is flagged for the valuer. */
 const AI_UNIT = { crore: [1, "₹ crore"], lakh: [0.01, "₹ lakh"], million: [0.1, "₹ million"], thousand: [0.0001, "₹ thousand"], rupees: [1e-7, "₹ (rupees)"] };
@@ -2228,14 +2228,14 @@ async function aiRead(r, st, fileName){
     else if (r.pat && r.eps > 0) { r.shares = r.pat / r.eps; r.pg.shares = r.pg.eps; r.sharesHow = "profit for the year ÷ basic EPS"; } }
   if (r.basis && U[1] !== r.unit && !(a.unit === "rupees" && /rupees/.test(r.unit))) r.aiIssues.push({ figure: "Unit", severity: "error", note: `The rules read the unit as ${r.unit}; the AI reads ${U[1]}. Check the statement header.` });
   r.aiIssues.push(...(a.issues || []).slice(0, 10));
-  r.aiInfo = `AI (Claude) read ${pages.length} page${pages.length > 1 ? "s" : ""}: filled ${filled}, agrees on ${agree}, disagrees on ${differ}${dropped ? `; ${dropped} AI figure${dropped > 1 ? "s" : ""} not matched to the printed page and ignored` : ""}.`;
+  r.aiInfo = `AI (${AI.name}) read ${pages.length} page${pages.length > 1 ? "s" : ""}: filled ${filled}, agrees on ${agree}, disagrees on ${differ}${dropped ? `; ${dropped} AI figure${dropped > 1 ? "s" : ""} not matched to the printed page and ignored` : ""}.`;
 }
 function arAiPanel(){
   let el = $("arAi"); if (!el) { el = document.createElement("div"); el.id = "arAi"; $("arReview").prepend(el); }
   const part = c => { const r = arState[c]; if (!r) return "";
     return `<p class="small" style="margin:8px 0 2px"><b>${esc(r.name || (c === "A" ? "Transferee" : "Transferor"))}:</b> ${esc(r.aiInfo || "")}</p>` +
       ((r.aiIssues || []).length ? `<ul class="small" style="margin:2px 0 0">${r.aiIssues.map(i => `<li class="${i.severity === "error" ? "fail" : i.severity === "info" ? "mute" : ""}">${esc(i.figure)}: ${esc(i.note)}</li>`).join("")}</ul>` : ""); };
-  el.innerHTML = `<div class="note"><b>AI check of the figures</b> <span class="small mute">Claude reads the statement pages. A figure from the AI is used only if its number is printed on the page it cites. You still check every figure.</span>${part("A")}${part("B")}</div>`;
+  el.innerHTML = `<div class="note"><b>AI check of the figures</b> <span class="small mute">${esc(AI.name)} reads the statement pages. A figure from the AI is used only if its number is printed on the page it cites. You still check every figure.</span>${part("A")}${part("B")}</div>`;
 }
 function arFill(c, f, fileName){
   const fx = x => x == null ? "" : String(Math.round(x*100)/100);
@@ -2750,7 +2750,7 @@ function buildPdf(){
 
   /* Annexure 5: fairness */
   h2("Annexure 5: AI fairness review (not the statutory fairness opinion)");
-  if (st.aiFair?.summary) para(`AI (Claude) review: ${st.aiFair.verdict}, confidence ${st.aiFair.confidence}. ${st.aiFair.summary}`, 9);
+  if (st.aiFair?.summary) para(`AI (${AI.name}) review: ${st.aiFair.verdict}, confidence ${st.aiFair.confidence}. ${st.aiFair.summary}`, 9);
   table(["Result","Check and finding"], [...$("fairRows").querySelectorAll("tr")].map(tr => [tr.cells[0].textContent, tr.cells[1].innerText.replace(/\n+/g," - ")]), { columnStyles:{0:{cellWidth:56}} });
 
   /* Annexure 6: case file and audit trail */
