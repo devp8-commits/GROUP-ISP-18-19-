@@ -170,11 +170,12 @@ async function gemini({ model, system, messages, tool, maxTokens }) {
     { responseMimeType: "application/json", responseJsonSchema: tool.input_schema },
     { responseMimeType: "application/json" } ] : [{}];
   const models = [model, ...(model !== GEMINI_FALLBACK && !process.env.FINVALUE_MODEL ? [GEMINI_FALLBACK] : [])];
-  let last = "";
+  let last = "", think = true;   /* low thinking keeps answers fast enough for Vercel's time limit; dropped if a model rejects it */
   models: for (const mdl of models) for (let f = 0; f < formats.length; f++) for (let attempt = 0; attempt < 3; attempt++) {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`, { method: "POST",
       headers: { "x-goog-api-key": process.env.GEMINI_API_KEY, "content-type": "application/json" },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { maxOutputTokens: Math.max(maxTokens * 2, 8192), temperature: 0.2, ...formats[f] } }) });
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { maxOutputTokens: Math.max(maxTokens * 2, 8192), temperature: 0.2,
+        ...(think ? { thinkingConfig: { thinkingLevel: "low" } } : {}), ...formats[f] } }) });
     if (r.ok) {
       const j = await r.json(), text = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
       if (!text) { last = `empty answer (${j.candidates?.[0]?.finishReason || j.promptFeedback?.blockReason || "no reason"})`; break; }
@@ -185,6 +186,7 @@ async function gemini({ model, system, messages, tool, maxTokens }) {
     if (/API[_ ]?key not valid|API_KEY_INVALID|PERMISSION_DENIED|has been suspended/i.test(txt)) throw off("The Gemini API key on the server is invalid or disabled. Replace GEMINI_API_KEY in Vercel.");
     if (r.status === 429 && /per ?day|PerDay|daily|quota.*exhausted|billing/i.test(txt)) throw off("The free Gemini quota for today is used up. FinValue uses its rule-based results until it resets (midnight Pacific time).");
     if (r.status === 404) continue models;                                /* model not available: next model */
+    if (r.status === 400 && think && /thinking/i.test(txt)) { think = false; attempt--; continue; }   /* thinking level not supported: same request without it */
     if (r.status === 400) break;                                          /* format not accepted: next format */
     if (![429, 500, 502, 503, 504].includes(r.status)) throw new Error(`Gemini API error ${last}`);
     if (attempt < 1) await new Promise(ok => setTimeout(ok, 2000));
