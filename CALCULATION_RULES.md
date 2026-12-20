@@ -1,0 +1,116 @@
+# How FinValue calculates values, weights and the ratio
+
+These are the rules the website (`index.html`) follows after the figures have been read from the annual reports (see `EXTRACTION_RULES.md`). The Python report engine has its own notes in `docs/valuation-rules.md` on the `main` branch.
+
+All amounts are in ₹ crore and shares in crore, unless stated otherwise. A method with no value stays NA: FinValue never fills in a missing value.
+
+## 1 · Value per share by method (`arValues`)
+
+| Method | Rule | Not used when |
+|---|---|---|
+| **Net asset value (NAV)** | Total equity ÷ shares | Total equity is missing or not positive |
+| **Earnings capitalisation (ECV)** | Maintainable profit ÷ capitalisation rate ÷ shares | Profit is not positive, or no capitalisation rate is entered |
+| **Comparable companies (CCM)** | (EBITDA × peer EV/EBITDA − borrowings + cash) ÷ shares | EBITDA can't be built, no multiple is available, or the equity value is ≤ 0 |
+| **Market price (MP)** | The higher of the 90-trading-day VWAP and the 10-trading-day VWAP | No NSE/BSE price history is available |
+| **Discounted cash flow (DCF)** | (Enterprise value − borrowings + cash) ÷ shares, as below | NOPAT ≤ 0, invested capital ≤ 0, WACC not at least 1 point above long-term growth, or EV < net borrowings |
+
+Definitions used across the methods:
+
+- **Maintainable profit (ECV):** each year's profit, with exceptional items removed. In a year that had exceptional items, profit = (PBT − exceptional items) × (1 − tax rate). Maintainable profit is the average of this year and last year, or this year alone if last year is missing.
+- **EBITDA:** (PBT − exceptional items) + finance costs + depreciation − other income.
+- **VWAP:** total turnover ÷ total volume over the window, taken from the NSE or BSE CSV, ending the day before the valuation date (or before the merger announcement).
+
+### DCF without management projections
+
+Free cash flow is built from this year's annual report:
+
+1. **EBIT** = (PBT − exceptional items) + finance costs. **NOPAT** = EBIT × (1 − tax rate).
+2. **Return on invested capital:** ROIC = NOPAT ÷ (equity + borrowings − cash). New investment earns RONIC = the higher of ROIC and WACC.
+3. **Reinvestment rate** = growth ÷ RONIC, kept between 0% and 90%. Free cash flow = NOPAT × (1 − reinvestment rate).
+4. **WACC:**
+   - Cost of equity = the capitalisation rate (12% if none is entered).
+   - Cost of debt = finance costs ÷ borrowings, kept between 6% and 14% (9% if there are no borrowings). It is used after tax.
+   - Equity is weighted at market value (VWAP × shares) when a VWAP is known, otherwise at book value.
+5. **Forecast:** grow NOPAT for 5 years at the growth rate (default 6%). Terminal value = year-5 NOPAT × (1 + long-term growth) × (1 − its reinvestment rate) ÷ (WACC − long-term growth). Long-term growth defaults to 4%.
+6. **Defaults:** tax rate 25.17% (the new-regime corporate rate) unless the valuer enters another.
+
+### Peer EV/EBITDA multiple (`parsePeersCSV`)
+
+1. Peer EV = market cap + borrowings + minority interest − cash.
+2. Drop a peer if its EBITDA ≤ 0, its EV ≤ 0, or it has no market cap.
+3. With 5 or more peers, drop multiples outside 1.5 × the interquartile range.
+4. Use the **median** of the peers that are left. 4 to 8 peers are recommended.
+
+### Thin trading (SEBI ICDR "frequently traded" test)
+
+A share counts as thinly traded if shares traded in the 240 trading days before the valuation date are less than 10% of shares outstanding. It is also thinly traded if the valuer ticks "Listed but infrequently traded".
+
+## 2 · Suggested weights
+
+### Cases built from annual reports (`factSuggest`)
+
+A method is weighted only if it has a value for **both** companies, and both companies get the same weights, so the ratio compares like with like.
+
+| Situation | Market price | ECV / CCM / DCF | NAV |
+|---|---|---|---|
+| Market price and at least one earnings method available | 50% (25% if either company is thinly traded) | The rest, shared equally | 0% (going concern) |
+| Market price only | 50% if NAV is available, otherwise 100% | — | 50% if available |
+| Earnings methods only | — | 100%, shared equally | 0% |
+| NAV only | — | — | 100% |
+
+- Weights are whole percentages. Any rounding remainder goes to the first weighted method in the order DCF, ECV, CCM, MP, NAV.
+- **Confidence:** High with 3 or more weighted methods, Medium with 2, Low with 1.
+- A method with a value for only one company gets 0%, with a note saying what to add for the other company.
+
+### Published cases in the library (`suggestFor`, nearest precedent)
+
+1. Each company is described by seven facts, each with a weight in the comparison: listed (2), thinly traded (2), has projections (2), has listed peers (1.5), holding company (3), loss-making (2), financial sector (1).
+2. Find the 5 most similar companies in the other library cases. The case being viewed is always left out.
+3. Average their valuers' weights, closer cases counting more (weight ÷ (1 + distance)). Only methods this company has a value for are included.
+4. Round to multiples of 5% and give any remainder to the largest weight.
+5. If no precedent helps, share 100% equally over the available methods other than NAV.
+6. **Confidence:** High if the average distance is under 1, Medium under 3, otherwise Low.
+
+The Registered Valuer approves or changes the weights at **Gate 1**. The suggestion is never final on its own.
+
+## 3 · Consistency checks (`checks`)
+
+Checks 1–4 must pass before the valuer can approve the weights at Gate 1. Checks 5 and 6 are advisory: they don't block Gate 1, but the reason must be explained in the report.
+
+1. Same valuation date for both companies.
+2. Same currency.
+3. Every weighted method has a value.
+4. Weights add up to 100% for each company.
+5. *(advisory)* Methods available for both companies are weighted alike.
+6. *(advisory)* Weighted method values for each company are within 3× of each other (highest ÷ lowest).
+
+## 4 · Ratio (`ratioOf`, `ratioPair`)
+
+- **Relative value per share** = Σ (method value × weight).
+- **Exchange ratio** = relative value of the transferor ÷ relative value of the transferee, which is the number of transferee shares per transferor share.
+- **The ratio is stated in one of two forms,** with face values given as the standard wording requires:
+  - **Fixed transferee shares:** "1000 shares of the transferee for every N of the transferor", where N = 1000 ÷ ratio, rounded.
+  - **Fixed transferor shares:** "N shares of the transferee for every 100 (or 10) of the transferor", where N = ratio × 100 (or 10), rounded.
+- Fractional entitlements are consolidated and sold by a trustee.
+
+## 5 · Scenarios and the fairness review
+
+1. **Scenarios** (`scenarios`):
+   - Equal weights across the market and income methods (MP, CCM, DCF, ECV) available for both companies.
+   - Each of those methods on its own.
+   - The sample case uses its own named scenarios instead.
+2. **AI fairness review** passes only when all three of these hold:
+   - The arithmetic traces back to the inputs.
+   - The assumptions are consistent.
+   - The approved ratio sits inside the scenario range.
+
+   The review supports the valuer, Audit Committee and merchant banker. It is **not** the statutory fairness opinion.
+3. The Registered Valuer signs off the final ratio at **Gate 2**, after the Rule 8(3) details are complete.
+
+## Not modelled yet
+
+- Management projections for the DCF. The DCF is built from one year's figures.
+- Weighted-average profit (weights 1, 2, 3) and more than two years of profit for ECV.
+- Adjustments to book equity for NAV: revaluation of assets, removing goodwill or fictitious assets, contingent liabilities.
+- Control premiums and discounts for lack of marketability.
+- Different weights for the two companies when they are in different situations (for example one listed, one unlisted), beyond what the valuer sets at Gate 1.
