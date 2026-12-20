@@ -1534,7 +1534,12 @@ async function pageLines(doc, n){
       if (seg.length && isWord(p.s) && (prevNum || (prevEnd != null && p.x - prevEnd > 40))) { out.push(seg.join(" ")); seg = []; }
       seg.push(p.s); prevEnd = p.x + p.w; prevNum = isNum(p.s) || /\d\)?$/.test(p.s) && /^\(?-?[\d,]/.test(p.s); });
     if (seg.length) out.push(seg.join(" ")); });
-  return out.map(l => l.replace(/\s+/g," ").trim()).filter(Boolean);
+  return out.flatMap(arSplitRow).map(l => l.replace(/\s+/g," ").trim()).filter(Boolean);
+}
+/* Two statements printed side by side often come out as one row: "… 176.06 178.56 (b) Other income 33 1,387.07 453.91".
+   Start a new line where an item marker ((b), (iii), (3), II, B) and a label follow an amount, a dash or "Nil". */
+function arSplitRow(l){
+  return String(l).replace(/(\(?-?\d[\d,]*\.\d+\)?|\s[-–—]|\bNil)\s+(?=(\((?:[a-z]{1,2}|[ivx]{1,5}|\d{1,2})\)|[IVX]{1,5}|[A-H])\s+[A-Za-z][A-Za-z])/gi, "$1\n").split("\n");
 }
 /* what kind of page is this? Only the statements themselves count: not notes, cash flows, the auditor's report or highlights */
 function classifyPage(lines){
@@ -1568,8 +1573,12 @@ async function readStatements(file, onProgress){
     isinScan(all);
     for (const [sec, rx] of SECTOR_RX) { const k = (all.match(rx) || []).length; if (k) meta.kw[sec] = (meta.kw[sec] || 0) + k; }
     for (const m of all.matchAll(/(CIN\b[^A-Z0-9]{0,12})?\b([LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6})\b/g)) cins.set(m[2], (cins.get(m[2]) || 0) + (m[1] ? 10 : 1) + (m[2][0] === "L" ? 0.5 : 0));   /* ties go to the listed (L…) CIN */
-    if (!meta.face) { const m = all.match(/face value (of )?(₹|rs\.?|inr|re\.?|[A-Z`]\s)?\s*(\d+(\.\d+)?)\s*(\/-\s*)?(each|per share)/i); if (m && +m[3] > 0 && +m[3] <= 1000) meta.face = +m[3]; }
-    if (!meta.name && n <= 3) { const nm = lines.find(l => /\b(limited|ltd\.?)\s*$/i.test(l) && l.length < 80 && !/^(cin|registered)/i.test(l)); if (nm) meta.name = nm.trim(); }
+    if (!meta.face) { const m = all.match(/face value (of )?(₹|rs\.?|inr|re\.?|[A-Z`]\s)?\s*(\d+(\.\d+)?)\s*(\/-\s*)?(each|per share)/i); if (m && +m[3] > 0 && +m[3] <= 1000) meta.face = +m[3];
+      else { const m3 = all.match(/equity shares?\s*\(?\s*of\s*(₹|`|rs\.?|re\.?|inr)\s*(\d+(\.\d+)?)\s*(\/-\s*)?each/i) || all.match(/earnings per (equity )?share.{0,40}?(₹|`|rs\.?|re\.?)\s*()(\d+(\.\d+)?)\s*\/-\s*each/i);
+        const v = m3 ? +(m3[2] && !isNaN(+m3[2]) ? m3[2] : m3[4]) : 0; if (v > 0 && v <= 1000) meta.face = v; } }
+    const nmKey = n <= 3 ? "name" : "name2";
+    if (!meta[nmKey] && (n <= 3 || classifyPage(lines))) { const nm = lines.slice(0, n <= 3 ? 60 : 12).map(l => l.replace(/\s*\|.*$/, "").replace(/^.*?\b(of|by)\s+(?=(the\s+)?[A-Z][A-Za-z0-9&.,'()\- ]*\b(limited|ltd\.?)\s*$)/, "").replace(/^chartered accountants\s+/i, "").trim())
+        .find(l => /^[A-Z][A-Za-z0-9&.,'()\- ]*\b(limited|ltd\.?)$/i.test(l) && l.length < 70 && l.split(" ").length <= 8 && !/^(for|on behalf|cin|registered|the board|signed|subsidiary|associate)\b/i.test(l)); if (nm) meta[nmKey] = nm; }
     const c = { n, lines, cls: classifyPage(lines) }; seen.set(n, c); return c; };
   let order = [], how = "scan";
   try {
@@ -1594,6 +1603,7 @@ async function readStatements(file, onProgress){
   /* a listed company's report always carries its own L… CIN; U… CINs in it are usually subsidiaries' */
   /* no ISIN on the pages read: look through the rest of the report for it (text only, quick) */
   for (let n = 1; n <= N && !isins.size; n += 12) { await Promise.all([...Array(12)].map((_, j) => n + j).filter(x => x <= N && !seen.has(x)).map(async x => isinScan((await pageLines(doc, x)).join(" ")))); }
+  meta.name = meta.name || meta.name2 || "";
   meta.isin = [...isins].sort((a,b) => b[1]-a[1])[0]?.[0] || "";
   const ranked = [...cins].sort((a,b) => b[1]-a[1]); meta.cin = (ranked.find(([c]) => c[0] === "L") || ranked[0])?.[0] || "";
   /* statement pages plus their continuation pages (a balance sheet or P&L often runs onto a second page) */
@@ -1627,7 +1637,12 @@ const UNIT = [[/crores?|\bcr\.?\b/i, 1, "₹ crore"], [/lakhs?|lacs?/i, 0.01, "�
 /* strip dates, years and "face value ₹10" so they aren't read as amounts */
 function arClean(s){
   return s.replace(/(^|\s)\d{1,2}(\.\d)?[A-Z]?\s*(&|and)\s*\d{1,2}(\.\d)?[A-Z]?(?=\s)/g, " ").replace(/face value[^)]*\)?/gi, " ").replace(/\b\d{1,2}(st|nd|rd|th)?\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*,?\s+\d{4}\b/gi, " ")
-    .replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+\d{4}\b/gi, " ").replace(/\b(fy\s*)?20\d\d\s*[-–/]\s*\d{2,4}\b/gi, " ").replace(/\((₹|rs\.?|inr|in ₹|in rs\.?)\)/gi, " ");
+    .replace(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{1,2},?\s+\d{4}\b/gi, " ").replace(/\b(fy\s*)?20\d\d\s*[-–/]\s*\d{2,4}\b/gi, " ").replace(/\(\s*(₹|`|rs\.?|inr|in ₹|in rs\.?)\s*\)/gi, " ")
+    .replace(/\(\s*of\s*(₹|`|rs\.?|re\.?|inr)?\s*\d+(\.\d+)?\s*\/?-?\s*each\s*\)/gi, " ").replace(/(₹|`|rs\.?|re\.?)\s*\d+(\.\d+)?\s*\/-\s*each/gi, " ")
+    /* formula tags such as (1-2), (3-4), (V+VI), (VII-VIII), (5+6): references, not amounts */
+    .replace(/\(\s*(?:\d{1,2}|[IVX]{1,5})(?:\s*[-+–]\s*(?:\d{1,2}|[IVX]{1,5}))+\s*\)/g, " ")
+    /* a leading item marker: (a), (iii), (ia), (3), II, IX, B, 3. */
+    .replace(/^\s*(?:\((?:[a-zA-Z]{1,2}|[ivxIVX]{1,5}|\d{1,2})\)|(?:[IVX]{1,5}|[A-H])(?=\s+[A-Za-z])|\d{1,2}[.)](?=\s+[A-Za-z]))\s*/, " ");
 }
 function arNums(s){
   /* a dash among the figures means nil: count it as 0 so the columns stay aligned (only after the first figure, never in the label) */
@@ -1636,8 +1651,13 @@ function arNums(s){
   let v = toks.map(t => ({ raw: t, n: (/^\(.*\)$/.test(t) || t.startsWith("-") ? -1 : 1) * Number(t.replace(/[(),\-]/g,"")) }));
   if (v.length >= 3 && /^\(?\d{1,2}(\.\d{1,2})?\)?$/.test(v[0].raw) && !/[.,]\d{2}\)?$/.test(v[0].raw)) v = v.slice(1);   /* note number column */
   else if (v.length >= 3 && /^\d{1,2}\.\d{1,2}$/.test(v[0].raw) && v.length > 3) v = v.slice(1);
+  if (v.length === 1 && /^\d{1,2}$/.test(v[0].raw) && /[A-Za-z]{3}/.test(cs)) return [];   /* "Tax Expense 22": note number only */
   return v.map(x => x.n).filter(n => isFinite(n));
 }
+function arLabels(line){ const lab = arLabel(line), out = [lab];
+  for (const m of lab.matchAll(/\((?:[a-z]{1,2}|[ivx]{1,5}|\d{1,2})\)\s+(?=[A-Za-z]{2})/gi)) out.push(lab.slice(m.index + m[0].length).trim());
+  return out; }
+const arLabelHit = (rx, l) => arLabels(l).some(x => rx.test(x));
 function arLabel(line){ const s = arClean(line), i = s.search(/\(?-?\d[\d,]*(\.\d+)?\)?(\s|$)/); return (i < 0 ? s : s.slice(0, i)).replace(/^[\s•\-–—]+(?=[A-Za-z])/, "").replace(/^[\s•\-–(]*([ivx]+|[a-z]|\d+)[).]\s+/i, "").replace(/\s+/g," ").trim(); }
 function parseAnnualReport(st){
   const pages = st.pages, pick = pages.some(p => p.sa && !p.cons) ? pages.filter(p => p.sa && !p.cons) : pages;
@@ -1646,7 +1666,7 @@ function parseAnnualReport(st){
   const uP = pick.map(unitOf).find(Boolean); const factor = uP ? uP[1] : 1e-7; out.unit = uP ? uP[2] : "₹ (rupees)";
   const hits = (key, kind) => { const res = [];
     for (const rx of AR_RX[key]) { for (const p of pick.filter(p => p.k === kind || p.k === "both")) for (const l of p.lines) { const ns = arNums(l);
-      if (ns.length && rx.test(arLabel(l))) res.push({ cur: ns[0], prev: ns.length > 1 ? ns[1] : null, page: p.n }); }
+      if (ns.length && arLabelHit(rx, l)) res.push({ cur: ns[0], prev: ns.length > 1 ? ns[1] : null, page: p.n }); }
       if (res.length) return res; }
     return res; };
   const one = (key, kind, scale = true) => { const h = hits(key, kind)[0]; if (!h) return null; out.pg[key] = h.page; const f = scale ? factor : 1; return { cur: h.cur*f, prev: h.prev==null ? null : h.prev*f }; };
@@ -1665,6 +1685,11 @@ function parseAnnualReport(st){
     debt: bh.length ? bh.reduce((s,h) => s + h.cur*factor, 0) : null, cin: st.meta.cin, name: st.meta.name, face: st.meta.face });
   const kw = Object.entries(st.meta.kw || {}).sort((a,b) => b[1]-a[1]);
   out.sector = kw[0]?.[0] || null; out.sector2 = kw[1] && kw[1][1] >= kw[0][1] * 0.5 ? kw[1][0] : null;   /* a second business when it is at least half as prominent */
+  /* reports often print two EPS lines (e.g. before and after regulatory deferral balances) and a face value the text scan can miss:
+     choose the EPS line and standard face value for which share capital ÷ face value ≈ profit ÷ EPS */
+  if (out.cap > 0 && out.pat > 0) { const ec = hits("eps","pl").map(h => h.cur).filter(v => v > 0), faces = out.face > 0 ? [out.face, 1, 2, 5, 10, 100] : [1, 2, 5, 10, 100];
+    let best = null; for (const e of ec) for (const fv of faces) { const d = Math.abs(Math.log((out.cap / fv) / (out.pat / e))); if (!best || d < best.d - 1e-9) best = { d, e, fv }; }
+    if (best && best.d < Math.log(1.15)) { out.eps = best.e; if (!(out.face > 0) || best.fv !== out.face) { out.face = best.fv; out.faceHow = "checked against profit ÷ EPS"; } } }
   if (out.cap > 0 && out.face > 0) { out.shares = out.cap / out.face; out.pg.shares = out.pg.cap; out.sharesHow = "equity share capital ÷ face value"; }
   else if (out.pat && out.eps && out.eps > 0) { out.shares = out.pat / out.eps; out.pg.shares = out.pg.eps; out.sharesHow = "profit for the year ÷ basic EPS"; }
   /* cross-checks: different reports lay out their statements differently, so FinValue tests what it read against accounting identities.
@@ -1674,7 +1699,7 @@ function parseAnnualReport(st){
   const tT = one("taxT","pl"), tC = one("taxC","pl"), tD = one("taxD","pl"), tax = tT?.cur ?? (tC || tD ? (tC?.cur || 0) + (tD?.cur || 0) : null);
   if (out.pbt != null && tax != null) {
     const want = out.pbt - tax;
-    const all = []; for (const rx of AR_RX.pat) for (const p of pick.filter(p => p.k === "pl" || p.k === "both")) for (const l of p.lines) { const ns = arNums(l); if (ns.length && rx.test(arLabel(l))) all.push({ cur: ns[0]*factor, prev: ns.length > 1 ? ns[1]*factor : null, page: p.n }); }
+    const all = []; for (const rx of AR_RX.pat) for (const p of pick.filter(p => p.k === "pl" || p.k === "both")) for (const l of p.lines) { const ns = arNums(l); if (ns.length && arLabelHit(rx, l)) all.push({ cur: ns[0]*factor, prev: ns.length > 1 ? ns[1]*factor : null, page: p.n }); }
     const hit = all.find(h => ok(h.cur, want));
     if (ok(out.pat, want)) out.chk.pat = "✓ = PBT − tax";
     else if (hit) { out.pat = hit.cur; out.patPrev = hit.prev; out.pg.pat = hit.page; out.chk.pat = "✓ = PBT − tax (chosen from several profit lines)"; }
