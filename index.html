@@ -785,12 +785,14 @@ footer{border-color:var(--line)}
     <h2 id="authTitle">Log in</h2>
     <div class="setup" id="setupNote" hidden>Supabase is not configured yet. Add your project URL and anon key in <code>CONFIG</code> at the bottom of this file. Until then the sandbox opens without login.</div>
     <p class="small mute" id="authHint" hidden></p>
+    <div id="googleRow"><button class="btn ghost" type="button" id="googleBtn" style="width:100%;justify-content:center"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
+      <p class="small mute" style="text-align:center;margin:14px 0 4px">or use your email</p></div>
     <div id="emailRow"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
     <div id="pwRow"><div style="display:flex;justify-content:space-between;align-items:baseline"><label for="pw" id="pwLabel">Password</label><button type="button" class="linkbtn" id="forgotBtn">Forgot password?</button></div><input id="pw" type="password" autocomplete="current-password" minlength="6" required></div>
     <div id="pw2Row" hidden><label for="pw2">Confirm new password</label><input id="pw2" type="password" autocomplete="new-password" minlength="6"></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><button class="btn" id="authSubmit" type="submit">Log in</button><button class="btn ghost" type="button" id="toggleMode">Create an account</button></div>
     <div class="msg" id="authMsg" role="status"></div>
-    <p class="small mute" style="margin-top:24px">Use a test email and password only. Authentication is handled by Supabase Auth.</p>
+    <p class="small mute" style="margin-top:24px">Sign in with Google, or use a test email and password. Authentication is handled by Supabase Auth.</p>
   </form>
 </div>
 </div>
@@ -830,9 +832,9 @@ if (authHash.has("error_description")) {
   const msg = authHash.get("error_code")==="otp_expired" ? "That email link was already used or has expired. If you confirmed before, just log in below." : authHash.get("error_description");
   history.replaceState(null, "", location.pathname + "#login");
   addEventListener("DOMContentLoaded", () => {}); setTimeout(() => { const m = document.getElementById("authMsg"); if (m){ m.className = "msg err"; m.textContent = msg; } }, 0);
-} else if (authHash.has("access_token") && authHash.get("type")!=="recovery") {
-  setTimeout(() => { history.replaceState(null, "", location.pathname + "#kyc"); route(); }, 800);
 }
+/* Google sign-in and email-confirmation links come back with #access_token=…; Supabase reads it, then we move on to KYC or the workspace */
+const tokenReturn = authHash.has("access_token") && authHash.get("type")!=="recovery";
 const recoveryLink = authHash.get("type")==="recovery";
 /* ---------- routing ---------- */
 const views = ["kyc","home","how","try","trust","team","login"];
@@ -926,6 +928,7 @@ function setMode(m, msg){
   mode = m; signup = m==="signup";
   const T = { login:["Sign in","Sign in","New here? Create an account"], signup:["Create an account","Create account","I have an account"], forgot:["Reset your password","Send reset link","Back to sign in"], reset:["Set a new password","Save new password","Back to sign in"] }[m];
   $("authTitle").textContent = T[0]; $("authSubmit").textContent = T[1]; $("toggleMode").textContent = T[2];
+  $("googleRow").hidden = !(m==="login"||m==="signup");
   $("emailRow").hidden = m==="reset"; $("pwRow").hidden = m==="forgot"; $("pw2Row").hidden = m!=="reset"; $("forgotBtn").hidden = m!=="login";
   $("pwLabel").textContent = m==="reset" ? "New password" : "Password";
   $("pw").autocomplete = m==="login" ? "current-password" : "new-password";
@@ -933,6 +936,15 @@ function setMode(m, msg){
   $("authHint").textContent = m==="forgot" ? "Enter your account email. We'll send a link that lets you choose a new password." : m==="reset" ? "Choose a new password of at least 8 characters." : m==="signup" ? "Use your work email. After confirming it, you'll complete KYC (step 2)." : "";
   const el = $("authMsg"); el.className = "msg" + (msg ? " "+msg[0] : ""); el.textContent = msg ? msg[1] : "";
 }
+$("googleBtn").addEventListener("click", async () => {
+  const m = $("authMsg"); const say = (c,t) => { m.className = "msg "+c; m.textContent = t; };
+  if (!sb) return say("err", "Supabase isn't configured yet. Add the URL and anon key in CONFIG.");
+  say("", "Opening Google…"); $("googleBtn").disabled = true;
+  try { const r = await fetch(CONFIG.supabaseUrl + "/auth/v1/settings", { headers: { apikey: CONFIG.supabaseAnonKey } }); const j = await r.json();
+    if (r.ok && !j?.external?.google) { $("googleBtn").disabled = false; return say("err", "Google sign-in isn't switched on yet: the FinValue team has to enable the Google provider in Supabase. Use email and password for now."); } } catch(e) {}
+  const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } });
+  if (error){ $("googleBtn").disabled = false; say("err", /provider is not enabled|unsupported provider/i.test(error.message) ? "Google sign-in isn't switched on yet: the FinValue team has to enable the Google provider in Supabase." : error.message); }
+});
 $("toggleMode").addEventListener("click", () => setMode(mode==="login" ? "signup" : "login"));
 $("forgotBtn").addEventListener("click", () => setMode("forgot"));
 const goNext = k => { authReady = true; const t = k?.status==="approved" ? "try" : "kyc"; if (location.hash==="#"+t) route(); else location.hash = t; };
@@ -1022,7 +1034,11 @@ $("kycForm").addEventListener("submit", async e => {
 function startRecovery(){ history.replaceState(null, "", location.pathname + "#login"); route(); setMode("reset"); }
 if (recoveryLink) setTimeout(startRecovery, 0);
 if (sb){
-  sb.auth.getSession().then(async ({data}) => { if (!recoveryLink) await admit(data.session?.user || null); authReady = true; if (!recoveryLink) route(); });
+  sb.auth.getSession().then(async ({data}) => { if (recoveryLink) { authReady = true; return; }
+    const k = await admit(data.session?.user || null); authReady = true;
+    if (tokenReturn && user) { history.replaceState(null, "", location.pathname + "#" + (k?.status==="approved" ? "try" : "kyc")); }
+    else if (tokenReturn) history.replaceState(null, "", location.pathname + "#login");
+    route(); });
   sb.auth.onAuthStateChange((ev, s) => { if (ev==="PASSWORD_RECOVERY") { setTimeout(startRecovery, 0); return; } if (!s) { user = null; kyc = null; paintAuth(); route(); } });
 }
 setMode("login");
