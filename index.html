@@ -1369,23 +1369,72 @@ function gapPanel(){
   if (!need.length) return `<div class="note" style="margin:10px 0"><b>All four methods have values for both companies.</b></div>`;
   return `<div class="note warn" style="margin:10px 0"><b>For a complete valuation, add:</b><ul class="small" style="margin:6px 0 0">${need.join("")}</ul><p class="small mute" style="margin:6px 0 0">Weights update as soon as a file is added.</p></div>`;
 }
+/* How reliable each method is for ONE company, from its own facts (1 = normal; below 1 = less reliable here; above 1 = more).
+   Rules (see CALCULATION_RULES.md §2):
+   MP  · liquidity, SEBI ICDR: shares traded in 240 days ≥ 50% of shares → 1.25 (deep market), 10–50% → 1.0, < 10% (thinly traded) → 0.5,
+         not testable (< 240 days of prices) → 0.9; fewer than 90 trading days in the VWAP window → × 0.8.
+   ECV · earnings stability: profit change ≤ 15% → 1.15, 15–35% → 0.9, > 35% → 0.65, one year only → 0.8; profit after tax above profit before tax (one-off items) → × 0.75.
+   DCF · no management projections → 0.8; profit growing > 15% → × 1.25 (only the DCF prices growth); profit falling > 15% → × 0.85;
+         return on capital below WACC → × 0.85 (growth adds little value, the DCF repeats the earnings value).
+   CCM · peers: 5+ → 1.1, 4 → 1.0, 3 → 0.8, fewer → 0.5; highest/lowest peer multiple > 3× → × 0.8; bank / NBFC → × 0.3 (EV/EBITDA doesn't fit lenders).
+   NAV · going concern → base 0, unless: bank / NBFC or holding company → base 20 (book value drives their value); return on equity below the
+         capitalisation rate → base 10 (the assets earn less than their cost, so book value acts as a floor); no earnings method at all → base 40. */
+function methodFactors(c, co){
+  const i = co==="a"?0:1, f = arFacts(c, co), k = c[co] || {}, x = {}, why = { MP:[], CCM:[], DCF:[], ECV:[], NAV:[] }, pc0 = v => Math.round(v*100) + "%";
+  /* MP: liquidity */
+  if (f.thin) { x.MP = 0.5; why.MP.push(f.turnover != null ? `only ${pc0(f.turnover)} of shares traded in 240 days (thinly traded under SEBI ICDR)` : "marked as thinly traded"); }
+  else if (f.turnover != null && f.px?.n240 >= 240) { x.MP = f.turnover >= 0.5 ? 1.25 : 1; why.MP.push(`${pc0(f.turnover)} of shares traded in 240 days (${f.turnover >= 0.5 ? "deep, liquid market" : "frequently traded"})`); }
+  else { x.MP = 0.9; why.MP.push("trading frequency can't be tested (less than a year of prices)"); }
+  if (f.px && f.px.n < 90) { x.MP *= 0.8; why.MP.push(`VWAP window has only ${f.px.n} trading days`); }
+  /* ECV: earnings stability */
+  if (f.growth == null) { x.ECV = 0.8; why.ECV.push("only one year of profit"); }
+  else { const g = Math.abs(f.growth); x.ECV = g <= 0.15 ? 1.15 : g <= 0.35 ? 0.9 : 0.65;
+    why.ECV.push(`profit ${f.growth >= 0 ? "up" : "down"} ${pc0(g)} in a year (${g <= 0.15 ? "stable, so capitalising it is fair" : g <= 0.35 ? "moderately volatile" : "volatile, so today's profit is a weak guide"})`); }
+  if (f.oneOff) { x.ECV *= 0.75; why.ECV.push("profit after tax above profit before tax (one-off items)"); }
+  /* DCF: no projections, growth, return on capital */
+  x.DCF = 0.8; why.DCF.push("no management projections (built from one year)");
+  if (f.growth != null && f.growth > 0.15) { x.DCF *= 1.25; why.DCF.push(`profit growing ${pc0(f.growth)}, and only the DCF prices growth`); }
+  else if (f.growth != null && f.growth < -0.15) { x.DCF *= 0.85; why.DCF.push("profit falling"); }
+  const fg = c.arx?.figs ? Object.fromEntries(Object.entries(c.arx.figs).map(([kk, v]) => [kk, v[i]])) : null;
+  const d = fg ? arValues(fg, { cap: c.arx.assume?.cap, vwap: c.rows.MP?.[i], dcf: c.arx.assume }).dcf : null;
+  if (d && d.roic < d.wacc) { x.DCF *= 0.85; why.DCF.push(`return on capital ${pc0(d.roic)} below WACC ${pc0(d.wacc)}`); }
+  /* CCM: peer quality and sector fit */
+  const pe = f.pe;
+  if (pe) { x.CCM = pe.n >= 5 ? 1.1 : pe.n === 4 ? 1 : pe.n === 3 ? 0.8 : 0.5; why.CCM.push(`${pe.n} usable peers`);
+    if (pe.lo > 0 && pe.hi / pe.lo > 3) { x.CCM *= 0.8; why.CCM.push(`peer multiples range ${fmt(pe.lo)}× to ${fmt(pe.hi)}×`); } }
+  else x.CCM = 1;
+  if (k.fin) { x.CCM *= 0.3; why.CCM.push("financial company: EV/EBITDA doesn't fit lenders"); }
+  /* NAV: base share, not a multiplier */
+  x.NAVbase = 0;
+  if (k.fin || k.holding) { x.NAVbase = 20; why.NAV.push(k.fin ? "financial company: book value drives value" : "holding company: value sits in its assets"); }
+  else if (f.roe != null && f.cap && f.roe * 100 < f.cap) { x.NAVbase = 10; why.NAV.push(`return on equity ${pc0(f.roe)} below the ${f.cap}% capitalisation rate, so book value acts as a floor`); }
+  else why.NAV.push(f.roe != null && f.cap ? `return on equity ${pc0(f.roe)} above the ${f.cap}% capitalisation rate: earnings, not book value, set the value` : "going concern: earnings, not book value, set the value");
+  return { x, why };
+}
+const BASE_W = { MP:40, CCM:20, DCF:20, ECV:20 };
 function factSuggest(c, co){
-  /* only methods with a value for BOTH companies are weighted, and both get the same weights, so the ratio compares like with like */
-  const i = co==="a"?0:1, has = m => c.rows[m]?.[0] != null && c.rows[m]?.[1] != null, f = arFacts(c, co), of = arFacts(c, co==="a"?"b":"a");
-  const earn = ["DCF","ECV","CCM"].filter(has), w = ORDER.map(() => 0), set = (m, v) => { w[ORDER.indexOf(m)] = v; };
-  let rule;
-  const mpW = f.thin || of.thin ? 25 : 50;   /* thinly traded shares (either company): the price is less reliable, so it carries less */
-  if (has("MP") && earn.length) { set("MP", mpW); earn.forEach(m => set(m, (100-mpW)/earn.length)); rule = "mp+earn"; }
-  else if (has("MP")) { set("MP", has("NAV") ? 50 : 100); if (has("NAV")) set("NAV", 50); rule = "mp-only"; }
-  else if (earn.length) { earn.forEach(m => set(m, 100/earn.length)); rule = "earn"; }
-  else if (has("NAV")) { set("NAV", 100); rule = "nav-only"; }
-  /* whole percentages; any rounding remainder goes to the first earnings-based method (DCF, then ECV), never to market price */
-  const r = w.map(x => Math.floor(x)), d = 100 - sum(r); if (d && sum(r)) { const k = ["DCF","ECV","CCM","MP","NAV"].map(m => ORDER.indexOf(m)).find(j => r[j] > 0); r[k] += d; }
+  /* only methods with a value for BOTH companies are weighted, and both get the same weights (the two companies' factors are averaged),
+     so the ratio compares like with like; but the weights now move with each case's facts instead of a fixed 50/16/18/16/0 */
+  const has = m => c.rows[m]?.[0] != null && c.rows[m]?.[1] != null, f = arFacts(c, co);
+  const A = methodFactors(c, "a"), B = methodFactors(c, "b"), me = co==="a" ? A : B;
+  const earn = ["DCF","ECV","CCM"].filter(has);
+  const raw = ORDER.map(m => {
+    if (!has(m)) return 0;
+    if (m === "NAV") return earn.length ? Math.max(A.x.NAVbase, B.x.NAVbase) : 40;
+    return BASE_W[m] * (A.x[m] + B.x[m]) / 2; });
+  let tot = sum(raw);
+  const w = tot ? raw.map(v => Math.round(v / tot * 100 / 5) * 5) : ORDER.map(() => 0);
+  /* a method with weight in the model keeps at least 5%; the rounding remainder goes to the largest weight */
+  raw.forEach((v, j) => { if (v > 0 && !w[j]) w[j] = 5; });
+  const dd = 100 - sum(w); if (tot && dd) w[w.indexOf(Math.max(...w))] += dd;
+  const rule = has("MP") && earn.length ? "mp+earn" : has("MP") ? "mp-only" : earn.length ? "earn" : has("NAV") ? "nav-only" : null;
+  const r = w;
   const n = ORDER.filter(has).filter(m => r[ORDER.indexOf(m)] > 0).length;
-  const conf = n >= 3 ? "High" : n === 2 ? "Medium" : "Low (one method carries all the weight)";
+  const avgF = (() => { const ms = ORDER.filter(m => m !== "NAV" && has(m)); return ms.length ? ms.reduce((s, m) => s + (A.x[m] + B.x[m]) / 2, 0) / ms.length : 0; })();
+  const conf = n >= 3 ? (avgF >= 0.8 ? "High" : "Medium (several methods are less reliable here)") : n === 2 ? "Medium" : "Low (one method carries all the weight)";
   const profile = [f.listed ? (f.thin ? "listed, thinly traded" : "listed") : f.unlistedKnown ? "unlisted" : null, f.pat > 0 ? "profitable" : f.pat != null ? "loss-making" : null,
     "going concern", f.oneOff ? "one-off items in profit" : null, has("DCF") ? "has projections" : "no projections"].filter(Boolean).join(", ");
-  return { w: r, f: {}, facts: f, rule, conf, profile, nb: [], byRule: true };
+  return { w: r, f: {}, facts: f, rule, conf, profile, nb: [], byRule: true, drivers: { a: A, b: B } };
 }
 const crf = x => x == null ? "NA" : "₹" + x.toLocaleString("en-IN", { maximumFractionDigits: 0 }) + " cr";
 const pct = x => (x*100).toLocaleString("en-IN", { maximumFractionDigits: 1 }) + "%";
@@ -1393,6 +1442,8 @@ function factReason(m, co){
   const i = co==="a"?0:1, s = suggestFor(D, co), f = s.facts, j = ORDER.indexOf(m), wt = s.w[j], v = D.rows[m]?.[i];
   const oc = co==="a"?"b":"a", of = arFacts(D, oc), nm = f.name, earnNames = ["ECV","CCM","DCF"].filter(x => D.rows[x]?.[i] != null).map(x => METH[x].replace(/ method.*/,""));
   const share = wt ? `Weight ${wt}%: ` : "Weight 0%: ";
+  const dv = s.drivers, drv = mm => dv ? [["a",dv.a],["b",dv.b]].map(([k, x]) => x.why[mm].length ? `${D[k].name}: ${x.why[mm].join(", ")}` : "").filter(Boolean).join("; ") : "";
+  const scaled = (mm, base) => ` In FinValue's model it starts at ${base}% and is scaled by how reliable it is for both companies (${drv(mm)}), which gives ${wt}% here.`;
   const ov = D.rows[m]?.[co==="a"?1:0];
   if (v != null && ov == null && m !== "NAV") return `Weight 0% for now: ${nm} has a value here (₹${fmt(v)}), but ${of.name} doesn't yet. The same methods have to be used for both companies so the ratio compares like with like. ${m === "MP" ? "Add " + of.name + "'s NSE/BSE price history" : m === "CCM" ? "Add a peers file for " + of.name : "Check " + of.name + "'s figures"} and this method is weighted for both.`;
   const pages = p => p ? ` (annual report ${p})` : "";
@@ -1402,10 +1453,10 @@ function factReason(m, co){
       const turn = f.turnover == null ? "" : px.n240 < 240
         ? ` In the ${px.n240} trading days in the file, ${pct(f.turnover)} of its shares changed hands. SEBI's ICDR test for frequently traded shares (at least 10% traded) uses 240 trading days, so download a full year of prices to run it properly.`
         : ` In the last 240 trading days ${pct(f.turnover)} of its shares changed hands, ${f.turnover >= 0.10 ? "above the 10% that SEBI's ICDR rules use to call shares frequently traded, so the price is reliable" : "below the 10% that SEBI's ICDR rules use to call shares frequently traded, so the price is less reliable"}.`;
-      return `${share}${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""} and its shares trade on the exchanges, so the price investors actually pay is the most direct, independent evidence of value, and shareholders will judge the ratio against it. VWAP ₹${fmt(v)} is the higher of the 90-day and 10-day volume-weighted average prices${src}, the SEBI ICDR pricing convention; it smooths out daily swings and short-term spikes.${turn} ${f.thin ? "Because trading is thin, market price carries 25% and the earnings-based methods share the rest." : "Indian swap-ratio reports for listed companies often give market price the largest single weight, so here it carries half and the earnings-based methods share the rest."}`;
+      return `${share}${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""} and its shares trade on the exchanges, so the price investors actually pay is the most direct, independent evidence of value, and shareholders will judge the ratio against it. VWAP ₹${fmt(v)} is the higher of the 90-day and 10-day volume-weighted average prices${src}, the SEBI ICDR pricing convention; it smooths out daily swings and short-term spikes.${turn} Indian swap-ratio reports for listed companies often give market price the largest single weight.${scaled("MP", 40)}`;
     }
-    return f.listed ? `Not used. ${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""}, so market price would normally be one of the main methods, but no NSE/BSE share price history was provided and FinValue never makes up a price. Adding the NSE/BSE price CSV in step 4 brings it in at 50% (25% if the shares turn out to be thinly traded). Without it, the ratio rests on book figures only, so treat it as a first estimate.`
-      : `Not used. No share price history was provided for ${nm}. If its shares are listed and traded, add the NSE/BSE price CSV in step 4: market price would then normally be one of the main methods (50%). If it is unlisted, there is no market price and this method doesn't apply.`;
+    return f.listed ? `Not used. ${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""}, so market price would normally be one of the main methods, but no NSE/BSE share price history was provided and FinValue never makes up a price. Adding the NSE/BSE price CSV in step 4 brings it in as one of the main methods (more if the shares trade heavily, less if thinly). Without it, the ratio rests on book figures only, so treat it as a first estimate.`
+      : `Not used. No share price history was provided for ${nm}. If its shares are listed and traded, add the NSE/BSE price CSV in step 4: market price would then normally be one of the main methods. If it is unlisted, there is no market price and this method doesn't apply.`;
   }
   if (m === "DCF") {
     const fg = D.arx ? Object.fromEntries(Object.entries(D.arx.figs).map(([k, x]) => [k, x[i]])) : null;
@@ -1416,12 +1467,13 @@ function factReason(m, co){
       + (d ? `No management projections are public, so FinValue starts from this year's report: operating profit (profit before tax + finance costs) ${crf(d.ebit)}, ${crf(d.nopat)} after ${pc(d.tx)} tax. ${nm} earns ${pc(d.roic)} on the capital invested in it (equity + borrowings − cash). New investment is assumed to earn ${pc(d.ronic)}${d.ronic > d.roic ? " (its WACC: new projects are assumed to at least cover their cost of capital)" : " (its current return)"}, so growing at ${pc(d.g)} a year means reinvesting ${pc(d.rrG)} of profit; only the rest is free cash flow. After 5 years growth settles at ${pc(d.gT)}. Cash flows are discounted at a WACC of ${pc(d.wacc)}: cost of equity ${pc(d.ke)} (the same rate as earnings capitalisation) and cost of debt ${pc(d.kd)} before tax (finance costs ÷ borrowings), weighted by ${d.mkt ? "market value of equity (VWAP × shares)" : "book equity, because no share price was given"} and borrowings. Enterprise value ${crf(d.ev)}, less borrowings, plus cash, gives ₹${fmt(v)} per share. `
          + (d.roic < d.wacc ? `Its current return on capital is below its WACC, so growth adds little value and the DCF lands close to the earnings value. ` : `Its return on capital is above its WACC, so growth adds value, which is why the DCF is above the earnings value. `)
          + `These growth and discount rates are FinValue's defaults (editable when you read the reports); the valuer should confirm them or replace them with management projections.` : "")
-      + (s.rule === "mp+earn" ? " It shares the weight not given to market price equally with the other earnings-based methods." : " It is weighted equally with the other earnings-based methods that have a value.");
+      + scaled("DCF", 20);
   }
   if (m === "CCM") {
     if (v != null) { const pe = f.pe, mult = D.arx?.assume?.["mult"+(co==="a"?"A":"B")];
       const peerTxt = pe ? ` The ${fmt(pe.mult)}× multiple is the median of ${pe.n} listed peers (${pe.peers.map(x => `${x.name} ${fmt(x.m,1)}×`).join(", ")})${pe.dropped.length ? `; left out: ${pe.dropped.map(d => `${d.name} (${d.why})`).join(", ")}` : ""}. The median is used because one unusual peer can't move it much.${pe.warn ? " Caution: "+pe.warn+"." : ""}` : "";
-      return `${share}EBITDA ${crf(f.ebitda)} (profit before tax + finance costs + depreciation − other income) × ${mult ? fmt(mult)+"× " : ""}peer EV/EBITDA, less borrowings ${crf(f.debt)}, plus cash ${crf(f.cash)}, gives the equity value. This shows what investors pay today for similar listed businesses, so it checks the earnings method against the market, and EBITDA is less affected than profit by differences in borrowing and depreciation.${peerTxt}`; }
+      const ccmW = scaled("CCM", 20);
+      return `${share}EBITDA ${crf(f.ebitda)} (profit before tax + finance costs + depreciation − other income) × ${mult ? fmt(mult)+"× " : ""}peer EV/EBITDA, less borrowings ${crf(f.debt)}, plus cash ${crf(f.cash)}, gives the equity value. This shows what investors pay today for similar listed businesses, so it checks the earnings method against the market, and EBITDA is less affected than profit by differences in borrowing and depreciation.${peerTxt}${ccmW}`; }
     return `Not used. No comparable companies file was given.${f.ebitda > 0 ? ` The report gives an EBITDA of ${crf(f.ebitda)}, so a file of 4 to 8 listed peers (see "Where to get the share price and peers files") is all this method needs.` : ""}`;
   }
   if (m === "ECV") {
@@ -1433,16 +1485,16 @@ function factReason(m, co){
     parts.push(`The same ${f.cap}% rate is applied to both companies, so the comparison is like for like.`);
     if (f.growth != null && Math.abs(f.growth) >= 0.2) parts.push(`Profit ${f.growth > 0 ? "rose" : "fell"} ${pct(Math.abs(f.growth))} in one year, another reason to average the two years.`);
     if (f.oneOff) parts.push(`Check before approving: profit after tax (${crf(f.pat)}) is higher than profit before tax (${crf(f.pbt)}). This usually means exceptional items or profit from discontinued operations (for example a demerger). If so, replace the profit with the continuing figure, because one-off profit isn't maintainable.`);
-    parts.push(s.rule === "mp+earn" ? `It shares the 50% not given to market price${earnNames.length > 1 ? " equally with "+earnNames.filter(x => !/^Earnings/.test(x)).join(" and ") : ""}.`
-      : earnNames.length > 1 ? `It is weighted equally with ${earnNames.filter(x => !/^Earnings/.test(x)).join(" and ")}, the other earnings-based method${earnNames.length > 2 ? "s" : ""} with a value.`
+    parts.push(earnNames.length > 1 || D.rows.MP?.[i] != null ? scaled("ECV", 20).trim()
       : `It is the only earnings-based method with a value for ${nm}, so it carries ${wt}%. Add the price history or a peer multiple to spread the weight across more methods.`);
     return share + parts.join(" ");
   }
   if (m === "NAV") {
     if (v == null) return "Not used. Total equity was not found or is not positive.";
     const ecv = D.rows.ECV?.[i], cmp = ecv != null && f.roe != null && f.cap ? ` ${nm} earns ${pct(f.roe)} on its equity, ${f.roe*100 < f.cap ? "below" : "above"} the ${f.cap}% capitalisation rate, which is why book value per share (₹${fmt(v)}) is ${v > ecv ? "higher" : "lower"} than the earnings value (₹${fmt(ecv)}).` : "";
+    if (wt && ["ECV","CCM","DCF"].some(x => D.rows[x]?.[0] != null && D.rows[x]?.[1] != null)) return `${share}Both companies carry on as going concerns, so book value is normally only a cross-check, but here it carries some weight (${drv("NAV")}). Book value per share = total equity ${crf(f.equity)}${pages(f.pgEq)} ÷ ${fmt(f.shares)} cr shares.${cmp}`;
     if (wt) return `${share}No earnings-based method has a value for ${nm}, so book value (total equity ${crf(f.equity)} ÷ ${fmt(f.shares)} cr shares) is the only basis available.${cmp}`;
-    return `${share}Book value per share = total equity ${crf(f.equity)}${pages(f.pgEq)} ÷ ${fmt(f.shares)} cr shares. Both companies carry on as going concerns and none of their assets are being sold, so book value shows what was spent on the assets, not what they will earn for shareholders. In mergers of going concerns, Indian valuers often give it 0% and show it only as a cross-check.${cmp}`;
+    return `${share}Book value per share = total equity ${crf(f.equity)}${pages(f.pgEq)} ÷ ${fmt(f.shares)} cr shares. Both companies carry on as going concerns and none of their assets are being sold, so book value shows what was spent on the assets, not what they will earn for shareholders. In mergers of going concerns, Indian valuers often give it 0% and show it only as a cross-check (${drv("NAV")}).${cmp}`;
   }
   return "";
 }

@@ -51,15 +51,27 @@ A share counts as thinly traded if shares traded in the 240 trading days before 
 
 A method is weighted only if it has a value for **both** companies, and both companies get the same weights, so the ratio compares like with like.
 
-| Situation | Market price | ECV / CCM / DCF | NAV |
-|---|---|---|---|
-| Market price and at least one earnings method available | 50% (25% if either company is thinly traded) | The rest, shared equally | 0% (going concern) |
-| Market price only | 50% if NAV is available, otherwise 100% | — | 50% if available |
-| Earnings methods only | — | 100%, shared equally | 0% |
-| NAV only | — | — | 100% |
+Until Dec 2026 this was a fixed table (market price 50%, the rest split equally), so every listed case came out at 50/16/18/16/0. Now each method's weight is scaled by how reliable it is for these two companies.
 
-- Weights are whole percentages. Any rounding remainder goes to the first weighted method in the order DCF, ECV, CCM, MP, NAV.
-- **Confidence:** High with 3 or more weighted methods, Medium with 2, Low with 1.
+**1. Starting weights** (going concern, common Indian swap-ratio practice; market price is usually the largest single weight for listed companies): MP 40, CCM 20, DCF 20, ECV 20, NAV 0.
+
+**2. Reliability factor for each company** (1 = normal):
+
+| Method | Factor |
+|---|---|
+| Market price | Shares traded in 240 days ≥ 50% of shares: 1.25 · 10–50%: 1.0 · below 10% (thinly traded, SEBI ICDR): 0.5 · can't be tested (under 240 days of prices): 0.9. VWAP window under 90 trading days: × 0.8 |
+| Earnings capitalisation | Profit change in a year ≤ 15%: 1.15 · 15–35%: 0.9 · over 35%: 0.65 · only one year: 0.8. Profit after tax above profit before tax (one-off items): × 0.75 |
+| DCF | No management projections: 0.8. Profit growing over 15%: × 1.25 (only the DCF prices growth) · falling over 15%: × 0.85. Return on capital below WACC: × 0.85 |
+| Comparable companies | Peers 5+: 1.1 · 4: 1.0 · 3: 0.8 · fewer: 0.5. Highest ÷ lowest peer multiple over 3×: × 0.8. Bank / NBFC: × 0.3 |
+| NAV (a starting share, not a factor) | Bank / NBFC or holding company: 20 · return on equity below the capitalisation rate: 10 · otherwise 0 (going concern) · no earnings method at all: 40 |
+
+**3. Combine:** a method is weighted only if it has a value for **both** companies. Its weight = starting weight × the average of the two companies' factors (NAV: the larger of the two starting shares). Both companies get the same weights, so the ratio compares like with like.
+
+**4. Round:** scale to 100%, round to multiples of 5%, keep at least 5% for any method the model weights, and give any remainder to the largest weight.
+
+- Each reason on screen and in the PDF says which facts moved the weight.
+- **Confidence:** High with 3 or more weighted methods and an average factor of at least 0.8; Medium with 2 methods or lower factors; Low with 1.
+- Tests: `node tests/run-weight-tests.js`.
 - A method with a value for only one company gets 0%, with a note saying what to add for the other company.
 
 ### Published cases in the library (`suggestFor`, nearest precedent)
@@ -113,4 +125,4 @@ Checks 1–4 must pass before the valuer can approve the weights at Gate 1. Chec
 - Weighted-average profit (weights 1, 2, 3) and more than two years of profit for ECV.
 - Adjustments to book equity for NAV: revaluation of assets, removing goodwill or fictitious assets, contingent liabilities.
 - Control premiums and discounts for lack of marketability.
-- Different weights for the two companies when they are in different situations (for example one listed, one unlisted), beyond what the valuer sets at Gate 1.
+- Different weights for the two companies when they are in different situations (for example one listed, one unlisted), beyond what the valuer sets at Gate 1. The suggestion uses both companies' facts but keeps one common set of weights.
