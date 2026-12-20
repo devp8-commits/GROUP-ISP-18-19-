@@ -173,5 +173,49 @@
    "exc": -8.0,
    "pat": 274.35
   }
+ },
+ {
+  "name": "Force Motors FY26: line items numbered with Roman numerals and no dot ('V Profit / (Loss) Before Tax'), figures in lakh",
+  "unit": "₹ lakh",
+  "face": 10,
+  "pages": [
+   {
+    "n": 137,
+    "k": "pl",
+    "lines": [
+     "Corporate Overview AGM Notice Statutory Reports Financial Statements",
+     "Standalone Statement of Profit and Loss",
+     "for the year ended 31 March 2026",
+     "(All amounts in ` Lakhs, unless otherwise stated)",
+     "I INCOME",
+     "(a) Revenue from Operations 21 9,05,654 8,07,123",
+     "(b) Other Income 22 11,046 5,656",
+     "Total Income 9,16,700 8,12,779",
+     "II EXPENSES",
+     "(d) Finance costs 25 326 2,587",
+     "(e) Depreciation and Amortisation expense 26 28,599 28,024",
+     "Total Expenses 7,86,315 7,28,512",
+     "III Profit / (Loss) before exceptional items and tax 1,30,385 84,267",
+     "IV Exceptional Items 28 21,124 39,457",
+     "V Profit / (Loss) Before Tax 1,51,509 1,23,724",
+     "Total Tax Expense 30,383 43,727",
+     "VII Profit / (Loss) for the year 1,21,126 79,997",
+     "X Basic and Diluted Earnings per Equity Share 29 919.28 607.13",
+     "[Nominal value per share ` 10] `"
+    ]
+   }
+  ],
+  "expect": {
+   "pbt": 1515.09,
+   "pbtPrev": 1237.24,
+   "pat": 1211.26,
+   "patPrev": 799.97,
+   "exc": 211.24,
+   "excPrev": 394.57,
+   "fin": 3.26,
+   "dep": 285.99,
+   "oi": 110.46,
+   "eps": 919.28
+  }
  }
 ]
