@@ -596,6 +596,40 @@ input:focus,select:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px r
 @keyframes sfxsweep{from{background-position:100% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){#scrollBeam{display:none}.sfx3d,.sfxrow,.sfxup{opacity:1!important;transform:none!important;filter:none!important}#valRows tr .vbar{transform:none}#v-try h2.sfxh{animation:none;-webkit-text-fill-color:currentColor;background:none}}
 </style>
+<style id="intro-theme">
+/* one look everywhere: the sign-in, KYC and workspace screens use the intro's neon HUD style (black, scanlines, cyan lines, yellow glow) */
+#v-try,#v-kyc,#v-login{--cy:#6ff7ff;--ye:#ffe600;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),linear-gradient(rgba(111,247,255,.045) 1px,transparent 1px) 0 0/64px 64px,linear-gradient(90deg,rgba(111,247,255,.045) 1px,transparent 1px) 0 0/64px 64px,radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.8)),#000;background-attachment:fixed}
+#v-login .auth .art{background:transparent}
+body:not(.onepage) header{z-index:30}
+#v-try h1,#v-try h2,#v-kyc h1,#v-kyc h2,#v-login h2,#v-login .big{text-shadow:0 0 30px rgba(111,247,255,.25)}
+#v-try h2 b,#v-kyc h1 b,#v-login .big b{color:var(--ye);-webkit-text-fill-color:var(--ye);font-weight:inherit;text-shadow:0 0 24px rgba(255,230,0,.45)}
+/* the intro's HUD label */
+#v-kyc .eyebrow,#v-login .art>span:first-child{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;font-family:var(--mono,ui-monospace,monospace);font-size:12px!important;letter-spacing:.18em;text-transform:uppercase;color:var(--cy)!important;border:1px solid rgba(111,247,255,.35);border-radius:0;padding:5px 10px;background:rgba(111,247,255,.06);margin-bottom:18px}
+#v-kyc .eyebrow b{background:var(--ye);color:#000;border-radius:0;padding:2px 7px;box-shadow:0 0 14px rgba(255,230,0,.5)}
+/* panels */
+#v-try .card,#v-kyc .kcard,#v-login .auth form{border:1px solid rgba(111,247,255,.22)!important;border-radius:0!important;background:linear-gradient(180deg,rgba(6,14,16,.86),rgba(0,0,0,.88))!important;box-shadow:inset 0 0 60px -30px rgba(111,247,255,.35)}
+#v-try .card.gatec{border-color:rgba(255,230,0,.45)!important;box-shadow:inset 0 0 60px -30px rgba(255,230,0,.4)}
+/* buttons: cream face, offset edge and yellow glow like "Enter the valuation" */
+#v-try .btn:not(.ghost),#v-kyc .btn:not(.ghost),#v-login .btn:not(.ghost){border-radius:0;box-shadow:4px 4px 0 0 #8a8780,0 0 0 1px var(--ye),0 0 32px rgba(255,230,0,.3)}
+#v-try .btn:not(.ghost):not(:disabled):hover,#v-kyc .btn:not(.ghost):not(:disabled):hover,#v-login .btn:not(.ghost):not(:disabled):hover{box-shadow:4px 4px 0 0 #8a8780,0 0 0 1px var(--ye),0 0 48px rgba(255,230,0,.55)}
+#v-try .btn.ghost,#v-kyc .btn.ghost,#v-login .btn.ghost{border-radius:0;color:var(--cy);border-color:rgba(111,247,255,.45);background:rgba(111,247,255,.05);box-shadow:none}
+#v-try .btn.ghost:hover,#v-kyc .btn.ghost:hover,#v-login .btn.ghost:hover{background:rgba(111,247,255,.12);box-shadow:0 0 24px -6px rgba(111,247,255,.6)}
+/* fields */
+#v-try input:not([type=checkbox]):not([type=radio]):not([type=file]),#v-try select,#v-try textarea,#v-kyc input:not([type=checkbox]),#v-kyc select,#v-login input{border-radius:0;border:1px solid rgba(111,247,255,.25);background:rgba(111,247,255,.03);color:#efeeea}
+#v-try input:focus,#v-try select:focus,#v-try textarea:focus,#v-kyc input:focus,#v-kyc select:focus,#v-login input:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 1px var(--cy),0 0 22px -4px rgba(111,247,255,.55)}
+#v-try th{font-family:var(--mono,ui-monospace,monospace);color:rgba(111,247,255,.75);letter-spacing:.14em}
+/* steps */
+.stepper{border-bottom:0;background:rgba(0,0,0,.88)}
+.stepper::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#6ff7ff,#ffe600);box-shadow:0 0 12px #6ff7ff;opacity:.8}
+.stepper button{font-family:var(--mono,ui-monospace,monospace);letter-spacing:.14em;border-color:rgba(111,247,255,.2);color:rgba(111,247,255,.6);background:rgba(111,247,255,.03)}
+.stepper button.cur,.stepper button.gate.cur{background:#ffe600;color:#000;border-color:#ffe600;box-shadow:0 0 22px rgba(255,230,0,.45)}
+.stepper button.done{color:#7ad69a;border-color:rgba(122,214,154,.4);background:rgba(122,214,154,.06)}
+.synth{font-family:var(--mono,ui-monospace,monospace);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(111,247,255,.75)!important;border-bottom-color:rgba(111,247,255,.15)}
+.synth span:first-child::before{background:#6ff7ff!important;box-shadow:0 0 10px #6ff7ff!important;border-radius:50%!important}
+.flow9 li{border-radius:0;border-color:rgba(111,247,255,.18);background:rgba(111,247,255,.025)}
+.flow9 li b{border-radius:0;color:#6ff7ff;border-color:rgba(111,247,255,.35);background:rgba(111,247,255,.06);font-family:var(--mono,ui-monospace,monospace)}
+.flow9 li.now{border-color:#ffe600;box-shadow:0 0 0 1px rgba(255,230,0,.4),0 0 30px -8px rgba(255,230,0,.55)}.flow9 li.now b{background:#ffe600;color:#000;border-color:#ffe600}
+</style>
 </head>
 <body>
 
@@ -718,7 +752,7 @@ input:focus,select:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px r
   <div id="authGate"></div>
   <div class="app" id="sandbox">
   <div>
-    <h2>Valuation workspace</h2>
+    <h2>Valuation <b>workspace</b></h2>
     
 
     <div class="card" id="s3">
@@ -932,7 +966,7 @@ input:focus,select:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px r
 <div class="wrap kyc">
   <div>
     <span class="eyebrow"><b>Step 2</b>KYC for Registered Valuers</span>
-    <h1>Verify your identity and IBBI registration.</h1>
+    <h1>Verify your identity and <b>IBBI registration.</b></h1>
     <p class="mute">PAN, IBBI number and a mobile OTP. Takes two minutes.</p>
     <ol class="flow9" id="flow9"></ol>
   </div>
@@ -969,7 +1003,7 @@ input:focus,select:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px r
 <!-- ============ LOGIN ============ -->
 <div class="view" id="v-login">
 <div class="auth">
-  <div class="art"><span style="color:#9c9b95">Ready when you are · step 1 of 9</span><span class="big" style="font-size:clamp(44px,6vw,84px)">Sign in. Value. Sign off.</span><p style="color:#bdbcb6;margin:18px 0 22px">Log in with Google or your work email, or create an account. For Registered Valuers.</p><ol class="flow9" id="flow9b" style="margin:0;max-width:420px"></ol></div>
+  <div class="art"><span style="color:#9c9b95">Ready when you are · step 1 of 9</span><span class="big" style="font-size:clamp(44px,6vw,84px)">Sign in. Value. <b>Sign off.</b></span><p style="color:#bdbcb6;margin:18px 0 22px">Log in with Google or your work email, or create an account. For Registered Valuers.</p><ol class="flow9" id="flow9b" style="margin:0;max-width:420px"></ol></div>
   <div class="lpin" id="lpIn" hidden>
     <h2>You're signed in.</h2>
     <p class="mute">Signed in as <b id="lpWho"></b>.</p>
