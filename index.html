@@ -1940,7 +1940,12 @@ $("findForm").addEventListener("submit", e => {
   out.innerHTML = `<span class="mute">${res.length} cases match. Choose one:</span><div style="display:grid;gap:6px;margin-top:8px">${res.slice(0,8).map(c=>`<button type="button" class="btn ghost" data-case="${CASES.indexOf(c)}" style="justify-content:flex-start;min-height:38px;font-weight:500">${esc(c.label)}</button>`).join("")}</div>`;
 });
 $("caseRes").addEventListener("click", e => { const b = e.target.closest("[data-case]"); if (b){ $("caseRes").innerHTML = `<span class="pass">Opened ${esc(CASES[+b.dataset.case].caseNo)}.</span>`; openCase(CASES[+b.dataset.case]); } });
-function openCase(c){ loadCase(c, "case "+c.caseNo, true); $("caseSel").value = CASES.indexOf(c); $("s4").scrollIntoView({behavior:"smooth", block:"start"}); }
+function openCase(c, to){ loadCase(c, "case "+c.caseNo, true); $("caseSel").value = CASES.indexOf(c); glideTo(to || "s4"); }
+/* one smooth scroll to a card's top, after the layout has settled (forms collapsing, cases loading), so the page never jumps */
+let glideT = 0;
+function glideTo(id){ cancelAnimationFrame(glideT); glideT = requestAnimationFrame(() => requestAnimationFrame(() => {
+  const el = $(id); if (!el) return; const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }); })); }
 
 function checks(){
   const usedA = ORDER.filter((m,i)=>st.wA[i]>0), usedB = ORDER.filter((m,i)=>st.wB[i]>0);
@@ -2177,7 +2182,7 @@ const myCases = () => { try { return JSON.parse(localStorage.getItem(NC_KEY) || 
 const saveMyCases = list => { try { localStorage.setItem(NC_KEY, JSON.stringify(list)); } catch(e) {} };
 myCases().forEach(c => { if (c && c.a && c.b && c.rows && !CASES.some(x=>x.id===c.id)) CASES.push(c); }); caseOpts();
 const ncNum = s => { s = String(s||"").trim().replace(/[₹,\s]/g,""); if (s==="" || /^na$/i.test(s)) return null; const n = Number(s); return isFinite(n) && n>0 ? n : NaN; };
-function ncOpen(on){ $("ncForm").hidden = !on; $("ncOpen").setAttribute("aria-expanded", on); if (on) { if (!$("ncDate").value) $("ncDate").value = new Date().toISOString().slice(0,10); $("ncAname").focus(); } }
+function ncOpen(on){ $("ncForm").hidden = !on; $("ncOpen").setAttribute("aria-expanded", on); if (on) { if (!$("ncDate").value) $("ncDate").value = new Date().toISOString().slice(0,10); $("ncAname").focus({ preventScroll: true }); } }
 $("ncOpen").addEventListener("click", () => ncOpen($("ncForm").hidden));
 $("ncCancel").addEventListener("click", () => { ncOpen(false); $("ncErr").hidden = true; });
 ["A","B"].forEach(c => $("nc"+c+"name").addEventListener("input", e => { $("ncH"+c).textContent = e.target.value.trim() || (c==="A" ? "Issuing company" : "Merging company"); }));
@@ -2218,7 +2223,7 @@ $("ncForm").addEventListener("submit", e => {
   $("arReview").hidden = true; $("arOut").innerHTML = ""; $("arMsg").textContent = ""; arState.A = arState.B = null; arState.used = false; arState.files = {}; arState.px = {}; arState.pe = {}; $("pxMsgA").textContent = $("pxMsgB").textContent = $("peMsgA").textContent = $("peMsgB").textContent = "";
   $("caseRes").innerHTML = `<span class="pass">Created ${esc(d.caseNo)}. Attach its documents in step 4.</span>`;
   log(`Created case ${d.caseNo}: ${d.b.name} → ${d.a.name}`);
-  openCase(d);
+  openCase(d, "s3");   /* a new case lands on step 3 (its confirmation), smoothly; the valuer moves on from there */
 });
 /* step 3c: read both annual reports (PDF) in the browser and work out value per share by method.
    Rule-based reader: it finds the standard Ind AS line items in the financial statements. The valuer checks every figure. */
@@ -2998,8 +3003,7 @@ $("arRead").addEventListener("click", async () => {
       const { errs } = ncCollect();
       if (!errs.length) {
         say("pass", "Read both reports, worked out the values and created the case. Check the suggested weights below and approve them.");
-        $("ncForm").requestSubmit(); arState.autoCase = D;
-        setTimeout(() => $("gate1").scrollIntoView({ behavior: "smooth", block: "start" }), 600);
+        $("ncForm").requestSubmit(); arState.autoCase = D;   /* the submit handler glides back to step 3 */
       } else say("", `Read both reports. To create the case: ${errs.join("; ")}. Then press "Create case".`);
     } else if (!arState.used) say("fail", "Read both reports, but no value per share could be worked out for both companies. Check the figures below (especially shares outstanding).");
   } catch (err) { say("fail", err.message || String(err)); console.error("FinValue read error", err); }
@@ -3028,7 +3032,7 @@ function arCalculate(scroll){
   if (scroll) $("ncCreateRow").scrollIntoView({ behavior: "smooth", block: "center" });
 }
 $("arCalc").addEventListener("click", () => arCalculate(true));
-$("toAR").addEventListener("click", () => { ncOpen(true); $("s3").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("arFileA").focus(), 400); });
+$("toAR").addEventListener("click", () => { ncOpen(true); $("s3").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(() => $("arFileA").focus({ preventScroll: true }), 400); });
 /* re-calculate whenever a checked figure or an assumption changes */
 let arT = null;
 $("arReview").addEventListener("input", e => { if (e.target.matches("input") && arState.A && arState.B) { clearTimeout(arT); arT = setTimeout(() => arCalculate(false), 500); } });
