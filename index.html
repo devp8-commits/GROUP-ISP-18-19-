@@ -19,7 +19,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:inherit}.wrap{max-width:1240px;margin:0 
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.btn.ghost{background:transparent;color:var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}input,select{font:16px inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:13.5px;color:var(--mute)}.num{text-align:right;font-variant-numeric:tabular-nums}
-.view{display:none}.view.on{display:block}section{padding:clamp(56px,8vw,104px) 0}
+.view{display:none}.view.on{display:block}body.onepage #v-login .auth{min-height:100svh}.lpin{padding:clamp(32px,6vw,72px);max-width:520px;width:100%;align-self:center}.lpin[hidden],#authForm[hidden]{display:none}section{padding:clamp(56px,8vw,104px) 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -949,7 +949,12 @@ input:focus,select:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px r
 <!-- ============ LOGIN ============ -->
 <div class="view" id="v-login">
 <div class="auth">
-  <div class="art"><span style="color:#9c9b95">Step 1 of 9</span><span class="big" style="font-size:clamp(44px,6vw,84px)">Sign in. Value. Sign off.</span><p style="color:#bdbcb6;margin:18px 0 22px">For Registered Valuers.</p><ol class="flow9" id="flow9b" style="margin:0;max-width:420px"></ol></div>
+  <div class="art"><span style="color:#9c9b95">Ready when you are · step 1 of 9</span><span class="big" style="font-size:clamp(44px,6vw,84px)">Sign in. Value. Sign off.</span><p style="color:#bdbcb6;margin:18px 0 22px">Log in with Google or your work email, or create an account. For Registered Valuers.</p><ol class="flow9" id="flow9b" style="margin:0;max-width:420px"></ol></div>
+  <div class="lpin" id="lpIn" hidden>
+    <h2>You're signed in.</h2>
+    <p class="mute">Signed in as <b id="lpWho"></b>.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" id="lpGo" href="#try">Open the valuation workspace →</a><button class="btn ghost" type="button" id="lpOut">Log out</button></div>
+  </div>
   <form id="authForm" novalidate>
     <h2 id="authTitle">Log in</h2>
     <div class="setup" id="setupNote" hidden>Supabase is not configured yet. Add your project URL and anon key in <code>CONFIG</code> at the bottom of this file. Until then the sandbox opens without login.</div>
@@ -1014,7 +1019,7 @@ function guard(v){
   const kOk = kyc?.status==="approved";
   if (!user && (v==="kyc" || v==="try")) { guardMsg = v==="try" ? "Sign in first (step 1). KYC comes next, then the valuation." : "Sign in first (step 1), then complete KYC."; return "login"; }
   if (user && !kOk && v==="try") return "kyc";
-  if (user && v==="login" && mode!=="reset") return kOk ? "try" : "kyc";
+  if (user && v==="login" && mode!=="reset" && location.hash.slice(1)==="login" && !document.body.classList.contains("onepage")) return kOk ? "try" : "kyc";
   return v;
 }
 function route(){
@@ -1022,11 +1027,22 @@ function route(){
   const h0 = location.hash.slice(1) || "home", v0 = views.includes(h0) ? h0 : fb, v = guard(v0);
   if (v !== v0) { history.replaceState(null, "", location.pathname + location.search + "#" + v); }
   if (v==="login" && guardMsg && typeof setMode==="function") { setMode("login", ["err", guardMsg]); } guardMsg = "";
-  views.forEach(n => $("v-"+n).classList.toggle("on", n===v));
+  /* one page: home, how it works, trust and team scroll one after another and the login options close the page;
+     the valuation workspace and KYC open on their own after sign-in */
+  const landing = ONE_PAGE.includes(v), wasLanding = document.body.classList.contains("onepage");
+  views.forEach(n => $("v-"+n).classList.toggle("on", landing ? ONE_PAGE.includes(n) : n===v));
+  document.body.classList.toggle("onepage", landing);
   document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href")==="#"+v));
   if (v==="try") renderGate(); if (v==="kyc") renderKyc();
-  window.scrollTo(0,0);
+  if (!landing || v==="home") window.scrollTo({ top: 0, behavior: landing && wasLanding ? "smooth" : "auto" });
+  else requestAnimationFrame(() => $("v-"+v).scrollIntoView({ behavior: wasLanding ? "smooth" : "auto", block: "start" }));
 }
+const ONE_PAGE = ["home","how","trust","team","login"];
+/* the menu follows the scroll on the one page */
+if ("IntersectionObserver" in window) { const spy = new IntersectionObserver(es => { if (!document.body.classList.contains("onepage")) return;
+    es.filter(e => e.isIntersecting).forEach(e => { const id = e.target.id.slice(2);
+      document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href")==="#"+id)); }); }, { rootMargin: "-45% 0px -50% 0px" });
+  ONE_PAGE.forEach(n => { const el = document.getElementById("v-"+n); if (el) spy.observe(el); }); }
 addEventListener("hashchange", route);
 
 /* ---------- auth (Supabase) ---------- */
@@ -1082,10 +1098,14 @@ function paintAuth(){
   if (user){ b.textContent = "Log out"; b.href = "#login"; b.title = user.email; }
   else { b.textContent = "Sign in"; b.href = "#login"; b.title = ""; }
   if ($("navKyc")) $("navKyc").hidden = !user;
+  { const inn = !!user && mode !== "reset", k = kyc?.status === "approved";   /* the page's last section: login options, or the way in once signed in */
+    $("authForm").hidden = inn; $("lpIn").hidden = !inn;
+    if (inn) { $("lpWho").textContent = user.email || ""; $("lpGo").href = k ? "#try" : "#kyc"; $("lpGo").textContent = k ? "Open the valuation workspace →" : "Complete KYC (step 2) →"; } }
   renderGate(); renderKyc(); renderFlow("flow9"); renderFlow("flow9b"); try { if (st) paint(); } catch(e) {}
   if (kyc?.full_name && window.$ && $("g1name") && !$("g1name").value) $("g1name").value = kyc.full_name;
 }
-$("authBtn").addEventListener("click", async e => { if (user && sb){ e.preventDefault(); await sb.auth.signOut(); user = null; kyc = null; paintAuth(); setMode("login", ["ok","Signed out."]); location.hash = "home"; route(); } });
+$("lpOut")?.addEventListener("click", () => $("authBtn").click());
+$("authBtn").addEventListener("click", async e => { if (user && sb){ e.preventDefault(); await sb.auth.signOut(); user = null; kyc = null; paintAuth(); setMode("login", ["ok","Signed out."]); location.hash = "login"; route(); } });
 function renderGate(){
   const needIn = configured && !user, needKyc = configured && user && kyc?.status !== "approved";
   $("sandbox").hidden = needIn || needKyc;
