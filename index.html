@@ -667,6 +667,14 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
 @keyframes pplscan{0%{top:100%;opacity:1}90%{top:0;opacity:1}100%{top:0;opacity:0}}
 @keyframes pplpulse{0%,100%{box-shadow:inset 0 0 60px -30px rgba(255,230,0,.45),0 0 40px -20px rgba(255,230,0,.5)}50%{box-shadow:inset 0 0 60px -24px rgba(255,230,0,.6),0 0 60px -14px rgba(255,230,0,.75)}}
 @media(prefers-reduced-motion:reduce){.people.anim>div{opacity:1;transform:none}.people.anim .ph img{clip-path:none}.people *{animation:none!important}}
+/* team layout: the CEO in a big card on the left, mentor and team in a grid beside him */
+.people{grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr))}
+.people>div.lead{grid-row:span 2;border-color:rgba(255,230,0,.55)!important;box-shadow:inset 0 0 80px -36px rgba(255,230,0,.5),0 0 50px -22px rgba(255,230,0,.55)}
+.people>div.lead .ph{aspect-ratio:auto;flex:1;min-height:340px;border-color:#ffe600}
+.people>div.lead b{font-size:clamp(26px,2.6vw,40px);line-height:1.05}
+.people>div.lead .small{color:#000;background:#ffe600;padding:3px 8px;display:inline-block;margin-bottom:8px;box-shadow:0 0 16px rgba(255,230,0,.55)}
+.people>div:not(.lead) .ph{aspect-ratio:5/4}
+@media(max-width:760px){.people{grid-template-columns:1fr 1fr}.people>div.lead{grid-column:1/-1;grid-row:auto}.people>div.lead .ph{min-height:0;aspect-ratio:4/5}}
 </style>
 </head>
 <body>
@@ -1080,8 +1088,9 @@ const CONFIG = {
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhicnR4c3BzeXpoampybGRrY3J2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1Nzc3MDYsImV4cCI6MjExMzE1MzcwNn0.xLpW7PGyedGaf88UUl5THct4edHDg3ntpBgFsdCFDuo",
   teamName: "Team FinValue",
   booth: "Booth —",         // e.g. "Booth 12"
-  members: ["Dev Patel", "Krish Patel", "Dakshil Shah", "Daksh Patel"],
-  photos: { "Dev Patel": "/team/dev-patel.jpg", "Krish Patel": "/team/krish-patel.jpg", "Dakshil Shah": "/team/dakshil-shah.jpg", "Daksh Patel": "/team/daksh-patel.jpg" },
+  lead: { name: "Krish Johar (Duplicate of Karan Johar)", role: "CEO", photo: "/team/krish-patel.jpg" },   /* shown first, in a big card */
+  members: ["Dev Patel", "Dakshil Shah", "Daksh Patel"],
+  photos: { "Dev Patel": "/team/dev-patel.jpg", "Dakshil Shah": "/team/dakshil-shah.jpg", "Daksh Patel": "/team/daksh-patel.jpg" },
   mentor: { name: "Suryaraj Jadeja Bapu", photo: "/team/mentor-suryaraj-jadeja.jpg" },   /* portrait 4:5 in /team; a member without one shows their initial */
   repo: "https://github.com/devp8-commits/GROUP-ISP-18-19-",
   slides: "https://drive.google.com/file/d/1oWf0ZeOZcVS7lnGLjxizLXRECWluUDI4/view",
@@ -1330,8 +1339,9 @@ setMode("login");
 /* ---------- team + QR ---------- */
 $("teamTag").textContent = CONFIG.teamName; $("boothTag").textContent = CONFIG.booth; $("boothTag").hidden = !/\d/.test(CONFIG.booth);
 { const M = CONFIG.mentor, card = (role, cls = "") => `<div${cls ? ` class="${cls}"` : ""}><figure class="ph"><i></i></figure><div><span class="small">${role}</span><b style="display:block"></b></div></div>`;
-  $("people").innerHTML = (M ? card("Mentor", "mentor") : "") + CONFIG.members.map(() => card("Team FinValue")).join(""); }
-const ppl = (M => M ? [M.name, ...CONFIG.members] : CONFIG.members)(CONFIG.mentor), pphoto = n => CONFIG.mentor && n === CONFIG.mentor.name ? CONFIG.mentor.photo : (CONFIG.photos||{})[n];
+  const L = CONFIG.lead; $("people").innerHTML = (L ? card(L.role, "lead") : "") + (M ? card("Mentor", "mentor") : "") + CONFIG.members.map(() => card("Team FinValue")).join(""); }
+const ppl = [CONFIG.lead && CONFIG.lead.name, CONFIG.mentor && CONFIG.mentor.name, ...CONFIG.members].filter(Boolean),
+  pphoto = n => [CONFIG.lead, CONFIG.mentor].find(x => x && x.name === n)?.photo || (CONFIG.photos||{})[n];
 [...$("people").querySelectorAll(".ph")].forEach((f,i) => { const n = ppl[i], src = pphoto(n);
   if (src) { const im = new Image(); im.src = src; im.alt = n; im.loading = "lazy"; im.decoding = "async"; f.replaceChildren(im); f.classList.add("has"); } else f.querySelector("i").textContent = n[0]; });
 [...$("people").querySelectorAll("b")].forEach((b,i) => b.textContent = ppl[i]);
