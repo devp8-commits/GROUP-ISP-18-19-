@@ -3458,9 +3458,27 @@ if (window.THREE){
       const gl = glow(YE, 1.6, 0); gl.position.set(x,y,.05);
       deals.add(t, e, gl); return {t, e, gl}; });
 
-    /* the warp tunnel */
+    /* the warp tunnel: a corridor of glowing stock charts (candles + moving average) */
     const tunnel = new THREE.Group(); S.add(tunnel);
-    const tRings = [...Array(46)].map((_, k) => { const r = new THREE.Mesh(new THREE.TorusGeometry(3.6, .025, 6, 6 + (k%3)*2), basic(k%5===0?YE:CY, .7)); r.position.z = -14 - k*4.2; r.rotation.z = k*.21; tunnel.add(r); return r; });
+    const chartGeo = seed => { let s = seed*9301 + 49297; const rnd = () => (s = (s*16807) % 2147483647) / 2147483647;
+      const n = 30, W = 7.2, H = 4.4, cw = .15, raw = []; let c = 100;
+      for (let i=0;i<n;i++){ const o = c; c = o + (rnd() - .4)*4; raw.push([o, c, Math.max(o,c) + rnd()*1.8, Math.min(o,c) - rnd()*1.8]); }
+      const lo = Math.min(...raw.map(r => r[3])), hi = Math.max(...raw.map(r => r[2])), Y = v => (v - lo)/(hi - lo)*H - H/2, X = i => -W/2 + (i + .5)*W/n;
+      const body = {up:[], dn:[]}, wick = {up:[], dn:[]}, ma = [];
+      raw.forEach(([o,cl,h,l], i) => { const k = cl >= o ? "up" : "dn", x = X(i), a = Y(Math.min(o,cl)), b = Math.max(Y(Math.max(o,cl)), a + .03);
+        body[k].push(x-cw,a,0, x+cw,a,0, x+cw,b,0, x-cw,a,0, x+cw,b,0, x-cw,b,0); wick[k].push(x,Y(l),0, x,Y(h),0);
+        const from = Math.max(0, i-4), avg = raw.slice(from, i+1).reduce((t,r) => t + r[1], 0)/(i+1-from); ma.push(new THREE.Vector3(x, Y(avg), .02)); });
+      const grid = []; for (let j=0;j<=4;j++){ const y = -H/2 + j*H/4; grid.push(-W/2,y,-.02, W/2,y,-.02); } grid.push(-W/2,-H/2,-.02, -W/2,H/2,-.02);
+      const buf = a => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(a,3)); return g; };
+      return {upB:buf(body.up), dnB:buf(body.dn), upW:buf(wick.up), dnW:buf(wick.dn), ma:new THREE.BufferGeometry().setFromPoints(ma), grid:buf(grid)}; };
+    const charts = [...Array(8)].map((_, i) => chartGeo(i + 3));
+    const lmat = (color, o) => new THREE.LineBasicMaterial({color, transparent:true, opacity:o, blending:ADD, depthWrite:false});
+    const tRings = [...Array(46)].map((_, k) => { const G = charts[k%8], r = new THREE.Group(), hot = k%5===0;
+      const parts = [[new THREE.Mesh(G.upB, basic(CY,.55,{side:THREE.DoubleSide})), .55], [new THREE.Mesh(G.dnB, basic(YE,.45,{side:THREE.DoubleSide})), .45],
+        [new THREE.LineSegments(G.upW, lmat(CY,.8)), .8], [new THREE.LineSegments(G.dnW, lmat(YE,.7)), .7],
+        [new THREE.Line(G.ma, lmat(hot ? 0xffffff : YE, .95)), .95], [new THREE.LineSegments(G.grid, lmat(CY,.18)), .18]];
+      parts.forEach(([m, o]) => { m.userData.o = o; r.add(m); });
+      r.position.set((k%2 ? .5 : -.5), (k%3 - 1)*.3, -14 - k*4.2); tunnel.add(r); return r; });
     /* star streaks around the tunnel */
     const N = 1800, sp = new Float32Array(N*3);
     for (let i=0;i<N;i++){ const a = Math.random()*Math.PI*2, rr = 5 + Math.random()*22; sp[i*3] = Math.cos(a)*rr; sp[i*3+1] = Math.sin(a)*rr; sp[i*3+2] = 20 - Math.random()*240; }
@@ -3514,7 +3532,8 @@ if (window.THREE){
       if (nEl && lit !== lastN) { lastN = lit; nEl.textContent = String(lit); }
 
       /* tunnel: always turning, it opens up as you warp */
-      tRings.forEach((rg, k) => { rg.rotation.z = k*.21 + t*(.2 + wf*2); rg.material.opacity = (.12 + .6*w4) * (k%5===0 ? 1 : .7); });
+      tRings.forEach((rg, k) => { rg.rotation.z = Math.sin(t*.4 + k)*.04*(1 - wf); const f = (.15 + .85*w4) * (k%5===0 ? 1 : .75);
+        rg.children.forEach(m => { m.material.opacity = m.userData.o * f; }); });
       grid.position.z = (t*2) % 2; grid.material.opacity = .14*(1-w4);
       stars.material.size = .22 + wf*.35; stars.position.z = (t*(1.5 + wf*40)) % 40;
 
