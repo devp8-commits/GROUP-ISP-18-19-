@@ -1536,15 +1536,17 @@ function priceRowInfo(){
 function peersRowInfo(){
   const sec = D.arx?.sector || {}, pe = D.arx?.pe || {}, first = Object.keys(SECTOR_PEERS)[0], opts = sel => Object.keys(SECTOR_PEERS).map(k => `<option${k===sel?" selected":""}>${esc(k)}</option>`).join("");
   const byName = n => { const hit = SECTOR_RX.find(([, rx]) => { rx.lastIndex = 0; const t = rx.test(String(n||"")); rx.lastIndex = 0; return t; }); return hit ? hit[0] : null; };
-  const one = (c, co) => { const fromName = !sec[c] && byName(D[co].name), g = sec[c] || fromName, g2 = sec[c+"2"], p = pe[c];
-    return `<div style="margin-top:10px"><b>${esc(D[co].name)}</b>
+  const one = (c, co) => { const fromName = !sec[c] && byName(D[co].name), g = sec[c] || fromName;
+    return `<div style="margin-top:8px"><b>${esc(D[co].name)}</b>
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px"><select data-sec="${c}" style="max-width:260px">${opts(g || first)}</select>
-      <button type="button" class="btn" data-autope="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Fetch peers automatically</button>
-      <button type="button" class="btn ghost" data-tpl="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Download peers file</button></div>
-      <span data-seclist="${c}" hidden>${esc(SECTOR_PEERS[g || first].join(", "))}</span>
-      ${p ? `<span>Median ${fmt(p.mult)}× from ${p.n} peers</span>` : ""}</div>`; };
+      <button type="button" class="btn" data-autope="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Fetch</button>
+      <button type="button" class="btn ghost" data-tpl="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Template</button></div>
+      <span data-seclist="${c}" hidden>${esc(SECTOR_PEERS[g || first].join(", "))}</span></div>`; };
+  const got = ["A","B"].filter(c => pe[c]).map(c => `${esc(D[c==="A"?"a":"b"].name)}: ${fmt(pe[c].mult)}× (${pe[c].n} peers)`);
   return `<div class="small mute" style="margin-top:6px;font-weight:400">
-    <div style="margin-top:6px"><button type="button" class="btn" data-autope="AB" style="min-height:32px;padding:0 10px;font-size:13px">Fetch peers for both companies</button> <span id="autoPeMsg" role="status"></span></div>${one("A","a")}${one("B","b")}</div>`;
+    <div><button type="button" class="btn" data-autope="AB" style="min-height:32px;padding:0 10px;font-size:13px">Fetch peers</button> <span id="autoPeMsg" role="status"></span></div>
+    ${got.length ? `<div style="margin-top:4px">${got.join(" · ")}</div>` : ""}
+    <details style="margin-top:6px"><summary style="cursor:pointer">Change sector</summary>${one("A","a")}${one("B","b")}</details></div>`;
 }
 /* ---------- automatic share prices and peers (free) ----------
    Prices: a GitHub Action on main (.github/workflows/market-data.yml) downloads NSE's public end-of-day bhavcopy every weekday
@@ -1741,11 +1743,10 @@ function gapPanel(){
   if (!suggestFor(D,"a").byRule || st.g1) return "";
   const has = m => D.rows[m]?.[0] != null && D.rows[m]?.[1] != null, need = [];
   const btn = (attr, co, txt) => `<label class="btn ghost" style="min-height:34px;padding:0 10px;cursor:pointer;font-size:13px">${txt}<input type="file" accept=".csv,text/csv" ${attr}="${co}" hidden></label>`;
-  if (!has("MP")) need.push(`<li><b>Market price</b>: add NSE/BSE prices. ${["A","B"].filter((c,i) => D.rows.MP?.[i] == null).map(c => btn("data-px", c, (c==="A"?"Transferee":"Transferor")+" prices")).join(" ")}</li>`);
-  if (!has("CCM")) need.push(`<li><b>Comparable companies</b>: fetch peers in step 4, or add a file. ${["A","B"].filter((c,i) => D.rows.CCM?.[i] == null).map(c => btn("data-pe", c, (c==="A"?"Transferee":"Transferor")+" peers")).join(" ")}</li>`);
+  if (!has("MP")) need.push(`<li><b>Market price</b> ${["A","B"].filter((c,i) => D.rows.MP?.[i] == null).map(c => btn("data-px", c, (c==="A"?"Transferee":"Transferor")+" prices")).join(" ")}</li>`);
   if (!has("DCF")) need.push(`<li><b>DCF</b>: not available for ${["a","b"].filter((co,i) => D.rows.DCF?.[i] == null).map(co => esc(D[co].name)).join(" and ")}.</li>`);
   if (!need.length) return `<div class="note" style="margin:10px 0"><b>${(k => k===ORDER.length ? `All ${k}` : `${k} of ${ORDER.length}`)(ORDER.filter(m => has(m)).length)} methods have values for both companies.</b></div>`;
-  return `<div class="note warn" style="margin:10px 0"><b>For a complete valuation, add:</b><ul class="small" style="margin:6px 0 0">${need.join("")}</ul><p class="small mute" style="margin:6px 0 0">Weights update as soon as a file is added.</p></div>`;
+  return `<div class="note warn" style="margin:10px 0"><b>Missing:</b><ul class="small" style="margin:6px 0 0">${need.join("")}</ul></div>`;
 }
 /* How reliable each method is for ONE company, from its own facts (1 = normal; below 1 = less reliable here; above 1 = more).
    Rules (see CALCULATION_RULES.md §2):
@@ -1919,7 +1920,7 @@ function docsFor(c){
     { k:"wA", label:`${c.a.name}: ${c.ars ? "annual report and valuation workings" : "valuation workings"}`, req:true, have: c.ars?.a ? `Annual report ${c.ars.a} + FinValue workings` : pre },
     { k:"wB", label:`${c.b.name}: ${c.ars ? "annual report and valuation workings" : "valuation workings"}`, req:true, have: c.ars?.b ? `Annual report ${c.ars.b} + FinValue workings` : pre },
     { k:"price", label:"Share price data for VWAP (NSE/BSE)", req:listed, have: pre || (c.ars && (c.ars.pa || c.ars.pb) ? "Price history " + [c.ars.pa, c.ars.pb].filter(Boolean).join(", ") : null) },
-    { k:"peers", label:"Comparable companies file", req:peers, have: pre || (c.ars && (c.ars.ca || c.ars.cb) ? "Peers " + [c.ars.ca, c.ars.cb].filter(Boolean).join(", ") : null) },
+    { k:"peers", label:"Comparable companies (peers)", req:false, have: pre || (c.ars && (c.ars.ca || c.ars.cb) ? "Peers " + [c.ars.ca, c.ars.cb].filter(Boolean).join(", ") : null) },
     { k:"board", label:"Audit Committee / Board appointment letter", req:false, have: null } ];
 }
 function docRowsHTML(){
@@ -1927,7 +1928,7 @@ function docRowsHTML(){
   return docsFor(D).map(d => { const got = st.docs[d.k] || d.have;
     if ((d.k === "price" || d.k === "peers") && D.ars && D.kind === "upload" && !st.g1) { const attr = d.k === "price" ? "data-px" : "data-pe", pb = co => `<label class="btn ghost" style="min-height:36px;padding:0 12px;cursor:pointer;font-size:13.5px">${co==="A" ? "Transferee" : "Transferor"} CSV<input type="file" accept=".csv,text/csv" ${attr}="${co}" hidden></label>`;
       const extra = d.k === "price" ? priceRowInfo() : peersRowInfo();
-      return `<tr><td>${esc(d.label)}${d.req?"":` <span class="mute small">(optional: adds the ${d.k === "price" ? "market price" : "comparable companies"} method)</span>`}${extra}</td><td class="${got?"pass":d.req?"fail":"na"}">${got ? "✓ "+esc(got) : d.req ? "Missing" : "Not attached"}</td><td><div class="up" style="gap:6px">${pb("A")}${pb("B")}</div></td></tr>`; }
+      return `<tr><td>${esc(d.label)}${d.req?"":' <span class="mute small">(optional)</span>'}${extra}</td><td class="${got?"pass":d.req?"fail":"na"}">${got ? "✓ "+esc(got) : d.req ? "Missing" : "Not attached"}</td><td><div class="up" style="gap:6px">${pb("A")}${pb("B")}</div></td></tr>`; }
     return `<tr><td>${esc(d.label)}${d.req?"":' <span class="mute small">(optional)</span>'}</td><td class="${got?"pass":d.req?"fail":"na"}">${got ? "✓ "+esc(got) : d.req ? "Missing" : "Not attached"}</td><td>${!got || st.docs[d.k] ? `<label class="btn ghost" style="min-height:36px;padding:0 12px;cursor:pointer;font-size:13.5px">Attach<input type="file" data-doc="${d.k}" hidden></label>` : ""}</td></tr>`; }).join(""); }
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.doc || !t.files[0]) return; st.docs[t.dataset.doc] = t.files[0].name; log(`Attached ${t.files[0].name} to the case file`); paint(); });
 /* step 3: find the case by case no., company name or registration no. */
@@ -2011,7 +2012,7 @@ function paint(){
   const ck = checks(), okN = ck.filter(c=>c[1]).length, blocking = !ck[2][1] || !ck[3][1];
   st.checksOk = ck.slice(0,4).every(c=>c[1]);   /* date, currency, values, 100% must pass; the last two are advisory */
   const advisory = ck.slice(4).filter(c=>!c[1]).length;
-  $("fixBox").innerHTML = st.ready && st.checksOk && advisory ? `<div class="note warn fixnote"><div><b>${advisory} check${advisory>1?"s":""} to explain.</b> Doesn't block Gate 1; give the reason in the report.</div></div>` : st.ready && !st.checksOk ? '<div class="note warn fixnote"><div><b>A check fails.</b> Fix the inputs in step 4 or the weights in step 6.</div><button type="button" class="btn ghost" id="goFix">Go to step 4</button></div>' : "";
+  $("fixBox").innerHTML = st.ready && st.checksOk && advisory ? `<div class="note warn fixnote"><div><b>${advisory} check${advisory>1?"s":""} to explain in the report.</b></div></div>` : st.ready && !st.checksOk ? '<div class="note warn fixnote"><div><b>A check fails.</b> Fix inputs (step 4) or weights (step 6).</div><button type="button" class="btn ghost" id="goFix">Go to step 4</button></div>' : "";
   $("kChk").textContent = `${okN} / ${ck.length}`; $("kMeth").textContent = `${avail("a").length} · ${avail("b").length}`; $("kIss").textContent = ck.length-okN; $("kIssL").textContent = ck.length-okN===1 ? "issue to resolve" : "issues to resolve";
   $("chkRows").innerHTML = ck.map(([t,ok,d])=>`<tr class="${ok?"ckok":"ckrev"}"><td>${esc(t)}${ok?"":`<br><span class="small mute">${esc(d)}</span>`}</td><td class="${ok?"pass":"fail"}">${ok?"✓":"Review"}</td></tr>`).join("");
   const A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A, okR = !blocking && A>0 && B>0;
@@ -2938,14 +2939,15 @@ $("docRows").addEventListener("click", async e => { const b = e.target.closest("
       const file = { name: `peers_${nm}_auto.csv`, text: async () => got.csv };
       arState.autoCase = D; let err = "";
       await applyPeers(c, file, (cls, t) => { if (cls === "fail") err = t; });
-      if (err) problems.push(`${who}: ${err}`); else {
+      if (err) { log(`${who} peers: ${err}`); problems.push(`${who}: ${/negative equity/i.test(err) ? "not used (negative value)" : err.replace(/\s*\(.*?\)/g,"")}`); } else {
         const basis = String(D.arx?.basis?.[i] || "");
-        done.push(`${who}: ${got.n} peers${got.noPrice.length ? ", left out " + got.noPrice.join(", ") + " (no price on the date)" : ""}${got.flagged.length ? ", left out after data checks " + got.flagged.join(", ") : ""}${got.consolidated && /standalone/i.test(basis) ? ". Note: peer figures are consolidated but " + D[co].name + "'s are standalone; use its consolidated figures or a hand-built peers file for a like-for-like multiple" : ""}`);
+        done.push(`${who}: ${got.n} peers${got.consolidated && /standalone/i.test(basis) ? " (consolidated vs standalone)" : ""}`);
+        if (got.noPrice.length || got.flagged.length) log(`${who} peers left out: ${[...got.noPrice, ...got.flagged].join(", ")}`);
         log(`Fetched ${who.toLowerCase()} peers automatically (${sector}): ${got.n} companies, data from ${got.srcs.join(" and ")}`); }
     } catch (err) { problems.push(`${who}: ${err.message || err}`); }
   }
   document.querySelectorAll("[data-autope]").forEach(x => x.disabled = false);
-  const msg = [done.length ? "✓ " + done.join("; ") + ". Check each peer really fits the business before Gate 1." : "", problems.join("; ")].filter(Boolean).join(" ");
+  const msg = [done.length ? "✓ " + done.join(" · ") : "", problems.join(" · ")].filter(Boolean).join(" · ");
   const res = $("caseRes"); if (res) res.innerHTML = `<span class="${problems.length ? (done.length ? "mute" : "fail") : "pass"}">${esc(msg)}</span>`;
   say(problems.length && !done.length ? "fail" : "pass", msg);
 });
