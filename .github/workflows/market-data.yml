@@ -14,6 +14,9 @@ on:
       peers_max_age_days:
         description: "Refresh the peers' financials if older than this many days (0 = refresh now)"
         default: "7"
+      xbrl_max_files:
+        description: "Listed companies' XBRL results filings to download in this run (the backlog is spread over several runs)"
+        default: "1500"
 
 permissions:
   contents: write
@@ -47,6 +50,11 @@ jobs:
           pip install --quiet yfinance
           python3 tools/market_data/peers.py store --max-age-days "${{ github.event.inputs.peers_max_age_days || '7' }}"
 
+      - name: Fetch listed companies' filed annual results (NSE XBRL) for the annual-report reader
+        continue-on-error: true   # prices and peers are still published if NSE refuses
+        timeout-minutes: 35
+        run: python3 tools/market_data/fundamentals.py store --max-files "${{ github.event.inputs.xbrl_max_files || '1500' }}" --max-minutes 30
+
       - name: Publish (one commit that replaces the branch, so the repository doesn't grow every day)
         working-directory: store
         run: |
@@ -57,6 +65,8 @@ jobs:
           Columns: Date, close, VOLUME (shares traded), VALUE (turnover in rupees), exchange.
           peers_fundamentals.csv: each peer's shares, borrowings, cash and EBITDA (Rs crore, Yahoo Finance),
           used by the site's comparable companies method.
+          fundamentals/<ISIN>.json: each listed company's annual results as filed with NSE in XBRL
+          (Integrated Filing - Financials), Rs crore; the site uses them in place of reading the annual report's PDF layout.
           EOF
           ls prices >/dev/null 2>&1 || { echo "No data to publish"; exit 1; }
           git init -q -b market-data

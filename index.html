@@ -2375,23 +2375,79 @@ async function aiRead(r, st, fileName){
   r.aiIssues.push(...(a.issues || []).slice(0, 10));
   r.aiInfo = `AI (${AI.name}) read ${pages.length} page${pages.length > 1 ? "s" : ""}: filled ${filled}, agrees on ${agree}, disagrees on ${differ}${dropped ? `; ${dropped} AI figure${dropped > 1 ? "s" : ""} not matched to the printed page and ignored` : ""}.`;
 }
+/* Listed companies: the annual results they filed with NSE in XBRL (Integrated Filing - Financials), saved nightly as
+   fundamentals/<ISIN>.json on the market-data branch by tools/market_data/fundamentals.py. Every company's filing uses the
+   same tags, so these figures don't depend on how the annual report's PDF is laid out. The filing is matched to the report's
+   year by profit (or equity / EPS); it then fills any figure the PDF reading missed, and where the two differ the filed figure
+   is used and the report's reading is shown for the valuer to check. If no year matches, nothing is changed. */
+const mdFundCache = new Map();
+function mdFundamentals(isin){
+  if (!mdFundCache.has(isin)) mdFundCache.set(isin, fetch(MD_BASE + "fundamentals/" + isin + ".json", { cache: "no-cache" })
+    .then(r => r.ok ? r.json() : null).catch(() => { mdFundCache.delete(isin); return null; }));
+  return mdFundCache.get(isin); }
+async function xbrlRead(r){
+  r.xb = {}; r.pg = r.pg || {}; r.chk = r.chk || {}; r.ai = r.ai || {};
+  let isin = r.isin;
+  if (!isin && r.name) { const sy = await mdSymbols(), want = normCo(r.name); const hit = Object.entries(sy).find(([, v]) => normCo(v.name) === want); if (hit) isin = hit[0]; }
+  if (!isin) { r.xbInfo = "No ISIN in the report, so the company's exchange filing couldn't be looked up (unlisted, or a scanned report)."; return; }
+  const doc = await mdFundamentals(isin);
+  if (!doc?.years) { r.xbInfo = `No NSE results filing on file for ISIN ${isin} (unlisted, BSE-only, a bank's filing format, or not downloaded yet). Figures are from the report only.`; return; }
+  const want = /consol/i.test(r.basis || "") ? "consolidated" : "standalone";
+  const years = Object.keys(doc.years).sort().reverse().filter(y => doc.years[y][want]);
+  const near = (a, b, tol = 0.005) => a != null && b != null && Math.abs(a - b) <= Math.max(0.6, Math.abs(b) * tol);
+  const pdfHas = ["pbt","pat","equity","eps"].some(k => r[k] != null);
+  const y = years.find(y => { const X = doc.years[y][want]; return near(X.pbt, r.pbt) || near(X.pat, r.pat) || near(X.equity, r.equity) || (X.eps != null && r.eps != null && Math.abs(X.eps - r.eps) <= 0.011); })
+         || (!pdfHas ? years[0] : null);
+  if (!y) { r.xbInfo = `NSE filings found (${want}, years to ${years.join(", ")}), but none matches the report's profit or equity, so they weren't used. Check which year the report covers.`; return; }
+  const X = doc.years[y][want], P = doc.years[years[years.indexOf(y) + 1]]?.[want];
+  const num = x => (Math.round(x * 100) / 100).toLocaleString("en-IN");
+  let filled = 0, agree = 0, differ = 0;
+  const put = (k, v, eps = false) => { if (v == null || !isFinite(v)) return;
+    const same = eps ? r[k] != null && Math.abs(r[k] - v) <= 0.011 : near(r[k], v, 0.002);
+    if (r[k] == null) { r[k] = v; r.pg[k] = null; r.xb[k] = { t: "from the NSE filing", only: true }; filled++; }
+    else if (same) { r.xb[k] = { t: "✓ matches the NSE filing" }; agree++; }
+    else { r.xb[k] = { t: `from the NSE filing; the report reads ${num(r[k])}: check`, only: true, bad: true }; r[k] = v; r.pg[k] = null; delete r.chk[k]; delete r.ai[k]; differ++; } };
+  ["equity","pat","pbt","fin","dep","oi","cash","debt"].forEach(k => put(k, X[k]));
+  put("eps", X.eps, true);
+  if (P) { put("patPrev", P.pat); put("pbtPrev", P.pbt); }
+  if (X.exc != null) {
+    if (r.excNone || r.exc == null) { r.exc = X.exc; r.excNone = false; r.excCheck = false; r.xb.exc = { t: "from the NSE filing", only: true }; filled++; }
+    else if (near(r.exc, X.exc, 0.002)) r.xb.exc = { t: "✓ matches the NSE filing" };
+    else { r.xb.exc = { t: `from the NSE filing; the report reads ${num(r.exc)}: check`, only: true, bad: true }; r.exc = X.exc; r.excCheck = false; differ++; }
+    if (P?.exc != null) { r.excPrev = P.exc; r.xb.excPrev = { t: "from the NSE filing", only: true }; } }
+  if (X.shares > 0 && !(r.shares > 0 && Math.abs(r.shares / X.shares - 1) <= 0.005)) {
+    if (r.shares > 0) differ++; else filled++;
+    r.xb.shares = { t: r.shares > 0 ? `the report gives ${num(r.shares)}: check` : "", bad: r.shares > 0, only: true };
+    r.shares = X.shares; r.sharesHow = "equity share capital ÷ face value, from the NSE filing"; r.pg.shares = null; }
+  if (!(r.face > 0) && X.face > 0) r.face = X.face;
+  if (!r.name && doc.name) r.name = doc.name;
+  if (!r.isin) r.isin = isin;
+  if (!r.basis) { r.basis = want === "consolidated" ? "Consolidated" : "Standalone"; r.unit = "₹ crore (NSE filing)"; r.pagesUsed = []; r.xbOnly = true; }
+  r.xbYear = y; r.xbLink = X.ixbrl || X.xbrl;
+  r.xbInfo = `NSE results filing (${want}, year to ${y}${X.revision ? ", revised" : ""}${X.filed ? `, filed ${X.filed}` : ""}): filled ${filled}, matches on ${agree}, differs on ${differ}${differ ? " (the filed figure is used; the report's reading is shown next to it)" : ""}.`;
+}
 function arAiPanel(){
   let el = $("arAi"); if (!el) { el = document.createElement("div"); el.id = "arAi"; $("arReview").prepend(el); }
   const part = c => { const r = arState[c]; if (!r) return "";
     return `<p class="small" style="margin:8px 0 2px"><b>${esc(r.name || (c === "A" ? "Transferee" : "Transferor"))}:</b> ${esc(r.aiInfo || "")}</p>` +
+      (r.xbInfo ? `<p class="small" style="margin:2px 0">${esc(r.xbInfo)}${r.xbLink ? ` <a href="${esc(r.xbLink)}" target="_blank" rel="noopener">View the filing</a>` : ""}</p>` : "") +
       ((r.aiIssues || []).length ? `<ul class="small" style="margin:2px 0 0">${r.aiIssues.map(i => `<li class="${i.severity === "error" ? "fail" : i.severity === "info" ? "mute" : ""}">${esc(i.figure)}: ${esc(i.note)}</li>`).join("")}</ul>` : ""); };
   el.innerHTML = `<div class="note"><b>AI check of the figures</b> <span class="small mute">${esc(AI.name)} reads the statement pages. A figure from the AI is used only if its number is printed on the page it cites. You still check every figure.</span>${part("A")}${part("B")}</div>`;
 }
 function arFill(c, f, fileName){
   const fx = x => x == null ? "" : String(Math.round(x*100)/100);
   $(`ar${c}_unit`).value = f.unit || ""; $(`ar${c}_basis`).value = f.basis ? `${f.basis} · ${fileName}` : fileName;
-  $(`ar${c}_unit_pg`).textContent = f.readInfo || ""; $(`ar${c}_basis_pg`).textContent = f.basis ? `${f.basis.toLowerCase()} statements, p.${(f.pagesUsed||[]).join(", ")}` : "";
+  $(`ar${c}_unit_pg`).textContent = f.readInfo || ""; $(`ar${c}_basis_pg`).textContent = f.basis ? `${f.basis.toLowerCase()} statements, ${f.xbOnly ? `NSE filing, year to ${f.xbYear}` : `p.${(f.pagesUsed||[]).join(", ")}`}` : "";
   AR_KEYS.forEach(k => { $(`ar${c}_${k}`).value = k==="shares" && f.shares != null ? String(Math.round(f.shares*10000)/10000) : fx(f[k]);
     $(`ar${c}_${k}_pg`).textContent = f[k] == null ? `not found${f.why?.[k] ? " (" + f.why[k] + ")" : ""}: enter it` : k==="shares" ? (f.sharesHow ? `${f.sharesHow}, p.${f.pg.shares}` : "") : k==="patPrev" ? (f.pg.pat ? `p.${f.pg.pat}, previous-year column` : "") : k==="pbtPrev" ? (f.pg.pbt ? `p.${f.pg.pbt}, previous-year column` : "") : (k==="exc" || k==="excPrev") ? (f.excNone ? "none in the statement" : `p.${f.pg.exc || "?"}${k==="excPrev" ? ", previous-year column" : ""}${f.excCheck ? "; check: the line and PBT − profit before exceptional items don't agree" : "; = PBT − profit before exceptional items"}`) : f.pg[k] ? `p.${f.pg[k]}` : "";
     if (f[k] == null && AR_OPTIONAL.includes(k)) $(`ar${c}_${k}_pg`).textContent = "not found (optional)";
-    const ck = f.chk?.[k]; if (ck) $(`ar${c}_${k}_pg`).textContent += ` · ${ck}`;
-    const ai = f.ai?.[k]; if (ai) $(`ar${c}_${k}_pg`).textContent += ` · ${ai.t}`;
-    $(`ar${c}_${k}_pg`).classList.toggle("fail", (f[k] == null && !AR_OPTIONAL.includes(k)) || /^check/.test(f.chk?.[k] || "") || (k === "exc" && f.excCheck) || !!ai?.bad); });
+    const xb = f.xb?.[k], el = $(`ar${c}_${k}_pg`);
+    if (xb?.only && f[k] != null) el.textContent = k === "shares" ? f.sharesHow || "" : (k === "patPrev" || k === "pbtPrev" || k === "excPrev") ? "previous year" : "";   /* no page: the figure came from the exchange filing */
+    const ck = f.chk?.[k]; if (ck) el.textContent += ` · ${ck}`;
+    const ai = f.ai?.[k]; if (ai) el.textContent += ` · ${ai.t}`;
+    if (xb?.t) el.textContent = el.textContent ? `${el.textContent} · ${xb.t}` : xb.t;
+    el.textContent = el.textContent.replace(/^ · /, "");
+    el.classList.toggle("fail", (f[k] == null && !AR_OPTIONAL.includes(k)) || /^check/.test(f.chk?.[k] || "") || (k === "exc" && f.excCheck) || !!ai?.bad || !!xb?.bad); });
 }
 /* share price CSVs: work out the VWAP as soon as a file is chosen. Before the reports are read it fills the VWAP box;
    after FinValue has created the case it adds market price to that case (until the weights are approved). */
@@ -2509,8 +2565,9 @@ $("arRead").addEventListener("click", async () => {
       if (AI.state !== false) say("", `${c==="A" ? "Transferee" : "Transferor"}'s report: the AI agent is reading and checking the statements…`);
       await aiRead(r, st, f.name);
       await nameFromIsin(r);
+      await xbrlRead(r);   /* listed company: the figures it filed with NSE fill gaps and settle disagreements */
       if (!r.basis) throw new Error(`Couldn't find the balance sheet and statement of profit and loss in ${f.name} (${st.total} pages). If it's a scanned PDF it has no text to read: enter the figures by hand instead.`);
-      r.readInfo = `${st.total} pages, ${st.read} checked in ${((performance.now()-t0)/1000).toFixed(1)} s${st.how==="bookmark" ? " via bookmarks" : ""}; statements on p.${r.pagesUsed.join(", ")}`;
+      r.readInfo = `${st.total} pages, ${st.read} checked in ${((performance.now()-t0)/1000).toFixed(1)} s${st.how==="bookmark" ? " via bookmarks" : ""}; ${r.xbOnly ? `statements not found in the PDF: figures from the NSE filing (year to ${r.xbYear})` : `statements on p.${r.pagesUsed.join(", ")}`}`;
       arState[c] = r; arState.files[c] = f.name; arFill(c, r, f.name); arAiPanel();
       /* fill the name and CIN from the report unless the valuer typed their own (a value FinValue filled from an earlier report is replaced) */
       const nmEl = $(`nc${c}name`), cinEl = $(`nc${c}cin`);
