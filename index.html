@@ -86,7 +86,7 @@ label.row{display:flex;gap:10px;align-items:center;margin:10px 0}label.row input
 .card{min-width:0}.kpis div{min-width:0}.kpis b{font-size:clamp(22px,3vw,28px)}
 .side .note{font-size:13.5px;line-height:1.5}
 #v-trust td.num{white-space:nowrap}
-.arbox .btn{font-size:14px;min-height:40px}.arbox{border:1px solid rgba(240,201,41,.35);border-radius:12px;padding:14px 16px;margin:12px 0 4px;background:rgba(240,201,41,.03)}.arbox h4{margin:0 0 4px;font-size:15.5px}
+.arbox .btn{font-size:14px;min-height:40px}.arbox{border:1px solid rgba(255,230,0,.35);border-radius:12px;padding:14px 16px;margin:12px 0 4px;background:rgba(255,230,0,.03)}.arbox h4{margin:0 0 4px;font-size:15.5px}
 .arup{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:10px}
 .arfile{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500;border:1px dashed var(--line);border-radius:10px;padding:10px 12px}.arfile input{font-size:13px;max-width:100%}
 .art2 td{padding:5px 8px 5px 0;vertical-align:top}.art2 td:first-child{font-size:13px;min-width:170px}.art2 input{width:100%;min-width:110px}.art2 input[readonly]{opacity:.8}
@@ -260,7 +260,7 @@ footer{background:#070708}
 <style id="neo">
 /* ===== FinValue × NeoPOP-inspired redesign =====
    true black, ivory type, sharp edges, solid-edge buttons. Gold means one thing only: the valuer must approve here. */
-:root,:root[data-theme=light],:root[data-theme=dark]{--bg:#000;--ink:#f5f3ee;--mute:#8c8a84;--line:#1f1f1f;--soft:rgba(255,255,255,.035);--plane:#141414;--glass:#0a0a0a;--night:#000;--acc:#f2d14b;--ok:#6fd39b;--warn:#ff9f6b;--edge:#5e5c57;--disp:"Archivo",system-ui,sans-serif}
+:root,:root[data-theme=light],:root[data-theme=dark]{--bg:#000;--ink:#f5f3ee;--mute:#8c8a84;--line:#1f1f1f;--soft:rgba(255,255,255,.035);--plane:#141414;--glass:#0a0a0a;--night:#000;--acc:#ffe600;--ok:#6fd39b;--warn:#ff9f6b;--edge:#5e5c57;--disp:"Archivo",system-ui,sans-serif}
 body{background:#000;font-size:16px}
 h1,h2,h3,.bigratio,.ratio-tag .big,.statband b,.kpis b,.metrics b,.mock .big,.auth .art .big,.people b{font-family:var(--disp);font-stretch:118%;font-weight:800;letter-spacing:-.025em}
 h1,h2{font-weight:800;line-height:.98}h2{font-size:clamp(32px,5vw,60px)}h3{font-weight:700;font-stretch:110%;letter-spacing:-.01em}
@@ -456,13 +456,13 @@ details.fold.sm[open]>summary{margin-bottom:10px}
 </style>
 <style id="future">
 /* ===== Futuristic layer: HUD grid, live data glow, scanning gates, cursor light ===== */
-:root{--cy:#6ff7ff;--mono:"JetBrains Mono",ui-monospace,monospace;--glow:0 0 24px rgba(242,209,75,.35)}
+:root{--cy:#6ff7ff;--mono:"JetBrains Mono",ui-monospace,monospace;--glow:0 0 24px rgba(255,230,0,.35)}
 /* living backdrop: a faint grid that fades out, and a slow aurora */
 body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
   background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px;
   -webkit-mask:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 80%);mask:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 80%)}
 body::after{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.55;
-  background:radial-gradient(40% 30% at 20% 10%,rgba(111,247,255,.07),transparent 70%),radial-gradient(35% 30% at 85% 20%,rgba(242,209,75,.07),transparent 70%);animation:aurora 24s ease-in-out infinite alternate}
+  background:radial-gradient(40% 30% at 20% 10%,rgba(111,247,255,.07),transparent 70%),radial-gradient(35% 30% at 85% 20%,rgba(255,230,0,.07),transparent 70%);animation:aurora 24s ease-in-out infinite alternate}
 @keyframes aurora{to{transform:translate3d(6%,4%,0) rotate(8deg)}}
 main,header,footer{position:relative;z-index:1}
 #v-try,#v-trust,#v-team,#v-kyc{position:relative;z-index:1}
@@ -484,7 +484,7 @@ th{text-transform:uppercase;font-size:11px!important;letter-spacing:.12em;color:
 /* gates: a gold beam sweeps the border */
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 #v-try .card.gatec{border:1px solid transparent;border-left:1px solid transparent;
-  background:linear-gradient(180deg,rgba(22,19,8,.92),rgba(8,8,9,.92)) padding-box,conic-gradient(from var(--ang),rgba(242,209,75,.08) 0deg,var(--acc) 40deg,rgba(242,209,75,.08) 90deg,rgba(242,209,75,.08) 360deg) border-box;animation:sweep 5s linear infinite;box-shadow:0 0 60px -30px rgba(242,209,75,.5)}
+  background:linear-gradient(180deg,rgba(22,19,8,.92),rgba(8,8,9,.92)) padding-box,conic-gradient(from var(--ang),rgba(255,230,0,.08) 0deg,var(--acc) 40deg,rgba(255,230,0,.08) 90deg,rgba(255,230,0,.08) 360deg) border-box;animation:sweep 5s linear infinite;box-shadow:0 0 60px -30px rgba(255,230,0,.5)}
 #v-try .card.gatec.lock{animation:none}
 @keyframes sweep{to{--ang:360deg}}
 #v-try .card.gatec::after{background-image:linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc))}
@@ -502,7 +502,7 @@ th{text-transform:uppercase;font-size:11px!important;letter-spacing:.12em;color:
 .synth span:first-child::before{background:var(--cy);box-shadow:0 0 10px var(--cy);animation:blink 2s ease-in-out infinite}
 @keyframes blink{50%{opacity:.3}}
 /* the ratio: gold hologram */
-.bigratio,.ratio3d{font-family:var(--disp);background:linear-gradient(100deg,#fff 0%,#fff 35%,var(--acc) 50%,#fff 65%,#fff 100%) 0 0/250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:holo 6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(242,209,75,.25))}
+.bigratio,.ratio3d{font-family:var(--disp);background:linear-gradient(100deg,#fff 0%,#fff 35%,var(--acc) 50%,#fff 65%,#fff 100%) 0 0/250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:holo 6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(255,230,0,.25))}
 @keyframes holo{50%{background-position:100% 0}}
 #rvR{color:var(--acc);text-shadow:var(--glow)}
 /* data viz glow */
@@ -629,6 +629,17 @@ body:not(.onepage) header{z-index:30}
 .flow9 li{border-radius:0;border-color:rgba(111,247,255,.18);background:rgba(111,247,255,.025)}
 .flow9 li b{border-radius:0;color:#6ff7ff;border-color:rgba(111,247,255,.35);background:rgba(111,247,255,.06);font-family:var(--mono,ui-monospace,monospace)}
 .flow9 li.now{border-color:#ffe600;box-shadow:0 0 0 1px rgba(255,230,0,.4),0 0 30px -8px rgba(255,230,0,.55)}.flow9 li.now b{background:#ffe600;color:#000;border-color:#ffe600}
+/* ---- one style across the whole site, taken from the intro ---- */
+:root,:root[data-theme=light],:root[data-theme=dark]{--acc:#ffe600;--cy:#6ff7ff;--ye:#ffe600}
+.kick{display:inline-block;font-family:var(--mono,ui-monospace,monospace);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6ff7ff;border:1px solid rgba(111,247,255,.35);padding:5px 10px;margin-bottom:18px;background:rgba(111,247,255,.06);line-height:1.4}
+.kick+h1,.kick+h2{margin-top:0}
+h1:not(.ratio3d):not(.bigratio),h2:not(.ratio3d):not(.bigratio),.auth .art .big{text-shadow:0 0 30px rgba(111,247,255,.25)}
+h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:#ffe600;font-weight:inherit;background:none;padding:0;text-shadow:0 0 24px rgba(255,230,0,.45)}
+.btn:not(.ghost){border-radius:0;box-shadow:4px 4px 0 0 #8a8780,0 0 0 1px #ffe600,0 0 32px rgba(255,230,0,.3)}
+.btn:not(.ghost):not(:disabled):hover{box-shadow:4px 4px 0 0 #8a8780,0 0 0 1px #ffe600,0 0 48px rgba(255,230,0,.55)}
+.btn.ghost{border-radius:0;color:#6ff7ff;border-color:rgba(111,247,255,.45);background:rgba(111,247,255,.05);box-shadow:none}
+.btn.ghost:hover{background:rgba(111,247,255,.12);box-shadow:0 0 24px -6px rgba(111,247,255,.6)}
+.eyebrow{font-family:var(--mono,ui-monospace,monospace);letter-spacing:.18em;text-transform:uppercase;color:#6ff7ff}
 </style>
 </head>
 <body>
@@ -649,7 +660,7 @@ body:not(.onepage) header{z-index:30}
 <div class="hero">
   <div class="wrap">
     <div class="copy">
-      <h1>Merger swap ratios, checked before you sign.</h1>
+      <span class="kick">FinValue · Engine</span><h1>Merger swap ratios, <b>checked before you sign.</b></h1>
       <p>FinValue values both companies five ways, suggests the weights and proposes the ratio. The Registered Valuer approves every step.</p>
       <div style="display:flex;gap:16px;flex-wrap:wrap"><a class="btn" href="#try">Start a valuation</a><a class="btn ghost" href="#how">How it works</a></div>
       <div class="tags" hidden><span id="teamTag">Team FinValue</span><span id="boothTag" hidden></span></div>
@@ -661,8 +672,8 @@ body:not(.onepage) header{z-index:30}
 
 <section class="merge3d" id="merge3d" aria-label="What a merger does to the shares">
   <div class="pin"><div class="wrap">
-    <div class="cap on"><h2>Two companies.</h2><p>Each valued five ways: market price, peers, cash flows, earnings and net assets.</p></div>
-    <div class="cap"><h2>One merges into the other.</h2><p>Its shareholders give up their shares for new ones in the company that stays.</p></div>
+    <div class="cap on"><h2>Two <b>companies.</b></h2><p>Each valued five ways: market price, peers, cash flows, earnings and net assets.</p></div>
+    <div class="cap"><h2>One merges <b>into the other.</b></h2><p>Its shareholders give up their shares for new ones in the company that stays.</p></div>
     <div class="cap"><h2 class="ratio3d">1000 : 1463</h2><p>New Alpha shares for Beta shares. FinValue works it out; the valuer signs.</p></div>
   </div><div class="mprog" aria-hidden="true"><i></i></div></div>
 </section>
@@ -684,7 +695,7 @@ body:not(.onepage) header{z-index:30}
 </section>
 <section><div class="wrap shot">
   <div>
-    <h2>One number for the board.</h2>
+    <span class="kick">The output</span><h2>One number <b>for the board.</b></h2>
     <p class="mute">The ratio, stated the way schemes state it, and how far it moves if the weights change.</p>
     <a class="btn" href="#try">Try the sample case</a>
   </div>
@@ -708,13 +719,13 @@ body:not(.onepage) header{z-index:30}
 <!-- ============ EDUCATE ============ -->
 <div class="view" id="v-how">
 <section class="lede"><div class="wrap">
-  <h2>Two companies merge. How many shares for each?</h2>
+  <span class="kick">How it works</span><h2>Two companies merge. <b>How many shares for each?</b></h2>
   <p>The share exchange ratio answers that, and a Registered Valuer must recommend it. FinValue does the valuing, checking and drafting. The valuer decides.</p>
   <p style="margin-top:28px"><button type="button" class="btn ghost" id="dlGuide">Download the full guide (PDF)</button></p>
 </div></section>
 
 <section class="ring3d" id="ring3d"><div class="pin"><div class="wrap">
-  <h2>Nine steps, two signatures.</h2>
+  <span class="kick">The process</span><h2>Nine steps, <b>two signatures.</b></h2>
   <div class="flow">
     <div><h3>Sign in</h3><p>Work email and password.</p></div>
     <div><h3>KYC</h3><p>PAN, IBBI number and mobile OTP.</p></div>
@@ -729,7 +740,7 @@ body:not(.onepage) header{z-index:30}
 </div></div></section>
 
 <section class="gate"><div class="wrap">
-  <h2>Where the <span>valuer</span> signs.</h2>
+  <span class="kick">Two gates</span><h2>Where the <span>valuer</span> signs.</h2>
   <div class="sigline" aria-hidden="true">
     <svg viewBox="0 0 360 90"><path class="ink" pathLength="1" d="M12 62C30 10 48 8 40 56S62 82 76 40C86 14 98 20 93 50C90 72 112 70 121 44C129 26 141 30 139 50C137 70 156 66 166 42C173 24 186 28 183 52C181 72 206 64 216 36L222 28M196 74C250 66 300 56 348 40"/></svg>
     <span class="sigx">✕</span><span class="sigmeta">Registered Valuer · IBBI</span>
@@ -916,11 +927,11 @@ body:not(.onepage) header{z-index:30}
 <!-- ============ TRUST ============ -->
 <div class="view" id="v-trust">
 <section class="disc"><div class="wrap">
-  <h2>Tested on 20 real mergers.</h2>
+  <span class="kick">Proof</span><h2>Tested on <b>20 real mergers.</b></h2>
   <p>A student prototype that assists a Registered Valuer. Not financial advice, and not a fairness opinion.</p>
 </div></section>
 <section><div class="wrap">
-  <h2>How we tested it</h2>
+  <span class="kick">Method</span><h2>How we <b>tested it</b></h2>
   <p class="mute">We reran 20 published Indian merger ratios, then hid each case and let FinValue suggest its weights.</p>
   <div class="metrics m3">
     <div>Ratios reproduced<b id="mAcc">—</b><span class="small mute">at the valuer's weights</span></div>
@@ -951,7 +962,7 @@ body:not(.onepage) header{z-index:30}
 <!-- ============ TEAM ============ -->
 <div class="view" id="v-team">
 <section><div class="wrap">
-  <h2>Who built it</h2>
+  <span class="kick">Team</span><h2>Who <b>built it</b></h2>
   <p class="mute">Team FinValue · ISP138, Reimagining Finance with Agentic AI</p>
   <div class="people" id="people"></div>
   <div class="links">
@@ -1010,7 +1021,7 @@ body:not(.onepage) header{z-index:30}
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn" id="lpGo" href="#try">Open the valuation workspace →</a><button class="btn ghost" type="button" id="lpOut">Log out</button></div>
   </div>
   <form id="authForm" novalidate>
-    <h2 id="authTitle">Log in</h2>
+    <span class="kick">Step 1 · Sign in</span><h2 id="authTitle">Log in</h2>
     <div class="setup" id="setupNote" hidden>Supabase is not configured yet. Add your project URL and anon key in <code>CONFIG</code> at the bottom of this file. Until then the sandbox opens without login.</div>
     <p class="small mute" id="authHint" hidden></p>
     <div id="googleRow"><button class="btn ghost" type="button" id="googleBtn" style="width:100%;justify-content:center"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
@@ -2999,7 +3010,7 @@ const METH_DESC = {
   ECV:"Earnings Capitalisation method: maintainable earnings capitalised at a rate reflecting the risk of those earnings.",
   NAV:"Net Asset Value method: book (or adjusted) value of assets less liabilities. Usually relevant for holding or asset-heavy companies, not operating going concerns." };
 /* ---------- PDF charts and diagrams (jsPDF primitives; white pages, ink + one gold accent) ---------- */
-const PDFC = { ink:[18,18,17], mute:[110,109,104], line:[225,224,219], soft:[244,243,239], acc:[242,209,75], b:[150,149,143] };
+const PDFC = { ink:[18,18,17], mute:[110,109,104], line:[225,224,219], soft:[244,243,239], acc:[255,230,0], b:[150,149,143] };
 const pdfClean = s => String(s ?? "").replace(/₹/g,"INR ").replace(/→/g,"into").replace(/[◆✓✗]/g,"").replace(/[—–]/g,"-").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/…/g,"...").replace(/≈/g,"~").replace(/×/g,"x").replace(/÷/g,"/").replace(/[^\x00-\xFF·]/g,"");
 function pdfTitle(doc, t, x, y){ doc.setFont("helvetica","bold"); doc.setFontSize(10.5); doc.setTextColor(...PDFC.ink); doc.text(pdfClean(t), x, y); }
 function pdfNote(doc, t, x, y, w){ doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(...PDFC.mute); const l = doc.splitTextToSize(pdfClean(t), w); doc.text(l, x, y); return l.length * 10; }
