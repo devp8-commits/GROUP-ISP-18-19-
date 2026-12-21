@@ -558,6 +558,25 @@ input:focus,select:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px r
 @media(max-width:820px){.hyper3d .wrap{align-items:flex-end;padding-bottom:84px}.hyper3d .caps{max-width:none}.hyper3d .cap{background:linear-gradient(180deg,transparent,rgba(0,0,0,.85) 30%);padding-top:30px}}
 @media(prefers-reduced-motion:reduce){.hyper3d{height:auto}.hyper3d .pin{position:relative;height:auto;padding:120px 0}.hyper3d .caps{display:grid;gap:56px}.hyper3d .cap{grid-area:auto;opacity:1;transform:none;filter:none;pointer-events:auto}#hyper{opacity:.35}}
 </style>
+<style id="scrollfx">
+/* ===== Scroll & motion layer: progress beam, 3D card entrances, live rows, growing bars, counting numbers ===== */
+#scrollBeam{position:fixed;left:0;top:0;z-index:60;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#6ff7ff,#ffe600);box-shadow:0 0 12px rgba(111,247,255,.8),0 0 2px #ffe600;pointer-events:none}
+.sfx3d{opacity:0;transform:perspective(1100px) translateY(56px) rotateX(14deg) scale(.96);filter:blur(5px);transform-origin:50% 0;
+  transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1)}
+.sfx3d.in{opacity:1;transform:none;filter:none}
+.sfx3d.in:not(.gatec){animation:sfxlit 1.6s .15s ease-out both}
+@keyframes sfxlit{0%{outline:1px solid rgba(111,247,255,0);outline-offset:6px}25%{outline:1px solid rgba(111,247,255,.7);outline-offset:0}100%{outline:1px solid rgba(111,247,255,0);outline-offset:0}}
+.sfxrow{opacity:0;transform:translateX(-26px)}
+.sfxrow.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+#valRows tr .vbar{transform:scaleX(0);transform-origin:100% 50%;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+#valRows tr.in .vbar{transform:scaleX(1)}
+.sfxnum{text-shadow:0 0 18px rgba(111,247,255,.55)}
+.sfxup{opacity:0;transform:translateY(34px);filter:blur(4px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s;transition-delay:var(--d,0ms)}
+.sfxup.in{opacity:1;transform:none;filter:none}
+#v-try h2.sfxh{background:linear-gradient(90deg,var(--ink) 40%,#6ff7ff 50%,var(--ink) 60%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sfxsweep 2.2s .3s ease both}
+@keyframes sfxsweep{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){#scrollBeam{display:none}.sfx3d,.sfxrow,.sfxup{opacity:1!important;transform:none!important;filter:none!important}#valRows tr .vbar{transform:none}#v-try h2.sfxh{animation:none;-webkit-text-fill-color:currentColor;background:none}}
+</style>
 </head>
 <body>
 
@@ -3431,6 +3450,33 @@ if(rm||!("IntersectionObserver" in window))return;
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});
 const arm=()=>document.querySelectorAll("#v-try .card:not(.fx),#v-trust .metrics>div:not(.fx),.people>div:not(.fx),#v-trust .cols>div:not(.fx)").forEach(el=>{el.classList.add("fx");io.observe(el)});
 arm();addEventListener("hashchange",()=>setTimeout(arm,50));})();
+</script>
+<div id="scrollBeam" aria-hidden="true"></div>
+<script>
+/* scroll & motion layer (see <style id="scrollfx">) */
+(()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches, beam=document.getElementById("scrollBeam");
+if(rm||!("IntersectionObserver" in window))return;
+let tick=0;addEventListener("scroll",()=>{if(tick)return;tick=requestAnimationFrame(()=>{tick=0;const h=document.documentElement.scrollHeight-innerHeight;beam.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`;});},{passive:true});
+/* numbers count up the first time they come into view; if the app rewrites one mid-count, the count stops and the app's value stays */
+const NUM=/\d[\d,]*(\.\d+)?/g, fmtLike=(v,tok)=>{const d=(tok.split(".")[1]||"").length, n=Math.round(v*10**d)/10**d;
+  return tok.includes(",")?n.toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d}):n.toFixed(d);};
+const count=el=>{const txt=el.textContent, toks=txt.match(NUM);if(!toks||el.dataset.sfxc)return;el.dataset.sfxc=1;   /* each number counts up once; later updates from the app show as they are */
+  const vals=toks.map(t=>+t.replace(/,/g,"")),t0=performance.now(),D=1100;let last=null;el.classList.add("sfxnum");
+  const step=now=>{if(last!==null&&el.textContent!==last){el.classList.remove("sfxnum");return;}   /* the app changed it: stop */
+    const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);
+    if(k>=1){el.textContent=txt;el.classList.remove("sfxnum");return;}
+    let i=0;last=txt.replace(NUM,tok=>fmtLike(vals[i++]*e,tok));el.textContent=last;requestAnimationFrame(step);};
+  requestAnimationFrame(step);};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;const t=x.target;t.classList.add("in");if(t.classList.contains("sfxrow")&&t.parentElement)t.parentElement.dataset.sfxseen=1;if(t.matches("[data-sfxn]"))count(t);io.unobserve(t);}),{rootMargin:"0px 0px -10% 0px"});
+const tag=(sel,cls,stagger)=>document.querySelectorAll(sel).forEach((el,i)=>{if(el.dataset.sfx)return;el.dataset.sfx=1;if(cls)el.classList.add(cls);if(el.parentElement?.dataset.sfxseen){el.classList.add("in");return;}   /* a table re-rendered after it was revealed: no replay */if(stagger)el.style.setProperty("--d",(i%10)*stagger+"ms");io.observe(el);});
+const nums=()=>document.querySelectorAll("#kChk,#kMeth,#kIss,#rvA,#rvB,#ratioBig,#v-trust .metrics b").forEach(el=>{if(!/\d/.test(el.textContent)||el.dataset.sfxc||el.hasAttribute("data-sfxn"))return;el.setAttribute("data-sfxn","");
+  const r=el.getBoundingClientRect();if(r.top<innerHeight*.9&&r.bottom>0)count(el);else io.observe(el);});
+const arm=()=>{tag("#v-try .card:not(.fx)","sfx3d");document.querySelectorAll("#v-try .card.fx").forEach(c=>{if(c.dataset.sfx)return;c.dataset.sfx=1;c.classList.remove("fx");c.classList.add("sfx3d");io.observe(c);});
+  tag("#chkRows tr","sfxrow",70);tag("#valRows tr","sfxrow",90);tag("#scRows tr","sfxrow",50);tag("#v-try .wtab tbody tr","sfxrow",45);
+  tag("#v-try h2","sfxh");tag("#v-trust section .wrap>*:not(.cols):not(.metrics),#v-team section .wrap>*,#v-how .lede .wrap>*,#v-kyc section .wrap>*","sfxup",80);nums();};
+let q=0;const again=()=>{if(q)return;q=setTimeout(()=>{q=0;arm();},60);};
+new MutationObserver(again).observe(document.body,{childList:true,subtree:true,characterData:true});
+addEventListener("hashchange",()=>setTimeout(arm,60));arm();})();
 </script>
 </body>
 </html>
