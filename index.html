@@ -1405,7 +1405,7 @@ function gapPanel(){
   if (!has("MP")) need.push(`<li><b>Market price</b>: add NSE/BSE prices. ${["A","B"].filter((c,i) => D.rows.MP?.[i] == null).map(c => btn("data-px", c, (c==="A"?"Transferee":"Transferor")+" prices")).join(" ")}</li>`);
   if (!has("CCM")) need.push(`<li><b>Comparable companies</b>: fetch peers in step 4, or add a file. ${["A","B"].filter((c,i) => D.rows.CCM?.[i] == null).map(c => btn("data-pe", c, (c==="A"?"Transferee":"Transferor")+" peers")).join(" ")}</li>`);
   if (!has("DCF")) need.push(`<li><b>DCF</b>: not available for ${["a","b"].filter((co,i) => D.rows.DCF?.[i] == null).map(co => esc(D[co].name)).join(" and ")}.</li>`);
-  if (!need.length) return `<div class="note" style="margin:10px 0"><b>All four methods have values for both companies.</b></div>`;
+  if (!need.length) return `<div class="note" style="margin:10px 0"><b>${(k => k===ORDER.length ? `All ${k}` : `${k} of ${ORDER.length}`)(ORDER.filter(m => has(m)).length)} methods have values for both companies.</b></div>`;
   return `<div class="note warn" style="margin:10px 0"><b>For a complete valuation, add:</b><ul class="small" style="margin:6px 0 0">${need.join("")}</ul><p class="small mute" style="margin:6px 0 0">Weights update as soon as a file is added.</p></div>`;
 }
 /* How reliable each method is for ONE company, from its own facts (1 = normal; below 1 = less reliable here; above 1 = more).
@@ -1646,7 +1646,7 @@ function loadCase(d, how, found){
 function assist(){
   const n = [], ck = checks(), fails = ck.filter(c=>!c[1]);
   n.push([fails.length?"warn":"", fails.length ? `<b>${fails.length} check${fails.length>1?"s need":" needs"} attention:</b> ${fails.map(f=>esc(f[0])).join("; ")}.` : `All ${ck.length} checks pass.`]);
-  ["a","b"].forEach(co => { const v = avail(co).map(m=>[m,val(m,co)]).sort((x,y)=>y[1]-x[1]); if (v.length>1) n.push(["",`<b>${esc(D[co].name)}:</b> ${METH[v[0][0]]} gives the highest value (${fmt(v[0][1])}), ${METH[v.at(-1)[0]]} the lowest (${fmt(v.at(-1)[1])}).`]); });
+  ["a","b"].forEach(co => { const w = co==="a"?st.wA:st.wB, wtd = avail(co).filter(m => w[ORDER.indexOf(m)]>0), v = (wtd.length>1 ? wtd : avail(co)).map(m=>[m,val(m,co)]).sort((x,y)=>y[1]-x[1]); if (v.length>1) n.push(["",`<b>${esc(D[co].name)}:</b> ${wtd.length>1 ? "of the weighted methods, " : ""}${METH[v[0][0]]} gives the highest value (${fmt(v[0][1])}), ${METH[v.at(-1)[0]]} the lowest (${fmt(v.at(-1)[1])}).`]); });
   if (st.wA.some((w,i)=>w!==suggest("a")[i]) || st.wB.some((w,i)=>w!==suggest("b")[i])) n.push(["warn","Your weights differ from the suggestion. The reason for each change goes in the report."]);
   const ra = reportW("a"), rb = reportW("b");
   if (ra) n.push(["", st.wA.join()===ra.join() && st.wB.join()===rb.join() ? "Your weights match the published report's weights." : `Published report weights: ${esc(D.a.name)} ${ra.join("/")}, ${esc(D.b.name)} ${rb.join("/")} (MP/CCM/DCF/ECV/NAV).`]);
