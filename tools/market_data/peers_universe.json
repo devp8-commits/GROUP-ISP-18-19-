@@ -38,7 +38,11 @@
   "Telecom": [
     {"name": "Bharti Airtel", "nse": "BHARTIARTL"},
     {"name": "Indus Towers", "nse": "INDUSTOWER"},
-    {"name": "Tata Communications", "nse": "TATACOMM"}
+    {"name": "Tata Communications", "nse": "TATACOMM"},
+    {"name": "Bharti Hexacom", "nse": "BHARTIHEXA"},
+    {"name": "Vodafone Idea", "nse": "IDEA"},
+    {"name": "Tata Teleservices (Maharashtra)", "nse": "TTML"},
+    {"name": "RailTel Corporation of India", "nse": "RAILTEL"}
   ],
   "Retail": [
     {"name": "Avenue Supermarts", "nse": "DMART"},

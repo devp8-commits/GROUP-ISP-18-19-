@@ -26,7 +26,8 @@ const P = {
 const CHAIN = () => { const first = String(process.env.AI_PROVIDER || "").toLowerCase();
   return [...new Set([first, "gemini", "claude", "groq"])].filter(k => P[k] && P[k].key()); };
 const modelFor = (k, kind, isFirst) => isFirst && k !== "groq" && process.env[kind === "chat" ? "FINVALUE_CHAT_MODEL" : "FINVALUE_MODEL"] || P[k][kind];
-const GEMINI_FALLBACK = "gemini-2.5-flash";   /* used if the default model isn't available to the key */
+const GEMINI_FALLBACK = "gemini-2.5-flash";   /* used if the default model isn't available to the key, or its daily quota is used up */
+const GEMINI_LITE = "gemini-2.5-flash-lite";   /* last Gemini try: a lighter model with a larger free daily quota */
 const GROQ_FALLBACK = "llama-3.3-70b-versatile";
 const GROQ_MAX_CHARS = 14000;                  /* Groq's free tier allows ~8k tokens a minute, so it gets a shorter prompt */
 const ORIGINS = ["https://devp8-commits.github.io", "https://raw.githack.com", "http://localhost:3000", "http://localhost:8000",
@@ -172,8 +173,9 @@ async function gemini({ model, system, messages, tool, maxTokens }) {
     { responseFormat: { text: { mimeType: "application/json", schema: tool.input_schema } } },
     { responseMimeType: "application/json", responseJsonSchema: tool.input_schema },
     { responseMimeType: "application/json" } ] : [{}];
-  const models = [model, ...(model !== GEMINI_FALLBACK && !process.env.FINVALUE_MODEL ? [GEMINI_FALLBACK] : [])];
-  let last = "", think = true;   /* low thinking keeps answers fast enough for Vercel's time limit; dropped if a model rejects it */
+  /* each Gemini model has its own free daily quota, so when one model's quota is used up the next model is tried before giving up */
+  const models = process.env.FINVALUE_MODEL ? [model] : [...new Set([model, GEMINI_FALLBACK, GEMINI_LITE])];
+  let last = "", think = true, quotaOut = false;   /* low thinking keeps answers fast enough for Vercel's time limit; dropped if a model rejects it */
   models: for (const mdl of models) for (let f = 0; f < formats.length; f++) for (let attempt = 0; attempt < 3; attempt++) {
     const r = await timed(`gemini ${mdl} f${f}${think ? " low" : ""}`, fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`, { method: "POST",
       headers: { "x-goog-api-key": process.env.GEMINI_API_KEY, "content-type": "application/json" },
@@ -187,7 +189,7 @@ async function gemini({ model, system, messages, tool, maxTokens }) {
     }
     const txt = (await r.text()).slice(0, 500); last = `${r.status} ${txt}`;
     if (/API[_ ]?key not valid|API_KEY_INVALID|PERMISSION_DENIED|has been suspended/i.test(txt)) throw off("The Gemini API key on the server is invalid or disabled. Replace GEMINI_API_KEY in Vercel.");
-    if (r.status === 429 && /per ?day|PerDay|daily|quota.*exhausted|billing/i.test(txt)) throw off("The free Gemini quota for today is used up. FinValue uses its rule-based results until it resets (midnight Pacific time).");
+    if (r.status === 429 && /per ?day|PerDay|daily|quota.*exhausted|billing/i.test(txt)) { quotaOut = true; continue models; }   /* this model's daily quota: try the next model */
     if (r.status === 404) continue models;                                /* model not available: next model */
     if (r.status === 400 && think && /thinking/i.test(txt)) { think = false; attempt--; continue; }   /* thinking level not supported: same request without it */
     if (r.status === 400) break;                                          /* format not accepted: next format */
@@ -195,6 +197,7 @@ async function gemini({ model, system, messages, tool, maxTokens }) {
     if (attempt < 1) await new Promise(ok => setTimeout(ok, 2000));
     else throw new Error(`Gemini is busy or down (${r.status})`);           /* overloaded: hand over to the backup now */
   }
+  if (quotaOut) throw off(`The free Gemini quota for today is used up${models.length > 1 ? ` on every model tried (${models.join(", ")})` : ""}. FinValue uses its rule-based results until it resets (midnight Pacific time), or add GROQ_API_KEY (free) in Vercel as a backup.`);
   throw new Error(`Gemini API error ${last}`);
 }
 
