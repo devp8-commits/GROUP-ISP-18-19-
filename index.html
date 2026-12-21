@@ -3446,7 +3446,9 @@ if (window.THREE){
     R.render(S,C);
     return out < 1;
   };
-  (function loop(){ if ($("v-home").classList.contains("on")) { const r = $("merge3d"); if (!r || scrollY < r.offsetTop + r.offsetHeight + innerHeight) draw(); } requestAnimationFrame(loop); })();
+  (function loop(){ if ($("v-home").classList.contains("on")) { const r = $("merge3d"), past = r && scrollY >= r.offsetTop + r.offsetHeight + innerHeight*.6;
+    /* once the merger story is told, hide the coins so they never sit over later sections (also on fast scrolls and jumps) */
+    if (past) { if (cv.style.visibility !== "hidden") { cv.style.opacity = "0"; cv.style.visibility = "hidden"; } } else { cv.style.visibility = ""; draw(); } } requestAnimationFrame(loop); })();
 }
 
 /* ---------- 3D: the nine steps on a ring that turns with scroll ---------- */
