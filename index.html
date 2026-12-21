@@ -19,7 +19,7 @@ p{margin:0 0 1em;max-width:68ch}a{color:inherit}.wrap{max-width:1240px;margin:0 
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}.btn.ghost{background:transparent;color:var(--ink)}.btn:disabled{opacity:.4;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}input,select{font:16px inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;font-size:13.5px;color:var(--mute)}.num{text-align:right;font-variant-numeric:tabular-nums}
-.view{display:none}.view.on{display:block}body.onepage #v-login .auth{min-height:100svh}.lpin{padding:clamp(32px,6vw,72px);max-width:520px;width:100%;align-self:center}.lpin[hidden],#authForm[hidden]{display:none}section{padding:clamp(56px,8vw,104px) 0}
+.view{display:none}.view.on{display:block}#mainnav,#menuBtn{display:none!important}#authBtn{margin-left:auto}.cases{margin-top:28px}.cases summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none}.cases summary::-webkit-details-marker{display:none}.cases summary::after{content:' ↓'}.cases[open] summary::after{content:' ↑'}body.onepage #v-login .auth{min-height:100svh}.lpin{padding:clamp(32px,6vw,72px);max-width:520px;width:100%;align-self:center}.lpin[hidden],#authForm[hidden]{display:none}section{padding:clamp(56px,8vw,104px) 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -863,21 +863,17 @@ input:focus,select:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px r
 </div></section>
 <section><div class="wrap">
   <h2>How we tested it</h2>
-  <div class="cols">
-    <div><h3>Arithmetic</h3><p class="mute">Each published ratio rerun at the valuer's own weights.</p></div>
-    <div><h3>Checks</h3><p class="mute">Bad uploads are rejected; bad weights block Gate 1.</p></div>
-    <div><h3>Suggestions</h3><p class="mute">Each case hidden while its weights are suggested.</p></div>
+  <p class="mute">We reran 20 published Indian merger ratios, then hid each case and let FinValue suggest its weights.</p>
+  <div class="metrics m3">
+    <div>Ratios reproduced<b id="mAcc">—</b><span class="small mute">at the valuer's weights</span></div>
+    <div>Matched on FinValue's weights<b id="mLoo">—</b><span class="small mute">each case hidden first</span></div>
+    <div>Same weights as the valuer<b id="mSug">—</b><span class="small mute">avg. gap <span id="mShift">—</span> per method</span></div>
+    <div>Cost · time<b>₹0 · <span id="mSpeed">—</span></b><span class="small mute">all 20 cases, in the browser</span></div>
   </div>
-  <div class="metrics">
-    <div>Published ratios reproduced at the valuers' own weights<b id="mAcc">—</b><span class="small mute">Checks the arithmetic on every real case</span></div>
-    <div>Ratios matched using FinValue's own suggested weights<b id="mLoo">—</b><span class="small mute">Leave-one-out: each case hidden while its weights are suggested</span></div>
-    <div>Companies where the suggestion equals the valuer's weights<b id="mSug">—</b><span class="small mute">Average difference <span id="mShift">—</span> per method</span></div>
-    <div>Cost and time per run<b>₹0 · <span id="mSpeed">—</span></b><span class="small mute">Runs in the browser, no model calls; time for all 20 cases</span></div>
-  </div>
-  <h3 style="margin-top:32px">Validation on 20 real published cases</h3>
+  <details class="cases"><summary>See the 20 cases</summary>
   <p class="mute small">MP market · CCM peers · DCF cash flows · NAV net assets</p>
   <div class="scroll"><table><thead><tr><th>Case (opens the source report)</th><th class="num">Published</th><th class="num">At valuer's weights</th><th>Valuer's weights</th><th>FinValue's suggestion (case hidden)</th><th class="num">At suggested weights</th></tr></thead><tbody id="valRowsT"></tbody></table></div>
-  
+  </details>
 </div></section>
 <section style="background:var(--soft)"><div class="wrap cols">
   <div><h3>What it gets wrong</h3><ul>
