@@ -422,6 +422,38 @@ footer{border-color:var(--line)}
 @media(prefers-reduced-motion:reduce){.mock{transform:none!important}#scene{opacity:.6}}
 @media(max-width:760px){.merge3d .pin{background:linear-gradient(180deg,transparent,rgba(0,0,0,.7) 30%)}}
 </style>
+<style id="concise">
+/* ===== Concise pass: fewer words on screen, details on demand ===== */
+#v-try .card{margin-bottom:14px}
+#sandbox>div>h2{font-size:clamp(28px,3.6vw,44px);margin-bottom:20px}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h3{margin:0}
+details.fold>summary::after{content:"+";margin-left:auto;font-family:var(--disp);font-weight:800;font-size:20px;color:var(--mute);transition:transform .2s}
+details.fold[open]>summary::after{transform:rotate(45deg)}
+details.fold[open]>summary{margin-bottom:16px}
+details.fold.sm>summary{font-weight:700;font-size:14.5px}
+details.fold.sm[open]>summary{margin-bottom:10px}
+#step4 details.fold.sm{margin-top:12px}
+.whyd>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px}
+.whyd>summary::-webkit-details-marker{display:none}
+.whyd>summary::after{content:"i";display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid #3a3a3a;font:700 10px/1 var(--disp);color:var(--mute)}
+.whyd[open]>summary::after{background:var(--ink);color:#000;border-color:var(--ink)}
+.wtab td .whyd .why{margin-top:6px}
+#chkRows tr.ckok td{padding-block:7px;color:#cfcdc7}
+#chkRows tr.ckrev td{background:rgba(255,159,107,.06)}
+#chkRows td.pass,#chkRows td.fail{width:80px;text-align:right}
+.vcell{position:relative;min-width:150px}
+.vcell .vbar{position:absolute;right:12px;top:50%;height:22px;margin-top:-11px;width:calc((100% - 24px) * var(--w) / 100);background:linear-gradient(90deg,transparent,rgba(245,243,238,.14));border-right:2px solid var(--ink);pointer-events:none}
+.vcell .vnum{position:relative}
+.dtab td{padding-block:12px}
+.dtab td.pass{font-size:13px;font-weight:500}
+.dtab ul{padding-left:16px}
+.side .note{font-size:13px}
+.synth .wrap{padding-block:8px}
+#rvR{white-space:nowrap;font-size:clamp(24px,3vw,40px)}
+#s4 .up .btn{min-height:36px;font-size:13.5px;padding:0 14px;--d:4px}
+</style>
 </head>
 <body>
 
@@ -519,19 +551,19 @@ footer{border-color:var(--line)}
 
 <!-- ============ SANDBOX ============ -->
 <div class="view" id="v-try">
-<div class="synth"><div class="wrap"><span id="bannerL"></span><span>Do not upload confidential data or account details.</span></div></div>
+<div class="synth"><div class="wrap"><span id="bannerL"></span><span class="mute">No confidential data, please.</span></div></div>
 <div class="stepper"><div class="wrap" id="stepper"></div></div>
 <section style="padding-top:40px"><div class="wrap">
   <div id="authGate"></div>
   <div class="app" id="sandbox">
   <div>
     <h2>Valuation workspace</h2>
-    <p class="mute">Open a case, check it, approve, sign.</p>
+    
 
     <div class="card" id="s3">
       <h3>Step 3 · Find or create the case</h3>
-      <p class="mute small">Try <b>FV-DEMO-0001</b> or <b>FV-2023-007</b>.</p>
-      <form class="otp" id="findForm" style="margin-top:12px"><input id="caseQ" type="text" aria-label="Case number, company or registration number" placeholder="Case no., company or reg. no." autocomplete="off" spellcheck="false"><button class="btn" type="submit">Find case</button></form>
+      
+      <form class="otp" id="findForm" style="margin-top:12px"><input id="caseQ" type="text" aria-label="Case number, company or registration number" placeholder="Case no. or company · try FV-DEMO-0001" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Find case</button></form>
       <div id="caseRes" class="small" role="status" style="margin-top:12px"></div>
       <details style="margin-top:14px"><summary class="small mute" style="cursor:pointer">Browse all cases</summary><label class="small" style="display:block;margin-top:10px">Case<select id="caseSel" style="display:block;margin-top:6px;width:100%"></select></label></details>
       <div class="ncbar"><span class="small mute">Not in the register?</span><button type="button" class="btn ghost" id="ncOpen" aria-expanded="false" aria-controls="ncForm">+ Create a new case</button></div>
@@ -617,28 +649,28 @@ footer{border-color:var(--line)}
     </div>
 
     <div class="card" id="runCard">
-      <h3>Example run: input, the agent's steps, output</h3>
+      <details class="fold"><summary><h3>How the agent ran</h3><span class="mute small">Input → steps → output</span></summary>
       <div class="run">
         <div><b>Input</b><p class="small" id="runIn" style="margin:.5em 0 0"></p></div>
         <div><b>Agent steps</b><ol id="runSteps" class="small" style="margin-top:.5em"></ol></div>
         <div><b>Output</b><p class="small" id="runOut" style="margin:.5em 0"></p><button class="btn ghost" id="replay" style="min-height:38px">Replay run</button></div>
-      </div>
+      </div></details>
     </div>
 
     <div class="card" id="s2">
       <h3>Step 5 · Checks &amp; values</h3>
       <div id="fixBox"></div>
-      <div class="kpis"><div><b id="kChk">—</b>checks passed</div><div><b id="kMeth">—</b>methods with a value (A · B)</div><div><b id="kIss">—</b><span id="kIssL">issues to resolve</span></div></div>
-      <div class="scroll"><table><thead><tr><th>Consistency check</th><th>Result</th></tr></thead><tbody id="chkRows"></tbody></table></div>
+      <div class="kpis"><div><b id="kChk">—</b>checks passed</div><div><b id="kMeth">—</b>methods valued (A · B)</div><div><b id="kIss">—</b><span id="kIssL">issues to resolve</span></div></div>
+      <div class="scroll"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody id="chkRows"></tbody></table></div>
       <div class="scroll" style="margin-top:20px"><table><thead><tr><th>Value per share (₹)</th><th class="num" id="hA"></th><th class="num" id="hB"></th></tr></thead><tbody id="valRows"></tbody></table></div>
     </div>
 
     <div class="card gatec" id="gate1">
       <p class="small" style="font-weight:600;margin-bottom:6px">◆ Gate 1 · the Registered Valuer approves the weights</p>
       <h3>Step 6 · Approve method weights</h3>
-      <p class="mute small">Suggested from each company's facts. Each column must total 100%.</p>
+      <p class="mute small">Each column totals 100%.</p>
       <div id="wTables"></div>
-      <div class="pdfhint"><span>Full reasons, charts and workings are in the PDF.</span><button type="button" class="btn ghost" data-dlpdf>Download details (PDF)</button></div>
+      <div class="pdfhint"><span>Full reasons and charts</span><button type="button" class="btn ghost" data-dlpdf>Download details (PDF)</button></div>
       <div class="kpis"><div><b id="rvA">—</b><span id="rvAl">Relative value · A</span></div><div><b id="rvB">—</b><span id="rvBl">Relative value · B</span></div><div><b id="rvR">—</b>Ratio at these weights</div></div>
       <label class="row" style="display:block"><span class="small">Approved by (Registered Valuer name)</span><br><input id="g1name" type="text" placeholder="e.g. A. Sample" style="width:min(100%,320px);margin-top:6px"></label>
       <label class="row"><input type="checkbox" id="g1tick"> I approve these weights and the key assumptions.</label>
@@ -648,12 +680,12 @@ footer{border-color:var(--line)}
     <div class="card lock" id="step4">
       <h3>Step 7 · Ratio &amp; fairness</h3>
       <div class="bigratio" id="ratioBig">—</div>
-      <p id="ratioWords" style="margin-top:12px"></p>
+      <p id="ratioWords" class="small" style="margin-top:12px"></p>
       <p class="small mute" id="ratioCalc"></p>
       <p id="pubCmp" style="font-weight:600"></p>
-      <h3 style="margin-top:28px">Range across weight scenarios: <span id="rangeTxt"></span></h3>
+      <p class="small mute" style="margin:28px 0 0">Range across weight scenarios · <span id="rangeTxt"></span></p>
       <div class="range" id="rangeBar"></div>
-      <div class="scroll"><table><thead><tr><th>Weight set (A · B)</th><th class="num">Shares of A per share of B</th><th class="num">Ratio</th></tr></thead><tbody id="scRows"></tbody></table></div>
+      <details class="fold sm"><summary>All scenarios</summary><div class="scroll"><table><thead><tr><th>Weight set (A · B)</th><th class="num">Shares of A per share of B</th><th class="num">Ratio</th></tr></thead><tbody id="scRows"></tbody></table></div></details>
       <h3 style="margin-top:28px">AI fairness review <span class="small" id="verdict"></span></h3>
       <p class="small mute">Not the statutory fairness opinion.</p>
       <p id="aiFairSum" style="margin:8px 0"></p><p class="small mute" id="aiFairMsg"></p>
@@ -680,7 +712,7 @@ footer{border-color:var(--line)}
       <div id="aiChatLog" class="small"></div>
       <form id="aiChatForm" style="display:flex;gap:6px;margin-top:8px"><input id="aiChatIn" type="text" maxlength="1000" placeholder="Ask about this case…" aria-label="Ask the FinValue AI about this case" style="flex:1;min-width:0"><button class="btn ghost" style="min-height:36px">Ask</button></form>
       <p class="small mute" id="aiChatHint" style="margin:6px 0 0"></p></div>
-    <div class="card"><h3 style="font-size:16px">Decision log</h3><div class="log" id="log"></div></div>
+    <div class="card"><details class="fold sm"><summary>Decision log</summary><div class="log" id="log"></div></details></div>
   </aside>
   </div>
 </div></section>
@@ -706,22 +738,22 @@ footer{border-color:var(--line)}
     <div>Cost and time per run<b>₹0 · <span id="mSpeed">—</span></b><span class="small mute">Runs in the browser, no model calls; time for all 20 cases</span></div>
   </div>
   <h3 style="margin-top:32px">Validation on 20 real published cases</h3>
-  <p class="mute small">MP market price, CCM comparable companies, DCF cash flows, NAV net assets.</p>
+  <p class="mute small">MP market · CCM peers · DCF cash flows · NAV net assets</p>
   <div class="scroll"><table><thead><tr><th>Case (opens the source report)</th><th class="num">Published</th><th class="num">At valuer's weights</th><th>Valuer's weights</th><th>FinValue's suggestion (case hidden)</th><th class="num">At suggested weights</th></tr></thead><tbody id="valRowsT"></tbody></table></div>
-  <p class="small mute" style="margin-top:12px">Twenty cases is a small training set. Add more published reports as CSVs to widen it.</p>
+  
 </div></section>
 <section style="background:var(--soft)"><div class="wrap cols">
   <div><h3>What it gets wrong</h3><ul>
-    <li>Suggestions copy what similar precedents did. When the nearest precedents disagree, or a case is unlike any of the 20, confidence drops to Medium or Low; the valuer must decide.</li>
-    <li>Rare situations have few precedents: holding companies (IDFC, Ujjivan Financial) and thinly traded shares (BN Holdings) get weaker suggestions, and an unusual valuer choice (UNO Minda at market price only) can't be predicted.</li>
-    <li>It trusts the uploaded workbooks. If a workbook is wrong but internally consistent, the checks pass.</li>
-    <li>The fairness review covers arithmetic, matching assumptions and the scenario range and the published ratio only; it does not judge strategy or negotiation.</li></ul></div>
+    <li>Unusual cases get weaker suggestions (Medium/Low confidence).</li>
+    <li>Holding companies and thinly traded shares have few precedents.</li>
+    <li>A wrong but consistent workbook still passes the checks.</li>
+    <li>The fairness review checks numbers, not strategy.</li></ul></div>
   <div><h3>Controls and limits</h3><ul>
-    <li>Two human gates; steps 4 and 5 stay locked until Gate 1 is approved.</li>
-    <li>Never fills in a missing value; it stops and asks.</li>
-    <li>Run is locked after sign-off, with every decision in a log.</li>
-    <li>No internet access, no account data, cannot send or file anything.</li>
-    <li>Scope: two-company share swaps under Indian rules only.</li></ul></div>
+    <li>Two human gates before anything is final.</li>
+    <li>Never fills in a missing value.</li>
+    <li>Locked after sign-off; every decision logged.</li>
+    <li>Cannot send or file anything.</li>
+    <li>Two-company share swaps, Indian rules only.</li></ul></div>
 </div></section>
 </div>
 
@@ -1233,7 +1265,7 @@ function peersRowInfo(){
       <button type="button" class="btn ghost" data-tpl="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Download peers file</button></div>
       <span data-seclist="${c}" hidden>${esc(SECTOR_PEERS[g || first].join(", "))}</span>
       ${p ? `<span>Median ${fmt(p.mult)}× from ${p.n} peers</span>` : ""}</div>`; };
-  return `<div class="small mute" style="margin-top:6px;font-weight:400">Pick each company's sector, then fetch.
+  return `<div class="small mute" style="margin-top:6px;font-weight:400">
     <div style="margin-top:6px"><button type="button" class="btn" data-autope="AB" style="min-height:32px;padding:0 10px;font-size:13px">Fetch peers for both companies</button> <span id="autoPeMsg" role="status"></span></div>${one("A","a")}${one("B","b")}</div>`;
 }
 /* ---------- automatic share prices and peers (free) ----------
@@ -1594,16 +1626,17 @@ function scenarios(){
 
 function loadCase(d, how, found){
   D = d; newState(st); st.found = !!found; $("g1name").value = kyc?.full_name || ""; $("g1tick").checked=false; document.querySelectorAll(".chk").forEach(c=>c.checked=false);
-  $("bannerL").innerHTML = D.kind==="synthetic" ? "Synthetic data only. Alpha Textiles Ltd and Beta Fabrics Ltd are made-up companies." :
-    D.kind==="public" ? `Public data from a published valuation report · <a href="${esc(D.source)}" target="_blank" rel="noopener">source</a>` : D.created ? "Your new case. It is kept in this browser only and not sent to a server." : "Your uploaded file. It stays in this browser and is not saved.";
+  $("bannerL").innerHTML = D.kind==="synthetic" ? "Synthetic sample · made-up companies" :
+    D.kind==="public" ? `Public data from a published valuation report · <a href="${esc(D.source)}" target="_blank" rel="noopener">source</a>` : D.created ? "Your new case · stays in this browser" : "Your file · stays in this browser";
   $("caseInfo").innerHTML = `<span class="badge ok">${esc(D.caseNo || "New case")}</span> <b>${esc(D.a.name)}</b> (issues shares, ₹${esc(D.a.face)} face value) and <b>${esc(D.b.name)}</b> (merges in, ₹${esc(D.b.face)}).` +
     (D.valuer ? ` ${esc(D.valuer)}.` : "") + (D.published ? ` Published ratio: <b>${D.published[0]} : ${D.published[1]}</b>.` : "") +
     (D.source ? ` <a href="${esc(D.source)}" target="_blank" rel="noopener">Open the source report</a>` : "");
   $("hA").textContent = D.a.name; $("hB").textContent = D.b.name;
   $("rvAl").textContent = "Relative value · "+D.a.name; $("rvBl").textContent = "Relative value · "+D.b.name;
-  $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td><td class="num">${fmt(val(m,"a"))}</td><td class="num">${fmt(val(m,"b"))}</td></tr>`).join("");
+  { const mx = co => Math.max(...ORDER.map(m => val(m,co) || 0)) || 1, cell = (m,co) => { const v = val(m,co); return `<td class="num vcell">${v==null ? '<span class="na">NA</span>' : `<span class="vbar" style="--w:${(v/mx(co)*100).toFixed(1)}"></span><span class="vnum">${fmt(v)}</span>`}</td>`; };
+    $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td>${cell(m,"a")}${cell(m,"b")}</tr>`).join(""); }
   const rw = co => reportW(co);
-  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">confidence ${suggestFor(D,co).conf}</span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method · why this weight</th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><b>${METH[m]}</b><span class="why" data-why="${co}:${m}">${esc(shortReason(m,co))}</span></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
+  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">confidence ${suggestFor(D,co).conf}</span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method <span class="mute" style="font-weight:400">· tap for why</span></th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><details class="whyd"><summary><b>${METH[m]}</b></summary><span class="why" data-why="${co}:${m}">${esc(shortReason(m,co))}</span></details></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
   $("wTables").innerHTML = gapPanel() + wT("a") + wT("b");
   if (found) log(`Opened ${how||"case"}: ${D.b.name} → ${D.a.name}`);
   paint(); replay(); aiReasons();
@@ -1625,16 +1658,16 @@ function paint(){
   const docs = docsFor(D), missing = st.found ? docs.filter(d => d.req && !(st.docs[d.k] || d.have)) : [];
   st.ready = st.found && !missing.length;
   $("docRows").innerHTML = docRowsHTML(); $("caseInfo").hidden = !st.found;
-  $("docIntro").textContent = st.found ? "Every required document must be in the case file before FinValue runs the checks." : "Find a case in step 3, or start a new case by uploading its valuation inputs CSV.";
-  $("runLock").innerHTML = !st.found ? "" : st.ready ? '<span class="pass">✓ Case file complete. Checks and values are unlocked.</span>' : `<span class="fail">Files missing (${missing.length}): the run stays locked until they're attached.</span>`;
+  $("docIntro").textContent = st.found ? "Attach every required file to unlock the checks." : "Find a case in step 3, or start a new case by uploading its valuation inputs CSV.";
+  $("runLock").innerHTML = !st.found ? "" : st.ready ? '<span class="pass">✓ Case file complete</span>' : `<span class="fail">Files missing (${missing.length}): the run stays locked until they're attached.</span>`;
   ["s4"].forEach(id => $(id).classList.toggle("lock", false));
   ["runCard","s2","gate1"].forEach(id => $(id).classList.toggle("lock", !st.ready));
   const ck = checks(), okN = ck.filter(c=>c[1]).length, blocking = !ck[2][1] || !ck[3][1];
   st.checksOk = ck.slice(0,4).every(c=>c[1]);   /* date, currency, values, 100% must pass; the last two are advisory */
   const advisory = ck.slice(4).filter(c=>!c[1]).length;
-  $("fixBox").innerHTML = st.ready && st.checksOk && advisory ? `<div class="note warn fixnote"><div><b>${advisory} check${advisory>1?"s":""} flagged for review.</b> This doesn't block Gate 1, but the reason must be explained in the report (real merger valuations often weight a method for only one company).</div></div>` : st.ready && !st.checksOk ? '<div class="note warn fixnote"><div><b>A check fails.</b> Fix the inputs file and re-upload it in step 4, or adjust the weights in step 6 if the issue is a weight.</div><button type="button" class="btn ghost" id="goFix">Go to step 4</button></div>' : "";
+  $("fixBox").innerHTML = st.ready && st.checksOk && advisory ? `<div class="note warn fixnote"><div><b>${advisory} check${advisory>1?"s":""} to explain.</b> Doesn't block Gate 1; give the reason in the report.</div></div>` : st.ready && !st.checksOk ? '<div class="note warn fixnote"><div><b>A check fails.</b> Fix the inputs in step 4 or the weights in step 6.</div><button type="button" class="btn ghost" id="goFix">Go to step 4</button></div>' : "";
   $("kChk").textContent = `${okN} / ${ck.length}`; $("kMeth").textContent = `${avail("a").length} · ${avail("b").length}`; $("kIss").textContent = ck.length-okN; $("kIssL").textContent = ck.length-okN===1 ? "issue to resolve" : "issues to resolve";
-  $("chkRows").innerHTML = ck.map(([t,ok,d])=>`<tr><td>${esc(t)}<br><span class="small mute">${esc(d)}</span></td><td class="${ok?"pass":"fail"}">${ok?"✓ Pass":"Review"}</td></tr>`).join("");
+  $("chkRows").innerHTML = ck.map(([t,ok,d])=>`<tr class="${ok?"ckok":"ckrev"}"><td>${esc(t)}${ok?"":`<br><span class="small mute">${esc(d)}</span>`}</td><td class="${ok?"pass":"fail"}">${ok?"✓":"Review"}</td></tr>`).join("");
   const A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A, okR = !blocking && A>0 && B>0;
   $("rvA").textContent = okR?fmt(A):"—"; $("rvB").textContent = okR?fmt(B):"—"; $("rvR").textContent = okR?ratioStr(r):"—";
   $("g1btn").disabled = !st.ready || !st.checksOk || st.g1 || !okR || !$("g1name").value.trim() || !$("g1tick").checked;
