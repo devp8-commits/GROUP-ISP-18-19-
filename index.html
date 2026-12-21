@@ -675,6 +675,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
 .people>div.lead .small{color:#000;background:#ffe600;padding:3px 8px;display:inline-block;margin-bottom:8px;box-shadow:0 0 16px rgba(255,230,0,.55)}
 .people>div:not(.lead) .ph{aspect-ratio:5/4}
 @media(max-width:760px){.people{grid-template-columns:1fr 1fr}.people>div.lead{grid-column:1/-1;grid-row:auto}.people>div.lead .ph{min-height:0;aspect-ratio:4/5}}
+.people .tagline{display:block;margin-top:8px;font-style:normal;font-family:var(--mono,ui-monospace,monospace);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6ff7ff;text-shadow:0 0 12px rgba(111,247,255,.45)}
 </style>
 </head>
 <body>
@@ -1088,7 +1089,7 @@ const CONFIG = {
   supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhicnR4c3BzeXpoampybGRrY3J2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1Nzc3MDYsImV4cCI6MjExMzE1MzcwNn0.xLpW7PGyedGaf88UUl5THct4edHDg3ntpBgFsdCFDuo",
   teamName: "Team FinValue",
   booth: "Booth —",         // e.g. "Booth 12"
-  lead: { name: "Krish Johar (Duplicate of Karan Johar)", role: "CEO", photo: "/team/krish-patel.jpg" },   /* shown first, in a big card */
+  lead: { name: "Krish Johar", tagline: "Part Time K Johar · Regards from Koffee with Karan", role: "CEO", photo: "/team/krish-patel.jpg" },   /* shown first, in a big card */
   members: ["Dev Patel", "Dakshil Shah", "Daksh Patel"],
   photos: { "Dev Patel": "/team/dev-patel.jpg", "Dakshil Shah": "/team/dakshil-shah.jpg", "Daksh Patel": "/team/daksh-patel.jpg" },
   mentor: { name: "Suryaraj Jadeja Bapu", photo: "/team/mentor-suryaraj-jadeja.jpg" },   /* portrait 4:5 in /team; a member without one shows their initial */
@@ -1345,6 +1346,7 @@ const ppl = [CONFIG.lead && CONFIG.lead.name, CONFIG.mentor && CONFIG.mentor.nam
 [...$("people").querySelectorAll(".ph")].forEach((f,i) => { const n = ppl[i], src = pphoto(n);
   if (src) { const im = new Image(); im.src = src; im.alt = n; im.loading = "lazy"; im.decoding = "async"; f.replaceChildren(im); f.classList.add("has"); } else f.querySelector("i").textContent = n[0]; });
 [...$("people").querySelectorAll("b")].forEach((b,i) => b.textContent = ppl[i]);
+if (CONFIG.lead && CONFIG.lead.tagline) { const t = document.createElement("em"); t.className = "tagline"; t.textContent = CONFIG.lead.tagline; $("people").querySelector(".lead b")?.after(t); }
 /* animate the team cards the first time they scroll into view */
 (() => { const P = $("people"), cards = [...P.children]; cards.forEach((c,i) => c.style.setProperty("--i", i));
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
