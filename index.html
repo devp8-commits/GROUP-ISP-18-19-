@@ -651,6 +651,22 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
 .people .small{font-family:var(--mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:rgba(111,247,255,.75)}
 .people>div.mentor{border-color:rgba(255,230,0,.5)!important;box-shadow:inset 0 0 60px -30px rgba(255,230,0,.45),0 0 40px -20px rgba(255,230,0,.5)}.people>div.mentor .small{color:#ffe600}.people>div.mentor .ph{border-color:#ffe600}
 .people{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+/* team cards: rise in one by one, a scan line reveals each photo, then the cards tilt toward the pointer */
+.people{perspective:1100px}
+.people>div{transform-style:preserve-3d;will-change:transform}
+.people.anim>div{opacity:0;transform:translateY(46px) rotateX(18deg)}
+.people.anim .ph img{clip-path:inset(100% 0 0 0)}
+.people.anim .ph::before{content:"";position:absolute;left:0;right:0;top:100%;height:3px;z-index:2;background:#6ff7ff;box-shadow:0 0 18px 4px rgba(111,247,255,.8);opacity:0}
+.people.anim.go>div{animation:pplrise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.13s)}
+.people.anim.go .ph img{animation:pplreveal 1s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--i)*.13s + .35s)}
+.people.anim.go .ph::before{animation:pplscan 1s cubic-bezier(.6,0,.2,1) forwards;animation-delay:calc(var(--i)*.13s + .35s)}
+.people.anim.go>div.mentor{animation:pplrise .8s cubic-bezier(.2,.8,.2,1) forwards,pplpulse 2.8s ease-in-out 1.6s infinite}
+.people.done>div{opacity:1;transition:transform .25s ease-out}
+@keyframes pplrise{to{opacity:1;transform:none}}
+@keyframes pplreveal{to{clip-path:inset(0 0 0 0)}}
+@keyframes pplscan{0%{top:100%;opacity:1}90%{top:0;opacity:1}100%{top:0;opacity:0}}
+@keyframes pplpulse{0%,100%{box-shadow:inset 0 0 60px -30px rgba(255,230,0,.45),0 0 40px -20px rgba(255,230,0,.5)}50%{box-shadow:inset 0 0 60px -24px rgba(255,230,0,.6),0 0 60px -14px rgba(255,230,0,.75)}}
+@media(prefers-reduced-motion:reduce){.people.anim>div{opacity:1;transform:none}.people.anim .ph img{clip-path:none}.people *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1319,6 +1335,16 @@ const ppl = (M => M ? [M.name, ...CONFIG.members] : CONFIG.members)(CONFIG.mento
 [...$("people").querySelectorAll(".ph")].forEach((f,i) => { const n = ppl[i], src = pphoto(n);
   if (src) { const im = new Image(); im.src = src; im.alt = n; im.loading = "lazy"; im.decoding = "async"; f.replaceChildren(im); f.classList.add("has"); } else f.querySelector("i").textContent = n[0]; });
 [...$("people").querySelectorAll("b")].forEach((b,i) => b.textContent = ppl[i]);
+/* animate the team cards the first time they scroll into view */
+(() => { const P = $("people"), cards = [...P.children]; cards.forEach((c,i) => c.style.setProperty("--i", i));
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  P.classList.add("anim");
+  const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); P.classList.add("go");
+    setTimeout(() => { P.classList.add("done"); P.classList.remove("anim", "go"); cards.forEach(c => { if (c.classList.contains("mentor")) c.style.animation = "pplpulse 2.8s ease-in-out infinite"; }); }, 1500 + cards.length*130); }, {threshold:.25});
+  io.observe(P);
+  cards.forEach(c => { c.addEventListener("pointermove", e => { if (!P.classList.contains("done")) return; const r = c.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+      c.style.transform = `rotateY(${x*12}deg) rotateX(${-y*10}deg) translateZ(10px)`; });
+    c.addEventListener("pointerleave", () => { c.style.transform = ""; }); }); })();
 const linkRow = (k, v, href) => `<dt>${k}</dt><dd>${v ? `<a href="${encodeURI(href||v)}">${v.replace(/[&<>"]/g,"")}</a>` : '<span class="mute">add link</span>'}</dd>`;
 $("linkList").innerHTML = linkRow("Repository", CONFIG.repo && CONFIG.repo.replace("https://",""), CONFIG.repo) + linkRow("Slides / poster", CONFIG.slides && "FinValue pitch deck (Google Drive)", CONFIG.slides) + linkRow("Contact", CONFIG.email, CONFIG.email && "mailto:"+CONFIG.email) + linkRow("This site", CONFIG.siteUrl || location.href.split("#")[0]);
 if (window.QRCode) new QRCode($("qr"), { text: CONFIG.siteUrl || location.href.split("#")[0], width: 168, height: 168 });
