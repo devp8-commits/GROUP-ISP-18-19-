@@ -534,6 +534,25 @@ input:focus,select:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px r
 @media (prefers-reduced-motion:reduce){body::after,.hero::before,.stepper button.cur,.bigratio,.ratio3d,#v-try .card.gatec,.side .card:first-child h3::before,.synth span:first-child::before{animation:none!important}.fx{opacity:1;transform:none}}
 @supports not (background:paint(x)){}
 </style>
+<style id="sign-css">
+/* animated valuer signature: draws itself, then the stamp lands and the gates light up in turn */
+.gate .sigline{position:relative;max-width:420px;margin:22px 0 4px;padding-bottom:10px;border-bottom:1px dashed rgba(255,255,255,.22)}
+.gate .sigline svg{display:block;width:100%;height:auto;overflow:visible}
+.gate .sigline .ink{fill:none;stroke:var(--acc,#ffe600);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(255,230,0,.55))}
+.gate .sigx{position:absolute;left:-14px;bottom:34px;font-size:14px;color:rgba(255,255,255,.4)}
+.gate .sigmeta{display:block;margin-top:6px;font-family:var(--mono,ui-monospace,monospace);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.gate .stamp{position:absolute;right:-8px;top:2px;font-family:var(--mono,ui-monospace,monospace);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#7ad69a;border:2px solid #7ad69a;border-radius:6px;padding:6px 10px;transform:rotate(-8deg) scale(2.4);opacity:0;box-shadow:0 0 24px -6px rgba(122,214,154,.6)}
+.gate .cols>div{transition:border-color .5s,box-shadow .5s,transform .5s}
+.gate.signing .sigline .ink{animation:sigdraw 2.2s cubic-bezier(.55,.1,.35,1) .2s forwards}
+.gate.signing .stamp{animation:sigstamp .45s cubic-bezier(.2,1.6,.4,1) 2.5s forwards}
+.gate.signing .cols>div{animation:siglit .6s ease forwards}
+.gate.signing .cols>div:nth-child(1){animation-delay:2.9s}.gate.signing .cols>div:nth-child(2){animation-delay:3.15s}
+.gate.signing .cols>div:nth-child(3){animation-delay:3.4s}.gate.signing .cols>div:nth-child(4){animation-delay:3.65s}
+@keyframes sigdraw{to{stroke-dashoffset:0}}
+@keyframes sigstamp{to{opacity:1;transform:rotate(-8deg) scale(1)}}
+@keyframes siglit{0%{transform:none}40%{transform:translateY(-4px);border-top-color:#ffe600;box-shadow:0 -10px 30px -18px rgba(255,230,0,.9)}100%{transform:none;border-top-color:#ffe600}}
+@media(prefers-reduced-motion:reduce){.gate .sigline .ink{stroke-dashoffset:0}.gate .stamp{opacity:1;transform:rotate(-8deg)}.gate.signing *{animation:none!important}}
+</style>
 <style id="hyper-css">
 /* ===== Hyper scroll: five methods -> weights -> 20 real deals -> warp into the workspace ===== */
 .hyper3d{position:relative;z-index:1;height:520vh;background:#000}
@@ -677,6 +696,11 @@ input:focus,select:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px r
 
 <section class="gate"><div class="wrap">
   <h2>Where the <span>valuer</span> signs.</h2>
+  <div class="sigline" aria-hidden="true">
+    <svg viewBox="0 0 360 90"><path class="ink" pathLength="1" d="M12 62C30 10 48 8 40 56S62 82 76 40C86 14 98 20 93 50C90 72 112 70 121 44C129 26 141 30 139 50C137 70 156 66 166 42C173 24 186 28 183 52C181 72 206 64 216 36L222 28M196 74C250 66 300 56 348 40"/></svg>
+    <span class="sigx">✕</span><span class="sigmeta">Registered Valuer · IBBI</span>
+    <span class="stamp">Signed · Locked</span>
+  </div>
   <div class="cols" style="margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))">
     <div><h3>KYC</h3><p>Only verified Registered Valuers open cases.</p></div>
     <div><h3>Gate 1: weights</h3><p>Nothing after step 6 runs until the valuer approves.</p></div>
@@ -3568,6 +3592,9 @@ route(); paintAuth(); armReveal();
 }
 </script>
 <script>
+/* valuer signature: replays each time the "Where the valuer signs" band scrolls into view */
+(()=>{const g=document.querySelector("section.gate");if(!g||!("IntersectionObserver" in window)){g&&g.classList.add("signing");return}
+new IntersectionObserver(es=>es.forEach(x=>{if(x.intersectionRatio>=.3)g.classList.add("signing");else if(!x.isIntersecting)g.classList.remove("signing")}),{threshold:[0,.3]}).observe(g);})();
 /* futuristic layer: cursor light on cards, reveal on scroll */
 (()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest("#v-try .card");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
