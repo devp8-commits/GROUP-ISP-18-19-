@@ -538,10 +538,10 @@ input:focus,select:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px r
 <body>
 
 <header><div class="wrap">
-  <a class="logo" href="#login"><b>FV</b>FinValue</a>
+  <a class="logo" href="#home"><b>FV</b>FinValue</a>
   <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainnav"><i></i></button>
   <nav aria-label="Main" id="mainnav">
-    <a href="#kyc" id="navKyc" hidden>KYC</a><a href="#try">Valuation</a><a href="#home">Overview</a><a href="#how">How it works</a><a href="#trust">Trust</a><a href="#team">Team</a>
+    <a href="#home">Home</a><a href="#how">How it works</a><a href="#trust">Trust</a><a href="#team">Team</a><a href="#kyc" id="navKyc" hidden>KYC</a><a href="#try">Valuation</a>
   </nav>
   <a class="btn" id="authBtn" href="#login">Log in</a>
 </div></header>
@@ -961,7 +961,8 @@ function guard(v){
   return v;
 }
 function route(){
-  const h0 = location.hash.slice(1) || "login", v0 = views.includes(h0) ? h0 : "login", v = guard(v0);
+  const fb = (tokenReturn || recoveryLink) ? "login" : "home"; /* landing page first; valuation comes after sign-in */
+  const h0 = location.hash.slice(1) || "home", v0 = views.includes(h0) ? h0 : fb, v = guard(v0);
   if (v !== v0) { history.replaceState(null, "", location.pathname + location.search + "#" + v); }
   if (v==="login" && guardMsg && typeof setMode==="function") { setMode("login", ["err", guardMsg]); } guardMsg = "";
   views.forEach(n => $("v-"+n).classList.toggle("on", n===v));
@@ -1027,7 +1028,7 @@ function paintAuth(){
   renderGate(); renderKyc(); renderFlow("flow9"); renderFlow("flow9b"); try { if (st) paint(); } catch(e) {}
   if (kyc?.full_name && window.$ && $("g1name") && !$("g1name").value) $("g1name").value = kyc.full_name;
 }
-$("authBtn").addEventListener("click", async e => { if (user && sb){ e.preventDefault(); await sb.auth.signOut(); user = null; kyc = null; paintAuth(); setMode("login", ["ok","Signed out."]); location.hash = "login"; route(); } });
+$("authBtn").addEventListener("click", async e => { if (user && sb){ e.preventDefault(); await sb.auth.signOut(); user = null; kyc = null; paintAuth(); setMode("login", ["ok","Signed out."]); location.hash = "home"; route(); } });
 function renderGate(){
   const needIn = configured && !user, needKyc = configured && user && kyc?.status !== "approved";
   $("sandbox").hidden = needIn || needKyc;
