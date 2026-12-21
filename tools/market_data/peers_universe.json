@@ -91,11 +91,17 @@
     {"name": "Finolex Industries", "nse": "FINPIPE"},
     {"name": "Prince Pipes and Fittings", "nse": "PRINCEPIPE"}
   ],
+  "Two-wheelers": [
+    {"name": "Bajaj Auto", "nse": "BAJAJ-AUTO"},
+    {"name": "Hero MotoCorp", "nse": "HEROMOTOCO"},
+    {"name": "TVS Motor Company", "nse": "TVSMOTOR"},
+    {"name": "Eicher Motors", "nse": "EICHERMOT"}
+  ],
   "Automobiles": [
     {"name": "Maruti Suzuki India", "nse": "MARUTI"},
     {"name": "Mahindra & Mahindra", "nse": "M&M"},
     {"name": "Tata Motors", "nse": "TMPV"},
-    {"name": "Bajaj Auto", "nse": "BAJAJ-AUTO"},
-    {"name": "Hero MotoCorp", "nse": "HEROMOTOCO"}
+    {"name": "Hyundai Motor India", "nse": "HYUNDAI"},
+    {"name": "Ashok Leyland", "nse": "ASHOKLEY"}
   ]
 }

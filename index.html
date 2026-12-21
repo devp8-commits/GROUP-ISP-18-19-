@@ -1364,7 +1364,8 @@ async function autoPeers(c, r, date){
   const msg = $("peMsg"+c), say = (cls, t) => { msg.className = "small " + cls; msg.textContent = t; }, who = c==="A" ? "transferee" : "transferor";
   if (arState.pe[c] && !arState.pe[c].auto) return;
   const byName = n => { const hit = SECTOR_RX.find(([, rx]) => { rx.lastIndex = 0; const t = rx.test(String(n||"")); rx.lastIndex = 0; return t; }); return hit ? hit[0] : null; };
-  const sector = r.sector || byName(r.name);
+  const sector = r.sector || (r.diversified ? null : byName(r.name));
+  if (!sector && r.diversified) return say("", `The ${who} looks diversified (${r.diversified.join(", ")}), so no single peer set fits. Pick peers for the businesses in the figures being valued and add a peers file.`);
   if (!sector) return say("", `Couldn't tell the ${who}'s sector from its report, so peers weren't picked automatically. Add a peers file.`);
   const target = [r.pbt, r.fin, r.dep].every(v => v != null) ? r.pbt + r.fin + r.dep - (r.oi || 0) : null;
   const got = await pickPeers(sector, r.name, r.isin, target, date);
@@ -2097,7 +2098,9 @@ function parseAnnualReport(st){
   Object.assign(out, { equity: eq?.cur, pat: pat?.cur, patPrev: pat?.prev, pbt: pbt?.cur, pbtPrev: pbt?.prev, fin: fin?.cur, dep: dep?.cur, oi: oi?.cur, cash: cash?.cur, eps: eps?.cur, cap: cap?.cur,
     debt: bh.length ? bh.reduce((s,h) => s + h.cur*factor, 0) : null, cin: st.meta.cin, name: st.meta.name, face: st.meta.face });
   const kw = Object.entries(st.meta.kw || {}).sort((a,b) => b[1]-a[1]);
-  out.sector = kw[0]?.[0] || null; out.sector2 = kw[1] && kw[1][1] >= kw[0][1] * 0.5 ? kw[1][0] : null;   /* a second business when it is at least half as prominent */
+  const big = kw.filter(([, k]) => k >= (kw[0]?.[1] || 0) * 0.5);
+  if (big.length >= 3) { out.sector = out.sector2 = null; out.diversified = big.slice(0, 4).map(([n]) => n); }   /* a group with several businesses of similar weight (e.g. Adani Enterprises): no single peer set fits, the valuer picks */
+  else { out.sector = kw[0]?.[0] || null; out.sector2 = kw[1] && kw[1][1] >= kw[0][1] * 0.5 ? kw[1][0] : null; }   /* a second business when it is at least half as prominent */
   /* reports often print two EPS lines (e.g. before and after regulatory deferral balances) and a face value the text scan can miss:
      choose the EPS line and standard face value for which share capital ÷ face value ≈ profit ÷ EPS */
   if (out.cap > 0 && out.pat > 0) { const ec = hits("eps","pl").map(h => h.cur).filter(v => v > 0), faces = out.face > 0 ? [out.face, 1, 2, 5, 10, 100] : [1, 2, 5, 10, 100];
@@ -2283,8 +2286,9 @@ const SECTOR_RX = [
   ["FMCG", /\b(FMCG|personal care|home care|packaged foods|distribution reach)\b/gi],
   ["Pharmaceuticals", /\b(pharmaceuticals?|formulations|USFDA|ANDA|active pharmaceutical ingredients?|APIs)\b/gi],
   ["Specialty chemicals", /\b(specialty chemicals?|fluorochemicals?|agrochemical intermediates?|chemical intermediates)\b/gi],
-  ["Plastics & pipes", /\b(PVC|pipes and fittings|plastic products|plastics|polymer processing|polymers?|moulded furniture)\b/gi],
-  ["Automobiles", /\b(passenger vehicles?|commercial vehicles?|light commercial|utility vehicles?|SUVs?|vans?|tractors?|motorcycles?|two[- ]wheelers?|dealerships?|vehicle sales|automotive|automobiles?|OEMs?|engines? (assembly|plant|production))\b/gi]
+  ["Plastics & pipes", /\b(PVC pipes?|CPVC pipes?|pipes and fittings|plastic (products|pipes|piping)|plastics processing|polymer processing|moulded furniture)\b/gi],   /* a bare "PVC" or "polymers" is a raw material or a project (e.g. a group building a PVC plant), not this business */
+  ["Two-wheelers", /\b(motorcycles?|motorbikes?|two[- ]wheelers?|scooters?|mopeds?)\b/gi],
+  ["Automobiles", /\b(passenger vehicles?|commercial vehicles?|light commercial|utility vehicles?|SUVs?|vans?|tractors?|dealerships?|vehicle sales|automotive|automobiles?|OEMs?|engines? (assembly|plant|production))\b/gi]
 ];
 const SECTOR_PEERS = {
   "Oil refining & petrochemicals": ["Indian Oil Corporation","Bharat Petroleum Corporation","Hindustan Petroleum Corporation","Mangalore Refinery and Petrochemicals","Chennai Petroleum Corporation"],
@@ -2301,7 +2305,8 @@ const SECTOR_PEERS = {
   "Pharmaceuticals": ["Sun Pharmaceutical Industries","Dr. Reddy's Laboratories","Cipla","Lupin","Zydus Lifesciences"],
   "Specialty chemicals": ["SRF","Navin Fluorine International","Deepak Nitrite","Vinati Organics","Aarti Industries"],
   "Plastics & pipes": ["Supreme Industries","Astral","Finolex Industries","Prince Pipes and Fittings"],
-  "Automobiles": ["Maruti Suzuki India","Mahindra & Mahindra","Tata Motors","Bajaj Auto","Hero MotoCorp"]
+  "Two-wheelers": ["Bajaj Auto","Hero MotoCorp","TVS Motor Company","Eicher Motors"],
+  "Automobiles": ["Maruti Suzuki India","Mahindra & Mahindra","Tata Motors","Hyundai Motor India","Ashok Leyland"]
 };
 function peersTemplate(sector){
   const head = "company,market_cap_cr,borrowings_cr,cash_cr,ebitda_cr,minority_interest_cr,source_and_date";
