@@ -9,3 +9,6 @@
 - Decided: final project idea is the swap-ratio valuation agent (Idea 4).
 - Built: README updated with the final idea and project objectives; ideas.md marks Idea 4 as the final choice.
 - Built: starter code with made-up data for two companies, four valuation methods (market price, comparables, DCF, NAV), weight scenarios, consistency checks and a generated draft swap ratio report.
+
+## Cloud save (21 Dec 2026)
+- Built: every case, weight, gate approval, decision log entry and uploaded file is saved to the signed-in valuer's Supabase account (tables fv_cases and fv_files, private storage bucket case-files, row-level security so each user sees only their own). Cases kept only in a browser move to the account at the next sign-in.

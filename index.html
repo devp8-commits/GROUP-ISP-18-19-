@@ -840,6 +840,7 @@ body:not(.onepage) header{z-index:30}
         <button class="btn ghost" id="dlCase" type="button">Download this case</button>
       </div>
       <p class="small" id="upMsg" role="status" style="margin-top:12px"></p>
+      <p class="small mute" id="cloudMsg" role="status" style="margin-top:4px"></p>
 
     </div>
 
@@ -1144,8 +1145,8 @@ function renderFlow(id){ const el = $(id); if (!el) return; const f = flowState(
 async function kycStatus(u){ const { data, error } = await sb.from("valuer_kyc").select("status,reviewer_note,full_name,ibbi_reg_no,asset_class,rvo,pan_masked,mobile,verified_at,attempts").eq("user_id", u.id).maybeSingle();
   return error ? { status:"error", reviewer_note:error.message } : (data ? { ...data } : { status:"missing" }); }
 async function admit(u){
-  if (!u){ user = null; kyc = null; paintAuth(); return null; }
-  user = u; kyc = await kycStatus(u); paintAuth(); return kyc;
+  if (!u){ user = null; kyc = null; if (typeof cloudSignedOut === "function") cloudSignedOut(); paintAuth(); return null; }
+  user = u; kyc = await kycStatus(u); paintAuth(); if (typeof cloudLoad === "function") cloudLoad(); return kyc;
 }
 function paintAuth(){
   const b = $("authBtn");
@@ -1159,7 +1160,7 @@ function paintAuth(){
   if (kyc?.full_name && window.$ && $("g1name") && !$("g1name").value) $("g1name").value = kyc.full_name;
 }
 $("lpOut")?.addEventListener("click", () => $("authBtn").click());
-$("authBtn").addEventListener("click", async e => { if (user && sb){ e.preventDefault(); await sb.auth.signOut(); user = null; kyc = null; paintAuth(); setMode("login", ["ok","Signed out."]); location.hash = "login"; route(); } });
+$("authBtn").addEventListener("click", async e => { if (user && sb){ e.preventDefault(); await sb.auth.signOut(); user = null; kyc = null; if (typeof cloudSignedOut === "function") cloudSignedOut(); paintAuth(); setMode("login", ["ok","Signed out."]); location.hash = "login"; route(); } });
 function renderGate(){
   const needIn = configured && !user, needKyc = configured && user && kyc?.status !== "approved";
   $("sandbox").hidden = needIn || needKyc;
@@ -1283,7 +1284,7 @@ if (sb){
     if (tokenReturn && user) { history.replaceState(null, "", location.pathname + "#" + (k?.status==="approved" ? "try" : "kyc")); }
     else if (tokenReturn) history.replaceState(null, "", location.pathname + "#login");
     route(); });
-  sb.auth.onAuthStateChange((ev, s) => { if (ev==="PASSWORD_RECOVERY") { setTimeout(startRecovery, 0); return; } if (!s) { user = null; kyc = null; paintAuth(); route(); } });
+  sb.auth.onAuthStateChange((ev, s) => { if (ev==="PASSWORD_RECOVERY") { setTimeout(startRecovery, 0); return; } if (!s) { user = null; kyc = null; if (typeof cloudSignedOut === "function") cloudSignedOut(); paintAuth(); route(); } });
 }
 setMode("login");
 
@@ -1900,9 +1901,9 @@ function scenarios(){
 }
 
 function loadCase(d, how, found){
-  D = d; newState(st); st.found = !!found; $("g1name").value = kyc?.full_name || ""; $("g1tick").checked=false; document.querySelectorAll(".chk").forEach(c=>c.checked=false);
+  D = d; newState(st); st.found = !!found; if (how !== "again" && typeof cloudRestore === "function") cloudRestore(d); $("g1name").value = kyc?.full_name || ""; $("g1tick").checked=false; document.querySelectorAll(".chk").forEach(c=>c.checked=false);
   $("bannerL").innerHTML = D.kind==="synthetic" ? "Synthetic sample · made-up companies" :
-    D.kind==="public" ? `Public data from a published valuation report · <a href="${esc(D.source)}" target="_blank" rel="noopener">source</a>` : D.created ? "Your new case · stays in this browser" : "Your file · stays in this browser";
+    D.kind==="public" ? `Public data from a published valuation report · <a href="${esc(D.source)}" target="_blank" rel="noopener">source</a>` : (D.created ? "Your new case" : "Your file") + (cloudOn() ? " · saved to your account" : " · sign in to save it to your account");
   $("caseInfo").innerHTML = `<span class="badge ok">${esc(D.caseNo || "New case")}</span> <b>${esc(D.a.name)}</b> (issues shares, ₹${esc(D.a.face)} face value) and <b>${esc(D.b.name)}</b> (merges in, ₹${esc(D.b.face)}).` +
     (D.valuer ? ` ${esc(D.valuer)}.` : "") + (D.published ? ` Published ratio: <b>${D.published[0]} : ${D.published[1]}</b>.` : "") +
     (D.source ? ` <a href="${esc(D.source)}" target="_blank" rel="noopener">Open the source report</a>` : "");
@@ -1985,6 +1986,7 @@ function paint(){
     $("stepper").innerHTML = S.map(([id,l,s],i)=>`<button type="button" data-t="${id}" class="${s===1?"done":""} ${i===cur?"cur":""} ${l.includes("◆")?"gate":""}">${s===1?"✓ ":""}${l}</button>`).join(""); }
   $("assist").innerHTML = assist(); paintChat(); renderFlow("flow9"); renderFlow("flow9b");
   $("log").innerHTML = st.log.length ? st.log.map(x=>`<div>${esc(x)}</div>`).join("") : '<div class="mute">No decisions yet.</div>';
+  if (typeof cloudSaveState === "function") cloudSaveState();
 }
 function log(t){ st.log.unshift(new Date().toLocaleTimeString()+" · "+t); }
 /* the case as the AI sees it: facts, values, weights, checks and ratio (no personal data) */
@@ -2097,7 +2099,7 @@ caseOpts();
 $("caseSel").addEventListener("change", e => { if (CASES[+e.target.value]) { $("upMsg").textContent=""; loadCase(CASES[+e.target.value], "case "+CASES[+e.target.value].caseNo, true); } });
 $("csvIn").addEventListener("change", async e => {
   const f = e.target.files[0]; if (!f) return; const m = $("upMsg");
-  try { const d = fromCSV(await f.text()); CASES.filter(c=>c.id==="upload").forEach(c=>CASES.splice(CASES.indexOf(c),1)); CASES.push(d);
+  try { const d = fromCSV(await f.text()); CASES.filter(c=>c.id==="upload").forEach(c=>CASES.splice(CASES.indexOf(c),1)); CASES.push(d); d.cloud = cloudOn(); cloudSaveCase(d, null).then(() => cloudAdopt(d));
     sugCache.clear(); caseOpts(); $("caseSel").value = CASES.length-1;
     m.className="small pass"; m.textContent = `Loaded ${f.name}.`; loadCase(d, f.name, true); }
   catch(err){ m.className="small fail"; m.textContent = "Couldn't read that file: "+err.message; }
@@ -2106,11 +2108,93 @@ $("csvIn").addEventListener("change", async e => {
 $("dlTpl").addEventListener("click", () => download("finvalue_template.csv", toCSV({ a:{name:"Company A Ltd (issues shares)",face:1,date:"YYYY-MM-DD",cur:"INR",traded:true,assetHeavy:false}, b:{name:"Company B Ltd (merges in)",face:10,date:"YYYY-MM-DD",cur:"INR",traded:true,assetHeavy:false}, form:"fixB", basis:10, published:null, source:"", rows:{MP:[0,0,"",""],CCM:[0,0,"",""],DCF:[null,null,"",""],ECV:[null,null,"",""],NAV:[null,null,"",""]} }), "text/csv"));
 $("dlCase").addEventListener("click", () => download(`finvalue_${D.id}.csv`, toCSV(D), "text/csv"));
 
-/* step 3b: create a new case (kept in this browser only) */
+/* step 3b: create a new case (saved to the signed-in valuer's account; also cached in this browser) */
 const NC_KEY = "finvalue_my_cases";
 const myCases = () => { try { return JSON.parse(localStorage.getItem(NC_KEY) || "[]"); } catch(e) { return []; } };
 const saveMyCases = list => { try { localStorage.setItem(NC_KEY, JSON.stringify(list)); } catch(e) {} };
 myCases().forEach(c => { if (c && c.a && c.b && c.rows && !CASES.some(x=>x.id===c.id)) CASES.push(c); }); caseOpts();
+/* ---------- cloud save (Supabase): every case, decision and uploaded file is kept in the signed-in valuer's account ----------
+   Tables fv_cases (case + workflow state) and fv_files (file register), private storage bucket "case-files".
+   Row-level security: each user sees only their own rows and files. */
+var CLOUD = { rows: new Map(), pending: [], lastState: new Map(), timer: null, loadedFor: null };
+function cloudOn(){ return !!(sb && user && CLOUD); }
+function cloudSay(cls, t){ const el = $("cloudMsg"); if (el) { el.className = "small " + cls; el.textContent = t; } }
+const caseRow = (d, s) => ({ case_id: d.id, case_no: d.caseNo || null, label: d.label || null, kind: d.kind,
+  data: d.kind === "upload" ? JSON.parse(JSON.stringify(d)) : null,
+  state: s ? { wA: s.wA, wB: s.wB, g1: !!s.g1, g2: !!s.g2, by: s.by || "", log: s.log || [], docs: s.docs || {} } : (CLOUD.rows.get(d.id)?.state || {}),
+  updated_at: new Date().toISOString() });
+async function cloudSaveCase(d, s){
+  if (!cloudOn() || !d?.id) return false;
+  const row = caseRow(d, s);
+  const { error } = await sb.from("fv_cases").upsert({ owner_id: user.id, ...row }, { onConflict: "owner_id,case_id" });
+  if (error) { cloudSay("fail", "Couldn't save to your account: " + error.message); return false; }
+  CLOUD.rows.set(d.id, row); cloudSay("pass", `Saved to your account · ${new Date().toLocaleTimeString()}`); return true;
+}
+/* the open case's weights, gates, decision log and attached documents: saved a moment after each change */
+function cloudSaveState(){
+  if (!cloudOn() || !D || !st?.found) return;
+  const key = JSON.stringify([D.id, st.wA, st.wB, st.g1, st.g2, st.by, st.log, st.docs, D.kind === "upload" ? D.rows : 0]);
+  if (CLOUD.lastState.get(D.id) === key) return;
+  clearTimeout(CLOUD.timer); const d = D, s = st;
+  CLOUD.timer = setTimeout(async () => { if (await cloudSaveCase(d, s)) CLOUD.lastState.set(d.id, key); }, 700);
+}
+/* restore a case's saved state when it is opened again */
+function cloudRestore(d){
+  if (!CLOUD) return;
+  const sv = CLOUD.rows.get(d.id)?.state; if (!sv || !st) return;
+  ["wA","wB"].forEach(k => { if (Array.isArray(sv[k]) && sv[k].length === st[k].length) st[k] = sv[k].map(Number); });
+  st.g1 = !!sv.g1; st.g2 = !!sv.g1 && !!sv.g2; st.by = sv.by || ""; st.log = Array.isArray(sv.log) ? sv.log : []; st.docs = sv.docs || {};
+  if (st.by && $("g1name")) $("g1name").value = st.by;
+  if (st.g1) document.querySelectorAll(".chk").forEach(c => c.checked = st.g2);
+  CLOUD.lastState.set(d.id, JSON.stringify([d.id, st.wA, st.wB, st.g1, st.g2, st.by, st.log, st.docs, d.kind === "upload" ? d.rows : 0]));
+}
+/* upload one file to the bucket and record it; caseId null = not linked to a case yet */
+async function cloudUpload(file, caseId, kind){
+  if (!cloudOn() || !file) return null;
+  const safe = file.name.replace(/[^A-Za-z0-9._-]+/g, "_").slice(-120) || "file";
+  const path = `${user.id}/${caseId || "unlinked"}/${Date.now()}-${Math.random().toString(36).slice(2,8)}-${safe}`;
+  cloudSay("mute", `Saving ${file.name}…`);
+  const up = await sb.storage.from("case-files").upload(path, file, { contentType: file.type || "application/octet-stream", upsert: false });
+  if (up.error) { cloudSay("fail", `Couldn't save ${file.name}: ${up.error.message}`); return null; }
+  const { data, error } = await sb.from("fv_files").insert({ owner_id: user.id, case_id: caseId, kind, file_name: file.name, storage_path: path, size_bytes: file.size, mime_type: file.type || null }).select("id").single();
+  if (error) { cloudSay("fail", `Saved ${file.name}, but couldn't record it: ${error.message}`); return null; }
+  cloudSay("pass", `Saved ${file.name} to your account`); return data.id;
+}
+/* files chosen before their case exists (annual reports, price and peer CSVs, inputs CSV): linked when the case is created */
+async function cloudAdopt(d){
+  const ids = (await Promise.all(CLOUD.pending.splice(0))).filter(Boolean);
+  if (!cloudOn() || !ids.length) return;
+  const { error } = await sb.from("fv_files").update({ case_id: d.id }).in("id", ids);
+  if (error) cloudSay("fail", "Couldn't link the files to the case: " + error.message);
+}
+/* every file input on the page goes through here */
+document.addEventListener("change", e => {
+  const t = e.target; if (!(t instanceof HTMLInputElement) || t.type !== "file" || !t.files?.length) return;
+  if (!cloudOn()) { cloudSay("warn", "Sign in to save uploaded files to your account."); return; }
+  const files = [...t.files], ds = t.dataset || {};
+  if (ds.doc || ds.px || ds.pe) { if (!D?.id) return; const kind = ds.doc ? "doc_" + ds.doc : (ds.px ? "prices_" : "peers_") + (ds.px || ds.pe);
+    files.forEach(f => cloudUpload(f, D.id, kind)); return; }
+  if (t.id === "bFiles") { files.forEach(f => cloudUpload(f, "peer-library", "peer_annual_report")); return; }
+  const kind = { arFileA: "annual_report_A", arFileB: "annual_report_B", pxFileA: "prices_A", pxFileB: "prices_B", peFileA: "peers_A", peFileB: "peers_B", csvIn: "inputs_csv" }[t.id] || ("upload_" + (t.id || "file"));
+  files.forEach(f => CLOUD.pending.push(cloudUpload(f, null, kind)));
+}, true);
+/* after sign-in: bring the valuer's saved cases into the register, and move any cases kept only in this browser to the account */
+async function cloudLoad(){
+  if (!cloudOn() || CLOUD.loadedFor === user.id) return; CLOUD.loadedFor = user.id;
+  const { data, error } = await sb.from("fv_cases").select("case_id,case_no,label,kind,data,state,updated_at").order("created_at");
+  if (error) { cloudSay("fail", "Couldn't load your saved cases: " + error.message); CLOUD.loadedFor = null; return; }
+  CLOUD.rows.clear(); (data || []).forEach(r => CLOUD.rows.set(r.case_id, r));
+  let added = 0;
+  (data || []).forEach(r => { const c = r.data; if (r.kind === "upload" && c?.a && c?.b && c?.rows && !CASES.some(x => x.id === c.id)) { c.cloud = true; CASES.push(c); added++; } });
+  const local = myCases().filter(c => c?.id && !CLOUD.rows.has(c.id));
+  for (const c of local) await cloudSaveCase(c, null);
+  if (added || local.length) { sugCache.clear(); caseOpts(); }
+  const n = [...CLOUD.rows.values()].filter(r => r.kind === "upload").length;
+  cloudSay("pass", `Your account: ${n} saved case${n === 1 ? "" : "s"}${local.length ? ` (moved ${local.length} from this browser)` : ""}.`);
+  if (D && st?.found && CLOUD.rows.has(D.id)) { cloudRestore(D); paint(); }
+}
+function cloudSignedOut(){ CLOUD.loadedFor = null; CLOUD.rows.clear(); CLOUD.lastState.clear();
+  for (let i = CASES.length - 1; i >= 0; i--) if (CASES[i].cloud) CASES.splice(i, 1); try { caseOpts(); } catch(e) {} cloudSay("mute", ""); }
 const ncNum = s => { s = String(s||"").trim().replace(/[₹,\s]/g,""); if (s==="" || /^na$/i.test(s)) return null; const n = Number(s); return isFinite(n) && n>0 ? n : NaN; };
 function ncOpen(on){ $("ncForm").hidden = !on; $("ncOpen").setAttribute("aria-expanded", on); if (on) { if (!$("ncDate").value) $("ncDate").value = new Date().toISOString().slice(0,10); $("ncAname").focus(); } }
 $("ncOpen").addEventListener("click", () => ncOpen($("ncForm").hidden));
@@ -2148,7 +2232,7 @@ $("ncForm").addEventListener("submit", e => {
   const { d, errs } = ncCollect(), box = $("ncErr");
   if (errs.length) { box.hidden = false; box.innerHTML = `<b>Can't create the case yet: fix and retry</b><ul class="small">${errs.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`; box.scrollIntoView({behavior:"smooth", block:"center"}); return; }
   box.hidden = true;
-  CASES.push(d); saveMyCases([...myCases(), d]); sugCache.clear(); caseOpts(); $("caseSel").value = CASES.indexOf(d);
+  CASES.push(d); saveMyCases([...myCases(), d]); d.cloud = cloudOn(); cloudSaveCase(d, null).then(() => cloudAdopt(d)); sugCache.clear(); caseOpts(); $("caseSel").value = CASES.indexOf(d);
   $("ncForm").reset(); ["A","B"].forEach(c => $("ncH"+c).textContent = c==="A" ? "Issuing company" : "Merging company"); ncOpen(false);
   $("arReview").hidden = true; $("arOut").innerHTML = ""; $("arMsg").textContent = ""; arState.A = arState.B = null; arState.used = false; arState.files = {}; arState.px = {}; arState.pe = {}; $("pxMsgA").textContent = $("pxMsgB").textContent = $("peMsgA").textContent = $("peMsgB").textContent = "";
   $("caseRes").innerHTML = `<span class="pass">Created ${esc(d.caseNo)}. Attach its documents in step 4.</span>`;
