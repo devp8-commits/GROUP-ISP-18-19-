@@ -63,6 +63,11 @@ const TOOLS = {
   reasons: { name: "weight_reasons", description: "Give the reason for each method's suggested weight, for both companies.",
     input_schema: { type: "object", required: ["a", "b"], properties: Object.fromEntries(["a", "b"].map(co => [co, { type: "object", required: ["MP", "CCM", "DCF", "ECV", "NAV"],
       properties: Object.fromEntries(["MP", "CCM", "DCF", "ECV", "NAV"].map(m => [m, { type: "string" }])) }])) } },
+  listing: { name: "pick_listing", description: "Pick which exchange listing (if any) is this company's equity share.",
+    input_schema: { type: "object", required: ["isin", "confidence", "reason"], properties: {
+      isin: { type: "string", description: "the ISIN of one candidate exactly as given, or empty string if none is this company" },
+      confidence: { type: "string", enum: ["High", "Medium", "Low"] },
+      reason: { type: "string", description: "one short sentence" } } } },
   fairness: { name: "fairness_review", description: "Return the fairness review of the share exchange ratio.",
     input_schema: { type: "object", required: ["verdict", "confidence", "summary", "points"], properties: {
       verdict: { type: "string", enum: ["Fair", "Review", "Not fair"] }, confidence: { type: "string", enum: ["High", "Medium", "Low"] },
@@ -86,6 +91,13 @@ For each company and method, write ONE sentence (max 35 words) explaining why th
   fairness: `You review a share exchange ratio computed for an Indian merger, as an assistant to a Registered Valuer. This is NOT the statutory fairness opinion (that comes from a SEBI-registered merchant banker).
 Judge from the case data only: arithmetic, consistency of dates/currency/methods between the two companies, whether the approved weights are reasonable for each company's facts, the spread of method values, where the ratio sits in the scenario range, the published ratio if any, and anything the valuer should double-check.
 Give 3 to 6 points, each with a short title, ok true/false, and one or two sentences of detail. Verdict "Fair" only if nothing material needs review.`,
+  listing: `You match an Indian company (from its annual report) to its equity share listing on NSE/BSE so its share prices can be fetched for a VWAP.
+You get the company's name, CIN and any ISIN printed in its report, and a list of candidate listings (ISIN, symbol, exchange short name). Exchange short names are abbreviated and cut at about 25 characters ("CG POWER AND IND SOL LTD" = CG Power and Industrial Solutions Limited; "TATA CONSULTANCY SERV LT" = Tata Consultancy Services Limited).
+Rules:
+- Answer with the ISIN of ONE candidate, copied exactly, only if it is clearly the same company. Never invent or alter an ISIN.
+- A company and its subsidiary, parent or a similarly named group company are different companies: answer "" for those.
+- A CIN starting with "U" means the company is unlisted: answer "" unless a candidate is unmistakably the same name.
+- If two candidates could both be it, answer "" with confidence Low.`,
   chat: `You are the FinValue assistant inside a merger valuation workspace used by a Registered Valuer in India. Answer questions about the current case using the case data given, and general questions on Indian merger valuation (Companies Act 2013 s.230-232, Valuation Rules 2017, SEBI ICDR VWAP, ICAI Valuation Standards).
 Be short and concrete (under 150 words unless asked for more). Show arithmetic when you use numbers. If the case data doesn't contain something, say so rather than guessing. You assist the valuer: you never approve weights or sign off, and you are not giving a fairness opinion or financial advice.`
 };
@@ -242,6 +254,15 @@ async function run(task, b) {
     return ai({ kind: "main", system: SYSTEM[task], tool: TOOLS[task], maxTokens: task === "reasons" ? 2500 : 2000,
       messages: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), 30000)}` }],
       compact: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), GROQ_MAX_CHARS)}` }] });
+  }
+  if (task === "listing") {
+    const co = b.company || {}, cands = (Array.isArray(b.candidates) ? b.candidates : []).slice(0, 15)
+      .filter(x => /^IN[A-Z0-9]{10}$/.test(String(x.isin || ""))).map(x => ({ isin: x.isin, symbol: clip(x.symbol, 20), name: clip(x.name, 60), exchange: clip(x.exchange, 5) }));
+    if (!clip(co.name, 200).trim() || !cands.length) throw Object.assign(new Error("Give the company name and candidate listings"), { code: 400 });
+    const content = `Company: ${clip(co.name, 200)}\nCIN: ${clip(co.cin, 25) || "not known"}\nISIN printed in the report: ${clip(co.isinInReport, 12) || "none"}\n\nCandidates:\n${cands.map(x => `${x.isin} | ${x.symbol} | ${x.name} | ${x.exchange}`).join("\n")}`;
+    const r = await ai({ kind: "chat", system: SYSTEM.listing, tool: TOOLS.listing, maxTokens: 300, messages: [{ role: "user", content }] });
+    if (r.out && r.out.isin && !cands.some(x => x.isin === r.out.isin)) r.out = { isin: "", confidence: "Low", reason: "the AI named an ISIN that wasn't in the list" };   /* never a made-up ISIN */
+    return r;
   }
   if (task === "chat") {
     const msgs = (Array.isArray(b.messages) ? b.messages : []).slice(-16)
