@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Website for FinValue, a student-built AI agent that works out the share exchange ratio for Indian mergers. Visitors read how it works, run a sandbox on a synthetic case or real published Tata Steel merger cases, approve weights at two human gates and see a validation table. Black and white design with a 3D stack of share coins.">
 <meta name="description" content="FinValue suggests method weights and checks the share exchange ratio for Indian mergers; the Registered Valuer approves and signs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
 <style>
 /* Design: architect monograph — white, black, concrete planes, one safety-yellow accent (the approved ratio). Matches the FinValue wireframe's monochrome UI. */
 :root{color-scheme:dark;--bg:#0a0a0b;--ink:#f2f1ec;--mute:#9b9a94;--line:rgba(255,255,255,.09);--plane:#1b1b1e;--soft:rgba(255,255,255,.04);--night:#070708;--acc:#ffe600;--ok:#7ad69a;--warn:#ffb067}
@@ -453,6 +453,86 @@ details.fold.sm[open]>summary{margin-bottom:10px}
 .synth .wrap{padding-block:8px}
 #rvR{white-space:nowrap;font-size:clamp(24px,3vw,40px)}
 #s4 .up .btn{min-height:36px;font-size:13.5px;padding:0 14px;--d:4px}
+</style>
+<style id="future">
+/* ===== Futuristic layer: HUD grid, live data glow, scanning gates, cursor light ===== */
+:root{--cy:#6ff7ff;--mono:"JetBrains Mono",ui-monospace,monospace;--glow:0 0 24px rgba(242,209,75,.35)}
+/* living backdrop: a faint grid that fades out, and a slow aurora */
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px;
+  -webkit-mask:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 80%);mask:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 80%)}
+body::after{content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;opacity:.55;
+  background:radial-gradient(40% 30% at 20% 10%,rgba(111,247,255,.07),transparent 70%),radial-gradient(35% 30% at 85% 20%,rgba(242,209,75,.07),transparent 70%);animation:aurora 24s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(6%,4%,0) rotate(8deg)}}
+main,header,footer{position:relative;z-index:1}
+#v-try,#v-trust,#v-team,#v-kyc{position:relative;z-index:1}
+#v-try section,#v-trust section,#v-team section{background:transparent!important}
+/* HUD type: mono for numbers and labels */
+th,.kpis div,.stepper button,.badge,#rangeTxt,#ratioCalc,.ratio-tag mark,.eyebrow,.metrics div>span{font-family:var(--mono);letter-spacing:.01em}
+th{text-transform:uppercase;font-size:11px!important;letter-spacing:.12em;color:#6f6d68}
+.kpis b,.metrics b,.statband b,.num,.vnum,#ratioCalc,.tot{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.kpis b,.statband b{font-weight:700;letter-spacing:-.03em;text-shadow:0 0 28px rgba(111,247,255,.25)}
+/* cards: glass panels with HUD corner brackets and a light that follows the cursor */
+#v-try .card,.kcard,.people>div,.cols>div.glass{position:relative;background:linear-gradient(180deg,rgba(18,18,20,.82),rgba(8,8,9,.82));backdrop-filter:blur(14px) saturate(130%);border-color:rgba(255,255,255,.07);overflow:hidden;isolation:isolate}
+#v-try .card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(111,247,255,.08),transparent 60%)}
+#v-try .card:hover::before{opacity:1}
+#v-try .card::after{content:"";position:absolute;inset:8px;pointer-events:none;
+  background:linear-gradient(var(--cy),var(--cy)) top left/14px 1px,linear-gradient(var(--cy),var(--cy)) top left/1px 14px,linear-gradient(var(--cy),var(--cy)) bottom right/14px 1px,linear-gradient(var(--cy),var(--cy)) bottom right/1px 14px;background-repeat:no-repeat;opacity:.35;transition:opacity .3s,inset .3s}
+#v-try .card:hover::after{opacity:.9;inset:5px}
+#v-try .card.lock::after{opacity:.1}
+.card h3{background:linear-gradient(90deg,#fff 0%,#cfcdc7 60%,#8c8a84);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* gates: a gold beam sweeps the border */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+#v-try .card.gatec{border:1px solid transparent;border-left:1px solid transparent;
+  background:linear-gradient(180deg,rgba(22,19,8,.92),rgba(8,8,9,.92)) padding-box,conic-gradient(from var(--ang),rgba(242,209,75,.08) 0deg,var(--acc) 40deg,rgba(242,209,75,.08) 90deg,rgba(242,209,75,.08) 360deg) border-box;animation:sweep 5s linear infinite;box-shadow:0 0 60px -30px rgba(242,209,75,.5)}
+#v-try .card.gatec.lock{animation:none}
+@keyframes sweep{to{--ang:360deg}}
+#v-try .card.gatec::after{background-image:linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc))}
+.card.gatec>.small:first-child{font-family:var(--mono);text-transform:uppercase;letter-spacing:.14em;font-size:11px!important;text-shadow:var(--glow)}
+/* stepper: segmented progress with a live pulse on the current step */
+.stepper{background:rgba(0,0,0,.6)!important;backdrop-filter:blur(16px) saturate(140%)}
+.stepper::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--cy),transparent);opacity:.5}
+.stepper button{font-size:12px!important;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.02)!important}
+.stepper button.done{color:var(--ok);border-color:rgba(111,211,155,.35);box-shadow:inset 0 -2px 0 rgba(111,211,155,.6)}
+.stepper button.cur{box-shadow:0 0 0 1px var(--ink),0 0 24px rgba(245,243,238,.35);animation:pulse 2.4s ease-in-out infinite}
+.stepper button.gate.cur{box-shadow:0 0 0 1px var(--acc),var(--glow)}
+.stepper button.cur{background:var(--ink)!important}.stepper button.gate.cur{background:var(--acc)!important}
+.side [data-aibadge]{flex-basis:100%;padding-left:18px;font-family:var(--mono);font-size:11.5px;-webkit-text-fill-color:var(--mute)}
+@keyframes pulse{50%{box-shadow:0 0 0 1px var(--ink),0 0 6px rgba(245,243,238,.1)}}
+.synth span:first-child::before{background:var(--cy);box-shadow:0 0 10px var(--cy);animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+/* the ratio: gold hologram */
+.bigratio,.ratio3d{font-family:var(--disp);background:linear-gradient(100deg,#fff 0%,#fff 35%,var(--acc) 50%,#fff 65%,#fff 100%) 0 0/250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:holo 6s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(242,209,75,.25))}
+@keyframes holo{50%{background-position:100% 0}}
+#rvR{color:var(--acc);text-shadow:var(--glow)}
+/* data viz glow */
+.vcell .vbar{background:linear-gradient(90deg,transparent,rgba(111,247,255,.18));border-right-color:var(--cy);box-shadow:6px 0 14px -6px var(--cy)}
+.range{height:2px!important;background:linear-gradient(90deg,rgba(111,247,255,.15),rgba(111,247,255,.5),rgba(111,247,255,.15))!important;overflow:visible}
+.range i{background:var(--cy)!important;opacity:.6;width:2px!important}
+.range i.ap{background:var(--acc)!important;opacity:1;width:4px!important;box-shadow:0 0 16px var(--acc),0 0 4px var(--acc)!important}
+.kpis div{border-top:1px solid transparent!important;border-image:linear-gradient(90deg,var(--cy),transparent 70%) 1}
+.tot.ok,.pass{text-shadow:0 0 14px rgba(111,211,155,.5)}
+#chkRows tr.ckok td.pass{font-family:var(--mono)}
+/* inputs: lit when focused */
+input:focus,select:focus{border-color:var(--cy)!important;box-shadow:0 0 0 3px rgba(111,247,255,.12),0 0 20px -6px var(--cy)!important}
+.wt{font-family:var(--mono)}
+/* assistant: a live AI core */
+.side .card:first-child h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;-webkit-text-fill-color:initial;color:var(--ink);background:none}
+.side .card:first-child h3::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff,var(--cy) 45%,transparent 70%);box-shadow:0 0 12px var(--cy);animation:blink 1.8s ease-in-out infinite}
+.side .note{border-left-color:var(--cy)!important;background:rgba(111,247,255,.03)!important}.side .note.warn{border-left-color:var(--warn)!important;background:rgba(255,159,107,.05)!important}
+/* home: scanline over the hero and glowing stat band */
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(111,247,255,.05),transparent);animation:scan 7s linear infinite}
+@keyframes scan{from{transform:translateY(-120px)}to{transform:translateY(100svh)}}
+.statband{background:rgba(0,0,0,.6)!important;backdrop-filter:blur(10px)}
+.statband div div+div{border-left-color:rgba(111,247,255,.15)}
+.mock{box-shadow:0 0 0 1px rgba(111,247,255,.15),0 40px 120px -40px rgba(111,247,255,.25),30px 50px 60px -20px rgba(0,0,0,.9)!important}
+.ring3d .flow .spin>div{background:linear-gradient(180deg,rgba(20,20,22,.9),rgba(8,8,9,.9));border-color:rgba(111,247,255,.18);box-shadow:inset 0 1px 0 rgba(111,247,255,.2),0 0 40px -20px rgba(111,247,255,.4)}
+.flow9 li.now{box-shadow:0 0 0 1px var(--acc),var(--glow)}
+.logo b{box-shadow:3px 3px 0 var(--edge),0 0 18px rgba(245,243,238,.25)}
+/* reveal on scroll */
+.fx{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.fx.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){body::after,.hero::before,.stepper button.cur,.bigratio,.ratio3d,#v-try .card.gatec,.side .card:first-child h3::before,.synth span:first-child::before{animation:none!important}.fx{opacity:1;transform:none}}
+@supports not (background:paint(x)){}
 </style>
 </head>
 <body>
@@ -3041,6 +3121,15 @@ $("stepper").addEventListener("click", e => { const b = e.target.closest("button
 $("fixBox").addEventListener("click", e => { if (e.target.id==="goFix") $("s4").scrollIntoView({behavior:"smooth", block:"start"}); });
 route(); paintAuth(); armReveal();
 }
+</script>
+<script>
+/* futuristic layer: cursor light on cards, reveal on scroll */
+(()=>{const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest("#v-try .card");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
+if(rm||!("IntersectionObserver" in window))return;
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});
+const arm=()=>document.querySelectorAll("#v-try .card:not(.fx),#v-trust .metrics>div:not(.fx),.people>div:not(.fx),#v-trust .cols>div:not(.fx)").forEach(el=>{el.classList.add("fx");io.observe(el)});
+arm();addEventListener("hashchange",()=>setTimeout(arm,50));})();
 </script>
 </body>
 </html>
