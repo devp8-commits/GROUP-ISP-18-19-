@@ -1255,7 +1255,13 @@ const titleCo = n => String(n||"").trim().split(/\s+/).map(w => { const u = w.to
 /* last fallback for the company name: the exchange's name for the ISIN printed in the report (used when neither the rules nor the AI found it) */
 async function nameFromIsin(r){ if (r.name || !r.isin) return;
   const s = (await mdSymbols())[r.isin]; if (s?.name) { r.name = titleCo(s.name); r.nameHow = "from the ISIN"; } }
-async function mdPrices(isin){ const r = await fetch(MD_BASE + "prices/" + isin + ".csv", { cache: "no-cache" }); return r.ok ? r.text() : null; }
+/* one download per ISIN per visit: the prices change once a day, but every recalculation and peer pick used to fetch the file again */
+const mdPriceCache = new Map();
+function mdPrices(isin){
+  if (!mdPriceCache.has(isin)) mdPriceCache.set(isin, fetch(MD_BASE + "prices/" + isin + ".csv", { cache: "no-cache" })
+    .then(r => r.ok ? r.text() : r.status === 404 ? null : Promise.reject(new Error(`price file request failed (${r.status})`)))
+    .catch(e => { mdPriceCache.delete(isin); throw e; }));   /* a network error isn't kept, so the next try fetches again */
+  return mdPriceCache.get(isin); }
 function lastClose(text, upto){ const lim = upto ? Date.parse(upto) : Infinity; let best = null;
   text.split(/\r?\n/).slice(1).forEach(l => { const [d, c] = l.split(","); const t = Date.parse(d); if (t <= lim && +c > 0 && (!best || t > best.t)) best = { t, d, c: +c }; }); return best; }
 async function autoPrices(c, r, date){
@@ -1901,7 +1907,7 @@ function stHeading(top, kind){
 function classifyPage(lines){
   const top = lines.slice(0, 18), head = top.join(" "), numeric = lines.filter(l => arNums(l).length >= 2).length;
   if (ST_NOT.test(lines.slice(0, 5).join(" "))) return null;                     /* notes, cash flow, auditor's report, AOC-1, CSR … */
-  const isBs = stHeading(top, "bs") && /\bas (at|on)\b|\(contd|continued/i.test(head), isPl = stHeading(top, "pl");
+  const isBs = stHeading(top, "bs") && /\bas (at|on|of)\b|\(contd|continued/i.test(head), isPl = stHeading(top, "pl");   /* "As of March 31" (Bharti Airtel) as well as "as at" / "as on" */
   const k = isBs && isPl ? "both" : isBs ? "bs" : isPl ? "pl" : null;   /* "both": balance sheet and P&L printed side by side on one page */
   if (!k || numeric < 4) return null;
   return { k, cons: /consolidated/i.test(head), sa: /standalone/i.test(head) || !/consolidated/i.test(head), cont: /contd|continued/i.test(head) };
@@ -1963,7 +1969,8 @@ async function readStatements(file, onProgress){
   /* statement pages plus their continuation pages (a balance sheet or P&L often runs onto a second page) */
   const all = [...seen.values()].sort((a,b) => a.n - b.n), picked = [];
   all.forEach(p => { if (p.cls) picked.push({ n: p.n, lines: p.lines, ...p.cls });
-    else { const prev = picked[picked.length - 1]; if (prev && prev.n === p.n - 1 && !prev.isCont && p.lines.filter(l => arNums(l).length >= 2).length >= 4 && !/notes? (forming part|to the)|cash flows?|auditor/i.test(p.lines.slice(0,12).join(" ")))
+    else { const prev = picked[picked.length - 1]; if (prev && prev.n === p.n - 1 && !prev.isCont && p.lines.filter(l => arNums(l).length >= 2).length >= 4 && !/notes? (forming part|to the)|cash flows?|auditor/i.test(p.lines.slice(0,12).join(" "))
+      && !/statement of (changes in equity|cash flows?)/i.test(p.lines.join(" ")))   /* a landscape statement of changes in equity can print its heading at the bottom */
       picked.push({ ...prev, n: p.n, lines: p.lines, isCont: true }); } });
   /* pages that look like statements but the rules didn't take (with the page after each): the AI reads these when the rules fall short */
   const used = new Set(picked.map(p => p.n)), isCons = p => /consolidated/i.test(p.lines.slice(0, 12).join(" "));
@@ -1981,6 +1988,7 @@ const AR_RX = {
   pbt: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?before tax\b/i, /^(net )?profit\s*(\/\s*\(loss\)\s*)?before exceptional items and tax\b/i],
   fin: [/^finance (costs?|charges)\b/i, /^interest (expense|and finance charges)\b/i],
   dep: [/^depreciation(,)? (and|&) amorti[sz]ation( expenses?)?\b/i, /^depreciation\b/i],
+  amort: [/^amorti[sz]ation( expenses?| of intangible assets)?\s*$/i, /^amorti[sz]ation( expenses?| of intangible assets)?\b(?!.*\bdepreciation\b)/i],   /* printed on its own line under "Depreciation" (Vodafone Idea) */
   oi: [/^other income\b/i],
   cash: [/^cash\s*(and|&)\s*cash equivalents\b/i, /^cash\s*(and|&)\s*bank balances\b/i],
   pbtx: [/^(net )?profit\s*(\/\s*\(loss\)\s*)?before exceptional items?\s*(and|&)\s*tax\b/i],
@@ -2038,7 +2046,19 @@ function parseAnnualReport(st){
   const e1 = excOf(pbt?.cur, pbtx?.cur, excl?.cur), e0 = excOf(pbt?.prev, pbtx?.prev, excl?.prev);
   out.exc = e1.v; out.excPrev = e0.v; out.excCheck = !(e1.ok && e0.ok); out.excNone = e1.none && e0.none;
   if (!out.excNone) out.pg.exc = out.pg.pbtx || out.pg.excl;
-  const bh = hits("borrow","bs"); if (bh.length) out.pg.debt = bh[0].page;
+  /* borrowings: a "Borrowings" line with its amounts, or a heading with no amounts ("Long term borrowings" / "Short term borrowings",
+     Vodafone Idea) whose amounts are on the item lines below it, up to the next line that is not a borrowing (lease liabilities, trade payables, other …) */
+  const BORROW_END = /^(lease|trade payables|other\b|total\b|(long|short)[- ]term provisions|provisions|current tax|deferred tax|derivative|financial liabilities|(non[- ])?current liabilities|equity\b)/i;
+  const bh = []; for (const p of pick.filter(p => p.k === "bs" || p.k === "both")) p.lines.forEach((l, i) => {
+    if (!arLabelHit(AR_RX.borrow[0], l)) return;
+    const ns = arNums(l); if (ns.length) { bh.push({ cur: ns[0], prev: ns.length > 1 ? ns[1] : null, page: p.n }); return; }
+    for (let j = i + 1; j < Math.min(p.lines.length, i + 7); j++) { const sub = p.lines[j], sn = arNums(sub), lab = arLabel(sub);
+      if (!sn.length || !lab || BORROW_END.test(lab) || arLabelHit(AR_RX.borrow[0], sub)) break;
+      bh.push({ cur: sn[0], prev: sn.length > 1 ? sn[1] : null, page: p.n, sub: lab }); } });
+  if (bh.length) { out.pg.debt = bh[0].page; if (bh.some(h => h.sub)) out.debtHow = "sum of " + bh.map(h => h.sub || "borrowings").join(" + "); }
+  /* "Depreciation" and "Amortisation" printed as two lines: EBITDA needs both */
+  if (dep && !pick.some(p => (p.k === "pl" || p.k === "both") && p.lines.some(l => arNums(l).length && arLabelHit(AR_RX.dep[0], l)))) {
+    const am = one("amort","pl"); if (am) { dep.cur += am.cur; if (dep.prev != null && am.prev != null) dep.prev += am.prev; out.depHow = "depreciation + amortisation (two lines)"; } }
   out.isin = st.meta.isin || "";
   Object.assign(out, { equity: eq?.cur, pat: pat?.cur, patPrev: pat?.prev, pbt: pbt?.cur, pbtPrev: pbt?.prev, fin: fin?.cur, dep: dep?.cur, oi: oi?.cur, cash: cash?.cur, eps: eps?.cur, cap: cap?.cur,
     debt: bh.length ? bh.reduce((s,h) => s + h.cur*factor, 0) : null, cin: st.meta.cin, name: st.meta.name, face: st.meta.face });
@@ -2065,7 +2085,9 @@ function parseAnnualReport(st){
     else out.chk.pat = `check: PBT − tax = ₹${want.toFixed(2)} cr, not ₹${(out.pat ?? 0).toFixed(2)} cr; the difference may be discontinued operations or a share of associates`;
   }
   const oeq = one("oeq","bs");
-  if (out.equity != null && out.cap != null && oeq) out.chk.equity = ok(out.cap + oeq.cur, out.equity) ? "✓ = share capital + other equity" : `check: share capital + other equity = ₹${(out.cap + oeq.cur).toFixed(2)} cr`;
+  /* no "Total equity" line (Bharti Airtel prints only an unlabelled subtotal under share capital and other equity) */
+  if (out.equity == null && out.cap != null && oeq) { out.equity = out.cap + oeq.cur; out.pg.equity = out.pg.oeq || out.pg.cap; out.chk.equity = "= share capital + other equity (no total equity line printed)"; }
+  else if (out.equity != null && out.cap != null && oeq) out.chk.equity = ok(out.cap + oeq.cur, out.equity) ? "✓ = share capital + other equity" : `check: share capital + other equity = ₹${(out.cap + oeq.cur).toFixed(2)} cr`;
   if (out.cap > 0 && out.face > 0 && out.pat && out.eps > 0) { const a = out.cap / out.face, b = out.pat / out.eps;
     out.chk.shares = Math.abs(a / b - 1) <= 0.15 ? "✓ close to profit ÷ EPS" : `check: profit ÷ EPS gives ${b.toFixed(2)} cr shares (share capital ÷ face value gives ${a.toFixed(2)}); shares may have changed during the year`; }
   /* Step 6 · say why a figure is missing, so the user knows whether to look for a page or a line */
@@ -2094,8 +2116,11 @@ function arValues(f, o){
   why.ECV = fmp > 0 && o.cap > 0 ? `Maintainable profit ₹${cr(fmp)} cr (${p0 != null ? "average of two years" : "latest year"}${excTxt}) ÷ ${o.cap}% ÷ ${cr(sh)} cr shares` : fmp > 0 ? "No capitalisation rate given" : "Profit is not positive, so the earnings method isn't used";
   const pbtOp = f.pbt != null ? f.pbt - exc : null;   /* operating figures exclude one-offs */
   const ebitda = [pbtOp, f.fin, f.dep].every(x => x != null) ? pbtOp + f.fin + f.dep - (f.oi || 0) : null;
-  res.CCM = ebitda > 0 && o.mult > 0 ? r2((ebitda * o.mult - (f.debt || 0) + (f.cash || 0)) / sh) : null;
+  /* a missing borrowings figure is not zero: an indebted company would be overvalued, so the method waits for the figure (enter 0 if there is no debt) */
+  const debtKnown = f.debt != null && isFinite(f.debt);
+  res.CCM = ebitda > 0 && o.mult > 0 && debtKnown ? r2((ebitda * o.mult - f.debt + (f.cash || 0)) / sh) : null;
   why.CCM = ebitda == null ? "EBITDA couldn't be built (profit before tax, finance costs or depreciation missing)" : !(o.mult > 0) ? "No peer EV/EBITDA multiple given" :
+    !debtKnown ? "Borrowings not found: enter them (0 if the company has no debt), since enterprise value minus borrowings gives the equity value" :
     `EBITDA ₹${cr(ebitda)} cr (PBT${exc ? " excluding exceptional items" : ""} + finance costs + depreciation − other income) × ${o.mult} − borrowings ₹${cr(f.debt || 0)} cr + cash ₹${cr(f.cash || 0)} cr, ÷ ${cr(sh)} cr shares`;
   if (res.CCM != null && res.CCM <= 0) { res.CCM = null; why.CCM += " gives a negative equity value, so the method isn't used"; }
   const pe = o.pe && o.pe.mult === o.mult ? o.pe : null;
@@ -2111,7 +2136,8 @@ function arValues(f, o){
      weighted by market value of equity when a VWAP is known, otherwise book equity. Equity = EV − borrowings + cash. */
   const dA = o.dcf || {}, tx = (dA.tax > 0 ? dA.tax : 25.17)/100, g = (dA.g ?? 6)/100, gT = (dA.gT ?? 4)/100, ke = (o.cap > 0 ? o.cap : 12)/100;
   res.DCF = null; why.DCF = "Profit before tax, finance costs or total equity is missing, so free cash flow can't be built";
-  if (pbtOp != null && f.fin != null && f.equity > 0) {
+  if (pbtOp != null && f.fin != null && f.equity > 0 && !debtKnown) why.DCF = "Borrowings not found: enter them (0 if the company has no debt), since they set the cost of capital and are deducted from enterprise value";
+  else if (pbtOp != null && f.fin != null && f.equity > 0) {
     const ebit = pbtOp + f.fin, nopat = ebit * (1 - tx), Dt = f.debt || 0, Cs = f.cash || 0, ic = f.equity + Dt - Cs, roic = ic > 0 ? nopat / ic : null;
     const kd = Dt > 0 && f.fin > 0 ? Math.min(0.14, Math.max(0.06, f.fin / Dt)) : 0.09, E = o.vwap > 0 ? o.vwap * sh : f.equity, wacc = (ke * E + kd * (1 - tx) * Dt) / (E + Dt);
     const pc = x => (x*100).toLocaleString("en-IN", { maximumFractionDigits: 1 }) + "%";
@@ -2233,7 +2259,7 @@ const SECTOR_PEERS = {
   "Steel": ["Tata Steel","JSW Steel","Steel Authority of India","Jindal Steel & Power"],
   "Mining: iron ore, coal": ["NMDC","Coal India","Sandur Manganese & Iron Ores"],
   "Power generation": ["NTPC","Tata Power","JSW Energy","Torrent Power","NHPC"],
-  "Telecom": ["Bharti Airtel","Indus Towers","Tata Communications"],
+  "Telecom": ["Bharti Airtel","Indus Towers","Tata Communications","Bharti Hexacom","Vodafone Idea","Tata Teleservices (Maharashtra)","RailTel Corporation of India"],
   "Retail": ["Avenue Supermarts","Trent","Aditya Birla Fashion and Retail","V-Mart Retail"],
   "Cement": ["UltraTech Cement","Ambuja Cements","ACC","Shree Cement","Dalmia Bharat"],
   "IT services": ["Tata Consultancy Services","Infosys","HCL Technologies","Wipro","Tech Mahindra"],

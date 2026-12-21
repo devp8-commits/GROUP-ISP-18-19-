@@ -15,7 +15,7 @@ A page is a statement page only if one of these **headings** is printed in its t
 
 | Kind | Heading | Also needs |
 |---|---|---|
-| `bs` | `[Standalone/Consolidated] Balance Sheet` | "as at", "as on" or "(Contd.)" near the top |
+| `bs` | `[Standalone/Consolidated] Balance Sheet` | "as at", "as on", "as of" or "(Contd.)" near the top |
 | `pl` | `[Standalone/Consolidated] Statement of Profit and Loss`, or `Profit and Loss Statement/Account` | |
 | `both` | both headings on one page (the two statements printed side by side) | |
 
@@ -46,16 +46,16 @@ Each figure has an ordered list of label patterns. The first pattern that matche
 
 | Figure | Statement | Typical labels |
 |---|---|---|
-| Total equity | BS | Total equity, Total - Equity, Total shareholders' funds |
+| Total equity | BS | Total equity, Total - Equity, Total shareholders' funds; if no total line is printed, share capital + other equity |
 | Equity share capital | BS | Equity share capital |
-| Borrowings | BS | Borrowings (non-current and current lines are added) |
+| Borrowings | BS | Borrowings (non-current and current lines are added); a "Long/Short term borrowings" heading with no amounts takes the item lines under it, up to the next non-borrowing line (lease liabilities, trade payables, other …). If none is found, the comparable companies and DCF methods wait for the figure instead of assuming zero |
 | Cash and cash equivalents | BS | Cash and cash equivalents |
 | Profit for the year | P&L | Profit/(Loss) for the year, Profit after tax |
 | Profit before tax | P&L | Profit/(Loss) before tax |
 | Profit before exceptional items | P&L | Profit before exceptional item(s) and/& tax |
 | Exceptional items | P&L | Exceptional item(s) |
 | Finance costs | P&L | Finance costs |
-| Depreciation | P&L | Depreciation and amortisation/amortization expense |
+| Depreciation | P&L | Depreciation and amortisation/amortization expense; "Depreciation" and "Amortisation" printed on separate lines are added |
 | Other income | P&L | Other income |
 | Basic EPS | P&L | Basic |
 | Tax | P&L | Total tax expense, or Current tax + Deferred tax |
