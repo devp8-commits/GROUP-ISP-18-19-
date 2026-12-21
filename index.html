@@ -640,6 +640,15 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
 .btn.ghost{border-radius:0;color:#6ff7ff;border-color:rgba(111,247,255,.45);background:rgba(111,247,255,.05);box-shadow:none}
 .btn.ghost:hover{background:rgba(111,247,255,.12);box-shadow:0 0 24px -6px rgba(111,247,255,.6)}
 .eyebrow{font-family:var(--mono,ui-monospace,monospace);letter-spacing:.18em;text-transform:uppercase;color:#6ff7ff}
+/* team cards: a portrait in a cyan HUD frame */
+.people>div{padding:14px 14px 18px;gap:14px;justify-content:flex-start}
+.people .ph{position:relative;margin:0;aspect-ratio:4/5;border:1px solid rgba(111,247,255,.3);background:linear-gradient(180deg,rgba(111,247,255,.06),rgba(0,0,0,.6));overflow:hidden;display:grid;place-items:center;box-shadow:inset 0 0 50px -24px rgba(111,247,255,.5)}
+.people .ph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.04);transition:transform .5s,filter .5s}
+.people>div:hover .ph img{transform:scale(1.04);filter:saturate(1.05)}
+.people .ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),linear-gradient(to top,rgba(0,0,0,.55),transparent 40%)}
+.people .ph i{width:auto;height:auto;background:none!important;border-radius:0;font:800 clamp(48px,6vw,72px)/1 var(--disp);font-stretch:118%;color:#ffe600;text-shadow:0 0 24px rgba(255,230,0,.45)}
+.people .ph.has{border-color:rgba(255,230,0,.45)}
+.people .small{font-family:var(--mono,ui-monospace,monospace);text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:rgba(111,247,255,.75)}
 </style>
 </head>
 <body>
@@ -1054,6 +1063,7 @@ const CONFIG = {
   teamName: "Team FinValue",
   booth: "Booth —",         // e.g. "Booth 12"
   members: ["Dev Patel", "Krish Patel", "Dakshil Shah", "Daksh Patel"],
+  photos: { "Dev Patel": "/team/dev-patel.jpg" },   /* portrait 4:5 in /team; a member without one shows their initial */
   repo: "https://github.com/devp8-commits/GROUP-ISP-18-19-",
   slides: "https://drive.google.com/file/d/1oWf0ZeOZcVS7lnGLjxizLXRECWluUDI4/view",
   email: "dev.p8@ahduni.edu.in",
@@ -1300,8 +1310,9 @@ setMode("login");
 
 /* ---------- team + QR ---------- */
 $("teamTag").textContent = CONFIG.teamName; $("boothTag").textContent = CONFIG.booth; $("boothTag").hidden = !/\d/.test(CONFIG.booth);
-$("people").innerHTML = CONFIG.members.map(() => `<div><i></i><div><span class="small">Team FinValue</span><b style="display:block"></b></div></div>`).join("");
-[...$("people").querySelectorAll("i")].forEach((el,i) => el.textContent = CONFIG.members[i][0]);
+$("people").innerHTML = CONFIG.members.map(() => `<div><figure class="ph"><i></i></figure><div><span class="small">Team FinValue</span><b style="display:block"></b></div></div>`).join("");
+[...$("people").querySelectorAll(".ph")].forEach((f,i) => { const n = CONFIG.members[i], src = (CONFIG.photos||{})[n];
+  if (src) { const im = new Image(); im.src = src; im.alt = n; im.loading = "lazy"; im.decoding = "async"; f.replaceChildren(im); f.classList.add("has"); } else f.querySelector("i").textContent = n[0]; });
 [...$("people").querySelectorAll("b")].forEach((b,i) => b.textContent = CONFIG.members[i]);
 const linkRow = (k, v, href) => `<dt>${k}</dt><dd>${v ? `<a href="${encodeURI(href||v)}">${v.replace(/[&<>"]/g,"")}</a>` : '<span class="mute">add link</span>'}</dd>`;
 $("linkList").innerHTML = linkRow("Repository", CONFIG.repo && CONFIG.repo.replace("https://",""), CONFIG.repo) + linkRow("Slides / poster", CONFIG.slides && "FinValue pitch deck (Google Drive)", CONFIG.slides) + linkRow("Contact", CONFIG.email, CONFIG.email && "mailto:"+CONFIG.email) + linkRow("This site", CONFIG.siteUrl || location.href.split("#")[0]);
