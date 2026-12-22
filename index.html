@@ -497,7 +497,6 @@ th{text-transform:uppercase;font-size:11px!important;letter-spacing:.12em;color:
 .stepper button.cur{box-shadow:0 0 0 1px var(--ink),0 0 24px rgba(245,243,238,.35);animation:pulse 2.4s ease-in-out infinite}
 .stepper button.gate.cur{box-shadow:0 0 0 1px var(--acc),var(--glow)}
 .stepper button.cur{background:var(--ink)!important}.stepper button.gate.cur{background:var(--acc)!important}
-.side [data-aibadge]{flex-basis:100%;padding-left:18px;font-family:var(--mono);font-size:11.5px;-webkit-text-fill-color:var(--mute)}
 @keyframes pulse{50%{box-shadow:0 0 0 1px var(--ink),0 0 6px rgba(245,243,238,.1)}}
 .synth span:first-child::before{background:var(--cy);box-shadow:0 0 10px var(--cy);animation:blink 2s ease-in-out infinite}
 @keyframes blink{50%{opacity:.3}}
@@ -950,7 +949,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
     </div>
   </div>
   <aside class="side">
-    <div class="card"><h3 style="font-size:16px">FinValue assistant <span class="small mute" data-aibadge>· rule-based</span></h3><div id="assist"></div>
+    <div class="card"><h3 style="font-size:16px">FinValue assistant</h3><div id="assist"></div>
       <div id="aiChatLog" class="small"></div>
       <form id="aiChatForm" style="display:flex;gap:6px;margin-top:8px"><input id="aiChatIn" type="text" maxlength="1000" placeholder="Ask about this case…" aria-label="Ask the FinValue AI about this case" style="flex:1;min-width:0"><button class="btn ghost" style="min-height:36px">Ask</button></form>
       <p class="small mute" id="aiChatHint" style="margin:6px 0 0"></p></div>
@@ -1153,7 +1152,6 @@ async function aiCall(task, payload, timeoutMs = 75000){
   finally { clearTimeout(t); }
 }
 function paintAiBadges(){
-  document.querySelectorAll("[data-aibadge]").forEach(el => { el.textContent = AI.state ? `· AI (${AI.name}${AI.backups?.filter(x => x !== AI.name).length ? ", backup " + AI.backups.filter(x => x !== AI.name).join(", ") : ""}) + rules` : AI.state === false ? "· rule-based (AI offline)" : "· rule-based"; el.title = AI.state === false ? "AI agent offline: " + AI.why : ""; });
   const f = document.getElementById("aiChatForm"); if (f) { f.querySelectorAll("input,button").forEach(x => x.disabled = AI.state === false);
     const h = document.getElementById("aiChatHint"); if (h) h.textContent = AI.state === false ? `AI chat is offline: ${AI.why}.` : ""; }
 }
