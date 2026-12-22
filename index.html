@@ -706,6 +706,11 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
 .autobox dt{font-size:14px}.autobox dd{margin:0;overflow-wrap:anywhere}
 .autobox dd:empty::before{content:"Fetched after both reports are read"}
 @media(max-width:600px){.autobox dl{grid-template-columns:1fr;gap:2px}.autobox dd{margin-bottom:8px}}
+.nextbtn{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;max-width:calc(100vw - 32px);box-shadow:0 6px 24px rgba(0,0,0,.6)}
+.nextbtn[hidden]{display:none!important}
+.ownbar{height:14px;background:#ffe600;margin-top:10px;overflow:hidden}.ownbar i{display:block;height:100%;background:#6ff7ff}
+.caselist{list-style:none;margin:8px 0 0;padding:0}.caselist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cbtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.cbtn .btn{min-height:32px;padding:0 10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -825,6 +830,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
 <div class="view" id="v-try">
 <div class="synth"><div class="wrap"><span id="bannerL"></span><span class="mute">No confidential data, please.</span></div></div>
 <div class="stepper"><div class="wrap" id="stepper"></div></div>
+<button type="button" id="nextBtn" class="btn nextbtn" hidden></button>
 <section style="padding-top:40px"><div class="wrap">
   <div id="authGate"></div>
   <div class="app" id="sandbox">
@@ -838,6 +844,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
       <form class="otp" id="findForm" style="margin-top:12px"><input id="caseQ" type="text" aria-label="Case number, company or registration number" placeholder="Case no. or company · try FV-DEMO-0001" autocomplete="off" spellcheck="false"><button class="btn" type="submit">Find case</button></form>
       <div id="caseRes" class="small" role="status" style="margin-top:12px"></div>
       <details style="margin-top:14px"><summary class="small mute" style="cursor:pointer">Browse all cases</summary><label class="small" style="display:block;margin-top:10px">Case<select id="caseSel" style="display:block;margin-top:6px;width:100%"></select></label></details>
+      <details style="margin-top:10px" id="caseMgr"><summary class="small mute" style="cursor:pointer">Tidy up your cases</summary><div id="caseList" class="small"></div></details>
       <div class="ncbar"><span class="small mute">Not in the register?</span><button type="button" class="btn ghost" id="ncOpen" aria-expanded="false" aria-controls="ncForm">+ Create a new case</button></div>
       <form id="ncForm" class="ncform" hidden novalidate>
         <h4>Create a new case</h4>
@@ -943,7 +950,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
       <div class="kpis"><div><b id="rvA">—</b><span id="rvAl">Relative value · A</span></div><div><b id="rvB">—</b><span id="rvBl">Relative value · B</span></div><div><b id="rvR">—</b>Ratio at these weights</div></div>
       <label class="row" style="display:block"><span class="small">Approved by (Registered Valuer name)</span><br><input id="g1name" type="text" placeholder="e.g. A. Sample" style="width:min(100%,320px);margin-top:6px"></label>
       <label class="row"><input type="checkbox" id="g1tick"> I approve these weights and the key assumptions.</label>
-      <button class="btn" id="g1btn" disabled>Approve weights →</button>
+      <button class="btn" id="g1btn" disabled>Approve weights →</button> <button type="button" class="btn ghost" id="undoG1" hidden>Change the weights</button>
     </div>
 
     <div class="card lock" id="step4">
@@ -955,6 +962,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
       <p class="small mute" style="margin:28px 0 0">Range across weight scenarios · <span id="rangeTxt"></span></p>
       <div class="range" id="rangeBar"></div>
       <details class="fold sm"><summary>All scenarios</summary><div class="scroll"><table><thead><tr><th>Weight set (A · B)</th><th class="num">Shares of A per share of B</th><th class="num">Ratio</th></tr></thead><tbody id="scRows"></tbody></table></div></details>
+      <div id="owners"></div>
       <h3 style="margin-top:28px">What moves the ratio most</h3>
       <p class="small mute">Change in the ratio if one value per share were 10% higher, at the approved weights.</p>
       <div class="scroll"><table><thead><tr><th>If this were 10% higher</th><th class="num">Ratio changes by</th><th class="num">New ratio</th></tr></thead><tbody id="drvRows"></tbody></table></div>
@@ -1199,7 +1207,7 @@ async function kycStatus(u){ const { data, error } = await sb.from("valuer_kyc")
   return error ? { status:"error", reviewer_note:error.message } : (data ? { ...data } : { status:"missing" }); }
 async function admit(u){
   if (!u){ user = null; kyc = null; paintAuth(); return null; }
-  user = u; kyc = await kycStatus(u); paintAuth(); return kyc;
+  user = u; kyc = await kycStatus(u); paintAuth(); reopenLast(); return kyc;
 }
 function paintAuth(){
   const b = $("authBtn");
@@ -1930,6 +1938,30 @@ function whyHTML(m, co){
     + (aiT ? p(aiT) + `<span class="whysrc">AI suggestion · ${wt === rw ? `same as FinValue's rules (${rw}%)` : `FinValue's rules alone give ${rw}%`}</span>` : "")
     + caps + head("Facts considered") + facts + (base ? p(base) : "") + fold(full);
 }
+/* one button that always says what to do next */
+function nextStep(){
+  if (!user || kyc?.status !== "approved") return null;
+  if (!st.found) return ["Open or create a case", "s3"];
+  if (!st.ready) return ["Attach the missing file", "s4"];
+  if (!st.checksOk) return ["Fix the failing check", "s2"];
+  if (!st.g1) return ["Review and approve the weights", "gate1"];
+  if (st.boardBusy) return ["AI is writing the Board summary…", "boardTxt"];
+  if (!st.g2) return ["Read the Board summary, then sign", "boardTxt"];
+  return ["Download the report", "step6"]; }
+let nextTo = null;
+function paintNext(){ const n = nextStep(), b = $("nextBtn"); nextTo = n?.[1] || null; b.textContent = n ? `Next: ${n[0]} →` : ""; showNext(); }
+/* hidden while the step it points to is already on screen, or outside the workspace */
+function showNext(){ const b = $("nextBtn"), t = nextTo && $(nextTo), w = $("sandbox")?.getBoundingClientRect(), q = t?.getBoundingClientRect();
+  b.hidden = !t || !w || w.top > innerHeight * 0.6 || w.bottom < innerHeight * 0.3 || (q.top < innerHeight - 160 && q.bottom > 180); }
+addEventListener("scroll", showNext, { passive: true }); addEventListener("resize", showNext);
+$("nextBtn").addEventListener("click", () => { if (nextTo === "s3") ncOpen?.(true); $(nextTo)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: nextTo === "boardTxt" ? "center" : "start" }); });
+/* who owns the merged company: the transferor's shareholders get (their shares × ratio) new shares */
+function ownership(){
+  const sh = i => D.arx?.figs?.shares?.[i], A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A; if (!(sh(0) > 0 && sh(1) > 0 && r > 0 && isFinite(r))) return null;
+  const [x, y] = ratioPair(r), issued = sh(1) * x / y, total = sh(0) + issued; return { issued, total, a: sh(0) / total * 100, b: issued / total * 100 }; }
+function paintOwners(){ const o = ownership(); $("owners").innerHTML = !o ? "" : `<h3 style="margin-top:28px">Ownership after the merger</h3><div class="ownbar" aria-hidden="true"><i style="width:${o.a.toFixed(1)}%"></i></div>
+  <p style="margin:8px 0 0"><b>${o.a.toFixed(1)}%</b> ${esc(D.a.name)}'s shareholders · <b>${o.b.toFixed(1)}%</b> ${esc(D.b.name)}'s shareholders</p>
+  <p class="small mute">${fmt(o.issued)} crore new shares issued; ${fmt(o.total)} crore in total. Assumes neither company holds the other's shares.</p>`; }
 /* market capitalisation in ₹ crore = the VWAP used for the market price method × shares outstanding. For information: it doesn't enter the ratio */
 const marketCap = co => { const sh = D.arx?.figs?.shares?.[co==="a" ? 0 : 1], p = D.rows.MP?.[co==="a" ? 0 : 1]; return p > 0 && sh > 0 ? p * sh : null; };
 const val = (m,co) => D.rows[m]?.[co==="a"?0:1] ?? null;
@@ -1940,6 +1972,33 @@ const ratioPair = r => D.form==="fixA" ? [D.basis, Math.round(D.basis/r)] : [Mat
 const ratioStr = r => { const [x,y] = ratioPair(r); return `${x} : ${y}`; };
 const reportW = co => D.rows.MP?.length>2 ? ORDER.map(m => D.rows[m]?.[co==="a"?2:3] ?? 0) : null;
 
+/* ---------- progress: approval, summary and sign-off survive a refresh ----------
+   Kept in this browser per case, only for the signed-in user who made it, and only for the exact values it was made for:
+   if a value per share changes, the approval no longer applies and is dropped. */
+const PG_KEY = "finvalue_progress", LAST_KEY = "finvalue_last_case";
+const readJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, writeJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const progressKey = d => JSON.stringify([ORDER.map(m => (d.rows[m] || []).slice(0, 2)), d.a.face, d.b.face]);
+function saveProgress(){
+  if (!user || !st?.found || !D?.id || (st.uid && st.uid !== user.id)) return;
+  const edited = st.wA.join() !== suggest("a").join() || st.wB.join() !== suggest("b").join(), all = readJson(PG_KEY, {});
+  writeJson(LAST_KEY, { id: D.id, uid: user.id });
+  if (!st.g1 && !edited && !Object.keys(st.docs).length) { if (all[D.id]) { delete all[D.id]; writeJson(PG_KEY, all); } return; }
+  all[D.id] = { uid: user.id, key: progressKey(D), wA: st.wA, wB: st.wB, edited, g1: st.g1, g2: st.g2, by: st.by, aiFair: st.aiFair || null, aiDrivers: st.aiDrivers || "", board: st.board || null, docs: st.docs, log: st.log.slice(0, 200), chk: [...document.querySelectorAll(".chk")].map(c => c.checked) };
+  writeJson(PG_KEY, all);
+}
+function restoreProgress(){
+  const all = readJson(PG_KEY, {}), g = all[D.id]; if (!g || !user || g.uid !== user.id || !st.found) return;
+  if (g.key !== progressKey(D)) { if (g.g1) log("The values changed after approval, so the weights must be approved again"); delete all[D.id]; writeJson(PG_KEY, all); return; }
+  if (g.g1 || g.edited) { st.wA = g.wA; st.wB = g.wB; }
+  st.docs = g.docs || {}; st.log = g.log || [];
+  if (g.g1) { Object.assign(st, { uid: g.uid, g1: true, g2: !!g.g2, by: g.by, aiFair: g.aiFair || undefined, aiDrivers: g.aiDrivers, board: g.board || undefined });
+    $("g1name").value = g.by; $("g1tick").checked = true; document.querySelectorAll(".chk").forEach((c, i) => c.checked = !!g.chk?.[i]); }
+}
+const clearProgress = id => { const all = readJson(PG_KEY, {}); delete all[id]; writeJson(PG_KEY, all); };
+/* after a refresh, go back to the case that was open */
+function reopenLast(){
+  const l = readJson(LAST_KEY, null), c = l && user && l.uid === user.id && kyc?.status === "approved" && !st.found ? CASES.find(x => x.id === l.id && !x.hidden) : null;
+  if (c) { loadCase(c, "case " + c.caseNo, true); $("caseSel").value = CASES.indexOf(c); } }
 function newState(keep){ st = { wA:suggest("a"), wB:suggest("b"), g1:false, g2:false, by:"", log: keep?.log || [], found:false, ready:false, checksOk:false, docs:{} }; }
 /* step 4: the case file. Required documents depend on the case; for library cases the published report supplies them. */
 function docsFor(c){
@@ -2035,7 +2094,7 @@ function scenarios(){
 }
 
 function loadCase(d, how, found){
-  D = d; newState(st); st.found = !!found; $("g1name").value = kyc?.full_name || ""; $("g1tick").checked=false; document.querySelectorAll(".chk").forEach(c=>c.checked=false);
+  D = d; newState(st); st.found = !!found; $("g1name").value = kyc?.full_name || ""; $("g1tick").checked=false; document.querySelectorAll(".chk").forEach(c=>c.checked=false); restoreProgress();
   $("bannerL").innerHTML = D.kind==="synthetic" ? "Synthetic sample · made-up companies" :
     D.kind==="public" ? `Public data from a published valuation report · <a href="${esc(D.source)}" target="_blank" rel="noopener">source</a>` : D.created ? "Your new case · stays in this browser" : "Your file · stays in this browser";
   $("caseInfo").innerHTML = `<span class="badge ok">${esc(D.caseNo || "New case")}</span> <b>${esc(D.a.name)}</b> (issues shares, ₹${esc(D.a.face)} face value) and <b>${esc(D.b.name)}</b> (merges in, ₹${esc(D.b.face)}).` +
@@ -2086,7 +2145,7 @@ function paint(){
   const A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A, okR = !blocking && A>0 && B>0;
   $("rvA").textContent = okR?fmt(A):"—"; $("rvB").textContent = okR?fmt(B):"—"; $("rvR").textContent = okR?ratioStr(r):"—";
   $("g1btn").disabled = !st.ready || !st.checksOk || st.g1 || !okR || !$("g1name").value.trim() || !$("g1tick").checked;
-  $("g1name").disabled = $("g1tick").disabled = st.g1;
+  $("g1name").disabled = $("g1tick").disabled = st.g1; $("undoG1").hidden = !st.g1 || st.g2;
   $("gate1").style.borderColor = st.g1 ? "var(--ok)" : "";
   $("step4").classList.toggle("lock", !st.ready || !st.g1); $("gate2").classList.toggle("lock", !st.ready || !st.g1 || st.g2);
   if (okR){
@@ -2124,6 +2183,7 @@ function paint(){
     const cur = S.findIndex(s=>s[2]===0);
     $("stepper").innerHTML = S.map(([id,l,s],i)=>`<button type="button" data-t="${id}" class="${s===1?"done":""} ${i===cur?"cur":""} ${l.includes("◆")?"gate":""}">${s===1?"✓ ":""}${l}</button>`).join(""); }
   $("assist").innerHTML = assist(); paintChat(); renderFlow("flow9"); renderFlow("flow9b");
+  paintNext(); paintOwners(); saveProgress();
   $("log").innerHTML = st.log.length ? st.log.map(x=>`<div>${esc(x)}</div>`).join("") : '<div class="mute">No decisions yet.</div>';
 }
 function log(t){ st.log.unshift(new Date().toLocaleTimeString()+" · "+t); }
@@ -2246,6 +2306,7 @@ function boardFacts(){
   return { transferee: D.a.name, transferor: D.b.name, valuation_date: D.a.date, ratio: ratioStr(r), meaning: `${x} shares of ${D.a.name} for every ${y} shares of ${D.b.name}`, relative_value_per_share: { [D.a.name]: +A.toFixed(2), [D.b.name]: +B.toFixed(2) },
     weights_percent: Object.fromEntries(ORDER.map((m, j) => [METH[m], { [D.a.name]: st.wA[j], [D.b.name]: st.wB[j] }])), values_per_share: Object.fromEntries(ORDER.map(m => [METH[m], { [D.a.name]: val(m,"a"), [D.b.name]: val(m,"b") }])),
     market_cap_cr: { [D.a.name]: marketCap("a") ? Math.round(marketCap("a")) : null, [D.b.name]: marketCap("b") ? Math.round(marketCap("b")) : null },
+    ownership_after_merger_percent: (o => o ? { [D.a.name + " shareholders"]: +o.a.toFixed(1), [D.b.name + " shareholders"]: +o.b.toFixed(1) } : null)(ownership()),
     lowest_scenario: ratioStr(Math.min(...rs)), highest_scenario: ratioStr(Math.max(...rs)), effect_of_a_10_percent_higher_value: dr.slice(0, 5).map(d => ({ company: d.name, method: d.method, ratio_change_percent: +d.change.toFixed(1), new_ratio: d.ratio })),
     checks_to_explain: fails, fairness_review: st.aiFair ? { verdict: fails.length ? "Review" : st.aiFair.verdict, summary: st.aiFair.summary } : null };
 }
@@ -2279,7 +2340,7 @@ function paintBoard(){
   $("drvRows").innerHTML = ratioDrivers().slice(0, 5).map(x => `<tr><td>${esc(x.name)}: ${esc(x.method)}</td><td class="num">${x.change > 0 ? "+" : "−"}${Math.abs(x.change).toFixed(1)}%</td><td class="num">${esc(x.ratio)}</td></tr>`).join("");
   $("aiDrivers").textContent = st.aiDrivers ? "AI explanation: " + st.aiDrivers : "";
 }
-$("boardTxt").addEventListener("input", e => { if (st.g1 && !st.g2) st.board = { text: e.target.value, by: st.board?.by, edited: true }; });
+$("boardTxt").addEventListener("input", e => { if (st.g1 && !st.g2) st.board = { text: e.target.value, by: st.board?.by, edited: true }; saveProgress(); });
 $("boardRetry").addEventListener("click", () => { st.boardErr = ""; (st.aiFair ? Promise.resolve() : aiFairness()).finally(aiBoard); });
 $("boardTxt").addEventListener("blur", () => paintBoard());
 /* the sector of a company the lists, the report and its name don't settle. Used only when the AI is sure; otherwise the valuer chooses */
@@ -2367,8 +2428,25 @@ function fromCSV(text){
 }
 function download(name, text, type){ const u = URL.createObjectURL(new Blob([text],{type})); const a = Object.assign(document.createElement("a"),{href:u,download:name}); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),1000); }
 
-const caseOpts = () => { const g = k => CASES.map((c,i)=>[c,i]).filter(([c])=>c.kind===k).map(([c,i])=>`<option value="${i}">${esc(c.label)}</option>`).join("");
-  $("caseSel").innerHTML = `<optgroup label="Synthetic">${g("synthetic")}</optgroup><optgroup label="Real published cases (${LIBRARY.length})">${g("public")}</optgroup>` + (CASES.some(c=>c.kind==="upload") ? `<optgroup label="Your cases">${g("upload")}</optgroup>` : ""); };
+/* hide cases that are old or wrong; a hidden case can be brought back or deleted for good */
+let delArmed = null;
+function paintCaseList(){
+  const el = $("caseList"), mine = CASES.filter(c => c.kind === "upload" && /^new/.test(c.id)), pg = readJson("finvalue_progress", {}); if (!el) return;
+  const row = c => { const g = pg[c.id], open = typeof D !== "undefined" && D === c && st.found;
+    return `<li><span><b>${esc(c.caseNo)}</b> ${esc(c.b.name)} → ${esc(c.a.name)}<br><span class="mute">${c.created ? new Date(c.created).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : ""}${g?.g2 ? " · signed" : g?.g1 ? " · weights approved" : ""}${open ? " · open now" : ""}</span></span><span class="cbtn">${c.hidden
+      ? `<button type="button" class="btn ghost" data-cs="show" data-id="${esc(c.id)}">Bring back</button><button type="button" class="btn ghost" data-cs="del" data-id="${esc(c.id)}">${delArmed === c.id ? "Press again to delete" : "Delete"}</button>`
+      : open ? "" : `<button type="button" class="btn ghost" data-cs="hide" data-id="${esc(c.id)}">Hide</button>`}</span></li>`; };
+  const on = mine.filter(c => !c.hidden).reverse(), off = mine.filter(c => c.hidden).reverse();
+  el.innerHTML = !mine.length ? '<p class="mute">You have no cases yet.</p>' : `<ul class="caselist">${on.map(row).join("")}</ul>${off.length ? `<p style="margin:14px 0 4px"><b>Hidden (${off.length})</b></p><ul class="caselist">${off.map(row).join("")}</ul>` : ""}`;
+}
+$("caseMgr").addEventListener("toggle", () => paintCaseList());
+$("caseList").addEventListener("click", e => { const b = e.target.closest("[data-cs]"); if (!b) return; const c = CASES.find(x => x.id === b.dataset.id); if (!c || (D === c && st.found)) return;
+  if (b.dataset.cs === "del") { if (delArmed !== c.id) { delArmed = c.id; return paintCaseList(); }
+    CASES.splice(CASES.indexOf(c), 1); saveMyCases(myCases().filter(x => x.id !== c.id)); clearProgress(c.id); }
+  else { c.hidden = b.dataset.cs === "hide"; saveMyCases(myCases().map(x => x.id === c.id ? { ...x, hidden: c.hidden } : x)); }
+  delArmed = null; caseOpts(); $("caseSel").value = CASES.indexOf(D); });
+const caseOpts = () => { const g = k => CASES.map((c,i)=>[c,i]).filter(([c])=>c.kind===k && !c.hidden).map(([c,i])=>`<option value="${i}">${esc(c.label)}</option>`).join("");
+  $("caseSel").innerHTML = `<optgroup label="Synthetic">${g("synthetic")}</optgroup><optgroup label="Real published cases (${LIBRARY.length})">${g("public")}</optgroup>` + (CASES.some(c=>c.kind==="upload") ? `<optgroup label="Your cases">${g("upload")}</optgroup>` : ""); paintCaseList(); };
 caseOpts();
 $("caseSel").addEventListener("change", e => { if (CASES[+e.target.value]) { $("upMsg").textContent=""; loadCase(CASES[+e.target.value], "case "+CASES[+e.target.value].caseNo, true); } });
 $("csvIn").addEventListener("change", async e => {
@@ -2409,7 +2487,7 @@ function ncCollect(){
   if (!ORDER.some(m => rows[m][0]!=null && rows[m][1]!=null)) errs.push("At least one method needs a value for both companies");
   ["A","B"].forEach(c => { if ($("nc"+c+"unl").checked && $("nc"+c+"inf").checked) errs.push(`${c==="A"?"Issuing":"Merging"} company: choose unlisted or infrequently traded, not both`);
     if ($("nc"+c+"unl").checked && rows.MP[c==="A"?0:1]!=null) errs.push(`${c==="A"?"Issuing":"Merging"} company is marked unlisted but has a market price value`); });
-  const yr = (v("ncDate") || new Date().toISOString()).slice(0,4), seq = myCases().length + 1;
+  const yr = (v("ncDate") || new Date().toISOString()).slice(0,4), seq = Math.max(0, ...myCases().map(c => +(/-N(\d+)$/.exec(c.caseNo || "") || [])[1] || 0)) + 1;   /* deleting a case must not reuse a number */
   const mk = c => { const unl = $("nc"+c+"unl").checked, inf = $("nc"+c+"inf").checked;
     return { name: v("nc"+c+"name"), cin: v("nc"+c+"cin").toUpperCase(), isin: arState[c]?.pxIsin || arState[c]?.isin || "", face: c==="A"?fA:fB, date: v("ncDate"), cur: v("ncCur"), traded: !unl && !inf, infrequent: inf, unlisted: unl, holding: $("nc"+c+"hold").checked, loss: $("nc"+c+"loss").checked, fin: $("nc"+c+"fin").checked }; };
   const [form, basis] = v("ncForm2").split(":");
@@ -3638,6 +3716,7 @@ function buildPdf(){
   doc.setFillColor(248,247,240); doc.setFont("helvetica","bold"); doc.setFontSize(10.5); const box = doc.splitTextToSize(clean(`${inWords(x)} (${x}) equity shares of ${D.a.name} of INR ${D.a.face} each fully paid up for every ${inWords(y)} (${y}) equity shares of ${D.b.name} of INR ${D.b.face} each fully paid up.`), W-2*M-24);
   need(box.length*14+26); doc.roundedRect(M, Y-4, W-2*M, box.length*14+20, 4, 4, "F"); doc.setFillColor(...acc); doc.rect(M, Y-4, 4, box.length*14+20, "F");
   doc.setFont("helvetica","bold"); doc.setFontSize(10.5); doc.setTextColor(...ink); doc.text(box, M+16, Y+12); Y += box.length*14+28;
+  { const o = ownership(); if (o) para(`Ownership after the merger: ${D.a.name}'s shareholders ${o.a.toFixed(1)}%, ${D.b.name}'s shareholders ${o.b.toFixed(1)}% (${fmt(o.issued)} crore new shares; ${fmt(o.total)} crore in total, assuming neither company holds the other's shares).`); }
   para("Fractional entitlements, if any, will be consolidated and allotted to a trustee, who will sell them and distribute the net proceeds to the shareholders entitled to them.", 9, mute);
 
   /* 7 caveats */
@@ -3748,10 +3827,12 @@ $("wTables").addEventListener("input", e => {
   paint();
 });
 $("g1name").addEventListener("input", paint); $("g1tick").addEventListener("change", paint);
-$("g1btn").addEventListener("click", () => { st.g1 = true; st.by = $("g1name").value.trim(); log(`Gate 1 approved by ${st.by}: ${D.a.name} ${st.wA.join("/")}, ${D.b.name} ${st.wB.join("/")}`); paint(); paintAiWeights(); aiFairness().finally(aiBoard); $("step4").scrollIntoView({behavior:"smooth"}); });
+$("g1btn").addEventListener("click", () => { st.g1 = true; st.uid = user?.id; st.by = $("g1name").value.trim(); log(`Gate 1 approved by ${st.by}: ${D.a.name} ${st.wA.join("/")}, ${D.b.name} ${st.wB.join("/")}`); paint(); paintAiWeights(); aiFairness().finally(aiBoard); $("step4").scrollIntoView({behavior:"smooth"}); });
 document.querySelectorAll(".chk").forEach(c => c.addEventListener("change", paint));
 $("g2btn").addEventListener("click", () => { st.g2 = true; log(`Gate 2 signed by ${st.by}: final ratio ${$("ratioBig").textContent}. Run locked.`); paint(); $("step6").scrollIntoView({behavior:"smooth"}); });
-$("reset").addEventListener("click", () => { loadCase(D, "again"); $("gate1").scrollIntoView({behavior:"smooth"}); });
+const startOver = () => { const c = D; clearProgress(c.id); loadCase(c, "again", true); };
+$("undoG1").addEventListener("click", () => { log("Approval withdrawn to change the weights"); const keep = st.log; startOver(); st.log = keep; paint(); });
+$("reset").addEventListener("click", () => { startOver(); $("gate1").scrollIntoView({behavior:"smooth"}); });
 function replay(){
   const A = rel(suggest("a"),"a"), B = rel(suggest("b"),"b"), r = B/A, ck = checks();
   $("runIn").textContent = `${D.a.name} and ${D.b.name}: values per share by method, face values, valuation date${D.kind==="public"?" (from the published valuation report)":D.kind==="synthetic"?" (synthetic)":" (your file)"}.`;
