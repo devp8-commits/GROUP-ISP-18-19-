@@ -1613,6 +1613,14 @@ async function isinByAI(r){
     if (!hit || a.confidence === "Low") return { info: a.isin ? "the AI wasn't sure" : `the AI found no listing: ${a.reason || "none fits"}` };
     return { isin: hit.isin, how: `picked by the AI from the exchange list ("${hit.name}", ${hit.symbol}; ${a.reason || "names match"})`, ai: true };
   } catch (e) { return { info: e.message }; } }
+/* a listing found by name or by the AI must also fit the company: its share count (NSE filing) and how much it trades.
+   A company with thousands of crores of equity doesn't trade a few thousand rupees a day. Returns the reason it doesn't fit, or null */
+async function listingMisfit(r, isin, text){
+  const rows = text.split(/\r?\n/).slice(1).map(l => l.split(",")).filter(x => x[0] && +x[3] > 0).sort((a, b) => a[0] < b[0] ? -1 : 1).slice(-90), day = rows.reduce((t, x) => t + +x[3], 0) / (rows.length || 1);
+  if (r.equity > 100 && rows.length && day < r.equity * 10) return `it trades only about ₹${Math.round(day).toLocaleString("en-IN")} a day, far too little for a company with ₹${Math.round(r.equity).toLocaleString("en-IN")} cr of equity`;
+  const doc = await mdFundamentals(isin).catch(() => null), ys = Object.keys(doc?.years || {}).sort().reverse(), W = ys.map(y => (doc.years[y].standalone || doc.years[y].consolidated)?.shares).find(n => n > 0);
+  const g = [r.shares, epsShares(r.pat, r.eps)].map(x => shareGap(x, W)).filter(Boolean);
+  return g.length && Math.min(...g) > 2 ? `its share count (${W.toFixed(2)} cr) doesn't match the report` : null; }
 /* steps 1-3 in order; returns { isin, how, text } with the price file, or { why } */
 async function findListing(r){
   const tried = [];
@@ -1620,10 +1628,10 @@ async function findListing(r){
   else if (r.isin) tried.push(`"${r.isin}" in the report isn't a valid equity ISIN`);
   else tried.push("no ISIN in the report");
   const byName = await isinByName(r.name);
-  if (byName && byName.isin !== r.isin) { const t = await mdPrices(byName.isin); if (t) return { ...byName, text: t }; tried.push(`${byName.isin} (by name) has no price file`); }
+  if (byName && byName.isin !== r.isin) { const t = await mdPrices(byName.isin), no = t && await listingMisfit(r, byName.isin, t); if (no) tried.push(`${byName.isin} (by name) was rejected: ${no}`); else if (t) return { ...byName, text: t }; else tried.push(`${byName.isin} (by name) has no price file`); }
   else if (!byName) tried.push(`no unique exchange listing named like "${r.name || "?"}"`);
   const byAI = await isinByAI(r);
-  if (byAI.isin && byAI.isin !== r.isin) { const t = await mdPrices(byAI.isin); if (t) return { ...byAI, text: t }; tried.push(`${byAI.isin} (AI) has no price file`); }
+  if (byAI.isin && byAI.isin !== r.isin) { const t = await mdPrices(byAI.isin), no = t && await listingMisfit(r, byAI.isin, t); if (no) tried.push(`the AI's pick ${byAI.isin} was rejected: ${no}`); else if (t) return { ...byAI, text: t }; else tried.push(`${byAI.isin} (AI) has no price file`); }
   else if (byAI.info) tried.push(byAI.info);
   return { why: tried.join("; ") }; }
 /* last fallback for the company name: the exchange's name for the ISIN printed in the report (used when neither the rules nor the AI found it) */
@@ -2044,6 +2052,7 @@ function paint(){
   const advisory = ck.slice(4).filter(c=>!c[1]).length;
   $("fixBox").innerHTML = st.ready && st.checksOk && advisory ? `<div class="note warn fixnote"><div><b>${advisory} check${advisory>1?"s":""} to explain in the report.</b></div></div>` : st.ready && !st.checksOk ? '<div class="note warn fixnote"><div><b>A check fails.</b> Fix inputs (step 4) or weights (step 6).</div><button type="button" class="btn ghost" id="goFix">Go to step 4</button></div>' : "";
   if (D.arx?.figs && !st.g1) $("fixBox").innerHTML += ["a","b"].map(co => [co, shareCheck(co)]).filter(([, g]) => g && g.gap > SHARE_BAD).map(([co, g]) => `<div class="note warn fixnote"><div><b>${esc(D[co].name)}'s share count looks misread.</b> The case uses ${fmt(g.used)} cr shares, but profit ÷ EPS gives ${fmt(g.eps)} cr, so its values per share are about ${g.gap >= 10 ? Math.round(g.gap) : g.gap.toFixed(1)}× too ${g.used < g.eps ? "high" : "low"}. Check the annual report, then:</div><button type="button" class="btn ghost" data-fixsh="${co}">Use ${fmt(g.eps)} cr shares</button></div>`).join("");
+  if (D.arx?.warns) $("fixBox").innerHTML += ["A","B"].flatMap(c => (D.arx.warns[c] || []).map(t => `<div class="note warn"><b>${esc(D[c==="A" ? "a" : "b"].name)}:</b> ${esc(t)}</div>`)).join("");
   paintAiReview();
   $("kChk").textContent = `${okN} / ${ck.length}`; $("kMeth").textContent = `${avail("a").length} · ${avail("b").length}`; $("kIss").textContent = ck.length-okN; $("kIssL").textContent = ck.length-okN===1 ? "issue to resolve" : "issues to resolve";
   $("chkRows").innerHTML = ck.map(([t,ok,d])=>`<tr class="${ok?"ckok":"ckrev"}"><td>${esc(t)}${ok?"":`<br><span class="small mute">${esc(d)}</span>`}</td><td class="${ok?"pass":"fail"}">${ok?"✓":"Review"}</td></tr>`).join("");
@@ -2545,7 +2554,8 @@ const AR_RX = {
   cap: [/^(equity )?share capital\b/i],
   taxT: [/^total tax expenses?\b/i, /^(total )?income tax expenses?\b/i, /^tax expenses?\s*(\(net\)|\/\s*\(credit\)|\/\s*\(benefit\))?\s*$/i, /^net tax (expense|benefit)\b/i],
   taxC: [/^current tax\b/i], taxD: [/^deferred tax( charge| credit| expense)?( \/ \(credit\))?\s*$/i, /^deferred tax\b(?!.*(assets|liabilit))/i],
-  oeq: [/^other equity\b/i]
+  oeq: [/^other equity\b/i],
+  tinc: [/^total (income|revenue)\b/i], texp: [/^total expenses?\b/i]
 };
 const UNIT = [[/crores?|\bcr\.?\b/i, 1, "₹ crore"], [/lakhs?|lacs?/i, 0.01, "₹ lakh"], [/millions?|\bmn\b/i, 0.1, "₹ million"], [/thousands?|'000|’000/i, 0.0001, "₹ thousand"]];
 /* strip dates, years and "face value ₹10" so they aren't read as amounts */
@@ -2586,13 +2596,18 @@ function parseAnnualReport(st){
   const one = (key, kind, scale = true) => { const h = hits(key, kind)[0]; if (!h) return null; out.pg[key] = h.page; const f = scale ? factor : 1; return { cur: h.cur*f, prev: h.prev==null ? null : h.prev*f }; };
   const eq = one("equity","bs"), pat = one("pat","pl"), pbt = one("pbt","pl"), fin = one("fin","pl"), dep = one("dep","pl"), oi = one("oi","pl"), cash = one("cash","bs"), eps = one("eps","pl",false), cap = one("cap","bs");
   /* exceptional items (gain +, loss −): PBT − profit before exceptional items is the most reliable sign; the "Exceptional items" line checks it */
-  const pbtx = one("pbtx","pl"), excl = one("excl","pl"), near = (a, b) => Math.abs(a - b) <= Math.max(1, Math.abs(b) * 0.01);
+  let pbtx = one("pbtx","pl"); const excl = one("excl","pl"), near = (a, b) => Math.abs(a - b) <= Math.max(1, Math.abs(b) * 0.01);
   const excOf = (p, x, l) => { const diff = p != null && x != null ? p - x : null;
     if (diff != null && l != null) return { v: diff, ok: near(diff, l) || near(diff, -l) };   /* the arithmetic wins; a mismatch is flagged */
     if (diff != null) return { v: diff, ok: true }; if (l != null) return { v: l, ok: false }; return { v: 0, ok: true, none: true }; };
+  /* only an "Exceptional items" line: it may print a loss without brackets. Total income − total expenses shows the sign, when it reconciles with that line */
+  let excHow = "";
+  if (!pbtx && excl && pbt) { const ti = one("tinc","pl"), te = one("texp","pl"), fit = (p, x, l) => p != null && x != null && l != null && near(Math.abs(p - x), Math.abs(l));
+    if (ti && te && fit(pbt.cur, ti.cur - te.cur, excl.cur)) { pbtx = { cur: ti.cur - te.cur, prev: ti.prev != null && te.prev != null && fit(pbt.prev, ti.prev - te.prev, excl.prev) ? ti.prev - te.prev : null }; excHow = "sign from total income − total expenses"; } }
   const e1 = excOf(pbt?.cur, pbtx?.cur, excl?.cur), e0 = excOf(pbt?.prev, pbtx?.prev, excl?.prev);
   out.exc = e1.v; out.excPrev = e0.v; out.excCheck = !(e1.ok && e0.ok); out.excNone = e1.none && e0.none;
   if (!out.excNone) out.pg.exc = out.pg.pbtx || out.pg.excl;
+  if (excHow) out.excHow = excHow; out.excSign = !!(excl && !pbtx && excl.cur);   /* the sign couldn't be confirmed */
   /* borrowings: a "Borrowings" line with its amounts, or a heading with no amounts ("Long term borrowings" / "Short term borrowings",
      Vodafone Idea) whose amounts are on the item lines below it, up to the next line that is not a borrowing (lease liabilities, trade payables, other …) */
   const BORROW_END = /^(lease|trade payables|other\b|total\b|(long|short)[- ]term provisions|provisions|current tax|deferred tax|derivative|financial liabilities|(non[- ])?current liabilities|equity\b)/i;
@@ -2635,10 +2650,14 @@ function parseAnnualReport(st){
   }
   const oeq = one("oeq","bs");
   /* no "Total equity" line (Bharti Airtel prints only an unlabelled subtotal under share capital and other equity) */
+  if (oeq) out.oeq = oeq.cur;
+  if (out.equity != null && out.cap != null && oeq && !ok(out.cap + oeq.cur, out.equity)) {   /* a wrong "total equity" line (e.g. one that includes liabilities): take the line that adds up, if there is one */
+    for (const p of pick.filter(p => p.k === "bs" || p.k === "both")) for (const l of p.lines) { const ns = arNums(l); if (ns.length && /equity/i.test(l) && !arLabelHit(AR_RX.oeq[0], l) && ok(ns[0]*factor, out.cap + oeq.cur, 0.001)) { out.equity = ns[0]*factor; out.pg.equity = p.n; } } }
   if (out.equity == null && out.cap != null && oeq) { out.equity = out.cap + oeq.cur; out.pg.equity = out.pg.oeq || out.pg.cap; out.chk.equity = "= share capital + other equity (no total equity line printed)"; }
   else if (out.equity != null && out.cap != null && oeq) out.chk.equity = ok(out.cap + oeq.cur, out.equity) ? "✓ = share capital + other equity" : `check: share capital + other equity = ₹${(out.cap + oeq.cur).toFixed(2)} cr`;
   if (out.cap > 0 && out.face > 0 && out.pat && out.eps > 0) { const a = out.cap / out.face, b = out.pat / out.eps;
     out.chk.shares = Math.abs(a / b - 1) <= 0.15 ? "✓ close to profit ÷ EPS" : `check: profit ÷ EPS gives ${b.toFixed(2)} cr shares (share capital ÷ face value gives ${a.toFixed(2)}); shares may have changed during the year`; }
+  out.period = arPeriod(pick.filter(p => p.k !== "bs"), st.meta.cin);
   /* Step 6 · say why a figure is missing, so the user knows whether to look for a page or a line */
   out.why = {}; const hasK = k => pick.some(p => p.k === k || p.k === "both");
   const plKeys = ["pat","patPrev","pbt","pbtPrev","fin","dep","oi","eps"], bsKeys = ["equity","cash","debt","cap"];
@@ -2647,6 +2666,36 @@ function parseAnnualReport(st){
   if (out.shares == null) out.why.shares = out.cap == null ? "needs equity share capital" : !(out.face > 0) && !(out.eps > 0) ? "needs face value or basic EPS" : "share capital, face value and EPS don't agree";
   if (out.dep != null && out.dep > 0 && out.dep < 10 && out.pbt > 1000) out.chk.dep = "check: very small next to profit; it may be a note number";
   return out;
+}
+/* Does the previous column cover a full year? A company formed during that year reports a shorter first period ("7 February 2024 to
+   30 September 2024"), which can't be averaged with, or compared to, a full year. Returns { which: "prev" | "cur", days, from, to } or null. */
+function arPeriod(pls, cin){
+  const M = "jan feb mar apr may jun jul aug sep oct nov dec".split(" "), D = "(?:\\d{1,2}(?:st|nd|rd|th)?\\s+[a-z]{3,9}\\.?,?\\s+\\d{4}|[a-z]{3,9}\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4})";
+  const parse = t => { const y = +t.match(/\d{4}$/)[0], m = M.indexOf((t.match(/[a-z]{3,9}/i) || [""]).map(x => x.toLowerCase()).filter(x => !/^(st|nd|rd|th)$/.test(x))[0]?.slice(0, 3)), d = +t.match(/\d{1,2}/)[0]; return m < 0 || y < 1990 || y > 2100 ? null : Date.UTC(y, m, d); };
+  const iso = t => new Date(t).toISOString().slice(0, 10);
+  for (const p of pls) { const head = p.lines.slice(0, 30).join(" "), dates = [...new Set((head.match(new RegExp("\\b" + D, "gi")) || []).map(parse).filter(Boolean))]; if (!dates.length) continue;
+    const last = Math.max(...dates), st = head.match(new RegExp("\\bfrom\\s+(" + D + ")", "i")) || head.match(new RegExp("(" + D + ")\\s*(?:to|till|until)\\s+" + D, "i")), S = st && parse(st[1]);
+    if (S) { const end = Math.min(...dates.filter(d => d > S)), days = Math.round((end - S) / 864e5) + 1; if (isFinite(days) && days < 340) return { which: end === last ? "cur" : "prev", days, from: iso(S), to: iso(end) }; }
+    const inc = +(String(cin || "").match(/^[LU]\d{5}[A-Z]{2}(\d{4})/) || [])[1]; if (inc && inc === new Date(last).getUTCFullYear() - 1) return { which: "prev", days: null, from: String(inc), to: "" }; }
+  return null;
+}
+/* the last checks once the rules, the AI and the NSE filing have all been read */
+function finalChecks(r){
+  checkShares(r); r.warns = []; r.hold = [];
+  const n2 = x => (Math.round(x * 100) / 100).toLocaleString("en-IN");
+  if (r.sharesFixed) r.warns.push(`Shares corrected from ${n2(r.sharesFixed.was)} to ${n2(r.sharesFixed.now)} cr: profit ÷ EPS and the NSE filing agree.`);
+  if (r.sharesBad) r.hold.push("shares outstanding (they don't match profit ÷ EPS)");
+  if (!r.xb?.equity && r.oeq != null && r.equity > 0) {
+    const caps = [r.cap, r.shares > 0 && r.face > 0 ? r.shares * r.face : null].filter(c => c > 0), gap = Math.min(...caps.map(c => Math.abs((c + r.oeq) / r.equity - 1)));
+    if (gap <= 0.01) r.chk.equity = "✓ = share capital + other equity";
+    else if (gap > 0.05 && isFinite(gap)) { r.chk.equity = `check: share capital + other equity = ₹${n2(caps[0] + r.oeq)} cr`; r.hold.push("total equity (it isn't share capital + other equity)"); } }
+  if (r.excSign && !r.xb?.exc && !r.ai?.exc?.settled) r.hold.push("exceptional items (is it a gain or a loss?)");
+  const P = r.period;
+  if (P?.which === "prev" && r.patPrev != null) { r.patPrevShort = r.patPrev; r.patPrev = null; r.pbtPrev = null; r.excPrev = 0; r.partPrev = true;
+    r.warns.push(`The previous column isn't a full year (${P.days ? `${P.from} to ${P.to}, ${P.days} days` : `the company was formed in ${P.from}`}), so its profit of ₹${n2(r.patPrevShort)} cr is left out and the earnings method uses the latest year only.`); }
+  if (P?.which === "cur") r.hold.push(`the period covered (${P.from} to ${P.to} is only ${P.days} days)`);
+  if (r.newerFiled) r.warns.push(`This report is for the year to ${r.xbYear}, but results to ${r.newerFiled} are already filed with NSE${r.newerPat != null ? ` (profit ₹${n2(r.newerPat)} cr against ₹${n2(r.pat)} cr)` : ""}. Use the newer annual report.`);
+  return r;
 }
 /* Shares outstanding, checked against two other sources: profit ÷ EPS from the same report, and the count in the company's NSE filing
    (any year: a share count rarely moves much). A misread share capital makes every value per share wrong by the same factor.
@@ -2975,7 +3024,8 @@ async function aiRead(r, st, fileName){
   merge("equity", got.equity); merge("cap", got.cap); merge("pat", got.pat, "patPrev"); merge("pbt", got.pbt, "pbtPrev");
   merge("fin", got.fin); merge("dep", got.dep); merge("oi", got.oi); merge("cash", got.cash); merge("eps", got.eps); merge("debt", got.debt);
   if (got.exc && r.excNone) { r.exc = got.exc.cur; r.excPrev = got.exc.prev ?? 0; r.excNone = false; r.pg.exc = r.pg.pbtx = got.exc.page; r.ai.exc = { t: "read by AI" }; filled++; }
-  else if (got.exc && !r.excNone) { if (close(r.exc, got.exc.cur)) r.ai.exc = { t: "✓ AI agrees" }; else r.ai.exc = { t: `check: AI reads ${num(got.exc.cur)}`, bad: true }; }
+  else if (got.exc && !r.excNone) { if (close(r.exc, got.exc.cur)) r.ai.exc = { t: "✓ AI agrees" }; else if (sameSheet && r.excCheck) { r.ai.exc = { t: `read by AI; the rules read ${num(r.exc)}: check`, bad: true, settled: true }; r.exc = got.exc.cur; if (got.exc.prev != null) r.excPrev = got.exc.prev; }
+    else r.ai.exc = { t: `check: AI reads ${num(got.exc.cur)}`, bad: true }; if (r.ai.exc.t === "✓ AI agrees") r.ai.exc.settled = true; }
   if (!(r.face > 0) && a.face_value > 0 && a.face_value <= 1000) r.face = a.face_value;
   if (!r.name && a.company_name) r.name = String(a.company_name).slice(0, 120);
   if (a.sector && SECTOR_PEERS[a.sector] && a.sector !== r.sector) { r.sector2 = r.sector2 || null; r.sector = a.sector; }
@@ -3014,6 +3064,7 @@ async function xbrlRead(r){
          || (!pdfHas ? years[0] : null);
   if (!y) { r.xbInfo = `NSE filings found (${want}, years to ${years.join(", ")}), but none matches the report's profit or equity, so they weren't used. Check which year the report covers.`; return; }
   const X = doc.years[y][want], P = doc.years[years[years.indexOf(y) + 1]]?.[want];
+  const newer = years.find(z => z > y && z.slice(5) === y.slice(5)); if (newer) { r.newerFiled = newer; r.newerPat = doc.years[newer][want].pat ?? null; }
   const num = x => (Math.round(x * 100) / 100).toLocaleString("en-IN");
   let filled = 0, agree = 0, differ = 0;
   const put = (k, v, eps = false) => { if (v == null || !isFinite(v)) return;
@@ -3045,6 +3096,7 @@ function arAiPanel(){
   const part = c => { const r = arState[c]; if (!r) return "";
     return `<p class="small" style="margin:8px 0 2px"><b>${esc(r.name || (c === "A" ? "Transferee" : "Transferor"))}:</b> ${esc(r.aiInfo || "")}</p>` +
       (r.xbInfo ? `<p class="small" style="margin:2px 0">${esc(r.xbInfo)}${r.xbLink ? ` <a href="${esc(r.xbLink)}" target="_blank" rel="noopener">View the filing</a>` : ""}</p>` : "") +
+      ([...(r.hold || []).map(t => "Check " + t + "."), ...(r.warns || [])].length ? `<ul class="small" style="margin:2px 0 0">${[...(r.hold || []).map(t => "Check " + t + "."), ...(r.warns || [])].map(t => `<li class="fail">${esc(t)}</li>`).join("")}</ul>` : "") +
       ((r.aiIssues || []).length ? `<ul class="small" style="margin:2px 0 0">${r.aiIssues.map(i => `<li class="${i.severity === "error" ? "fail" : i.severity === "info" ? "mute" : ""}">${esc(i.figure)}: ${esc(i.note)}</li>`).join("")}</ul>` : ""); };
   el.innerHTML = `<div class="note"><b>AI check of the figures</b> <span class="small mute">${esc(AI.name)} reads the statement pages. A figure from the AI is used only if its number is printed on the page it cites. You still check every figure.</span>${part("A")}${part("B")}</div>`;
 }
@@ -3054,6 +3106,7 @@ function arFill(c, f, fileName){
   $(`ar${c}_unit_pg`).textContent = f.readInfo || ""; $(`ar${c}_basis_pg`).textContent = f.basis ? `${f.basis.toLowerCase()} statements, ${f.xbOnly ? `NSE filing, year to ${f.xbYear}` : `p.${(f.pagesUsed||[]).join(", ")}`}` : "";
   AR_KEYS.forEach(k => { $(`ar${c}_${k}`).value = k==="shares" && f.shares != null ? String(Math.round(f.shares*10000)/10000) : fx(f[k]);
     $(`ar${c}_${k}_pg`).textContent = f[k] == null ? `not found${f.why?.[k] ? " (" + f.why[k] + ")" : ""}: enter it` : k==="shares" ? (f.sharesHow ? `${f.sharesHow}, p.${f.pg.shares}` : "") : k==="patPrev" ? (f.pg.pat ? `p.${f.pg.pat}, previous-year column` : "") : k==="pbtPrev" ? (f.pg.pbt ? `p.${f.pg.pbt}, previous-year column` : "") : (k==="exc" || k==="excPrev") ? (f.excNone ? "none in the statement" : `p.${f.pg.exc || "?"}${k==="excPrev" ? ", previous-year column" : ""}${f.excCheck ? "; check: the line and PBT − profit before exceptional items don't agree" : "; = PBT − profit before exceptional items"}`) : f.pg[k] ? `p.${f.pg[k]}` : "";
+    if (k === "patPrev" && f.partPrev) $(`ar${c}_${k}_pg`).textContent = "left out: not a full year";
     if (f[k] == null && AR_OPTIONAL.includes(k)) $(`ar${c}_${k}_pg`).textContent = "not found (optional)";
     const xb = f.xb?.[k], el = $(`ar${c}_${k}_pg`);
     if (xb?.only && f[k] != null) el.textContent = k === "shares" ? f.sharesHow || "" : (k === "patPrev" || k === "pbtPrev" || k === "excPrev") ? "previous year" : "";   /* no page: the figure came from the exchange filing */
@@ -3061,7 +3114,7 @@ function arFill(c, f, fileName){
     const ai = f.ai?.[k]; if (ai) el.textContent += ` · ${ai.t}`;
     if (xb?.t) el.textContent = el.textContent ? `${el.textContent} · ${xb.t}` : xb.t;
     el.textContent = el.textContent.replace(/^ · /, "");
-    el.classList.toggle("fail", (f[k] == null && !AR_OPTIONAL.includes(k)) || /^(check|corrected)/.test(f.chk?.[k] || "") || (k === "exc" && f.excCheck) || !!ai?.bad || !!xb?.bad); });
+    el.classList.toggle("fail", (f[k] == null && !AR_OPTIONAL.includes(k) && !(k === "patPrev" && f.partPrev)) || /^(check|corrected)/.test(f.chk?.[k] || "") || (k === "exc" && f.excCheck) || !!ai?.bad || !!xb?.bad); });
 }
 /* put a VWAP into the open case (until the weights are approved): market price value, DCF equity weight, notes, case file */
 function addPxToCase(c, px){
@@ -3087,7 +3140,7 @@ async function autoPricesForCase(force){
     const say = (cls, t) => { const el = $("autoPxMsg"); if (el) { el.className = "small " + cls; el.textContent = t; } };
     say("mute", `Fetching ${D[co].name}'s share prices…`);
     try {
-      const got = await findListing({ name: D[co].name, cin: D[co].cin || "", isin: D[co].isin || "" });
+      const got = await findListing({ name: D[co].name, cin: D[co].cin || "", isin: D[co].isin || "", ...Object.fromEntries(["equity","shares","pat","eps"].map(k => [k, D.arx?.figs?.[k]?.[c==="A" ? 0 : 1] ?? null])) });
       if (!got.isin) { say("", `${D[co].name}: prices not fetched (${got.why}). If it is listed, attach its NSE/BSE price CSV.`); continue; }
       const px = { ...parsePriceCSV(got.text, date), file: `NSE/BSE daily prices for ISIN ${got.isin} (fetched automatically)`, auto: true, isin: got.isin, how: got.how };
       const lag = (Date.parse(date) - Date.parse(px.to)) / 864e5;
@@ -3237,7 +3290,7 @@ $("arRead").addEventListener("click", async () => {
       await xbrlRead(r);   /* listed company: the figures it filed with NSE fill gaps and settle disagreements */
       if (!r.basis) throw new Error(`Couldn't find the balance sheet and statement of profit and loss in ${f.name} (${st.total} pages). If it's a scanned PDF it has no text to read: enter the figures by hand instead.`);
       r.readInfo = `${st.total} pages, ${st.read} checked in ${((performance.now()-t0)/1000).toFixed(1)} s${st.how==="bookmark" ? " via bookmarks" : ""}; ${r.xbOnly ? `statements not found in the PDF: figures from the NSE filing (year to ${r.xbYear})` : `statements on p.${r.pagesUsed.join(", ")}`}`;
-      checkShares(r); if (r.sharesFixed) log(`${c==="A" ? "Transferee" : "Transferor"} shares corrected from ${r.sharesFixed.was.toFixed(2)} to ${r.sharesFixed.now.toFixed(2)} cr (profit ÷ EPS, confirmed by the NSE filing)`);
+      finalChecks(r); if (r.sharesFixed) log(`${c==="A" ? "Transferee" : "Transferor"} shares corrected from ${r.sharesFixed.was.toFixed(2)} to ${r.sharesFixed.now.toFixed(2)} cr (profit ÷ EPS, confirmed by the NSE filing)`);
       arState[c] = r; arState.files[c] = f.name; arFill(c, r, f.name); arAiPanel();
       /* fill the name and CIN from the report unless the valuer typed their own (a value FinValue filled from an earlier report is replaced) */
       const nmEl = $(`nc${c}name`), cinEl = $(`nc${c}cin`);
@@ -3250,7 +3303,7 @@ $("arRead").addEventListener("click", async () => {
     say("", "Read both reports. Fetching share prices and picking peers…");
     for (const c of ["A","B"]) await autoPrices(c, arState[c], $("ncDate").value);
     for (const c of ["A","B"]) await autoPeers(c, arState[c], $("ncDate").value);
-    const miss = ["A","B"].flatMap(c => AR_KEYS.filter(k => !AR_OPTIONAL.includes(k) && arState[c][k] == null).map(k => k));
+    const miss = ["A","B"].flatMap(c => AR_KEYS.filter(k => !AR_OPTIONAL.includes(k) && !(k === "patPrev" && arState[c].partPrev) && arState[c][k] == null).map(k => k));
     $("arReview").hidden = false;
     say(miss.length ? "" : "pass", miss.length ? `Read both reports. ${miss.length} figure${miss.length>1?"s weren't":" wasn't"} found: fill ${miss.length>1?"them":"it"} in below and the values update. Check the rest too.` : "Read both reports and worked out the values. Check the figures below.");
     log(`Read annual reports: ${fa.name}, ${fb.name}`);
@@ -3259,8 +3312,8 @@ $("arRead").addEventListener("click", async () => {
     /* automatic flow: when every figure was found and at least one method has a value for both companies,
        create the case straight away; FinValue then attaches the reports, runs the checks and suggests the weights.
        The valuer still approves the weights (Gate 1) and signs off (Gate 2). */
-    const badShares = ["A","B"].filter(c => arState[c].sharesBad);
-    if (badShares.length) say("fail", `Check ${badShares.map(c => arState[c].name || (c==="A" ? "the transferee" : "the transferor")).join(" and ")}'s shares outstanding below: they don't match profit ÷ EPS, so the values per share could be far off. Correct the figure, then press "Create case".`);
+    const held = ["A","B"].filter(c => arState[c].hold?.length);
+    if (held.length) say("fail", `Read both reports, but check these below before going on: ${held.map(c => `${arState[c].name || (c==="A" ? "the transferee" : "the transferor")}: ${arState[c].hold.join("; ")}`).join(". ")}. Correct them if needed, then press "Create case".`);
     else if (!miss.length && arState.used) {
       const { errs } = ncCollect();
       if (!errs.length) {
@@ -3305,7 +3358,7 @@ function arExtract(){
   const g = (c,k) => { const n = arNum($(`ar${c}_${k}`).value); return Number.isNaN(n) ? null : n; }, pg = (c,k) => $(`ar${c}_${k}_pg`).textContent;
   return { files: { A: arState.files.A, B: arState.files.B }, unit: [$("arA_unit").value, $("arB_unit").value], basis: [$("arA_basis").value, $("arB_basis").value],
     figs: Object.fromEntries(AR_KEYS.map(k => [k, [g("A",k), g("B",k), pg("A",k), pg("B",k)]])),
-    assume: { cap: arNum($("arCap").value), multA: arNum($("arMultA").value), multB: arNum($("arMultB").value), vwapA: arNum($("arVwapA").value), vwapB: arNum($("arVwapB").value), ...arDcfIn() }, sector: { A: arState.A?.sector || null, B: arState.B?.sector || null, A2: arState.A?.sector2 || null, B2: arState.B?.sector2 || null }, px: { ...arState.px }, pe: { ...arState.pe } };
+    assume: { cap: arNum($("arCap").value), multA: arNum($("arMultA").value), multB: arNum($("arMultB").value), vwapA: arNum($("arVwapA").value), vwapB: arNum($("arVwapB").value), ...arDcfIn() }, sector: { A: arState.A?.sector || null, B: arState.B?.sector || null, A2: arState.A?.sector2 || null, B2: arState.B?.sector2 || null }, px: { ...arState.px }, pe: { ...arState.pe }, warns: { A: arState.A?.warns || [], B: arState.B?.warns || [] } };
 }
 const AR_CSV_KEY = { equity:"total_equity_cr", pat:"profit_for_year_cr", patPrev:"profit_previous_year_cr", pbt:"profit_before_tax_cr", pbtPrev:"profit_before_tax_previous_year_cr", exc:"exceptional_items_cr", excPrev:"exceptional_items_previous_year_cr", fin:"finance_costs_cr", dep:"depreciation_amortisation_cr", oi:"other_income_cr", debt:"borrowings_total_cr", cash:"cash_and_equivalents_cr", eps:"basic_eps_rs", shares:"shares_outstanding_crore" };
 function arCsvRows(x){
