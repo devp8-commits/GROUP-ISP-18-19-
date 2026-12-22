@@ -5,7 +5,7 @@
    Vercel → Project → Settings → Environment Variables (set at least one key; every key set becomes a backup for the one before):
      GEMINI_API_KEY      Google Gemini key from aistudio.google.com (free tier)            - tried first
      ANTHROPIC_API_KEY   Claude key from console.anthropic.com (paid)                       - tried next
-     GROQ_API_KEY        Groq key from console.groq.com (free tier, smaller limits)         - backup, tried last
+     GROQ_API_KEY        Groq key from console.groq.com (free tier, smaller limits)         - backup, tried last (the name GROQ_API also works)
      AI_PROVIDER         (optional) "gemini", "claude" or "groq": which one to try first
      FINVALUE_MODEL / FINVALUE_CHAT_MODEL   (optional) model of the first provider (defaults below)
      GROQ_MODEL          (optional) Groq model, default openai/gpt-oss-120b
@@ -21,7 +21,7 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIs
 const P = {
   gemini: { name: "Gemini", key: () => process.env.GEMINI_API_KEY, main: "gemini-3.8-flash", chat: "gemini-3.8-flash" },
   claude: { name: "Claude", key: () => process.env.ANTHROPIC_API_KEY, main: "claude-sonnet-5-5", chat: "claude-haiku-5-5" },
-  groq:   { name: "Groq",   key: () => process.env.GROQ_API_KEY, main: process.env.GROQ_MODEL || "openai/gpt-oss-120b", chat: process.env.GROQ_MODEL || "openai/gpt-oss-120b" }
+  groq:   { name: "Groq",   key: () => process.env.GROQ_API_KEY || process.env.GROQ_API, main: process.env.GROQ_MODEL || "openai/gpt-oss-120b", chat: process.env.GROQ_MODEL || "openai/gpt-oss-120b" }
 };
 const CHAIN = () => { const first = String(process.env.AI_PROVIDER || "").toLowerCase();
   return [...new Set([first, "gemini", "claude", "groq"])].filter(k => P[k] && P[k].key()); };
@@ -156,7 +156,7 @@ async function groq({ model, system, messages, tool, maxTokens }) {
   let last = "";
   models: for (const mdl of models) for (const fmt of formats) for (let attempt = 0; attempt < 2; attempt++) {
     const r = await timed(`groq ${mdl} ${fmt?.type || "text"}`, fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST",
-      headers: { authorization: `Bearer ${process.env.GROQ_API_KEY}`, "content-type": "application/json" },
+      headers: { authorization: `Bearer ${P.groq.key()}`, "content-type": "application/json" },
       body: JSON.stringify({ model: mdl, messages: [{ role: "system", content: sys }, ...messages], temperature: 0.2, max_completion_tokens: Math.max(maxTokens * 2, 6000), ...(fmt ? { response_format: fmt } : {}) }) }));
     if (r.ok) {
       const j = await r.json(), text = String(j.choices?.[0]?.message?.content || "").trim();
