@@ -2871,7 +2871,9 @@ const AR_KEYS = ["equity","pat","patPrev","pbt","pbtPrev","exc","excPrev","fin",
 const AR_OPTIONAL = ["pbtPrev","exc","excPrev"];   /* may be blank without stopping the automatic flow */
 /* AI reading: the AI reads the statement pages (and, when the rules fell short, other pages that look like statements).
    A figure from the AI is used only if its number is printed on the line it quotes, on the page it cites; otherwise it is dropped.
-   Rules + AI: a missing figure is filled from the AI, a figure both found is marked "AI agrees", a disagreement is flagged for the valuer. */
+   Rules + AI: a missing figure is filled from the AI, a figure both found is marked "AI agrees".
+   When they disagree the AI's figure is used, unless the rules' figure passed an accounting check (e.g. profit = PBT − tax) or the AI read the
+   statements in another unit or basis. Either way the other reading is shown for the valuer to check. */
 const AI_UNIT = { crore: [1, "₹ crore"], lakh: [0.01, "₹ lakh"], million: [0.1, "₹ million"], thousand: [0.0001, "₹ thousand"], rupees: [1e-7, "₹ (rupees)"] };
 async function aiRead(r, st, fileName){
   r.ai = {}; r.aiIssues = [];
@@ -2903,7 +2905,8 @@ async function aiRead(r, st, fileName){
   if (bor.length) got.debt = { cur: bor.reduce((s, f) => s + f.cur * U[0], 0), prev: null, page: bor[0].page };
   if (got.pbt && got.pbtx) got.exc = { cur: got.pbt.cur - got.pbtx.cur, prev: got.pbt.prev != null && got.pbtx.prev != null ? got.pbt.prev - got.pbtx.prev : null, page: got.pbtx.page };
   const close = (x, y) => Math.abs(x - y) <= Math.max(0.05, Math.abs(y) * 0.005), num = x => (Math.round(x * 100) / 100).toLocaleString("en-IN");
-  let filled = 0, agree = 0, differ = 0;
+  let filled = 0, agree = 0, differ = 0, used = 0;
+  const sameSheet = !r.basis || (U[1] === r.unit && (a.basis === "consolidated") === /^consol/i.test(r.basis)), proven = k => /^(✓|=)/.test(r.chk?.[k === "cap" ? "equity" : k] || "");
   if (!r.basis && Object.values(got).some(Boolean)) {   /* the rules found no statements: take the AI's */
     r.basis = a.basis === "consolidated" ? "Consolidated" : "Standalone"; r.unit = U[1];
     r.pagesUsed = [...new Set(Object.values(got).filter(Boolean).map(g => g.page))].sort((x, y) => x - y); r.excNone = true; r.exc = r.excPrev = 0; }
@@ -2911,6 +2914,9 @@ async function aiRead(r, st, fileName){
     if (r[k] == null) { r[k] = g.cur; r.pg[k] = g.page; r.ai[k] = { t: `read by AI (p.${g.page})` }; filled++;
       if (prevK && r[prevK] == null && g.prev != null) { r[prevK] = g.prev; r.ai[prevK] = { t: "read by AI" }; } }
     else if (close(r[k], g.cur)) { r.ai[k] = { t: "✓ AI agrees" }; agree++; }
+    else if (sameSheet && !proven(k) && !(k === "debt" && bor.length < (a.borrowings || []).length)) {   /* a borrowings total with an untraced line would be short */
+      r.ai[k] = { t: `read by AI (p.${g.page}); the rules read ${num(r[k])}: check`, bad: true };
+      r[k] = g.cur; r.pg[k] = g.page; if (r.chk) delete r.chk[k]; if (prevK && g.prev != null) r[prevK] = g.prev; used++; differ++; }
     else { r.ai[k] = { t: `check: AI reads ${num(g.cur)} on p.${g.page}`, bad: true }; differ++; } };
   merge("equity", got.equity); merge("cap", got.cap); merge("pat", got.pat, "patPrev"); merge("pbt", got.pbt, "pbtPrev");
   merge("fin", got.fin); merge("dep", got.dep); merge("oi", got.oi); merge("cash", got.cash); merge("eps", got.eps); merge("debt", got.debt);
@@ -2925,7 +2931,7 @@ async function aiRead(r, st, fileName){
     else if (r.pat && r.eps > 0) { r.shares = r.pat / r.eps; r.pg.shares = r.pg.eps; r.sharesHow = "profit for the year ÷ basic EPS"; } }
   if (r.basis && U[1] !== r.unit && !(a.unit === "rupees" && /rupees/.test(r.unit))) r.aiIssues.push({ figure: "Unit", severity: "error", note: `The rules read the unit as ${r.unit}; the AI reads ${U[1]}. Check the statement header.` });
   r.aiIssues.push(...(a.issues || []).slice(0, 10));
-  r.aiInfo = `AI (${AI.name}) read ${pages.length} page${pages.length > 1 ? "s" : ""}: filled ${filled}, agrees on ${agree}, disagrees on ${differ}${dropped ? `; ${dropped} AI figure${dropped > 1 ? "s" : ""} not matched to the printed page and ignored` : ""}.`;
+  r.aiInfo = `AI (${AI.name}) read ${pages.length} page${pages.length > 1 ? "s" : ""}: filled ${filled}, agrees on ${agree}, disagrees on ${differ}${used ? ` (the AI's figure was used for ${used})` : ""}${dropped ? `; ${dropped} AI figure${dropped > 1 ? "s" : ""} not matched to the printed page and ignored` : ""}.`;
 }
 /* Listed companies: the annual results they filed with NSE in XBRL (Integrated Filing - Financials), saved nightly as
    fundamentals/<ISIN>.json on the market-data branch by tools/market_data/fundamentals.py. Every company's filing uses the
