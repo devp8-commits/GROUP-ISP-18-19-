@@ -1959,9 +1959,17 @@ $("nextBtn").addEventListener("click", () => { if (nextTo === "s3") ncOpen?.(tru
 function ownership(){
   const sh = i => D.arx?.figs?.shares?.[i], A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A; if (!(sh(0) > 0 && sh(1) > 0 && r > 0 && isFinite(r))) return null;
   const [x, y] = ratioPair(r), issued = sh(1) * x / y, total = sh(0) + issued; return { issued, total, a: sh(0) / total * 100, b: issued / total * 100 }; }
-function paintOwners(){ const o = ownership(); $("owners").innerHTML = !o ? "" : `<h3 style="margin-top:28px">Ownership after the merger</h3><div class="ownbar" aria-hidden="true"><i style="width:${o.a.toFixed(1)}%"></i></div>
+/* the ratio against the market: at market prices alone the exchange is price ÷ price, which is the same as sharing the merged company by market cap */
+function marketCheck(){
+  const pa = val("MP","a"), pb = val("MP","b"), A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A, ca = marketCap("a"), cb = marketCap("b"); if (!(pa > 0 && pb > 0 && r > 0 && isFinite(r) && ca && cb)) return null;
+  const m = pb / pa, prem = (r / m - 1) * 100; return { ratio: ratioStr(m), prem, capA: ca / (ca + cb) * 100, capB: cb / (ca + cb) * 100 }; }
+const premText = k => Math.abs(k.prem) < 1 ? `The recommended ratio is in line with market prices.` : `The recommended ratio gives ${D.b.name}'s shareholders ${Math.abs(k.prem).toFixed(1)}% ${k.prem > 0 ? "more" : "less"} than market prices alone, because the other weighted methods value ${D.b.name} ${k.prem > 0 ? "higher" : "lower"} against ${D.a.name} than the market does.`;
+function paintOwners(){ const o = ownership(), k = marketCheck(); $("owners").innerHTML = !o ? "" : `<h3 style="margin-top:28px">Ownership after the merger</h3><div class="ownbar" aria-hidden="true"><i style="width:${o.a.toFixed(1)}%"></i></div>
   <p style="margin:8px 0 0"><b>${o.a.toFixed(1)}%</b> ${esc(D.a.name)}'s shareholders · <b>${o.b.toFixed(1)}%</b> ${esc(D.b.name)}'s shareholders</p>
-  <p class="small mute">${fmt(o.issued)} crore new shares issued; ${fmt(o.total)} crore in total. Assumes neither company holds the other's shares.</p>`; }
+  <p class="small mute">${fmt(o.issued)} crore new shares issued; ${fmt(o.total)} crore in total. Assumes neither company holds the other's shares.</p>` + (!k ? "" : `<h3 style="margin-top:28px">Check against the market</h3>
+  <div class="scroll"><table><thead><tr><th></th><th class="num">Ratio</th><th class="num">${esc(D.a.name)}</th><th class="num">${esc(D.b.name)}</th></tr></thead><tbody>
+  <tr><td>Recommended ratio</td><td class="num">${ratioStr(rel(st.wB,"b")/rel(st.wA,"a"))}</td><td class="num">${o.a.toFixed(1)}%</td><td class="num">${o.b.toFixed(1)}%</td></tr>
+  <tr><td>Market prices only (same as market cap)</td><td class="num">${k.ratio}</td><td class="num">${k.capA.toFixed(1)}%</td><td class="num">${k.capB.toFixed(1)}%</td></tr></tbody></table></div><p class="small" style="margin:8px 0 0">${esc(premText(k))}</p>`); }
 /* market capitalisation in ₹ crore = the VWAP used for the market price method × shares outstanding. For information: it doesn't enter the ratio */
 const marketCap = co => { const sh = D.arx?.figs?.shares?.[co==="a" ? 0 : 1], p = D.rows.MP?.[co==="a" ? 0 : 1]; return p > 0 && sh > 0 ? p * sh : null; };
 const val = (m,co) => D.rows[m]?.[co==="a"?0:1] ?? null;
@@ -2307,6 +2315,7 @@ function boardFacts(){
   return { transferee: D.a.name, transferor: D.b.name, valuation_date: D.a.date, ratio: ratioStr(r), meaning: `${x} shares of ${D.a.name} for every ${y} shares of ${D.b.name}`, relative_value_per_share: { [D.a.name]: +A.toFixed(2), [D.b.name]: +B.toFixed(2) },
     weights_percent: Object.fromEntries(ORDER.map((m, j) => [METH[m], { [D.a.name]: st.wA[j], [D.b.name]: st.wB[j] }])), values_per_share: Object.fromEntries(ORDER.map(m => [METH[m], { [D.a.name]: val(m,"a"), [D.b.name]: val(m,"b") }])),
     market_cap_cr: { [D.a.name]: marketCap("a") ? Math.round(marketCap("a")) : null, [D.b.name]: marketCap("b") ? Math.round(marketCap("b")) : null },
+    ratio_at_market_prices_only: marketCheck()?.ratio ?? null, premium_over_market_ratio_percent: marketCheck() ? +marketCheck().prem.toFixed(1) : null,
     ownership_after_merger_percent: (o => o ? { [D.a.name + " shareholders"]: +o.a.toFixed(1), [D.b.name + " shareholders"]: +o.b.toFixed(1) } : null)(ownership()),
     lowest_scenario: ratioStr(Math.min(...rs)), highest_scenario: ratioStr(Math.max(...rs)), effect_of_a_10_percent_higher_value: dr.slice(0, 5).map(d => ({ company: d.name, method: d.method, ratio_change_percent: +d.change.toFixed(1), new_ratio: d.ratio })),
     checks_to_explain: fails, fairness_review: st.aiFair ? { verdict: fails.length ? "Review" : st.aiFair.verdict, summary: st.aiFair.summary } : null };
@@ -3717,7 +3726,7 @@ function buildPdf(){
   doc.setFillColor(248,247,240); doc.setFont("helvetica","bold"); doc.setFontSize(10.5); const box = doc.splitTextToSize(clean(`${inWords(x)} (${x}) equity shares of ${D.a.name} of INR ${D.a.face} each fully paid up for every ${inWords(y)} (${y}) equity shares of ${D.b.name} of INR ${D.b.face} each fully paid up.`), W-2*M-24);
   need(box.length*14+26); doc.roundedRect(M, Y-4, W-2*M, box.length*14+20, 4, 4, "F"); doc.setFillColor(...acc); doc.rect(M, Y-4, 4, box.length*14+20, "F");
   doc.setFont("helvetica","bold"); doc.setFontSize(10.5); doc.setTextColor(...ink); doc.text(box, M+16, Y+12); Y += box.length*14+28;
-  { const o = ownership(); if (o) para(`Ownership after the merger: ${D.a.name}'s shareholders ${o.a.toFixed(1)}%, ${D.b.name}'s shareholders ${o.b.toFixed(1)}% (${fmt(o.issued)} crore new shares; ${fmt(o.total)} crore in total, assuming neither company holds the other's shares).`); }
+  { const o = ownership(); if (o) para(`Ownership after the merger: ${D.a.name}'s shareholders ${o.a.toFixed(1)}%, ${D.b.name}'s shareholders ${o.b.toFixed(1)}% (${fmt(o.issued)} crore new shares; ${fmt(o.total)} crore in total, assuming neither company holds the other's shares).`); const k = marketCheck(); if (k) para(`Check against the market: at market prices alone the ratio would be ${k.ratio}, and market capitalisation would give ${D.a.name}'s shareholders ${k.capA.toFixed(1)}% and ${D.b.name}'s shareholders ${k.capB.toFixed(1)}%. ${premText(k)}`); }
   para("Fractional entitlements, if any, will be consolidated and allotted to a trustee, who will sell them and distribute the net proceeds to the shareholders entitled to them.", 9, mute);
 
   /* 7 caveats */
