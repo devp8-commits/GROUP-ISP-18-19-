@@ -1998,7 +1998,8 @@ const clearProgress = id => { const all = readJson(PG_KEY, {}); delete all[id]; 
 /* after a refresh, go back to the case that was open */
 function reopenLast(){
   const l = readJson(LAST_KEY, null), c = l && user && l.uid === user.id && kyc?.status === "approved" && !st.found ? CASES.find(x => x.id === l.id && !x.hidden) : null;
-  if (c) { loadCase(c, "case " + c.caseNo, true); $("caseSel").value = CASES.indexOf(c); } }
+  if (c) { loadCase(c, "case " + c.caseNo, true); $("caseSel").value = CASES.indexOf(c);
+    const go = document.querySelector('#v-home .hero a[href="#try"]'); if (go) go.textContent = `Continue ${c.caseNo}`; } }
 function newState(keep){ st = { wA:suggest("a"), wB:suggest("b"), g1:false, g2:false, by:"", log: keep?.log || [], found:false, ready:false, checksOk:false, docs:{} }; }
 /* step 4: the case file. Required documents depend on the case; for library cases the published report supplies them. */
 function docsFor(c){
@@ -4115,6 +4116,13 @@ addEventListener("hashchange", () => setTimeout(armReveal, 30));
 
 $("stepper").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.t.startsWith("#")) location.hash = b.dataset.t.slice(1); else $(b.dataset.t).scrollIntoView({behavior:"smooth", block:"start"}); });
 $("fixBox").addEventListener("click", e => { const sh = e.target.closest("[data-fixsh]"); if (sh) return fixShares(sh.dataset.fixsh); const fv = e.target.closest("[data-fixface]"); if (fv) return fixFace(fv.dataset.fixface); if (e.target.id==="goFix") $("s4").scrollIntoView({behavior:"smooth", block:"start"}); });
+/* a reload starts at the top of the page with the intro, whichever screen was open; links that carry a sign-in or reset token are left alone */
+try { history.scrollRestoration = "manual"; } catch (e) {}
+if (performance.getEntriesByType?.("navigation")[0]?.type === "reload" && !tokenReturn && !recoveryLink) {
+  history.replaceState(null, "", location.pathname + location.search + "#home");
+  let moved = false; ["wheel","touchstart","keydown","pointerdown"].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+  addEventListener("load", () => { if (!moved && location.hash === "#home") window.scrollTo({ top: 0, behavior: "instant" }); });   /* late images must not push the page down */
+}
 route(); paintAuth(); armReveal();
 }
 </script>
