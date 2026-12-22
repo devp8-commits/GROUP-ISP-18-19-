@@ -181,23 +181,30 @@ function allowed(id) {
 }
 
 const off = msg => Object.assign(new Error(msg), { code: 503, off: true });
-/* time limits: a provider that hangs must not use up Vercel's 60 s, or the backup never gets a turn.
-   A provider with a backup behind it gets 12 s for chat and 35 s for longer tasks (reading reports, reviews); the last one gets the time left. */
-const TOTAL_MS = 54000, CHAT_MS = 12000, TASK_MS = 35000, KEEP_MS = 12000;
+/* time limits: Vercel stops the function at 60 s, so a service that hangs must leave time for the next one.
+   Keys of one service share its servers: when the service is overloaded or hangs, its other keys are skipped and the next
+   service is tried at once. They are still tried when a key is refused. Every try gets at least MIN_MS, or isn't started. */
+const TOTAL_MS = 54000, MIN_MS = 6000, FIRST_MS = { chat: 12000, main: 18000, read: 30000 };
+const familyOf = k => k.replace(/\d+$/, "");
 /* try each configured provider in turn; the answer says which one replied */
-async function ai({ kind, compact, ...args }) {
-  const chain = CHAIN(), end = Date.now() + TOTAL_MS; let lastErr = null, allOff = true;
+async function ai({ kind, compact, long, ...args }) {
+  const chain = CHAIN(), end = Date.now() + TOTAL_MS, down = new Set(), tried = []; let lastErr = null, allOff = true;
+  const call = { gemini, claude, groq, openrouter };
   for (let i = 0; i < chain.length; i++) {
-    const k = chain[i], fn = { gemini, gemini2: a => gemini({ ...a, apiKey: P.gemini2.key() }), gemini3: a => gemini({ ...a, apiKey: P.gemini3.key() }), gemini4: a => gemini({ ...a, apiKey: P.gemini4.key() }), gemini5: a => gemini({ ...a, apiKey: P.gemini5.key() }),claude, groq, groq2: a => groq({ ...a, apiKey: P.groq2.key() }), groq3: a => groq({ ...a, apiKey: P.groq3.key() }), groq4: a => groq({ ...a, apiKey: P.groq4.key() }), openrouter4: a => openrouter({ ...a, apiKey: P.openrouter4.key() }),openrouter, openrouter2: a => openrouter({ ...a, apiKey: P.openrouter2.key() }), openrouter3: a => openrouter({ ...a, apiKey: P.openrouter3.key() }) }[k];
-    const left = end - Date.now(), ms = Math.max(1000, i < chain.length - 1 ? Math.min(kind === "chat" ? CHAT_MS : TASK_MS, left - KEEP_MS) : left), signal = AbortSignal.timeout(ms);
+    const k = chain[i], fam = familyOf(k); if (down.has(fam)) continue;
+    const left = end - Date.now(); if (left < MIN_MS && tried.length) break;
+    const others = new Set(chain.slice(i + 1).map(familyOf).filter(f => f !== fam && !down.has(f))).size;   /* services still to come */
+    const ms = others ? Math.max(MIN_MS, Math.min(FIRST_MS[long ? "read" : kind] || FIRST_MS.main, left - others * MIN_MS)) : left, signal = AbortSignal.timeout(ms);
+    tried.push(P[k].name);
     try {
       /* the shorter (compact) prompt goes to the two free tiers with small token limits */
-      const out = await fn({ ...args, ...(/^(groq|openrouter)/.test(k) && compact ? { messages: compact } : {}), model: modelFor(k, kind, i === 0), signal });
+      const out = await call[fam]({ ...args, apiKey: P[k].key(), ...(/^(groq|openrouter)/.test(k) && compact ? { messages: compact } : {}), model: modelFor(k, kind, i === 0), signal });
       return { out, by: P[k].name, backup: i > 0 };
-    } catch (err) { const e = signal.aborted ? new Error(`${P[k].name} took too long to answer (over ${Math.round(ms / 1000)} s)`) : err;
-      console.error(`${P[k].name} failed:`, e.message); lastErr = e; allOff = allOff && !!e.off; }
+    } catch (err) { const e = signal.aborted ? Object.assign(new Error(`${P[k].name} took too long to answer (over ${Math.round(ms / 1000)} s)`), { busy: true }) : err;
+      console.error(`${P[k].name} failed:`, e.message); lastErr = e; allOff = allOff && !!e.off; if (e.busy) down.add(fam); }
   }
-  if (chain.length > 1 && lastErr) throw Object.assign(new Error(`${lastErr.message} (all AI services failed: ${chain.map(k => P[k].name).join(", ")})`), { code: allOff ? 503 : 502, off: allOff });
+  if (tried.length > 1 && lastErr) throw allOff ? Object.assign(new Error(`${lastErr.message} (tried: ${tried.join(", ")})`), { code: 503, off: true })
+    : Object.assign(new Error("The free AI services are busy right now. Try again in a minute."), { code: 502 });
   throw lastErr || off("No AI API key is set on the server.");
 }
 
@@ -224,7 +231,7 @@ async function groq({ model, system, messages, tool, maxTokens, signal, apiKey }
     if (r.status === 404 || /model.*(not found|does not exist|decommissioned)/i.test(txt)) continue models;
     if (r.status === 400) break;                                          /* format not accepted: next format */
     if (![429, 500, 502, 503, 504].includes(r.status)) throw new Error(`Groq API error ${last}`);
-    if (attempt < 1) await new Promise(ok => setTimeout(ok, 2500)); else throw new Error(`Groq is busy or down (${r.status})`);
+    if (attempt < 1) await new Promise(ok => setTimeout(ok, 2500)); else throw Object.assign(new Error(`Groq is busy or down (${r.status})`), { busy: r.status !== 429 });
   }
   throw new Error(`Groq API error ${last}`);
 }
@@ -249,7 +256,7 @@ async function openrouter({ model, system, messages, tool, maxTokens, signal, ap
     if (r.status === 402) throw off("OpenRouter credits are used up. Top up OpenRouter or use a free model.");
     if (r.status === 429 && /per.?day|daily|credits?/i.test(txt)) throw off("The free OpenRouter quota for today is used up.");
     if (![429, 500, 502, 503, 504].includes(r.status)) throw new Error(`OpenRouter API error ${last}`);
-    if (attempt < 1) await new Promise(ok => setTimeout(ok, 2500)); else throw new Error(`OpenRouter is busy or down (${r.status})`);
+    if (attempt < 1) await new Promise(ok => setTimeout(ok, 2500)); else throw Object.assign(new Error(`OpenRouter is busy or down (${r.status})`), { busy: r.status !== 429 });
   }
   throw new Error(`OpenRouter API error ${last}`);
 }
@@ -284,7 +291,7 @@ async function gemini({ model, system, messages, tool, maxTokens, signal, apiKey
     if (r.status === 400) break;                                          /* format not accepted: next format */
     if (![429, 500, 502, 503, 504].includes(r.status)) throw new Error(`Gemini API error ${last}`);
     if (attempt < 1) await new Promise(ok => setTimeout(ok, 2000));
-    else throw new Error(`Gemini is busy or down (${r.status})`);           /* overloaded: hand over to the backup now */
+    else throw Object.assign(new Error(`Gemini is busy or down (${r.status})`), { busy: r.status !== 429 });           /* overloaded: hand over to the backup now */
   }
   const notFound = missing.length ? ` (${missing.join(", ")} not available to this key)` : "";
   const outOf = models.filter(m => !missing.includes(m));
@@ -325,7 +332,7 @@ async function run(task, b) {
     if (!list.length) throw Object.assign(new Error("No pages to read"), { code: 400 });
     const hints = b.hints ? `\n\nRule-based reader's figures (hints, may be wrong or missing):\n${clip(JSON.stringify(b.hints), 1500)}` : "";
     const msg = pages => [{ role: "user", content: `Annual report: ${clip(b.file, 200)}${hints}\n\nPages:\n\n${pages}` }];
-    return ai({ kind: "main", system: SYSTEM.read, tool: TOOLS.read, maxTokens: 4000, messages: msg(join(12000)),
+    return ai({ kind: "main", long: true, system: SYSTEM.read, tool: TOOLS.read, maxTokens: 4000, messages: msg(join(12000)),
       compact: msg(join(Math.floor(GROQ_MAX_CHARS / list.length)).slice(0, GROQ_MAX_CHARS)) });
   }
   if (task === "reasons" || task === "fairness" || task === "weights" || task === "review" || task === "board") {

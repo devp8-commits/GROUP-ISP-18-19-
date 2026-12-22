@@ -963,6 +963,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
       <table><tbody id="fairRows"></tbody></table>
       <h3 style="margin-top:28px">Summary for the Board</h3>
       <p class="small mute" id="boardMsg" role="status"></p>
+      <button type="button" class="btn ghost" id="boardRetry" style="min-height:32px;padding:0 10px;font-size:13px" hidden>Ask AI again</button>
       <textarea id="boardTxt" rows="9" maxlength="2500" aria-label="Summary for the Board" style="width:100%;margin-top:8px;padding:12px 14px;font:inherit;font-size:15px;line-height:1.55;resize:vertical"></textarea>
       <p class="small mute">Goes near the start of the report. Read it and edit it before you sign.</p>
     </div>
@@ -2198,9 +2199,10 @@ function paintAiReview(){
   const box = $("aiReview"); if (!box) return;
   if (!D.arx || !st.found) { box.innerHTML = ""; return; }
   const v = D.ai?.review, ok = v && v.key === reviewKey(D);
-  if (!ok) { box.innerHTML = aiR.busy === D ? '<div class="note"><b>AI is reviewing the figures…</b></div>' : aiR.msg ? `<div class="note"><b>AI review not run.</b> ${esc(aiR.msg)}</div>` : ""; return; }
+  if (!ok) { box.innerHTML = aiR.busy === D ? '<div class="note"><b>AI is reviewing the figures…</b></div>' : aiR.msg ? `<div class="note"><b>AI review not run.</b> ${esc(aiR.msg)}${st.g1 ? "" : `<div style="margin-top:8px"><button type="button" class="btn ghost" data-airetry style="min-height:32px;padding:0 10px;font-size:13px">Try again</button></div>`}</div>` : ""; return; }
   box.innerHTML = `<div class="note${v.points.some(p => p.severity === "high") ? " warn" : ""}"><b>AI review of the figures.</b> ${esc(v.summary)}${v.points.length ? `<ul class="small" style="margin:8px 0 0;padding-left:18px">${v.points.map(p => `<li style="margin-bottom:6px"><b>${esc(p.title)}${p.severity === "high" ? " (important)" : ""}.</b> ${esc(p.detail)} <b>To do:</b> ${esc(p.action)}</li>`).join("")}</ul>` : ""}<div class="small mute" style="margin-top:6px">The AI can miss things. You still check every figure.</div></div>`;
 }
+$("aiReview").addEventListener("click", e => { if (e.target.closest("[data-airetry]")) { aiR.tried = null; aiReview(); } });
 async function aiReview(){
   const d = D, run = st; if (!d?.arx?.figs || run.g1 || aiR.busy === d) return;
   const key = reviewKey(d); if (d.ai?.review?.key === key || aiR.tried === d.id + key) return;
@@ -2260,10 +2262,12 @@ async function aiBoard(){
 function paintBoard(){
   const t = $("boardTxt"), b = st.board; if (document.activeElement !== t) t.value = b?.text || ""; t.disabled = !st.g1 || st.g2;
   $("boardMsg").textContent = !st.g1 ? "Drafted once the weights are approved." : st.boardBusy ? "AI is drafting the summary. A standard version is shown until it answers." : b?.edited ? "Edited by the valuer." : b?.by === "ai" ? "Drafted by AI from this case's figures." : `Standard version. ${st.boardErr || ""}`;
+  $("boardRetry").hidden = !st.g1 || st.g2 || st.boardBusy || !!b?.edited || b?.by === "ai";
   $("drvRows").innerHTML = ratioDrivers().slice(0, 5).map(x => `<tr><td>${esc(x.name)}: ${esc(x.method)}</td><td class="num">${x.change > 0 ? "+" : "−"}${Math.abs(x.change).toFixed(1)}%</td><td class="num">${esc(x.ratio)}</td></tr>`).join("");
   $("aiDrivers").textContent = st.aiDrivers ? "AI explanation: " + st.aiDrivers : "";
 }
 $("boardTxt").addEventListener("input", e => { if (st.g1 && !st.g2) st.board = { text: e.target.value, by: st.board?.by, edited: true }; });
+$("boardRetry").addEventListener("click", () => { st.boardErr = ""; (st.aiFair ? Promise.resolve() : aiFairness()).finally(aiBoard); });
 $("boardTxt").addEventListener("blur", () => paintBoard());
 /* the sector of a company the lists, the report and its name don't settle. Used only when the AI is sure; otherwise the valuer chooses */
 async function aiSector(name, cin){
@@ -3227,7 +3231,7 @@ $("docRows").addEventListener("click", e => { const b = e.target.closest("[data-
 let autoFilling = false, pesBusy = false;
 async function autoFillCase(){
   if (autoFilling) return; autoFilling = true;
-  try { let d; do { d = D; await autoPricesForCase(false); await autoPeersForCase(); } while (D !== d); if (!pesBusy) { aiWeights(); aiReview(); checkFace(); } }   /* another case was opened meanwhile: fill that one too */
+  try { let d; do { d = D; await autoPricesForCase(false); await autoPeersForCase(); } while (D !== d); if (!pesBusy) { checkFace(); aiWeights().finally(aiReview); }   /* one after the other: free AI services refuse calls made together */ }   /* another case was opened meanwhile: fill that one too */
   finally { autoFilling = false; } }
 /* a case built from annual reports fetches any missing peers by itself when it opens (once per company per visit) */
 const peTried = new Set();
