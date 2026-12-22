@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Tata Steel Ltd,TRF Ltd
+meta,face_value,1,10
+meta,valuation_date,2022-09-22,2022-09-22
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,10,
+meta,published_ratio,17:10,
+meta,source,https://www.tatasteel.com/media/18723/i-valuation-report-trf.pdf,
+value,MP,100,259,50,50,
+value,CCM,112,100,50,50,
+value,DCF,NA,NA,0,0,Projections not available.
+value,ECV,NA,NA,0,0,
+value,NAV,89,NA,0,0,Operating businesses; historical book value doesn't reflect intrinsic value.

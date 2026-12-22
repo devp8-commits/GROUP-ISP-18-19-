@@ -1,0 +1,36 @@
+{
+  "name": "Alpha Textiles Ltd",
+  "role": "transferee (issues new shares)",
+  "valuation_date": "2026-12-31",
+  "currency": "INR crore (per-share values in INR)",
+  "face_value": 10.0,
+  "shares_outstanding_crore": 5.0,
+  "market_price_vwap": 420.0,
+  "infrequently_traded": false,
+  "ebitda": 320.0,
+  "net_debt": 150.0,
+  "realisable_assets": 1250.0,
+  "external_liabilities": 150.0,
+  "notional_calls": 0.0,
+  "partly_paid_shares": 0.0,
+  "preference_capital": 0.0,
+  "pbt_history": [
+    300.0,
+    320.0,
+    340.0
+  ],
+  "pbt_adjustments": [],
+  "future_recurring_expense": 10.0,
+  "tax_rate": 0.3,
+  "capitalisation_rate": 0.1,
+  "fcf_forecast": [
+    190,
+    210,
+    230,
+    250,
+    270
+  ],
+  "wacc": 0.12,
+  "terminal_growth": 0.05,
+  "source_note": "Made-up data for testing"
+}

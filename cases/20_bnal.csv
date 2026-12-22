@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,BN Holdings Ltd,B.N. Agritech Ltd
+meta,face_value,—,—
+meta,valuation_date,2025-06-28,2025-06-28
+meta,currency,INR,INR
+meta,frequently_traded,no,no
+meta,unlisted,no,yes
+meta,holding_company,no,no
+meta,loss_making,yes,no
+meta,financial_sector,no,no
+meta,ratio_form,fixB,
+meta,ratio_basis,100,
+meta,published_ratio,164:100,
+meta,source,https://www.bn-holdings.com/public/upload/scheme_of_Amalgamation/128742420.pdf,
+value,MP,159.24,NA,25,0,"BN Holdings is infrequently traded (price swung 104–229, ~71% volatility), so only 25%."
+value,CCM,NA,204.58,0,25,BN Holdings has negative EBITDA; the unlisted transferor got 25% on peers to match.
+value,DCF,111.89,202.51,75,75,
+value,ECV,NA,NA,0,0,
+value,NAV,NA,NA,0,0,Going concerns with no intent to sell assets.

@@ -1,0 +1,19 @@
+type,key,company_a,company_b,weight_a,weight_b,note
+meta,name,Tata Steel Ltd,Tata Steel BSL Ltd
+meta,face_value,10,2
+meta,valuation_date,2019-04-25,2019-04-25
+meta,currency,INR,INR
+meta,frequently_traded,yes,yes
+meta,unlisted,no,no
+meta,holding_company,no,no
+meta,loss_making,no,no
+meta,financial_sector,no,no
+meta,ratio_form,fixA,
+meta,ratio_basis,1,
+meta,published_ratio,1:15,
+meta,source,https://www.tatasteel.com/media/8801/valuation-report.pdf,
+value,MP,538.26,34.57,100,50,"Tata Steel is listed and the market leader, so market price alone was used for it."
+value,CCM,NA,NA,0,0,
+value,DCF,NA,37.28,0,50,Tata Steel's business plan wasn't provided (forward-looking); Tata Steel BSL's cash flows were valued and given 50%.
+value,ECV,NA,NA,0,0,
+value,NAV,NA,NA,0,0,Cost approach not considered appropriate for going concerns.

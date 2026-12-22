@@ -1,0 +1,202 @@
+{
+"INE067A01029": {
+"symbol": "CGPOWER",
+"name": "CG POWER AND IND SOL LTD",
+"exchange": "NSE"
+},
+"INE200A01026": {
+"symbol": "GVT&D",
+"name": "GE VERNOVA T&D INDIA LTD",
+"exchange": "NSE"
+},
+"INE002A01018": {
+"symbol": "RELIANCE",
+"name": "RELIANCE INDUSTRIES LTD",
+"exchange": "NSE"
+},
+"INE423A01024": {
+"symbol": "ADANIENT",
+"name": "ADANI ENTERPRISES LIMITED",
+"exchange": "NSE"
+},
+"INE066A01021": {
+"symbol": "EICHERMOT",
+"name": "EICHER MOTORS LTD",
+"exchange": "NSE"
+},
+"INE451A01017": {
+"symbol": "FORCEMOT",
+"name": "FORCE MOTORS LIMITED",
+"exchange": "NSE"
+},
+"INE245A01021": {
+"symbol": "TATAPOWER",
+"name": "TATA POWER CO LTD",
+"exchange": "NSE"
+},
+"INE018A01030": {
+"symbol": "LT",
+"name": "LARSEN & TOUBRO LTD.",
+"exchange": "NSE"
+},
+"INE044A01036": {
+"symbol": "SUNPHARMA",
+"name": "SUN PHARMACEUTICAL IND L",
+"exchange": "NSE"
+},
+"INE467B01029": {
+"symbol": "TCS",
+"name": "TATA CONSULTANCY SERV LT",
+"exchange": "NSE"
+},
+"INE257A01026": {
+"symbol": "BHEL",
+"name": "BHEL",
+"exchange": "NSE"
+},
+"INE405E01023": {
+"symbol": "UNOMINDA",
+"name": "UNO MINDA LIMITED",
+"exchange": "NSE"
+},
+"INE722B01019": {
+"symbol": "PRAVEG",
+"name": "PRAVEG LTD.",
+"exchange": "NSE"
+},
+"INE0S8401018": {
+"symbol": "DCG",
+"name": "DCG CABLES & WIRES LTD",
+"exchange": "NSE"
+},
+"INE180C07221": {
+"symbol": "89CGCL27",
+"name": "CGCL-8.9%-13-4-27-NCD",
+"exchange": "BSE"
+},
+"INE931S01010": {
+"symbol": "ADANIENSOL",
+"name": "ADANI ENERGY SOLUTION LTD",
+"exchange": "NSE"
+},
+"INE364U01010": {
+"symbol": "ADANIGREEN",
+"name": "ADANI GREEN ENERGY LTD",
+"exchange": "NSE"
+},
+"INE742F01042": {
+"symbol": "ADANIPORTS",
+"name": "ADANI PORT & SEZ LTD",
+"exchange": "NSE"
+},
+"INE814H01029": {
+"symbol": "ADANIPOWER",
+"name": "ADANI POWER LTD",
+"exchange": "NSE"
+},
+"INE399L01023": {
+"symbol": "ATGL",
+"name": "ADANI TOTAL GAS LIMITED",
+"exchange": "NSE"
+},
+"INE878A01011": {
+"symbol": "GVPIL",
+"name": "GE POWER INDIA LIMITED",
+"exchange": "NSE"
+},
+"INE750D01016": {
+"symbol": "RELCHEMQ",
+"name": "RELIANCE CHEMOTEX IND LTD",
+"exchange": "NSE"
+},
+"INE330H01018": {
+"symbol": "RCOM",
+"name": "RELIANCE COMMUNICATIONS L",
+"exchange": "NSE"
+},
+"INE217K01011": {
+"symbol": "RHFL",
+"name": "RELIANCE HOME FINANCE LTD",
+"exchange": "NSE"
+},
+"INE046A01015": {
+"symbol": "RIIL",
+"name": "RELIANCE INDUSTRIAL INFRA",
+"exchange": "NSE"
+},
+"INE036A01016": {
+"symbol": "RELINFRA",
+"name": "RELIANCE INFRASTRUCTU LTD",
+"exchange": "NSE"
+},
+"INE614G01033": {
+"symbol": "RPOWER",
+"name": "RELIANCE POWER LTD.",
+"exchange": "NSE"
+},
+"INE232I01014": {
+"symbol": "SPARC",
+"name": "SUN PHARMA ADV.RES.CO.LTD",
+"exchange": "NSE"
+},
+"INE424H01027": {
+"symbol": "SUNTV",
+"name": "SUN TV NETWORK LIMITED",
+"exchange": "NSE"
+},
+"INE976I01016": {
+"symbol": "TATACAP",
+"name": "TATA CAPITAL LIMITED",
+"exchange": "NSE"
+},
+"INE092A01019": {
+"symbol": "TATACHEM",
+"name": "TATA CHEMICALS LTD",
+"exchange": "NSE"
+},
+"INE151A01013": {
+"symbol": "TATACOMM",
+"name": "TATA COMMUNICATIONS LTD",
+"exchange": "NSE"
+},
+"INE192A01025": {
+"symbol": "TATACONSUM",
+"name": "TATA CONSUMER PRODUCT LTD",
+"exchange": "NSE"
+},
+"INE670A01012": {
+"symbol": "TATAELXSI",
+"name": "TATA ELXSI LIMITED",
+"exchange": "NSE"
+},
+"INE672A01026": {
+"symbol": "TATAINVEST",
+"name": "TATA INVESTMENT CORP LTD",
+"exchange": "NSE"
+},
+"INE1TAE01010": {
+"symbol": "TMCV",
+"name": "TATA MOTORS LIMITED",
+"exchange": "NSE"
+},
+"INE155A01022": {
+"symbol": "TMPV",
+"name": "TATA MOTORS PASS VEH LTD",
+"exchange": "NSE"
+},
+"INE081A01020": {
+"symbol": "TATASTEEL",
+"name": "TATA STEEL LIMITED",
+"exchange": "NSE"
+},
+"INE142M01025": {
+"symbol": "TATATECH",
+"name": "TATA TECHNOLOGIES LIMITED",
+"exchange": "NSE"
+},
+"INE517B01013": {
+"symbol": "TTML",
+"name": "TATA TELESERV(MAHARASTRA)",
+"exchange": "NSE"
+}
+}

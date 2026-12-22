@@ -56,6 +56,8 @@
 
 **Competition:** swap ratios are prepared by registered valuers and Big 4 firms, often with a separate fairness opinion. Nobody yet clearly offers an agent that builds the multi-method valuation and drafts the report for smaller valuers (to verify).
 
-## Favourite so far
+## Final choice
 
-Idea 2 (M&A red flags): the pain is costly, the documents are messy, and a human clearly keeps the final call. Idea 4 (swap ratio) is a strong alternative in the same M&A space.
+Idea 4 (swap-ratio valuation agent) is our final project idea.
+
+Earlier favourite: Idea 2 (M&A red flags): the pain is costly, the documents are messy, and a human clearly keeps the final call. Idea 4 was a strong alternative in the same M&A space.

@@ -1,0 +1,107 @@
+{
+  "_note": "Peer companies FinValue fetches automatically, by sector. Sector names and company names must match SECTOR_PEERS in index.html. 'nse' is the NSE symbol; the ISIN is looked up automatically.",
+  "Oil refining & petrochemicals": [
+    {"name": "Indian Oil Corporation", "nse": "IOC"},
+    {"name": "Bharat Petroleum Corporation", "nse": "BPCL"},
+    {"name": "Hindustan Petroleum Corporation", "nse": "HINDPETRO"},
+    {"name": "Mangalore Refinery and Petrochemicals", "nse": "MRPL"},
+    {"name": "Chennai Petroleum Corporation", "nse": "CHENNPETRO"}
+  ],
+  "Oil & gas exploration": [
+    {"name": "Oil and Natural Gas Corporation", "nse": "ONGC"},
+    {"name": "Oil India", "nse": "OIL"}
+  ],
+  "Metals: aluminium, zinc, copper": [
+    {"name": "Hindalco Industries", "nse": "HINDALCO"},
+    {"name": "National Aluminium Company", "nse": "NATIONALUM"},
+    {"name": "Hindustan Zinc", "nse": "HINDZINC"},
+    {"name": "Hindustan Copper", "nse": "HINDCOPPER"}
+  ],
+  "Steel": [
+    {"name": "Tata Steel", "nse": "TATASTEEL"},
+    {"name": "JSW Steel", "nse": "JSWSTEEL"},
+    {"name": "Steel Authority of India", "nse": "SAIL"},
+    {"name": "Jindal Steel & Power", "nse": "JINDALSTEL"}
+  ],
+  "Mining: iron ore, coal": [
+    {"name": "NMDC", "nse": "NMDC"},
+    {"name": "Coal India", "nse": "COALINDIA"},
+    {"name": "Sandur Manganese & Iron Ores", "nse": "SANDUMA"}
+  ],
+  "Power generation": [
+    {"name": "NTPC", "nse": "NTPC"},
+    {"name": "Tata Power", "nse": "TATAPOWER"},
+    {"name": "JSW Energy", "nse": "JSWENERGY"},
+    {"name": "Torrent Power", "nse": "TORNTPOWER"},
+    {"name": "NHPC", "nse": "NHPC"}
+  ],
+  "Telecom": [
+    {"name": "Bharti Airtel", "nse": "BHARTIARTL"},
+    {"name": "Indus Towers", "nse": "INDUSTOWER"},
+    {"name": "Tata Communications", "nse": "TATACOMM"},
+    {"name": "Bharti Hexacom", "nse": "BHARTIHEXA"},
+    {"name": "Vodafone Idea", "nse": "IDEA"},
+    {"name": "Tata Teleservices (Maharashtra)", "nse": "TTML"},
+    {"name": "RailTel Corporation of India", "nse": "RAILTEL"}
+  ],
+  "Retail": [
+    {"name": "Avenue Supermarts", "nse": "DMART"},
+    {"name": "Trent", "nse": "TRENT"},
+    {"name": "Aditya Birla Fashion and Retail", "nse": "ABFRL"},
+    {"name": "V-Mart Retail", "nse": "VMART"}
+  ],
+  "Cement": [
+    {"name": "UltraTech Cement", "nse": "ULTRACEMCO"},
+    {"name": "Ambuja Cements", "nse": "AMBUJACEM"},
+    {"name": "ACC", "nse": "ACC"},
+    {"name": "Shree Cement", "nse": "SHREECEM"},
+    {"name": "Dalmia Bharat", "nse": "DALBHARAT"}
+  ],
+  "IT services": [
+    {"name": "Tata Consultancy Services", "nse": "TCS"},
+    {"name": "Infosys", "nse": "INFY"},
+    {"name": "HCL Technologies", "nse": "HCLTECH"},
+    {"name": "Wipro", "nse": "WIPRO"},
+    {"name": "Tech Mahindra", "nse": "TECHM"}
+  ],
+  "FMCG": [
+    {"name": "Hindustan Unilever", "nse": "HINDUNILVR"},
+    {"name": "Nestle India", "nse": "NESTLEIND"},
+    {"name": "Britannia Industries", "nse": "BRITANNIA"},
+    {"name": "Dabur India", "nse": "DABUR"},
+    {"name": "Marico", "nse": "MARICO"}
+  ],
+  "Pharmaceuticals": [
+    {"name": "Sun Pharmaceutical Industries", "nse": "SUNPHARMA"},
+    {"name": "Dr. Reddy's Laboratories", "nse": "DRREDDY"},
+    {"name": "Cipla", "nse": "CIPLA"},
+    {"name": "Lupin", "nse": "LUPIN"},
+    {"name": "Zydus Lifesciences", "nse": "ZYDUSLIFE"}
+  ],
+  "Specialty chemicals": [
+    {"name": "SRF", "nse": "SRF"},
+    {"name": "Navin Fluorine International", "nse": "NAVINFLUOR"},
+    {"name": "Deepak Nitrite", "nse": "DEEPAKNTR"},
+    {"name": "Vinati Organics", "nse": "VINATIORGA"},
+    {"name": "Aarti Industries", "nse": "AARTIIND"}
+  ],
+  "Plastics & pipes": [
+    {"name": "Supreme Industries", "nse": "SUPREMEIND"},
+    {"name": "Astral", "nse": "ASTRAL"},
+    {"name": "Finolex Industries", "nse": "FINPIPE"},
+    {"name": "Prince Pipes and Fittings", "nse": "PRINCEPIPE"}
+  ],
+  "Two-wheelers": [
+    {"name": "Bajaj Auto", "nse": "BAJAJ-AUTO"},
+    {"name": "Hero MotoCorp", "nse": "HEROMOTOCO"},
+    {"name": "TVS Motor Company", "nse": "TVSMOTOR"},
+    {"name": "Eicher Motors", "nse": "EICHERMOT"}
+  ],
+  "Automobiles": [
+    {"name": "Maruti Suzuki India", "nse": "MARUTI"},
+    {"name": "Mahindra & Mahindra", "nse": "M&M"},
+    {"name": "Tata Motors", "nse": "TMPV"},
+    {"name": "Hyundai Motor India", "nse": "HYUNDAI"},
+    {"name": "Ashok Leyland", "nse": "ASHOKLEY"}
+  ]
+}

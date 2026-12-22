@@ -1,0 +1,8 @@
+{
+  "base": {"market": 0.30, "ccm": 0.20, "dcf": 0.20, "ecv": 0.30, "nav": 0.00},
+  "scenarios": {
+    "equal": {"market": 0.25, "ccm": 0.25, "dcf": 0.25, "ecv": 0.25, "nav": 0.00},
+    "market_heavy": {"market": 0.50, "ccm": 0.20, "dcf": 0.10, "ecv": 0.20, "nav": 0.00},
+    "dcf_heavy": {"market": 0.20, "ccm": 0.10, "dcf": 0.50, "ecv": 0.20, "nav": 0.00}
+  }
+}

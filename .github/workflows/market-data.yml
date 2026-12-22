@@ -1,0 +1,75 @@
+name: Market data (NSE end-of-day prices for FinValue)
+
+# Keeps about one year of daily prices per ISIN on the `market-data` branch, which the website reads
+# to work out the VWAP automatically. Free: public NSE/BSE bhavcopy files and GitHub Actions.
+on:
+  schedule:
+    - cron: "45 13 * * 1-5"   # 19:15 IST on weekdays, after NSE publishes the day's bhavcopy
+    - cron: "15 3 * * 2-6"    # 08:45 IST next morning, catches up if the evening file was late
+  workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: "Calendar days to download on the first run"
+        default: "380"
+      peers_max_age_days:
+        description: "Refresh the peers' financials if older than this many days (0 = refresh now)"
+        default: "7"
+      xbrl_max_files:
+        description: "Listed companies' XBRL results filings to download in this run (the backlog is spread over several runs)"
+        default: "1500"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load the current store from the market-data branch
+        run: |
+          mkdir -p store
+          if git ls-remote --exit-code --heads origin market-data >/dev/null; then
+            git fetch --depth 1 origin market-data
+            git archive FETCH_HEAD | tar -x -C store
+          fi
+
+      - name: Download missing trading days
+        continue-on-error: true   # if NSE refuses, the peers step below still runs and the branch is still published
+        run: python3 tools/market_data/update.py store --backfill "${{ github.event.inputs.backfill_days || '380' }}"
+
+      - name: Fetch peer companies' financials (shares, borrowings, cash, EBITDA) for comparable companies
+        continue-on-error: true
+        run: |
+          pip install --quiet yfinance
+          python3 tools/market_data/peers.py store --max-age-days "${{ github.event.inputs.peers_max_age_days || '7' }}"
+
+      - name: Fetch listed companies' filed annual results (NSE XBRL) for the annual-report reader
+        continue-on-error: true   # prices and peers are still published if NSE refuses
+        timeout-minutes: 35
+        run: python3 tools/market_data/fundamentals.py store --max-files "${{ github.event.inputs.xbrl_max_files || '1500' }}" --max-minutes 30
+
+      - name: Publish (one commit that replaces the branch, so the repository doesn't grow every day)
+        working-directory: store
+        run: |
+          cat > README.md <<'EOF'
+          Daily NSE end-of-day prices (BSE for BSE-only shares), one CSV per ISIN, about one year.
+          Written by .github/workflows/market-data.yml on main. Source: public exchange bhavcopy files
+          (Yahoo Finance for a peer the bhavcopy job hasn't covered yet).
+          Columns: Date, close, VOLUME (shares traded), VALUE (turnover in rupees), exchange.
+          peers_fundamentals.csv: each peer's shares, borrowings, cash and EBITDA (Rs crore, Yahoo Finance),
+          used by the site's comparable companies method.
+          fundamentals/<ISIN>.json: each listed company's annual results as filed with NSE in XBRL
+          (Integrated Filing - Financials), Rs crore; the site uses them in place of reading the annual report's PDF layout.
+          EOF
+          ls prices >/dev/null 2>&1 || { echo "No data to publish"; exit 1; }
+          git init -q -b market-data
+          git add -A
+          git -c user.name="FinValue data bot" -c user.email="actions@users.noreply.github.com" commit -q -m "Market data up to $(python3 -c "import json;print(json.load(open('state.json')).get('last_date'))")"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" market-data
