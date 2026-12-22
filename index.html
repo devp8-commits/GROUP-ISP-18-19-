@@ -1494,18 +1494,19 @@ function priceRowInfo(){
   return `<div class="small mute" style="margin-top:6px;font-weight:400"><ul style="margin:4px 0 0">${line("A","a")}${line("B","b")}</ul>${missing && D.ars ? `<div style="margin-top:6px"><button type="button" class="btn" data-autopx="1" style="min-height:32px;padding:0 10px;font-size:13px">Fetch prices automatically</button> <span id="autoPxMsg" role="status"></span></div>` : ""}</div>`;
 }
 function peersRowInfo(){
-  const sec = D.arx?.sector || {}, pe = D.arx?.pe || {}, first = Object.keys(SECTOR_PEERS)[0], opts = sel => Object.keys(SECTOR_PEERS).map(k => `<option${k===sel?" selected":""}>${esc(k)}</option>`).join("");
-  const byName = n => { const hit = SECTOR_RX.find(([, rx]) => { rx.lastIndex = 0; const t = rx.test(String(n||"")); rx.lastIndex = 0; return t; }); return hit ? hit[0] : null; };
-  const one = (c, co) => { const fromName = !sec[c] && byName(D[co].name), g = sec[c] || fromName;
+  const pe = D.arx?.pe || {}, opts = sel => (sel ? "" : '<option value="">Choose the sector…</option>') + Object.keys(SECTOR_PEERS).map(k => `<option${k===sel?" selected":""}>${esc(k)}</option>`).join("");
+  /* a case saved earlier can hold peers from another sector than the one FinValue now finds */
+  const other = ["A","B"].map(c => { const from = knownSector(pe[c]?.peers?.[0]?.name), g = caseSector(c); return pe[c] && !st.g1 && from && g && from !== g ? `${esc(D[c==="A"?"a":"b"].name)}: these peers are ${esc(from)} companies, but its sector looks like ${esc(g)}. Press Fetch peers to update them.` : ""; }).filter(Boolean);
+  const one = (c, co) => { const g = caseSector(c);
     return `<div style="margin-top:8px"><b>${esc(D[co].name)}</b>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px"><select data-sec="${c}" style="max-width:260px">${opts(g || first)}</select>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:4px"><select data-sec="${c}" style="max-width:260px">${opts(g)}</select>
       <button type="button" class="btn" data-autope="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Fetch</button>
       <button type="button" class="btn ghost" data-tpl="${c}" style="min-height:32px;padding:0 10px;font-size:13px">Template</button></div>
-      <span data-seclist="${c}" hidden>${esc(SECTOR_PEERS[g || first].join(", "))}</span></div>`; };
+      <span data-seclist="${c}" hidden>${esc((SECTOR_PEERS[g] || []).join(", "))}</span></div>`; };
   const got = ["A","B"].filter(c => pe[c]).map(c => `${esc(D[c==="A"?"a":"b"].name)}: ${fmt(pe[c].mult)}× (${pe[c].n} peers)`);
   return `<div class="small mute" style="margin-top:6px;font-weight:400">
     <div><button type="button" class="btn" data-autope="AB" style="min-height:32px;padding:0 10px;font-size:13px">Fetch peers</button> <span id="autoPeMsg" role="status"></span></div>
-    ${got.length ? `<div style="margin-top:4px">${got.join(" · ")}</div>` : ""}
+    ${got.length ? `<div style="margin-top:4px">${got.join(" · ")}</div>` : ""}${other.map(t => `<div class="fail" style="margin-top:4px">${t}</div>`).join("")}
     <details style="margin-top:6px"><summary style="cursor:pointer">Change sector</summary>${one("A","a")}${one("B","b")}</details></div>`;
 }
 /* ---------- automatic share prices and peers (free) ----------
@@ -1622,7 +1623,7 @@ async function peersDataset(){ if (peersDsCache) return peersDsCache;
     return lines.slice(1).map(l => { const v = csvSplit(l), o = {}; h.forEach((k, i) => o[k] = v[i]); return o; }).filter(o => o.isin && o.company); } catch (e) { return []; } };
   const [auto, local] = await Promise.all([read(MD_BASE + "peers_fundamentals.csv"), read("data/peers_fundamentals.csv")]);
   const m = new Map(); auto.forEach(o => m.set(o.isin, o)); local.forEach(o => m.set(o.isin, o));
-  peersDsCache = [...m.values()]; return peersDsCache; }
+  const all = [...m.values()]; if (auto.length) peersDsCache = all; return all; }   /* a failed download isn't kept, so the next try fetches again */
 /* a split or bonus after the valuation date: today's share count is k times the year-end count, and the price fell
    by about 1/k in one day after that date. Returns the day it happened, or null. */
 function shareEventAfter(text, upto, k){
@@ -1663,10 +1664,11 @@ async function pickPeers(sector, name, isin, target, date){
 async function autoPeers(c, r, date){
   const msg = $("peMsg"+c), say = (cls, t) => { msg.className = "small " + cls; msg.textContent = t; }, who = c==="A" ? "transferee" : "transferor";
   if (arState.pe[c] && !arState.pe[c].auto) return;
-  const byName = n => { const hit = SECTOR_RX.find(([, rx]) => { rx.lastIndex = 0; const t = rx.test(String(n||"")); rx.lastIndex = 0; return t; }); return hit ? hit[0] : null; };
-  const sector = r.sector || (r.diversified ? null : byName(r.name));
-  if (!sector && r.diversified) return say("", `The ${who} looks diversified (${r.diversified.join(", ")}), so no single peer set fits. Pick peers for the businesses in the figures being valued and add a peers file.`);
-  if (!sector) return say("", `Couldn't tell the ${who}'s sector from its report, so peers weren't picked automatically. Add a peers file.`);
+  /* several businesses of similar weight: use the one the report mentions most, and say so */
+  const mixed = !knownSector(r.name) && !r.sector && !r.sectorOther && r.diversified;
+  const sector = knownSector(r.name) || r.sector || (mixed ? r.diversified[0] : sectorByName(r.name));
+  if (!sector) return say("", `Couldn't tell the ${who}'s sector from its report, so peers weren't picked automatically. Choose the sector in the case file (step 4) and press Fetch, or add a peers file.`);
+  r.sector = sector;   /* kept with the case */
   const target = [r.pbt, r.fin, r.dep].every(v => v != null) ? r.pbt + r.fin + r.dep - (r.oi || 0) : null;
   const got = await pickPeers(sector, r.name, r.pxIsin || r.isin || "", target, date);   /* the company itself is never its own peer */
   if (got.error) return say("", `Peers: the ${who} looks like ${sector}, but ${got.error}. Add peers with the dataset builder in the guide, or attach a peers file.`);
@@ -1677,7 +1679,7 @@ async function autoPeers(c, r, date){
     noPrice.forEach(n => pe.dropped.push({ name: n, why: "no price on the valuation date" }));
     got.flagged.forEach(n => pe.dropped.push({ name: n, why: "failed the data checks" }));
     arState.pe[c] = pe; $(`arMult${c}`).value = pe.mult;
-    say("pass", `Peers picked automatically (${sector}, closest in size): median EV/EBITDA ${pe.mult}× from ${pe.n} (${pe.peers.map(p => p.name + " " + p.m + "×").join(", ")})${pe.dropped.length ? `; left out ${pe.dropped.map(d => d.name + " (" + d.why + ")").join(", ")}` : ""}. Check they really fit.`);
+    say("pass", `Peers picked automatically (${sector}, closest in size): median EV/EBITDA ${pe.mult}× from ${pe.n} (${pe.peers.map(p => p.name + " " + p.m + "×").join(", ")})${pe.dropped.length ? `; left out ${pe.dropped.map(d => d.name + " (" + d.why + ")").join(", ")}` : ""}. ${mixed ? `Caution: the ${who} has several businesses (${r.diversified.join(", ")}); its largest was used. ` : ""}Check they really fit.`);
     log(`Picked ${who} peers automatically: ${sector}, median ${pe.mult}×`);
   } catch (e) { say("", `Peers (${sector}): ${e.message || e}`); }
 }
@@ -1946,7 +1948,7 @@ function loadCase(d, how, found){
   $("wTables").innerHTML = gapPanel() + wT("a") + wT("b");
   if (found) log(`Opened ${how||"case"}: ${D.b.name} → ${D.a.name}`);
   paint(); replay(); aiReasons();
-  setTimeout(() => autoPricesForCase(false), 0);   /* missing VWAP in a case from annual reports: fetch it */
+  setTimeout(autoFillCase, 0);   /* missing VWAP or peers in a case from annual reports: fetch them */
 }
 
 function assist(){
@@ -2600,26 +2602,56 @@ const SECTOR_RX = [
   ["Specialty chemicals", /\b(specialty chemicals?|fluorochemicals?|agrochemical intermediates?|chemical intermediates)\b/gi],
   ["Plastics & pipes", /\b(PVC pipes?|CPVC pipes?|pipes and fittings|plastic (products|pipes|piping)|plastics processing|polymer processing|moulded furniture)\b/gi],   /* a bare "PVC" or "polymers" is a raw material or a project (e.g. a group building a PVC plant), not this business */
   ["Two-wheelers", /\b(motorcycles?|motorbikes?|two[- ]wheelers?|scooters?|mopeds?)\b/gi],
-  ["Automobiles", /\b(passenger vehicles?|commercial vehicles?|light commercial|utility vehicles?|SUVs?|vans?|tractors?|dealerships?|vehicle sales|automotive|automobiles?|OEMs?|engines? (assembly|plant|production))\b/gi]
+  ["Automobiles", /\b(passenger vehicles?|commercial vehicles?|light commercial|utility vehicles?|SUVs?|vans?|tractors?|dealerships?|vehicle sales|automotive|automobiles?|OEMs?|engines? (assembly|plant|production))\b/gi],
+  ["Electrical & power equipment", /\b((power|distribution) transformers?|switchgears?|gas[- ]insulated (switchgear|substations?)|HVDC|circuit breakers|(steam|gas) turbines?|grid (technologies|automation))\b/gi],
+  ["Solar & wind equipment", /\b(solar (PV )?(modules?|cells?)|photovoltaic modules?|wind turbines?|wind turbine generators?)\b/gi],
+  ["Auto components", /\b(auto(motive)? components?|auto ancillar(y|ies)|wiring harness(es)?)\b/gi],
+  ["Construction & engineering", /\b(EPC (projects?|contracts?|business)|engineering, procurement and construction|road projects?)\b/gi],
+  ["Consumer durables & electricals", /\b(consumer durables|room air conditioners?|home appliances|refrigerators?|washing machines?)\b/gi],
+  ["Hotels", /\b(hotels?|RevPAR|room nights)\b/gi],
+  ["Hospitals", /\b(ARPOB|operational beds|bed occupancy|hospital chain|healthcare services)\b/gi],
+  ["Real estate", /\b(real estate develop(er|ment)|residential projects?|saleable area|RERA)\b/gi],
+  ["Fertilisers & agrochemicals", /\b(fertili[sz]ers?|agrochemicals?|crop protection|urea)\b/gi],
+  ["Textiles", /\b(textiles?|yarn|spindles|garments?|home textiles)\b/gi],
+  ["Gas distribution", /\b(city gas distribution|CNG stations?|piped natural gas|LNG terminals?|regasification)\b/gi],
+  ["Defence", /\b(shipbuilding|warships?|missiles?|defence (electronics|production|orders?)|fighter aircraft)\b/gi]
 ];
 const SECTOR_PEERS = {
   "Oil refining & petrochemicals": ["Indian Oil Corporation","Bharat Petroleum Corporation","Hindustan Petroleum Corporation","Mangalore Refinery and Petrochemicals","Chennai Petroleum Corporation"],
-  "Oil & gas exploration": ["Oil and Natural Gas Corporation","Oil India"],
+  "Oil & gas exploration": ["Oil and Natural Gas Corporation","Oil India","Hindustan Oil Exploration Company","Antelopus Selan Energy"],
   "Metals: aluminium, zinc, copper": ["Hindalco Industries","National Aluminium Company","Hindustan Zinc","Hindustan Copper"],
-  "Steel": ["Tata Steel","JSW Steel","Steel Authority of India","Jindal Steel & Power"],
-  "Mining: iron ore, coal": ["NMDC","Coal India","Sandur Manganese & Iron Ores"],
-  "Power generation": ["NTPC","Tata Power","JSW Energy","Torrent Power","NHPC"],
+  "Steel": ["Tata Steel","JSW Steel","Steel Authority of India","Jindal Steel & Power","Jindal Stainless","Shyam Metalics and Energy","Godawari Power & Ispat"],
+  "Mining: iron ore, coal": ["NMDC","Coal India","Sandur Manganese & Iron Ores","MOIL","Gujarat Mineral Development Corporation"],
+  "Power generation": ["NTPC","Tata Power","JSW Energy","Torrent Power","NHPC","Adani Power","CESC"],
   "Telecom": ["Bharti Airtel","Indus Towers","Tata Communications","Bharti Hexacom","Vodafone Idea","Tata Teleservices (Maharashtra)","RailTel Corporation of India"],
-  "Retail": ["Avenue Supermarts","Trent","Aditya Birla Fashion and Retail","V-Mart Retail"],
+  "Retail": ["Avenue Supermarts","Trent","Aditya Birla Fashion and Retail","V-Mart Retail","Shoppers Stop","Vishal Mega Mart"],
   "Cement": ["UltraTech Cement","Ambuja Cements","ACC","Shree Cement","Dalmia Bharat"],
-  "IT services": ["Tata Consultancy Services","Infosys","HCL Technologies","Wipro","Tech Mahindra"],
+  "IT services": ["Tata Consultancy Services","Infosys","HCL Technologies","Wipro","Tech Mahindra","Persistent Systems","Coforge","Mphasis","Birlasoft"],
   "FMCG": ["Hindustan Unilever","Nestle India","Britannia Industries","Dabur India","Marico"],
   "Pharmaceuticals": ["Sun Pharmaceutical Industries","Dr. Reddy's Laboratories","Cipla","Lupin","Zydus Lifesciences"],
   "Specialty chemicals": ["SRF","Navin Fluorine International","Deepak Nitrite","Vinati Organics","Aarti Industries"],
-  "Plastics & pipes": ["Supreme Industries","Astral","Finolex Industries","Prince Pipes and Fittings"],
+  "Plastics & pipes": ["Supreme Industries","Astral","Finolex Industries","Prince Pipes and Fittings","Apollo Pipes"],
   "Two-wheelers": ["Bajaj Auto","Hero MotoCorp","TVS Motor Company","Eicher Motors"],
-  "Automobiles": ["Maruti Suzuki India","Mahindra & Mahindra","Tata Motors","Hyundai Motor India","Ashok Leyland"]
+  "Automobiles": ["Maruti Suzuki India","Mahindra & Mahindra","Tata Motors","Hyundai Motor India","Ashok Leyland","Force Motors"],
+  "Electrical & power equipment": ["Siemens","ABB India","Hitachi Energy India","CG Power and Industrial Solutions","GE Vernova T&D India","Siemens Energy India","Bharat Heavy Electricals","Transformers and Rectifiers (India)","Voltamp Transformers"],
+  "Solar & wind equipment": ["Waaree Energies","Premier Energies","Vikram Solar","Emmvee Photovoltaic Power","Suzlon Energy","Inox Wind"],
+  "Auto components": ["Bosch","Samvardhana Motherson International","Sona BLW Precision Forgings","Bharat Forge","UNO Minda","Endurance Technologies","Schaeffler India"],
+  "Construction & engineering": ["Larsen & Toubro","KEC International","Kalpataru Projects International","NCC","PNC Infratech","Engineers India"],
+  "Consumer durables & electricals": ["Havells India","Voltas","Blue Star","Crompton Greaves Consumer Electricals","Whirlpool of India","V-Guard Industries","Orient Electric"],
+  "Hotels": ["Indian Hotels Company","EIH","Chalet Hotels","Lemon Tree Hotels","Juniper Hotels","ITC Hotels"],
+  "Hospitals": ["Apollo Hospitals Enterprise","Max Healthcare Institute","Fortis Healthcare","Narayana Hrudayalaya","Global Health"],
+  "Real estate": ["DLF","Oberoi Realty","Prestige Estates Projects","The Phoenix Mills","Godrej Properties"],
+  "Fertilisers & agrochemicals": ["Coromandel International","Chambal Fertilisers and Chemicals","UPL","PI Industries","Rashtriya Chemicals and Fertilizers","Deepak Fertilisers and Petrochemicals Corporation"],
+  "Textiles": ["Welspun Living","K.P.R. Mill","Trident","Arvind","Vardhman Textiles"],
+  "Gas distribution": ["GAIL (India)","Petronet LNG","Indraprastha Gas","Mahanagar Gas","Adani Total Gas"],
+  "Defence": ["Bharat Electronics","Hindustan Aeronautics","Bharat Dynamics","Mazagon Dock Shipbuilders","Cochin Shipyard","Garden Reach Shipbuilders & Engineers"]
 };
+/* the sector of a company FinValue already has on its peer lists: surer than counting words in its report */
+const PEER_SECTOR = new Map(Object.entries(SECTOR_PEERS).flatMap(([sec, names]) => names.map(n => [normCo(n), sec])));
+const knownSector = n => PEER_SECTOR.get(normCo(n)) || null;
+const sectorByName = n => { const hit = SECTOR_RX.find(([, rx]) => { rx.lastIndex = 0; const t = rx.test(String(n||"")); rx.lastIndex = 0; return t; }); return hit ? hit[0] : null; };
+/* the sector used for a case's peers: the valuer's own choice, then the peer lists, then the report, then the name. null = unknown, never a guess */
+const caseSector = c => { const n = D[c==="A" ? "a" : "b"]?.name; return D.arx?.sectorPick?.[c] || knownSector(n) || D.arx?.sector?.[c] || sectorByName(n); };
 function peersTemplate(sector){
   const head = "company,market_cap_cr,borrowings_cr,cash_cr,ebitda_cr,minority_interest_cr,source_and_date";
   const rows = (SECTOR_PEERS[sector] || ["Peer 1","Peer 2","Peer 3","Peer 4","Peer 5"]).map(n => `"${n}",,,,,,`);
@@ -2718,7 +2750,7 @@ async function aiRead(r, st, fileName){
   if (!(r.face > 0) && a.face_value > 0 && a.face_value <= 1000) r.face = a.face_value;
   if (!r.name && a.company_name) r.name = String(a.company_name).slice(0, 120);
   if (a.sector && SECTOR_PEERS[a.sector] && a.sector !== r.sector) { r.sector2 = r.sector2 || null; r.sector = a.sector; }
-  else if (a.sector === "Other" && r.sector) { r.sector2 = null; r.sector = null; }   /* the AI read the statements and sees none of the listed sectors: no keyword guess */
+  else if (a.sector === "Other" && r.sector) { r.sector2 = null; r.sector = null; r.sectorOther = true; }   /* the AI read the statements and sees none of the listed sectors: no keyword guess */
   if (r.shares == null || r.ai.cap || r.ai.eps) {
     if (r.cap > 0 && r.face > 0) { r.shares = r.cap / r.face; r.pg.shares = r.pg.cap; r.sharesHow = "equity share capital ÷ face value"; }
     else if (r.pat && r.eps > 0) { r.shares = r.pat / r.eps; r.pg.shares = r.pg.eps; r.sharesHow = "profit for the year ÷ basic EPS"; } }
@@ -2855,7 +2887,7 @@ async function applyPx(c, f, say){
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.px || !t.files[0]) return;
   arState.autoCase = D; applyPx(t.dataset.px, t.files[0], (cls, txt) => { if (cls === "pass") st.docs.price = null; }); });
 /* peers files: median EV/EBITDA -> comparable companies method */
-async function applyPeers(c, f, say){
+async function applyPeers(c, f, say, stay){
   const who = c==="A" ? "Transferee" : "Transferor";
   if (!f) { delete arState.pe[c]; say("mute", ""); return; }
   try {
@@ -2875,7 +2907,7 @@ async function applyPeers(c, f, say){
       saveMyCases(myCases().map(x => x.id === D.id ? D : x)); sugCache.clear();
       loadCase(D, "case " + D.caseNo, true);
       $("caseRes").innerHTML = `<span class="pass">Added the comparable companies method (median ${esc(pe.mult)}× from ${pe.n} peers) to ${esc(D.caseNo)}. The suggested weights were updated.</span>`;
-      setTimeout(() => $("gate1").scrollIntoView({ behavior: "smooth", block: "start" }), 300);
+      if (!stay) setTimeout(() => $("gate1").scrollIntoView({ behavior: "smooth", block: "start" }), 300);
     }
   } catch (err) { delete arState.pe[c]; say("fail", err.message || String(err)); if (!(arState.A && arState.B)) $("caseRes").innerHTML = `<span class="fail">${esc(who)}'s peers file: ${esc(err.message || String(err))}</span>`; }
 }
@@ -2884,26 +2916,51 @@ async function applyPeers(c, f, say){
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.pe || !t.files[0]) return;
   arState.autoCase = D; applyPeers(t.dataset.pe, t.files[0], () => {}); });
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.sec) return;
-  const l = document.querySelector(`[data-seclist="${t.dataset.sec}"]`); if (l) l.textContent = "Suggested peers: " + SECTOR_PEERS[t.value].join(", "); });
+  const l = document.querySelector(`[data-seclist="${t.dataset.sec}"]`); if (l) l.textContent = "Suggested peers: " + (SECTOR_PEERS[t.value] || []).join(", "); });
 $("docRows").addEventListener("click", e => { if (e.target.closest("[data-autopx]")) autoPricesForCase(true); });
-$("docRows").addEventListener("click", async e => { const b = e.target.closest("[data-autope]"); if (!b) return;
+$("docRows").addEventListener("click", e => { const b = e.target.closest("[data-autope]"); if (!b) return;
+  const list = b.dataset.autope === "AB" ? ["A","B"] : [b.dataset.autope];
+  /* the sector on screen; a different one from FinValue's is the valuer's choice and is kept with the case */
+  const sectors = Object.fromEntries(list.map(c => [c, document.querySelector(`select[data-sec="${c}"]`)?.value || ""]));
+  if (D.arx) list.forEach(c => { if (sectors[c] && sectors[c] !== caseSector(c)) D.arx.sectorPick = { ...(D.arx.sectorPick || {}), [c]: sectors[c] }; });
+  fetchPeers(list, sectors); });
+/* prices first, then peers: adding a price reloads the case, which must not start a second round alongside the first */
+let autoFilling = false;
+async function autoFillCase(){
+  if (autoFilling) return; autoFilling = true;
+  try { let d; do { d = D; await autoPricesForCase(false); await autoPeersForCase(); } while (D !== d); }   /* another case was opened meanwhile: fill that one too */
+  finally { autoFilling = false; } }
+/* a case built from annual reports fetches any missing peers by itself when it opens (once per company per visit) */
+const peTried = new Set();
+async function autoPeersForCase(){
+  if (!D?.ars || !D.arx?.figs || !D.rows?.CCM || st.g1 || (arState.A && arState.B)) return;
+  const list = [["A",0],["B",1]].filter(([c, i]) => !D.arx.pe?.[c] && D.rows.CCM[i] == null && !peTried.has(D.id + c)).map(([c]) => c);
+  if (!list.length) return;
+  list.forEach(c => peTried.add(D.id + c));
+  await fetchPeers(list, Object.fromEntries(list.map(c => [c, caseSector(c)])), true);
+}
+async function fetchPeers(list, sectors, auto){
+  const d = D;
   const say = (cls, t) => { const out = $("autoPeMsg"); if (out) { out.className = "small " + cls; out.textContent = t; } };
   if (st.g1) { say("fail", "The weights are already approved at Gate 1. Start the case again to add peers."); return; }
-  const list = b.dataset.autope === "AB" ? ["A","B"] : [b.dataset.autope], done = [], problems = [];
+  const done = [], problems = [];
   document.querySelectorAll("[data-autope]").forEach(x => x.disabled = true); say("mute", "Fetching peers…");
   const date = D.a?.date || D.b?.date;
   for (const c of list) {
+    if (D !== d) return;   /* another case was opened meanwhile */
     const co = c==="A" ? "a" : "b", i = c==="A" ? 0 : 1, who = c==="A" ? "Transferee" : "Transferor";
-    const sector = document.querySelector(`select[data-sec="${c}"]`)?.value, fg = k => D.arx?.figs?.[k]?.[i];
+    const sector = sectors[c], fg = k => D.arx?.figs?.[k]?.[i];
     const target = ["pbt","fin","dep"].every(k => fg(k) != null) ? fg("pbt") + fg("fin") + fg("dep") - (fg("oi") || 0) : null;
+    if (!sector) { problems.push(`${who}: sector not recognised. Choose it under "Change sector", then press Fetch`); continue; }
     try {
       const got = await pickPeers(sector, D[co].name, D.arx?.px?.[c]?.isin || "", target, date);
+      if (D !== d || st.g1) return;
       if (got.error) { problems.push(`${who}: ${got.error}`); continue; }
       if (got.n < 3) { problems.push(`${who}: only ${got.n} peer${got.n===1?"":"s"} had a price on ${date}${got.noPrice.length ? " (no price: " + got.noPrice.join(", ") + ")" : ""}`); continue; }
       const nm = String(D[co].name).replace(/[^A-Za-z0-9 ]/g,"").trim().replace(/ +/g,"_");
       const file = { name: `peers_${nm}_auto.csv`, text: async () => got.csv };
       arState.autoCase = D; let err = "";
-      await applyPeers(c, file, (cls, t) => { if (cls === "fail") err = t; });
+      await applyPeers(c, file, (cls, t) => { if (cls === "fail") err = t; }, auto);
       if (err) { log(`${who} peers: ${err}`); problems.push(`${who}: ${/negative equity/i.test(err) ? "not used (negative value)" : err.replace(/\s*\(.*?\)/g,"")}`); } else {
         const basis = String(D.arx?.basis?.[i] || "");
         done.push(`${who}: ${got.n} peers${got.consolidated && /standalone/i.test(basis) ? " (consolidated vs standalone)" : ""}`);
@@ -2915,9 +2972,9 @@ $("docRows").addEventListener("click", async e => { const b = e.target.closest("
   const msg = [done.length ? "✓ " + done.join(" · ") : "", problems.join(" · ")].filter(Boolean).join(" · ");
   const res = $("caseRes"); if (res) res.innerHTML = `<span class="${problems.length ? (done.length ? "mute" : "fail") : "pass"}">${esc(msg)}</span>`;
   say(problems.length && !done.length ? "fail" : "pass", msg);
-});
+}
 $("docRows").addEventListener("click", e => { const b = e.target.closest("[data-tpl]"); if (!b) return; const c = b.dataset.tpl, co = c==="A" ? "a" : "b";
-  const sec = document.querySelector(`select[data-sec="${c}"]`)?.value || Object.keys(SECTOR_PEERS)[0], nm = String(D[co].name).replace(/[^A-Za-z0-9 ]/g,"").trim();
+  const sec = document.querySelector(`select[data-sec="${c}"]`)?.value || "Your sector", nm = String(D[co].name).replace(/[^A-Za-z0-9 ]/g,"").trim();
   download(`FinValue peers - ${nm} - ${sec.replace(/[^A-Za-z0-9 ]/g,"").replace(/\s+/g," ")}.csv`, peersTemplate(sec), "text/csv"); });
 $("wTables").addEventListener("change", e => { const t = e.target; if (!t.files?.[0]) return;
   if (t.dataset?.px) { arState.autoCase = D; applyPx(t.dataset.px, t.files[0], () => {}); }

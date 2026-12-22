@@ -9,7 +9,9 @@
   ],
   "Oil & gas exploration": [
     {"name": "Oil and Natural Gas Corporation", "nse": "ONGC"},
-    {"name": "Oil India", "nse": "OIL"}
+    {"name": "Oil India", "nse": "OIL"},
+    {"name": "Hindustan Oil Exploration Company", "nse": "HINDOILEXP"},
+    {"name": "Antelopus Selan Energy", "nse": "ANTELOPUS"}
   ],
   "Metals: aluminium, zinc, copper": [
     {"name": "Hindalco Industries", "nse": "HINDALCO"},
@@ -21,19 +23,26 @@
     {"name": "Tata Steel", "nse": "TATASTEEL"},
     {"name": "JSW Steel", "nse": "JSWSTEEL"},
     {"name": "Steel Authority of India", "nse": "SAIL"},
-    {"name": "Jindal Steel & Power", "nse": "JINDALSTEL"}
+    {"name": "Jindal Steel & Power", "nse": "JINDALSTEL"},
+    {"name": "Jindal Stainless", "nse": "JSL"},
+    {"name": "Shyam Metalics and Energy", "nse": "SHYAMMETL"},
+    {"name": "Godawari Power & Ispat", "nse": "GPIL"}
   ],
   "Mining: iron ore, coal": [
     {"name": "NMDC", "nse": "NMDC"},
     {"name": "Coal India", "nse": "COALINDIA"},
-    {"name": "Sandur Manganese & Iron Ores", "nse": "SANDUMA"}
+    {"name": "Sandur Manganese & Iron Ores", "nse": "SANDUMA"},
+    {"name": "MOIL", "nse": "MOIL"},
+    {"name": "Gujarat Mineral Development Corporation", "nse": "GMDCLTD"}
   ],
   "Power generation": [
     {"name": "NTPC", "nse": "NTPC"},
     {"name": "Tata Power", "nse": "TATAPOWER"},
     {"name": "JSW Energy", "nse": "JSWENERGY"},
     {"name": "Torrent Power", "nse": "TORNTPOWER"},
-    {"name": "NHPC", "nse": "NHPC"}
+    {"name": "NHPC", "nse": "NHPC"},
+    {"name": "Adani Power", "nse": "ADANIPOWER"},
+    {"name": "CESC", "nse": "CESC"}
   ],
   "Telecom": [
     {"name": "Bharti Airtel", "nse": "BHARTIARTL"},
@@ -48,7 +57,9 @@
     {"name": "Avenue Supermarts", "nse": "DMART"},
     {"name": "Trent", "nse": "TRENT"},
     {"name": "Aditya Birla Fashion and Retail", "nse": "ABFRL"},
-    {"name": "V-Mart Retail", "nse": "VMART"}
+    {"name": "V-Mart Retail", "nse": "VMART"},
+    {"name": "Shoppers Stop", "nse": "SHOPERSTOP"},
+    {"name": "Vishal Mega Mart", "nse": "VMM"}
   ],
   "Cement": [
     {"name": "UltraTech Cement", "nse": "ULTRACEMCO"},
@@ -62,7 +73,11 @@
     {"name": "Infosys", "nse": "INFY"},
     {"name": "HCL Technologies", "nse": "HCLTECH"},
     {"name": "Wipro", "nse": "WIPRO"},
-    {"name": "Tech Mahindra", "nse": "TECHM"}
+    {"name": "Tech Mahindra", "nse": "TECHM"},
+    {"name": "Persistent Systems", "nse": "PERSISTENT"},
+    {"name": "Coforge", "nse": "COFORGE"},
+    {"name": "Mphasis", "nse": "MPHASIS"},
+    {"name": "Birlasoft", "nse": "BSOFT"}
   ],
   "FMCG": [
     {"name": "Hindustan Unilever", "nse": "HINDUNILVR"},
@@ -89,7 +104,8 @@
     {"name": "Supreme Industries", "nse": "SUPREMEIND"},
     {"name": "Astral", "nse": "ASTRAL"},
     {"name": "Finolex Industries", "nse": "FINPIPE"},
-    {"name": "Prince Pipes and Fittings", "nse": "PRINCEPIPE"}
+    {"name": "Prince Pipes and Fittings", "nse": "PRINCEPIPE"},
+    {"name": "Apollo Pipes", "nse": "APOLLOPIPE"}
   ],
   "Two-wheelers": [
     {"name": "Bajaj Auto", "nse": "BAJAJ-AUTO"},
@@ -102,6 +118,104 @@
     {"name": "Mahindra & Mahindra", "nse": "M&M"},
     {"name": "Tata Motors", "nse": "TMPV"},
     {"name": "Hyundai Motor India", "nse": "HYUNDAI"},
-    {"name": "Ashok Leyland", "nse": "ASHOKLEY"}
+    {"name": "Ashok Leyland", "nse": "ASHOKLEY"},
+    {"name": "Force Motors", "nse": "FORCEMOT"}
+  ],
+  "Electrical & power equipment": [
+    {"name": "Siemens", "nse": "SIEMENS"},
+    {"name": "ABB India", "nse": "ABB"},
+    {"name": "Hitachi Energy India", "nse": "POWERINDIA"},
+    {"name": "CG Power and Industrial Solutions", "nse": "CGPOWER"},
+    {"name": "GE Vernova T&D India", "nse": "GVT&D"},
+    {"name": "Siemens Energy India", "nse": "ENRIN"},
+    {"name": "Bharat Heavy Electricals", "nse": "BHEL"},
+    {"name": "Transformers and Rectifiers (India)", "nse": "TARIL"},
+    {"name": "Voltamp Transformers", "nse": "VOLTAMP"}
+  ],
+  "Solar & wind equipment": [
+    {"name": "Waaree Energies", "nse": "WAAREEENER"},
+    {"name": "Premier Energies", "nse": "PREMIERENE"},
+    {"name": "Vikram Solar", "nse": "VIKRAMSOLR"},
+    {"name": "Emmvee Photovoltaic Power", "nse": "EMMVEE"},
+    {"name": "Suzlon Energy", "nse": "SUZLON"},
+    {"name": "Inox Wind", "nse": "INOXWIND"}
+  ],
+  "Auto components": [
+    {"name": "Bosch", "nse": "BOSCHLTD"},
+    {"name": "Samvardhana Motherson International", "nse": "MOTHERSON"},
+    {"name": "Sona BLW Precision Forgings", "nse": "SONACOMS"},
+    {"name": "Bharat Forge", "nse": "BHARATFORG"},
+    {"name": "UNO Minda", "nse": "UNOMINDA"},
+    {"name": "Endurance Technologies", "nse": "ENDURANCE"},
+    {"name": "Schaeffler India", "nse": "SCHAEFFLER"}
+  ],
+  "Construction & engineering": [
+    {"name": "Larsen & Toubro", "nse": "LT"},
+    {"name": "KEC International", "nse": "KEC"},
+    {"name": "Kalpataru Projects International", "nse": "KPIL"},
+    {"name": "NCC", "nse": "NCC"},
+    {"name": "PNC Infratech", "nse": "PNCINFRA"},
+    {"name": "Engineers India", "nse": "ENGINERSIN"}
+  ],
+  "Consumer durables & electricals": [
+    {"name": "Havells India", "nse": "HAVELLS"},
+    {"name": "Voltas", "nse": "VOLTAS"},
+    {"name": "Blue Star", "nse": "BLUESTARCO"},
+    {"name": "Crompton Greaves Consumer Electricals", "nse": "CROMPTON"},
+    {"name": "Whirlpool of India", "nse": "WHIRLPOOL"},
+    {"name": "V-Guard Industries", "nse": "VGUARD"},
+    {"name": "Orient Electric", "nse": "ORIENTELEC"}
+  ],
+  "Hotels": [
+    {"name": "Indian Hotels Company", "nse": "INDHOTEL"},
+    {"name": "EIH", "nse": "EIHOTEL"},
+    {"name": "Chalet Hotels", "nse": "CHALET"},
+    {"name": "Lemon Tree Hotels", "nse": "LEMONTREE"},
+    {"name": "Juniper Hotels", "nse": "JUNIPER"},
+    {"name": "ITC Hotels", "nse": "ITCHOTELS"}
+  ],
+  "Hospitals": [
+    {"name": "Apollo Hospitals Enterprise", "nse": "APOLLOHOSP"},
+    {"name": "Max Healthcare Institute", "nse": "MAXHEALTH"},
+    {"name": "Fortis Healthcare", "nse": "FORTIS"},
+    {"name": "Narayana Hrudayalaya", "nse": "NH"},
+    {"name": "Global Health", "nse": "MEDANTA"}
+  ],
+  "Real estate": [
+    {"name": "DLF", "nse": "DLF"},
+    {"name": "Oberoi Realty", "nse": "OBEROIRLTY"},
+    {"name": "Prestige Estates Projects", "nse": "PRESTIGE"},
+    {"name": "The Phoenix Mills", "nse": "PHOENIXLTD"},
+    {"name": "Godrej Properties", "nse": "GODREJPROP"}
+  ],
+  "Fertilisers & agrochemicals": [
+    {"name": "Coromandel International", "nse": "COROMANDEL"},
+    {"name": "Chambal Fertilisers and Chemicals", "nse": "CHAMBLFERT"},
+    {"name": "UPL", "nse": "UPL"},
+    {"name": "PI Industries", "nse": "PIIND"},
+    {"name": "Rashtriya Chemicals and Fertilizers", "nse": "RCF"},
+    {"name": "Deepak Fertilisers and Petrochemicals Corporation", "nse": "DEEPAKFERT"}
+  ],
+  "Textiles": [
+    {"name": "Welspun Living", "nse": "WELSPUNLIV"},
+    {"name": "K.P.R. Mill", "nse": "KPRMILL"},
+    {"name": "Trident", "nse": "TRIDENT"},
+    {"name": "Arvind", "nse": "ARVIND"},
+    {"name": "Vardhman Textiles", "nse": "VTL"}
+  ],
+  "Gas distribution": [
+    {"name": "GAIL (India)", "nse": "GAIL"},
+    {"name": "Petronet LNG", "nse": "PETRONET"},
+    {"name": "Indraprastha Gas", "nse": "IGL"},
+    {"name": "Mahanagar Gas", "nse": "MGL"},
+    {"name": "Adani Total Gas", "nse": "ATGL"}
+  ],
+  "Defence": [
+    {"name": "Bharat Electronics", "nse": "BEL"},
+    {"name": "Hindustan Aeronautics", "nse": "HAL"},
+    {"name": "Bharat Dynamics", "nse": "BDL"},
+    {"name": "Mazagon Dock Shipbuilders", "nse": "MAZDOCK"},
+    {"name": "Cochin Shipyard", "nse": "COCHINSHIP"},
+    {"name": "Garden Reach Shipbuilders & Engineers", "nse": "GRSE"}
   ]
 }

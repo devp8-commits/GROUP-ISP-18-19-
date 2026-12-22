@@ -23,7 +23,7 @@ site uses for the companies being valued.
 Usage: python peers.py STORE_DIR [--max-age-days 7] [--only SYMBOL,SYMBOL]
 Needs: pip install yfinance
 """
-import csv, io, json, os, sys, time, datetime as dt
+import csv, hashlib, io, json, os, sys, time, datetime as dt
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -241,13 +241,15 @@ def main():
     state_f = os.path.join(store, "state.json")
     state = json.load(open(state_f)) if os.path.exists(state_f) else {}
     now = dt.datetime.utcnow()
-    if os.path.exists(out_f) and state.get("peers_updated") and not only:
+    universe = {k: v for k, v in json.load(open(os.path.join(HERE, "peers_universe.json"))).items() if not k.startswith("_")}
+    # a changed peer list is fetched at once, not after the data turns a week old
+    listing = hashlib.sha256(json.dumps(universe, sort_keys=True).encode()).hexdigest()[:16]
+    if os.path.exists(out_f) and state.get("peers_updated") and state.get("peers_list") == listing and not only:
         age = (now - dt.datetime.fromisoformat(state["peers_updated"].rstrip("Z"))).total_seconds() / 86400
         if age < max_age:
             print(f"Peers dataset is {age:.1f} days old (refresh every {max_age:g}); nothing to do.")
             return
 
-    universe = {k: v for k, v in json.load(open(os.path.join(HERE, "peers_universe.json"))).items() if not k.startswith("_")}
     old = {}
     if os.path.exists(out_f):
         with open(out_f) as f:
@@ -301,6 +303,8 @@ def main():
         w.writerows(sorted(rows.values(), key=lambda r: (r["sector"], r["company"])))
     if ok:
         state["peers_updated"] = now.isoformat(timespec="seconds") + "Z"
+        if not only:
+            state["peers_list"] = listing
     state["peers"] = len(rows)
     json.dump(state, open(state_f, "w"), indent=1)
     print(f"Peers: {ok} fetched, {len(failed)} failed, {len(rows)} in the dataset; prices from Yahoo for {priced} new ISINs")

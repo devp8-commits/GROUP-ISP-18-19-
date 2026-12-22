@@ -49,8 +49,8 @@ const ORIGINS = ["https://devp8-commits.github.io", "https://raw.githack.com", "
 const LIMIT = { calls: 40, windowMs: 10 * 60 * 1000 };   /* per user, per server instance */
 const MAX_BODY = 400000;                                   /* characters */
 
-const SECTORS = ["Oil refining & petrochemicals", "Oil & gas exploration", "Metals: aluminium, zinc, copper", "Steel", "Mining: iron ore, coal", "Power generation",
-  "Telecom", "Retail", "Cement", "IT services", "FMCG", "Pharmaceuticals", "Specialty chemicals", "Plastics & pipes", "Two-wheelers", "Automobiles", "Other"];
+const SECTORS = ["Oil refining & petrochemicals", "Oil & gas exploration", "Metals: aluminium, zinc, copper", "Steel", "Mining: iron ore, coal", "Power generation", "Telecom", "Retail", "Cement", "IT services", "FMCG", "Pharmaceuticals", "Specialty chemicals", "Plastics & pipes", "Two-wheelers", "Automobiles", "Electrical & power equipment", "Solar & wind equipment", "Auto components", "Construction & engineering", "Consumer durables & electricals", "Hotels", "Hospitals", "Real estate", "Fertilisers & agrochemicals", "Textiles", "Gas distribution", "Defence",
+  "Other"];
 const NUM = { type: ["number", "null"] };
 const FIG = { type: "object", properties: { cur: NUM, prev: NUM, page: { type: ["integer", "null"] }, line: { type: "string", description: "the printed line, copied exactly from the page text" } }, required: ["cur", "prev", "page", "line"] };
 const FIG_KEYS = {
