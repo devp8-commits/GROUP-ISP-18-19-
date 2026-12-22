@@ -701,6 +701,11 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
 .whyh{font-weight:700;margin-top:6px}.whyh:first-child{margin-top:0}
 .whysrc{display:block;font-size:12.5px;color:#8fb8bc;margin-bottom:10px}
 .whyfull summary{cursor:pointer;color:#6ff7ff;font-size:13px}
+.autobox{border:1px solid rgba(111,247,255,.25);background:rgba(111,247,255,.03);padding:12px 14px;margin-top:14px}
+.autobox dl{display:grid;grid-template-columns:minmax(150px,auto) minmax(0,1fr);gap:6px 14px;margin:8px 0 0}
+.autobox dt{font-size:14px}.autobox dd{margin:0;overflow-wrap:anywhere}
+.autobox dd:empty::before{content:"Fetched after both reports are read"}
+@media(max-width:600px){.autobox dl{grid-template-columns:1fr;gap:2px}.autobox dd{margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -844,20 +849,17 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
             <label class="arfile"><span>Transferee's annual report <span class="mute">(issues shares)</span></span><input type="file" id="arFileA" accept="application/pdf,.pdf"></label>
             <label class="arfile"><span>Transferor's annual report <span class="mute">(merges in)</span></span><input type="file" id="arFileB" accept="application/pdf,.pdf"></label>
           </div>
-          <p class="small mute" style="margin:12px 0 0">Prices are fetched automatically. Add your own NSE/BSE file to override.</p>
-          <p class="small mute" id="pxDates" style="margin:6px 0 0"></p>
-          <div class="arup">
-            <label class="arfile"><span>Transferee's share prices <span class="mute">(NSE/BSE CSV, optional)</span></span><input type="file" id="pxFileA" accept=".csv,text/csv"><span class="small mute" id="pxMsgA"></span></label>
-            <label class="arfile"><span>Transferor's share prices <span class="mute">(NSE/BSE CSV, optional)</span></span><input type="file" id="pxFileB" accept=".csv,text/csv"><span class="small mute" id="pxMsgB"></span></label>
+          <div class="autobox" role="status">
+            <b>Fetched automatically</b>
+            <dl>
+              <dt>Transferee's share prices</dt><dd class="small mute" id="pxMsgA"></dd>
+              <dt>Transferor's share prices</dt><dd class="small mute" id="pxMsgB"></dd>
+              <dt>Transferee's peers</dt><dd class="small mute" id="peMsgA"></dd>
+              <dt>Transferor's peers</dt><dd class="small mute" id="peMsgB"></dd>
+            </dl>
+            <p class="small mute" style="margin:10px 0 0">Merger already announced? Set the valuation date below to the announcement date, so the news doesn't affect the price.</p>
           </div>
-          <p class="small mute" style="margin:12px 0 0">Peers are picked automatically. Add your own peers file to override.</p>
-          <div class="arup">
-            <label class="arfile"><span>Transferee's peers <span class="mute">(CSV, optional)</span></span><input type="file" id="peFileA" accept=".csv,text/csv"><span class="small mute" id="peMsgA"></span></label>
-            <label class="arfile"><span>Transferor's peers <span class="mute">(CSV, optional)</span></span><input type="file" id="peFileB" accept=".csv,text/csv"><span class="small mute" id="peMsgB"></span></label>
-          </div>
-          <details class="guide" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Build a peers dataset from annual reports</summary>
-            <div class="small" id="dataGuide" style="line-height:1.6"></div>
-          </details>
+          <div id="dataGuide" hidden></div>
           <div class="up" style="margin-top:10px"><button type="button" class="btn" id="arRead">Read again</button><a class="btn ghost" href="samples/Orion_Polymers_Annual_Report_2025-26.pdf" download>Sample: transferee report (379 pages)</a><a class="btn ghost" href="samples/Nova_Plastics_Annual_Report_2025-26.pdf" download>Sample: transferor report (319 pages)</a></div>
           <p id="arMsg" class="small" role="status" style="margin-top:10px"></p>
           <div id="arReview" hidden>
@@ -1654,7 +1656,7 @@ async function autoPrices(c, r, date){
   say("mute", `Looking up the ${who}'s listing and share prices…`);
   try {
     const got = await findListing(r);
-    if (!got.isin) { delete arState.px[c]; return say("", `Share prices not fetched automatically (${got.why}). If it is listed, add its NSE/BSE price file.`); }
+    if (!got.isin) { delete arState.px[c]; return say("", `Share prices not fetched automatically (${got.why}). If it is listed, add its NSE/BSE price CSV in step 4.`); }
     const { isin, how } = got; r.pxIsin = isin; if (!r.isin && !got.ai) r.isin = isin;
     const px = { ...parsePriceCSV(got.text, date), file: `NSE/BSE daily prices for ISIN ${isin} (fetched automatically)`, auto: true, isin, how };
     const lag = (Date.parse(date) - Date.parse(px.to)) / 864e5;
@@ -1724,7 +1726,7 @@ async function autoPeers(c, r, date){
   r.sector = sector;   /* kept with the case */
   const target = [r.pbt, r.fin, r.dep].every(v => v != null) ? r.pbt + r.fin + r.dep - (r.oi || 0) : null;
   const got = await pickPeers(sector, r.name, r.pxIsin || r.isin || "", target, date);   /* the company itself is never its own peer */
-  if (got.error) return say("", `Peers: the ${who} looks like ${sector}, but ${got.error}. Add peers with the dataset builder in the guide, or attach a peers file.`);
+  if (got.error) return say("", `Peers: the ${who} looks like ${sector}, but ${got.error}. Add a peers CSV in step 4.`);
   const noPrice = got.noPrice;
   try {
     const pe = { ...parsePeersCSV(got.csv),
@@ -1868,7 +1870,7 @@ function factReason(m, co){
       const peerTxt = pe ? ` The ${fmt(pe.mult)}× multiple is the median of ${pe.n} listed peers (${pe.peers.map(x => `${x.name} ${fmt(x.m,1)}×`).join(", ")})${pe.dropped.length ? `; left out: ${pe.dropped.map(d => `${d.name} (${d.why})`).join(", ")}` : ""}. The median is used because one unusual peer can't move it much.${pe.warn ? " Caution: "+pe.warn+"." : ""}` : "";
       const ccmW = scaled("CCM", 20);
       return `${share}EBITDA ${crf(f.ebitda)} (profit before tax + finance costs + depreciation − other income) × ${mult ? fmt(mult)+"× " : ""}peer EV/EBITDA, less borrowings ${crf(f.debt)}, plus cash ${crf(f.cash)}, gives the equity value. This shows what investors pay today for similar listed businesses, so it checks the earnings method against the market, and EBITDA is less affected than profit by differences in borrowing and depreciation.${peerTxt}${ccmW}`; }
-    return `Not used. No comparable companies file was given.${f.ebitda > 0 ? ` The report gives an EBITDA of ${crf(f.ebitda)}, so a file of 4 to 8 listed peers (see "Where to get the share price and peers files") is all this method needs.` : ""}`;
+    return `Not used. No comparable companies file was given.${f.ebitda > 0 ? ` The report gives an EBITDA of ${crf(f.ebitda)}, so 4 to 8 listed peers (press Fetch peers in step 4) are all this method needs.` : ""}`;
   }
   if (m === "ECV") {
     if (v == null) return f.pat != null && f.pat <= 0 ? `Not used. ${nm} made a loss (${crf(f.pat)}), so there are no earnings to capitalise.` : "Not used. Profit for the year or the capitalisation rate is missing.";
@@ -3191,8 +3193,6 @@ async function applyPx(c, f, say){
     if (ac && D === ac && !st.g1) addPxToCase(c, px);
   } catch (err) { delete arState.px[c]; say("fail", err.message || String(err)); if (!(arState.A && arState.B)) $("caseRes").innerHTML = `<span class="fail">${esc(who)}'s price file: ${esc(err.message || String(err))}</span>`; }
 }
-["A","B"].forEach(c => $("pxFile"+c).addEventListener("change", e => {
-  const msg = $("pxMsg"+c); applyPx(c, e.target.files[0], (cls, t) => { msg.className = "small " + cls; msg.textContent = t; }); }));
 /* the same, from the case file (step 4) once FinValue has created the case */
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.px || !t.files[0]) return;
   arState.autoCase = D; applyPx(t.dataset.px, t.files[0], (cls, txt) => { if (cls === "pass") st.docs.price = null; }); });
@@ -3221,8 +3221,6 @@ async function applyPeers(c, f, say, stay){
     }
   } catch (err) { delete arState.pe[c]; say("fail", err.message || String(err)); if (!(arState.A && arState.B)) $("caseRes").innerHTML = `<span class="fail">${esc(who)}'s peers file: ${esc(err.message || String(err))}</span>`; }
 }
-["A","B"].forEach(c => $("peFile"+c).addEventListener("change", e => {
-  const msg = $("peMsg"+c); applyPeers(c, e.target.files[0], (cls, t) => { msg.className = "small " + cls; msg.textContent = t; }); }));
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.pe || !t.files[0]) return;
   arState.autoCase = D; applyPeers(t.dataset.pe, t.files[0], () => {}); });
 $("docRows").addEventListener("change", e => { const t = e.target; if (!t.dataset?.sec) return;
@@ -3293,8 +3291,6 @@ $("docRows").addEventListener("click", e => { const b = e.target.closest("[data-
 $("wTables").addEventListener("change", e => { const t = e.target; if (!t.files?.[0]) return;
   if (t.dataset?.px) { arState.autoCase = D; applyPx(t.dataset.px, t.files[0], () => {}); }
   else if (t.dataset?.pe) { arState.autoCase = D; applyPeers(t.dataset.pe, t.files[0], () => {}); } });
-const showPxDates = () => { $("pxDates").innerHTML = vwapHint($("ncDate").value || new Date().toISOString().slice(0,10)); };
-$("ncDate").addEventListener("change", showPxDates); $("ncDate").addEventListener("input", showPxDates); showPxDates();
 renderDataGuide();
 ["arFileA","arFileB"].forEach(id => $(id).addEventListener("change", () => { if (!($("arFileA").files[0] && $("arFileB").files[0])) return;
   if ($("arRead").disabled) arState.again = true; else $("arRead").click(); }));
