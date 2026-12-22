@@ -1849,7 +1849,7 @@ function factReason(m, co){
       const turn = f.turnover == null ? "" : px.n240 < 240
         ? ` In the ${px.n240} trading days in the file, ${pct(f.turnover)} of its shares changed hands. SEBI's ICDR test for frequently traded shares (at least 10% traded) uses 240 trading days, so download a full year of prices to run it properly.`
         : ` In the last 240 trading days ${pct(f.turnover)} of its shares changed hands, ${f.turnover >= 0.10 ? "above the 10% that SEBI's ICDR rules use to call shares frequently traded, so the price is reliable" : "below the 10% that SEBI's ICDR rules use to call shares frequently traded, so the price is less reliable"}.`;
-      return `${share}${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""} and its shares trade on the exchanges, so the price investors actually pay is the most direct, independent evidence of value, and shareholders will judge the ratio against it. VWAP ₹${fmt(v)} is the higher of the 90-day and 10-day volume-weighted average prices${src}, the SEBI ICDR pricing convention; it smooths out daily swings and short-term spikes.${turn} Indian swap-ratio reports for listed companies often give market price the largest single weight.${scaled("MP", 40)}`;
+      return `${share}${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""} and its shares trade on the exchanges, so the price investors actually pay is the most direct, independent evidence of value, and shareholders will judge the ratio against it. VWAP ₹${fmt(v)} is the higher of the 90-day and 10-day volume-weighted average prices${src}, the SEBI ICDR pricing convention; it smooths out daily swings and short-term spikes.${marketCap(co) ? ` At this price its market capitalisation is ${crf(marketCap(co))} (${fmt(f.shares)} cr shares).` : ""}${turn} Indian swap-ratio reports for listed companies often give market price the largest single weight.${scaled("MP", 40)}`;
     }
     return f.listed ? `Not used. ${nm} is listed${f.cin ? " (CIN "+f.cin+")" : ""}, so market price would normally be one of the main methods, but no NSE/BSE share price history was provided and FinValue never makes up a price. Adding the NSE/BSE price CSV in step 4 brings it in as one of the main methods (more if the shares trade heavily, less if thinly). Without it, the ratio rests on book figures only, so treat it as a first estimate.`
       : `Not used. No share price history was provided for ${nm}. If its shares are listed and traded, add the NSE/BSE price CSV in step 4: market price would then normally be one of the main methods. If it is unlisted, there is no market price and this method doesn't apply.`;
@@ -1922,13 +1922,16 @@ function whyHTML(m, co){
   if (v == null || !both) return head("Why 0%") + p(full);
   const rw = s.ruleW[j], own = s.drivers[co].why[m] || [], ob = co === "a" ? "b" : "a", oth = s.drivers[ob].why[m] || [];
   const li = (n, l) => l.length ? `<li><b>${esc(n)}:</b> ${esc(l.join("; "))}</li>` : "";
+  const caps = m === "MP" && marketCap("a") && marketCap("b") ? head("Market capitalisation") + `<ul>${[co, ob].map(c => `<li><b>${esc(D[c].name)}:</b> ${crf(marketCap(c))} (VWAP ₹${fmt(val("MP", c))} × ${fmt(D.arx.figs.shares[c==="a" ? 0 : 1])} cr shares)</li>`).join("")}</ul>` + p("Shown for size. The ratio uses the price per share, not the market cap.") : "";
   const facts = `<ul>${li(D[co].name, own)}${li(D[ob].name, oth)}</ul>`;
   const base = m === "NAV" ? "" : `The rules start this method at ${BASE_W[m]}%, scale it by how reliable it is for both companies, then make the total 100%: ${rw}%.`;
   const aiT = s.byAi ? String(s.ai[co]?.[m] || "").trim() : "";
   return head(`Why ${wt}%`)
     + (aiT ? p(aiT) + `<span class="whysrc">AI suggestion · ${wt === rw ? `same as FinValue's rules (${rw}%)` : `FinValue's rules alone give ${rw}%`}</span>` : "")
-    + head("Facts considered") + facts + (base ? p(base) : "") + fold(full);
+    + caps + head("Facts considered") + facts + (base ? p(base) : "") + fold(full);
 }
+/* market capitalisation in ₹ crore = the VWAP used for the market price method × shares outstanding. For information: it doesn't enter the ratio */
+const marketCap = co => { const sh = D.arx?.figs?.shares?.[co==="a" ? 0 : 1], p = D.rows.MP?.[co==="a" ? 0 : 1]; return p > 0 && sh > 0 ? p * sh : null; };
 const val = (m,co) => D.rows[m]?.[co==="a"?0:1] ?? null;
 const avail = co => ORDER.filter(m => val(m,co)!=null);
 const rel = (w,co) => ORDER.reduce((s,m,i) => s + (val(m,co)??0)*w[i]/100, 0);
@@ -2040,7 +2043,7 @@ function loadCase(d, how, found){
     (D.source ? ` <a href="${esc(D.source)}" target="_blank" rel="noopener">Open the source report</a>` : "");
   $("hA").textContent = D.a.name; $("hB").textContent = D.b.name;
   $("rvAl").textContent = "Relative value · "+D.a.name; $("rvBl").textContent = "Relative value · "+D.b.name;
-  { const mx = co => Math.max(...ORDER.map(m => val(m,co) || 0)) || 1, cell = (m,co) => { const v = val(m,co); return `<td class="num vcell">${v==null ? '<span class="na">NA</span>' : `<span class="vbar" style="--w:${(v/mx(co)*100).toFixed(1)}"></span><span class="vnum">${fmt(v)}</span>`}</td>`; };
+  { const mx = co => Math.max(...ORDER.map(m => val(m,co) || 0)) || 1, cell = (m,co) => { const v = val(m,co); return `<td class="num vcell">${v==null ? '<span class="na">NA</span>' : `<span class="vbar" style="--w:${(v/mx(co)*100).toFixed(1)}"></span><span class="vnum">${fmt(v)}</span>${m==="MP" && marketCap(co) ? `<br><span class="small mute vnum">Market cap ${crf(marketCap(co))}</span>` : ""}`}</td>`; };
     $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td>${cell(m,"a")}${cell(m,"b")}</tr>`).join(""); }
   const rw = co => reportW(co);
   const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">confidence <span data-conf="${co}">${esc(suggestFor(D,co).conf)}</span></span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method <span class="mute" style="font-weight:400">· tap ⓘ for why</span></th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><button type="button" class="whyb" data-whyb="${co}:${m}" aria-expanded="false" aria-controls="why_${co}_${m}" aria-label="${METH[m]}: why this weight"><b>${METH[m]}</b></button></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested" data-sug="${co}:${i}">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr><tr class="whyrow" id="why_${co}_${m}" hidden><td colspan="${rw(co)?5:4}"><div class="whybox" data-why="${co}:${m}">${whyHTML(m,co)}</div></td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
@@ -2128,7 +2131,7 @@ function log(t){ st.log.unshift(new Date().toLocaleTimeString()+" · "+t); }
 function caseContext(){
   if (!D || !st) return {};
   const co = c => { const s = suggestFor(D, c), w = c==="a" ? st.wA : st.wB;
-    return { name: D[c].name, face_value: D[c].face, valuation_date: D[c].date, currency: D[c].cur, frequently_traded: !!D[c].traded, infrequently_traded: !!D[c].infrequent, unlisted: !!D[c].unlisted,
+    return { name: D[c].name, face_value: D[c].face, valuation_date: D[c].date, currency: D[c].cur, frequently_traded: !!D[c].traded, infrequently_traded: !!D[c].infrequent, unlisted: !!D[c].unlisted, market_cap_cr: marketCap(c) ? Math.round(marketCap(c)) : null,
       holding_company: !!D[c].holding, loss_making: !!D[c].loss, financial_sector: !!D[c].fin, value_per_share: Object.fromEntries(ORDER.map(m => [m, val(m,c)])),
       suggested_weights: Object.fromEntries(ORDER.map((m,i) => [m, suggest(c)[i]])), current_weights: Object.fromEntries(ORDER.map((m,i) => [m, w[i]])), suggestion_confidence: s.conf,
       nearest_precedents: (s.nb || []).slice(0, 3).map(n => ({ case: `${n.t.b.name} into ${n.t.a.name} (${n.t.year})`, weights: Object.fromEntries(ORDER.map((m,i) => [m, n.w[i]])) })) }; };
@@ -2242,6 +2245,7 @@ function boardFacts(){
   const fails = checks().filter(c => !c[1]).map(c => ({ check: c[0], detail: c[2] }));
   return { transferee: D.a.name, transferor: D.b.name, valuation_date: D.a.date, ratio: ratioStr(r), meaning: `${x} shares of ${D.a.name} for every ${y} shares of ${D.b.name}`, relative_value_per_share: { [D.a.name]: +A.toFixed(2), [D.b.name]: +B.toFixed(2) },
     weights_percent: Object.fromEntries(ORDER.map((m, j) => [METH[m], { [D.a.name]: st.wA[j], [D.b.name]: st.wB[j] }])), values_per_share: Object.fromEntries(ORDER.map(m => [METH[m], { [D.a.name]: val(m,"a"), [D.b.name]: val(m,"b") }])),
+    market_cap_cr: { [D.a.name]: marketCap("a") ? Math.round(marketCap("a")) : null, [D.b.name]: marketCap("b") ? Math.round(marketCap("b")) : null },
     lowest_scenario: ratioStr(Math.min(...rs)), highest_scenario: ratioStr(Math.max(...rs)), effect_of_a_10_percent_higher_value: dr.slice(0, 5).map(d => ({ company: d.name, method: d.method, ratio_change_percent: +d.change.toFixed(1), new_ratio: d.ratio })),
     checks_to_explain: fails, fairness_review: st.aiFair ? { verdict: fails.length ? "Review" : st.aiFair.verdict, summary: st.aiFair.summary } : null };
 }
@@ -3689,7 +3693,7 @@ function buildPdf(){
     para("1. Listed shares with a market price: market price 50% (25% if fewer than 10% of the shares traded in the last 240 trading days, SEBI's frequently-traded test), the earnings-based methods (earnings capitalisation, comparable companies, DCF) share the other 50% equally. 2. No market price: the earnings-based methods share 100% equally. 3. Net asset value: 0% while the business carries on after the merger and an earnings-based method has a value; it is used only when no earnings-based method has one. 4. A method with no value always gets 0%; FinValue never fills in a missing value.", 9);
     table(["Key figure (₹ crore unless stated)", D.a.name, D.b.name], (() => { const A = arFacts(D,"a"), B = arFacts(D,"b"), r = x => x==null ? "-" : x.toLocaleString("en-IN",{maximumFractionDigits:2}), p = x => x==null ? "-" : (x*100).toFixed(1)+"%";
       return [["Profit for the year", r(A.pat), r(B.pat)], ["Profit, previous year", r(A.patPrev), r(B.patPrev)], ["Change in profit", p(A.growth), p(B.growth)], ["Profit before tax", r(A.pbt), r(B.pbt)],
-        ["Total equity", r(A.equity), r(B.equity)], ["Return on equity", p(A.roe), p(B.roe)], ["Borrowings ÷ equity", A.de==null?"-":A.de.toFixed(2)+"×", B.de==null?"-":B.de.toFixed(2)+"×"], ["EBITDA", r(A.ebitda), r(B.ebitda)], ["Listed", A.listed?"Yes":"No", B.listed?"Yes":"No"]]; })(),
+        ["Total equity", r(A.equity), r(B.equity)], ["Return on equity", p(A.roe), p(B.roe)], ["Borrowings ÷ equity", A.de==null?"-":A.de.toFixed(2)+"×", B.de==null?"-":B.de.toFixed(2)+"×"], ["EBITDA", r(A.ebitda), r(B.ebitda)], ["Market capitalisation (VWAP × shares)", r(marketCap("a")), r(marketCap("b"))], ["Listed", A.listed?"Yes":"No", B.listed?"Yes":"No"]]; })(),
       { columnStyles:{0:{cellWidth:170,fontStyle:"bold"}}, styles:{...body, fontSize:8.3} });
   } else {
   h1("Annexure 4: AI weight suggestions and precedents");
