@@ -23,13 +23,14 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIs
 const P = {
   gemini: { name: "Gemini", key: () => process.env.GEMINI_API_KEY, main: "gemini-3.8-flash", chat: "gemini-3.8-flash" },
   gemini2: { name: "Gemini (backup key)", key: () => process.env.GEMINI_API_KEY_BACKUP, main: "gemini-3.8-flash", chat: "gemini-3.8-flash" },
+  gemini3: { name: "Gemini (second backup key)", key: () => process.env.GEMINI_API_KEY_BACKUP2, main: "gemini-3.8-flash", chat: "gemini-3.8-flash" },
   claude: { name: "Claude", key: () => process.env.ANTHROPIC_API_KEY, main: "claude-sonnet-5-5", chat: "claude-haiku-5-5" },
   groq:   { name: "Groq",   key: () => process.env.GROQ_API_KEY || process.env.GROQ_API, main: process.env.GROQ_MODEL || "openai/gpt-oss-120b", chat: process.env.GROQ_MODEL || "openai/gpt-oss-120b" },
   openrouter: { name: "OpenRouter", key: () => process.env.OPENROUTER_API_KEY, main: process.env.OPENROUTER_MODEL || "openrouter/free", chat: process.env.OPENROUTER_MODEL || "openrouter/free" },
   openrouter2: { name: "OpenRouter (backup key)", key: () => process.env.OPENROUTER_API_KEY_BACKUP, main: process.env.OPENROUTER_MODEL || "openrouter/free", chat: process.env.OPENROUTER_MODEL || "openrouter/free" }
 };
 const CHAIN = () => { const first = String(process.env.AI_PROVIDER || "").toLowerCase();
-  return [...new Set([first, "gemini", "gemini2", "claude", "groq", "openrouter", "openrouter2"])].filter(k => P[k] && P[k].key()); };
+  return [...new Set([first, "gemini", "gemini2", "gemini3", "claude", "groq", "openrouter", "openrouter2"])].filter(k => P[k] && P[k].key()); };
 /* only the first provider in the chain takes FINVALUE_MODEL; Groq and OpenRouter always use their own model setting */
 const modelFor = (k, kind, isFirst) => isFirst && !["groq", "openrouter", "openrouter2"].includes(k) && process.env[kind === "chat" ? "FINVALUE_CHAT_MODEL" : "FINVALUE_MODEL"] || P[k][kind];
 const GEMINI_FALLBACK = "gemini-3.6-flash";   /* used if the default model isn't available to the key, or its daily quota is used up (2.5 models now return 404) */
@@ -147,7 +148,7 @@ const TOTAL_MS = 54000, CHAT_MS = 12000, TASK_MS = 35000, KEEP_MS = 12000;
 async function ai({ kind, compact, ...args }) {
   const chain = CHAIN(), end = Date.now() + TOTAL_MS; let lastErr = null, allOff = true;
   for (let i = 0; i < chain.length; i++) {
-    const k = chain[i], fn = { gemini, gemini2: a => gemini({ ...a, apiKey: P.gemini2.key() }), claude, groq, openrouter, openrouter2: a => openrouter({ ...a, apiKey: P.openrouter2.key() }) }[k];
+    const k = chain[i], fn = { gemini, gemini2: a => gemini({ ...a, apiKey: P.gemini2.key() }), gemini3: a => gemini({ ...a, apiKey: P.gemini3.key() }), claude, groq, openrouter, openrouter2: a => openrouter({ ...a, apiKey: P.openrouter2.key() }) }[k];
     const left = end - Date.now(), ms = Math.max(1000, i < chain.length - 1 ? Math.min(kind === "chat" ? CHAT_MS : TASK_MS, left - KEEP_MS) : left), signal = AbortSignal.timeout(ms);
     try {
       /* the shorter (compact) prompt goes to the two free tiers with small token limits */

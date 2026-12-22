@@ -87,7 +87,7 @@ Groq's free tier allows only a few thousand tokens a minute, so it gets a shorte
 2. Vercel → Settings → Environment Variables: add `OPENROUTER_API_KEY`. Redeploy.
 3. `/api/agent` should now list `"OpenRouter"` among the backups. The model is `openrouter/free` by default; change it with `OPENROUTER_MODEL`.
 
-Order tried: Gemini → Gemini (backup key, `GEMINI_API_KEY_BACKUP`) → Claude → Groq → OpenRouter → OpenRouter (backup key, `OPENROUTER_API_KEY_BACKUP`), skipping any without a key (`AI_PROVIDER` picks which goes first). Only when every one fails does FinValue fall back to its rule-based results.
+Order tried: Gemini → Gemini (backup key, `GEMINI_API_KEY_BACKUP`) → Gemini (second backup key, `GEMINI_API_KEY_BACKUP2`) → Claude → Groq → OpenRouter → OpenRouter (backup key, `OPENROUTER_API_KEY_BACKUP`), skipping any without a key (`AI_PROVIDER` picks which goes first). Only when every one fails does FinValue fall back to its rule-based results.
 
 #### Switch to Claude later (paid)
 Add `ANTHROPIC_API_KEY` from https://console.anthropic.com (add credits and set a spend limit there) and set `AI_PROVIDER=claude`, then redeploy.
