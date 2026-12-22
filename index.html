@@ -966,33 +966,6 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
   <span class="kick">Proof</span><h2>Tested on <b>20 real mergers.</b></h2>
   <p>A student prototype that assists a Registered Valuer. Not financial advice, and not a fairness opinion.</p>
 </div></section>
-<section><div class="wrap">
-  <span class="kick">Method</span><h2>How we <b>tested it</b></h2>
-  <p class="mute">We reran 20 published Indian merger ratios, then hid each case and let FinValue suggest its weights.</p>
-  <div class="metrics m3">
-    <div>Ratios reproduced<b id="mAcc">—</b><span class="small mute">at the valuer's weights</span></div>
-    <div>Matched on FinValue's weights<b id="mLoo">—</b><span class="small mute">each case hidden first</span></div>
-    <div>Same weights as the valuer<b id="mSug">—</b><span class="small mute">avg. gap <span id="mShift">—</span> per method</span></div>
-    <div>Cost · time<b>₹0 · <span id="mSpeed">—</span></b><span class="small mute">all 20 cases, in the browser</span></div>
-  </div>
-  <details class="cases"><summary>See the 20 cases</summary>
-  <p class="mute small">MP market · CCM peers · DCF cash flows · NAV net assets</p>
-  <div class="scroll"><table><thead><tr><th>Case (opens the source report)</th><th class="num">Published</th><th class="num">At valuer's weights</th><th>Valuer's weights</th><th>FinValue's suggestion (case hidden)</th><th class="num">At suggested weights</th></tr></thead><tbody id="valRowsT"></tbody></table></div>
-  </details>
-</div></section>
-<section style="background:var(--soft)"><div class="wrap cols">
-  <div><h3>What it gets wrong</h3><ul>
-    <li>Unusual cases get weaker suggestions (Medium/Low confidence).</li>
-    <li>Holding companies and thinly traded shares have few precedents.</li>
-    <li>A wrong but consistent workbook still passes the checks.</li>
-    <li>The fairness review checks numbers, not strategy.</li></ul></div>
-  <div><h3>Controls and limits</h3><ul>
-    <li>Two human gates before anything is final.</li>
-    <li>Never fills in a missing value.</li>
-    <li>Locked after sign-off; every decision logged.</li>
-    <li>Cannot send or file anything.</li>
-    <li>Two-company share swaps, Indian rules only.</li></ul></div>
-</div></section>
 </div>
 
 <!-- ============ TEAM ============ -->
@@ -3415,21 +3388,11 @@ function replay(){
 $("replay").addEventListener("click", replay);
 loadCase(CASES[0], "init", false);
 
-/* validation on the Trust tab: (1) every case at its valuer's weights; (2) leave-one-out test of the learned weight suggestions */
+/* reruns every published case at its valuer's weights; fills the "real published ratios reproduced" figure on the home page */
 {
-  const t0 = performance.now(), keep = D, out = [];
-  CASES.filter(c=>c.kind==="public").forEach(c => { D = c;
-    const wa = reportW("a"), wb = reportW("b"), r = ratioOf(wa,wb), [x,y] = ratioPair(r);
-    const sa = suggest("a"), sb = suggest("b"), r2 = ratioOf(sa,sb), [x2,y2] = ratioPair(r2);
-    const shift = (ORDER.reduce((s,m,j)=>s+Math.abs(sa[j]-wa[j]),0) + ORDER.reduce((s,m,j)=>s+Math.abs(sb[j]-wb[j]),0)) / 4;
-    out.push({ c, mine:`${x} : ${y}`, ok: x===c.published[0] && y===c.published[1], sug:`${x2} : ${y2}`, ok2: x2===c.published[0] && y2===c.published[1],
-      exact: (sa.join()===wa.join()) + (sb.join()===wb.join()), shift, sa, sb, wa, wb }); });
-  D = keep; const ms = performance.now()-t0, n = out.length;
-  const wf = w => ORDER.map((m,j)=>w[j]?m+" "+w[j]:"").filter(Boolean).join(", ");
-  $("valRowsT").innerHTML = out.map(o=>`<tr><td><a href="${esc(o.c.source)}" target="_blank" rel="noopener">${esc(o.c.b.name)} → ${esc(o.c.a.name)}</a> <span class="mute small">${o.c.year}</span></td><td class="num">${o.c.published.join(" : ")}</td><td class="num">${o.mine} <span class="${o.ok?"pass":"fail"}">${o.ok?"✓":"✗"}</span></td><td class="small">${esc(wf(o.wa))} · ${esc(wf(o.wb))}</td><td class="small">${esc(wf(o.sa))} · ${esc(wf(o.sb))}</td><td class="num">${o.sug} <span class="${o.ok2?"pass":"fail"}">${o.ok2?"✓":"✗"}</span></td></tr>`).join("");
-  $("mAcc").textContent = `${out.filter(o=>o.ok).length} / ${n}`; $("mLoo").textContent = `${out.filter(o=>o.ok2).length} / ${n}`;
-  $("mSug").textContent = `${out.reduce((s,o)=>s+o.exact,0)} / ${n*2}`; $("mShift").textContent = (out.reduce((s,o)=>s+o.shift,0)/n).toFixed(1) + " pts";
-  $("mSpeed").textContent = ms < 1 ? "under 1 ms" : ms.toFixed(0)+" ms"; $("statRepro").textContent = `${out.filter(o=>o.ok).length} / ${n}`;
+  const keep = D, pub = CASES.filter(c=>c.kind==="public");
+  const ok = pub.filter(c => { D = c; const [x,y] = ratioPair(ratioOf(reportW("a"),reportW("b"))); return x===c.published[0] && y===c.published[1]; }).length;
+  D = keep; $("statRepro").textContent = `${ok} / ${pub.length}`;
 }
 
 /* ---------- 3D hero: two stacks of share coins; heights follow the relative values 472.00 : 322.67 ---------- */
