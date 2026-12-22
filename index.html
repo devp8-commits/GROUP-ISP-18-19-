@@ -676,6 +676,20 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
 @media(max-width:760px){.people{grid-template-columns:1fr 1fr}.people>div.lead{grid-column:1/-1;grid-row:auto}.people>div.lead .ph{min-height:0;aspect-ratio:4/5}}
 .people .tagline{display:block;margin-top:8px;font-style:normal;font-family:var(--mono,ui-monospace,monospace);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6ff7ff;text-shadow:0 0 12px rgba(111,247,255,.45)}
 </style>
+<style id="assist-fit">
+/* the assistant is pinned beside the case: keep it inside the window, scroll its messages, always show the Ask box */
+#aiScroll{position:relative;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(111,247,255,.4) transparent;padding-right:6px;max-height:60vh}
+#aiScroll:focus-visible{outline:1px solid #6ff7ff;outline-offset:2px}
+.side #log{max-height:22vh;overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:981px){
+.side{display:flex;flex-direction:column;max-height:calc(100vh - 148px)}
+.side>.card{flex:none}
+.side>.card:first-child{flex:0 1 auto;min-height:220px;display:flex;flex-direction:column}
+.side>.card:first-child>*{flex:none}
+.side>.card:first-child>#aiScroll{flex:0 1 auto;min-height:0;max-height:none}
+}
+@media(max-width:980px){.side{position:static}}
+</style>
 </head>
 <body>
 
@@ -949,8 +963,8 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
     </div>
   </div>
   <aside class="side">
-    <div class="card"><h3 style="font-size:16px">FinValue assistant</h3><div id="assist"></div>
-      <div id="aiChatLog" class="small"></div>
+    <div class="card"><h3 style="font-size:16px">FinValue assistant</h3>
+      <div id="aiScroll" tabindex="0" role="region" aria-label="Assistant messages"><div id="assist"></div><div id="aiChatLog" class="small" aria-live="polite"></div></div>
       <form id="aiChatForm" style="display:flex;gap:6px;margin-top:8px"><input id="aiChatIn" type="text" maxlength="1000" placeholder="Ask about this case…" aria-label="Ask the FinValue AI about this case" style="flex:1;min-width:0"><button class="btn ghost" style="min-height:36px">Ask</button></form>
       <p class="small mute" id="aiChatHint" style="margin:6px 0 0"></p></div>
     <div class="card"><details class="fold sm"><summary>Decision log</summary><div class="log" id="log"></div></details></div>
@@ -2048,12 +2062,17 @@ function paintChat(){
   const k = D?.id || D?.caseNo || D?.label; if (chat.key !== k) { chat.msgs = []; chat.key = k; }
   $("aiChatLog").innerHTML = chat.msgs.map(m => `<div class="note" style="white-space:pre-wrap;margin:8px 0 0"><b>${m.role === "user" ? "You" : "FinValue AI"}:</b> ${esc(m.content)}</div>`).join("") + (chat.busy ? '<div class="mute" style="margin-top:6px">Thinking…</div>' : "");
 }
+/* bring the latest question (and its answer) into view inside the assistant panel */
+function showLatestChat(){
+  const box = $("aiScroll"), asked = $("aiChatLog").querySelectorAll(".note"), i = chat.msgs.findLastIndex(m => m.role === "user");
+  if (asked[i]) box.scrollTop += asked[i].getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
+}
 $("aiChatForm").addEventListener("submit", async e => {
   e.preventDefault(); const q = $("aiChatIn").value.trim(); if (!q || chat.busy) return;
-  paintChat(); chat.msgs.push({ role: "user", content: q }); $("aiChatIn").value = ""; chat.busy = true; paintChat(); $("aiChatHint").textContent = "";
+  paintChat(); chat.msgs.push({ role: "user", content: q }); $("aiChatIn").value = ""; chat.busy = true; paintChat(); showLatestChat(); $("aiChatHint").textContent = "";
   try { const { reply } = await aiCall("chat", { messages: chat.msgs, context: caseContext() }); chat.msgs.push({ role: "assistant", content: reply || "(no answer)" }); }
   catch (err) { chat.msgs.pop(); $("aiChatIn").value = q; $("aiChatHint").textContent = err.message; }
-  chat.busy = false; paintChat();
+  chat.busy = false; paintChat(); showLatestChat();
 });
 
 function reportHTML(short){
