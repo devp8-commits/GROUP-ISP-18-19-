@@ -689,6 +689,18 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
 .side>.card:first-child>#aiScroll{flex:0 1 auto;min-height:0;max-height:none}
 }
 @media(max-width:980px){.side{position:static}}
+.whyb{appearance:none;background:none;border:0;padding:4px 0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.whyb::after{content:"i";flex:none;display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid #3a5a5e;font:700 11px/1 var(--mono,ui-monospace,monospace);color:#6ff7ff}
+.whyb:hover::after,.whyb[aria-expanded=true]::after{background:#6ff7ff;color:#000}
+.whyb:focus-visible{outline:1px solid #6ff7ff;outline-offset:3px}
+.wtab .whyrow{opacity:1!important;transform:none!important;filter:none!important}
+.wtab .whyrow[hidden]{display:none!important}
+.wtab .whyrow>td{grid-column:1/-1}
+.whybox{border-left:2px solid #6ff7ff;background:rgba(111,247,255,.04);padding:12px 14px;margin:2px 0 8px;font-size:14px;line-height:1.55;white-space:normal;overflow-wrap:anywhere}
+.whybox p{margin:4px 0 8px;max-width:68ch}.whybox ul{margin:4px 0 8px;padding-left:18px}.whybox li{margin-bottom:4px}
+.whyh{font-weight:700;margin-top:6px}.whyh:first-child{margin-top:0}
+.whysrc{display:block;font-size:12.5px;color:#8fb8bc;margin-bottom:10px}
+.whyfull summary{cursor:pointer;color:#6ff7ff;font-size:13px}
 </style>
 </head>
 <body>
@@ -1436,9 +1448,30 @@ function featOf(c, co){
 }
 const fDist = (f,g) => Object.keys(FEAT_W).reduce((s,k) => s + (f[k]!==g[k] ? FEAT_W[k] : 0), 0);
 const sugCache = new Map();
+/* ---------- AI weight suggestion (cases from annual reports) ----------
+   The rules (factSuggest) always run first. The AI agent then suggests weights within limits checked here: only methods with a value for
+   both companies, the same weights for both, multiples of 5, total 100, at most AI_W_MAX points from the rules. Anything else is refused and
+   the rule-based weights stay. An AI suggestion belongs to the exact figures it was made for: if they change, it is dropped. */
+const AI_W_MAX = 20;
+const aiWeightKey = (c, ruleW) => JSON.stringify([ORDER.map(m => (c.rows[m] || []).slice(0, 2)), ruleW]);
+function checkAiWeights(c, ruleW, got){
+  if (!got || typeof got !== "object") return { error: "no weights given" };
+  const w = ORDER.map(m => Number(got[m] ?? 0)), has = m => c.rows[m]?.[0] != null && c.rows[m]?.[1] != null;
+  if (w.some(v => !Number.isFinite(v) || v < 0 || v > 100 || v % 5)) return { error: "a weight isn't a multiple of 5 between 0 and 100" };
+  if (sum(w) !== 100) return { error: `the weights total ${sum(w)}%` };
+  if (ORDER.some((m, j) => w[j] && !has(m))) return { error: "it weighted a method without a value for both companies" };
+  if (w.some((v, j) => Math.abs(v - ruleW[j]) > AI_W_MAX)) return { error: `it moved a weight more than ${AI_W_MAX} points from the rules` };
+  return { w };
+}
+function withAiWeights(c, s){
+  const ai = c.ai?.weights, base = { ...s, ruleW: s.w };
+  if (!ai || ai.key !== aiWeightKey(c, s.w)) return base;
+  const ok = checkAiWeights(c, s.w, ai.w); if (ok.error) return base;
+  return { ...base, ai, ...(ai.off ? {} : { w: ok.w, conf: ai.confidence || s.conf, byAi: true }) };
+}
 function suggestFor(c, co){
   const key = c.id+"|"+co; if (sugCache.has(key)) return sugCache.get(key);
-  if (c.arx) { const out = factSuggest(c, co); sugCache.set(key, out); return out; }
+  if (c.arx) { const out = withAiWeights(c, factSuggest(c, co)); sugCache.set(key, out); return out; }
   const i = co==="a"?0:1, availM = ORDER.map(m => c.rows[m] && c.rows[m][i]!=null), f = featOf(c, co), pool = [];
   LIBRARY.forEach(t => { if (t.id===c.id) return; ["a","b"].forEach(tc => { const w = ORDER.map(m => t.rows[m]?.[tc==="a"?2:3] ?? 0);
     pool.push({ t, tc, w, d: fDist(f, featOf(t, tc)) + (w.some((x,j)=>x>0 && !availM[j]) ? 1 : 0) }); }); });
@@ -1635,7 +1668,10 @@ function shareEventAfter(text, upto, k){
 /* builds a peers file for one company: peers in its sector, closest in size, market cap on the valuation date */
 async function pickPeers(sector, name, isin, target, date){
   const ds = await peersDataset(), me = normCo(name);
-  let cand = ds.filter(x => x.sector === sector && x.isin !== isin && normCo(x.company) !== me);
+  const from = sec => ds.filter(x => x.sector === sec && x.isin !== isin && normCo(x.company) !== me), usable = l => l.filter(x => !/(^|;\s*)exclude:/i.test(x.quality || ""));
+  let cand = from(sector), related = null;
+  /* a small sector is topped up from the closest one rather than left without peers, and the result says so */
+  if (usable(cand).length < 3 && RELATED_SECTOR[sector]) { related = RELATED_SECTOR[sector]; cand = cand.concat(from(related)); }
   /* data checks from the weekly job: a peer marked "exclude:" (EBITDA or market cap doesn't reconcile with Yahoo's own figures, or old accounts) is left out */
   const flagged = cand.filter(x => /(^|;\s*)exclude:/i.test(x.quality || "")).map(x => `${x.company} (${String(x.quality).match(/exclude:\s*([^;]*)/i)[1]})`);
   cand = cand.filter(x => !/(^|;\s*)exclude:/i.test(x.quality || ""));
@@ -1659,7 +1695,7 @@ async function pickPeers(sector, name, isin, target, date){
   const csv = [`# FinValue peers file, built automatically for ${sector} on ${new Date().toISOString().slice(0,10)}. Market cap = close on the last trading day before ${date || "today"} × shares. Borrowings exclude lease liabilities.`,
     ...(flagged.length ? [`# Left out after data checks: ${flagged.join("; ")}`] : []),
     "company,market_cap_cr,borrowings_cr,cash_cr,ebitda_cr,minority_interest_cr,source_and_date", ...rows].join("\n");
-  return { csv, n: rows.length, noPrice, srcs: [...srcs], flagged, notes, consolidated: [...srcs].includes("Yahoo Finance") };
+  return { csv, related, n: rows.length, noPrice, srcs: [...srcs], flagged, notes, consolidated: [...srcs].includes("Yahoo Finance") };
 }
 async function autoPeers(c, r, date){
   const msg = $("peMsg"+c), say = (cls, t) => { msg.className = "small " + cls; msg.textContent = t; }, who = c==="A" ? "transferee" : "transferor";
@@ -1679,7 +1715,7 @@ async function autoPeers(c, r, date){
     noPrice.forEach(n => pe.dropped.push({ name: n, why: "no price on the valuation date" }));
     got.flagged.forEach(n => pe.dropped.push({ name: n, why: "failed the data checks" }));
     arState.pe[c] = pe; $(`arMult${c}`).value = pe.mult;
-    say("pass", `Peers picked automatically (${sector}, closest in size): median EV/EBITDA ${pe.mult}× from ${pe.n} (${pe.peers.map(p => p.name + " " + p.m + "×").join(", ")})${pe.dropped.length ? `; left out ${pe.dropped.map(d => d.name + " (" + d.why + ")").join(", ")}` : ""}. ${mixed ? `Caution: the ${who} has several businesses (${r.diversified.join(", ")}); its largest was used. ` : ""}Check they really fit.`);
+    say("pass", `Peers picked automatically (${sector}, closest in size): median EV/EBITDA ${pe.mult}× from ${pe.n} (${pe.peers.map(p => p.name + " " + p.m + "×").join(", ")})${pe.dropped.length ? `; left out ${pe.dropped.map(d => d.name + " (" + d.why + ")").join(", ")}` : ""}. ${mixed ? `Caution: the ${who} has several businesses (${r.diversified.join(", ")}); its largest was used. ` : ""}${got.related ? `Too few ${sector} peers, so ${got.related} companies were added. ` : ""}Check they really fit.`);
     log(`Picked ${who} peers automatically: ${sector}, median ${pe.mult}×`);
   } catch (e) { say("", `Peers (${sector}): ${e.message || e}`); }
 }
@@ -1780,7 +1816,7 @@ function factSuggest(c, co){
 const crf = x => x == null ? "NA" : "₹" + x.toLocaleString("en-IN", { maximumFractionDigits: 0 }) + " cr";
 const pct = x => (x*100).toLocaleString("en-IN", { maximumFractionDigits: 1 }) + "%";
 function factReason(m, co){
-  const i = co==="a"?0:1, s = suggestFor(D, co), f = s.facts, j = ORDER.indexOf(m), wt = s.w[j], v = D.rows[m]?.[i];
+  const i = co==="a"?0:1, s = suggestFor(D, co), f = s.facts, j = ORDER.indexOf(m), wt = (s.ruleW || s.w)[j], v = D.rows[m]?.[i];   /* explains the rule-based weight */
   const oc = co==="a"?"b":"a", of = arFacts(D, oc), nm = f.name, earnNames = ["ECV","CCM","DCF"].filter(x => D.rows[x]?.[i] != null).map(x => METH[x].replace(/ method.*/,""));
   const share = wt ? `Weight ${wt}%: ` : "Weight 0%: ";
   const dv = s.drivers, drv = mm => dv ? [["a",dv.a],["b",dv.b]].map(([k, x]) => x.why[mm].length ? `${D[k].name}: ${x.why[mm].join(", ")}` : "").filter(Boolean).join("; ") : "";
@@ -1839,18 +1875,11 @@ function factReason(m, co){
   }
   return "";
 }
-/* one line on screen; the full reason goes in the PDF */
-function shortReason(m, co){
-  const full = String(reason(m, co) || "").replace(/\s+/g," ").trim();
-  const pm = full.match(/^(Suggested \d+%|Not adopted)\.\s*Closest precedents:\s*([^;]+)/);   /* precedent-based: the lead and the nearest precedent */
-  if (pm) return `${pm[1]}. Nearest precedent: ${pm[2].trim().replace(/\.$/,"")}.`;
-  let t = (full.match(/^.*?[.!?](\s|$)/) || [full])[0].trim();
-  if (t.length < 30) { const two = full.match(/^.*?[.!?]\s.*?[.!?](\s|$)/); if (two) t = two[0].trim(); }
-  if (t.length > 120) { t = t.slice(0, 117).replace(/[\s,;:(]+\S*$/, "") + "…"; }
-  return t;
-}
 function reason(m, co){
-  const ai = D.ai?.reasons?.[co]?.[m];
+  const sg = suggestFor(D, co);
+  if (sg.byAi && val(m,co) != null) { const j = ORDER.indexOf(m), t = String(sg.ai[co]?.[m] || "").trim();
+    return `Suggested ${sg.w[j]}% (AI; FinValue's rules alone give ${sg.ruleW[j]}%). ${t.replace(/([^.!?])$/, "$1.")} Rule basis: ${ruleReason(m, co)}`; }
+  const ai = D.arx ? null : D.ai?.reasons?.[co]?.[m];
   if (ai) { const wt = suggestFor(D, co).w[ORDER.indexOf(m)], rule = ruleReason(m, co);
     return `${val(m,co)==null ? "No value in the input." : wt ? "Suggested "+wt+"%." : "Not adopted."} ${String(ai).trim().replace(/([^.!?])$/, "$1.")} (AI) Rule basis: ${rule}`; }
   return ruleReason(m, co);
@@ -1863,6 +1892,23 @@ function ruleReason(m, co){
   const prec = s.nb.slice(0,3).map(n => `${n.t[n.tc].name} (with ${sh(oth(n))}, ${n.t.year}) ${n.w[j]}%`).join("; ");
   const why = s.nb.map(n => n.t.why?.[m] && (n.w[j]>0) === (wt>0) ? `${n.t.b.name} → ${n.t.a.name} report: ${n.t.why[m]}` : null).find(Boolean);
   return `${wt ? "Suggested "+wt+"%" : "Not adopted"}. Closest precedents: ${prec}.` + (why ? ` Source: ${why}` : "") + (D.kind==="public" && D.notes?.[m] ? ` This report: ${D.notes[m]}` : "");
+}
+/* what the (i) button opens: why this weight, the facts behind it, and the full working */
+function whyHTML(m, co){
+  const s = suggestFor(D, co), j = ORDER.indexOf(m), wt = s.w[j], v = val(m, co), full = ruleReason(m, co);
+  const p = t => `<p>${esc(t)}</p>`, head = t => `<div class="whyh">${t}</div>`, fold = t => `<details class="whyfull"><summary>How the value was worked out</summary><p>${esc(t)}</p></details>`;
+  if (!s.byRule) { const ai = D.ai?.reasons?.[co]?.[m];
+    return head(v == null ? "No value" : wt ? `Why ${wt}%` : "Why 0%") + (ai && v != null ? p(ai) + `<span class="whysrc">Written by AI from the case data</span>` + head("Precedents behind it") : "") + p(full); }
+  const both = D.rows[m]?.[0] != null && D.rows[m]?.[1] != null;
+  if (v == null || !both) return head("Why 0%") + p(full);
+  const rw = s.ruleW[j], own = s.drivers[co].why[m] || [], ob = co === "a" ? "b" : "a", oth = s.drivers[ob].why[m] || [];
+  const li = (n, l) => l.length ? `<li><b>${esc(n)}:</b> ${esc(l.join("; "))}</li>` : "";
+  const facts = `<ul>${li(D[co].name, own)}${li(D[ob].name, oth)}</ul>`;
+  const base = m === "NAV" ? "" : `The rules start this method at ${BASE_W[m]}%, scale it by how reliable it is for both companies, then make the total 100%: ${rw}%.`;
+  const aiT = s.byAi ? String(s.ai[co]?.[m] || "").trim() : "";
+  return head(`Why ${wt}%`)
+    + (aiT ? p(aiT) + `<span class="whysrc">AI suggestion · ${wt === rw ? `same as FinValue's rules (${rw}%)` : `FinValue's rules alone give ${rw}%`}</span>` : "")
+    + head("Facts considered") + facts + (base ? p(base) : "") + fold(full);
 }
 const val = (m,co) => D.rows[m]?.[co==="a"?0:1] ?? null;
 const avail = co => ORDER.filter(m => val(m,co)!=null);
@@ -1944,10 +1990,10 @@ function loadCase(d, how, found){
   { const mx = co => Math.max(...ORDER.map(m => val(m,co) || 0)) || 1, cell = (m,co) => { const v = val(m,co); return `<td class="num vcell">${v==null ? '<span class="na">NA</span>' : `<span class="vbar" style="--w:${(v/mx(co)*100).toFixed(1)}"></span><span class="vnum">${fmt(v)}</span>`}</td>`; };
     $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td>${cell(m,"a")}${cell(m,"b")}</tr>`).join(""); }
   const rw = co => reportW(co);
-  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">confidence ${suggestFor(D,co).conf}</span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method <span class="mute" style="font-weight:400">· tap for why</span></th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><details class="whyd"><summary><b>${METH[m]}</b></summary><span class="why" data-why="${co}:${m}">${esc(shortReason(m,co))}</span></details></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
-  $("wTables").innerHTML = gapPanel() + wT("a") + wT("b");
+  const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">confidence <span data-conf="${co}">${esc(suggestFor(D,co).conf)}</span></span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method <span class="mute" style="font-weight:400">· tap ⓘ for why</span></th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><button type="button" class="whyb" data-whyb="${co}:${m}" aria-expanded="false" aria-controls="why_${co}_${m}" aria-label="${METH[m]}: why this weight"><b>${METH[m]}</b></button></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested" data-sug="${co}:${i}">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr><tr class="whyrow" id="why_${co}_${m}" hidden><td colspan="${rw(co)?5:4}"><div class="whybox" data-why="${co}:${m}">${whyHTML(m,co)}</div></td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
+  $("wTables").innerHTML = gapPanel() + '<div id="aiWeightBox" role="status"></div>' + wT("a") + wT("b"); paintAiWeights();
   if (found) log(`Opened ${how||"case"}: ${D.b.name} → ${D.a.name}`);
-  paint(); replay(); aiReasons();
+  paint(); replay(); if (!D.arx) aiReasons();   /* a case from annual reports: autoFillCase asks the AI once prices and peers are in */
   setTimeout(autoFillCase, 0);   /* missing VWAP or peers in a case from annual reports: fetch them */
 }
 
@@ -2037,7 +2083,7 @@ function caseContext(){
     annual_report_figures_cr: D.arx?.figs ? Object.fromEntries(Object.entries(D.arx.figs).map(([k,v]) => [k, { transferee: v[0], transferor: v[1] }])) : null };
 }
 const saveCaseAi = d => { if (d?.id && myCases().some(x => x.id === d.id)) saveMyCases(myCases().map(x => x.id === d.id ? d : x)); };
-function applyReasons(){ document.querySelectorAll("[data-why]").forEach(el => { const [co, m] = el.dataset.why.split(":"); el.textContent = shortReason(m, co); }); }
+function applyReasons(){ document.querySelectorAll("[data-why]").forEach(el => { const [co, m] = el.dataset.why.split(":"); el.innerHTML = whyHTML(m, co); }); }
 async function aiReasons(){
   const d = D, key = JSON.stringify([d.rows, suggest("a"), suggest("b")]);
   if (d.ai?.reasonsKey === key) { applyReasons(); return; }
@@ -2048,6 +2094,54 @@ async function aiReasons(){
     d.ai = { ...(d.ai || {}), reasons: { a: out.a, b: out.b }, reasonsKey: key }; saveCaseAi(d);
     if (D === d) { applyReasons(); log(`AI (${AI.name}) wrote the reasons for the suggested weights`); paint(); } }
   catch (e) { console.warn("AI reasons:", e.message); }
+}
+/* ask the AI agent for weights. Runs once per set of figures; the answer is kept with the case, so reopening it gives the same suggestion */
+const aiW = { busy: null, msg: "" };
+function paintAiWeights(){
+  const box = $("aiWeightBox"); if (!box) return;
+  if (!D.arx) { box.innerHTML = ""; return; }
+  const s = suggestFor(D, "a"), list = w => ORDER.map((m, j) => `${METH[m].replace(/ method.*/, "")} ${w[j]}%`).join(", "), b = (k, t) => `<button type="button" class="btn ghost" data-aiw="${k}" style="min-height:32px;padding:0 10px;font-size:13px">${t}</button>`;
+  let h;
+  if (s.byAi) h = `<b>Weights suggested by AI.</b> ${esc(s.ai.summary || "")}<div class="small mute" style="margin-top:4px">FinValue's rules alone: ${esc(list(s.ruleW))}.</div>` + (st.g1 ? "" : `<div style="margin-top:8px">${b("rules", "Use the rule-based weights")}</div>`);
+  else if (s.ai) h = `<b>Rule-based weights in use.</b>` + (st.g1 ? "" : `<div style="margin-top:8px">${b("ai", "Use the AI suggestion")}</div>`);
+  else if (aiW.busy === D) h = "<b>AI is weighing the methods…</b> The rule-based weights are shown until it answers.";
+  else h = `<b>Rule-based weights.</b> ${esc(aiW.msg || "")}` + (st.g1 ? "" : `<div style="margin-top:8px">${b("ask", "Ask AI to suggest weights")}</div>`);
+  box.innerHTML = `<div class="note" style="margin:10px 0">${h}</div>`;
+}
+/* show a new suggestion. The valuer's own numbers are never overwritten: only weights still equal to the old suggestion follow it */
+function refreshSuggestion(before){
+  ["a","b"].forEach(co => sugCache.delete(D.id + "|" + co));
+  if (!st.g1) { if (st.wA.join() === before.a.join()) st.wA = [...suggest("a")]; if (st.wB.join() === before.b.join()) st.wB = [...suggest("b")]; }
+  document.querySelectorAll("[data-sug]").forEach(el => { const [co, i] = el.dataset.sug.split(":"); el.textContent = suggest(co)[+i] + "%"; });
+  document.querySelectorAll("[data-conf]").forEach(el => { el.textContent = suggestFor(D, el.dataset.conf).conf; });
+  applyReasons(); paint(); paintAiWeights();
+}
+async function aiWeights(force){
+  const d = D, run = st;
+  if (!d?.arx || run.g1 || aiW.busy === d) return;
+  const s = suggestFor(d, "a"), ruleW = s.ruleW, key = aiWeightKey(d, ruleW), allowed = ORDER.filter(m => d.rows[m]?.[0] != null && d.rows[m]?.[1] != null);
+  if (s.ai || allowed.length < 2) { if (allowed.length < 2) aiW.msg = "The AI needs at least two methods with a value for both companies."; paintAiWeights(); return; }
+  if (!force && aiW.tried === d.id + key) return;
+  aiW.tried = d.id + key; aiW.msg = ""; aiW.busy = d; paintAiWeights();
+  try {
+    if (!(await aiReady())) throw new Error(`AI is offline (${AI.why}).`);
+    if (!user) throw new Error("Sign in to use the AI suggestion.");
+    /* the ratio, scenarios and current weights are left out, so the AI judges the methods and not the result */
+    const { relative_values, ratio, scenarios, published_ratio, checks, ...ctx } = caseContext();
+    ["transferee_issues_shares", "transferor_merges_in"].forEach((k, n) => { const { suggested_weights, current_weights, nearest_precedents, ...co } = ctx[k], dr = s.drivers[n ? "b" : "a"].why, f = arFacts(d, n ? "b" : "a");
+      ctx[k] = { ...co, rule_drivers: dr, shares_traded_240_days_pct: f.turnover == null ? null : +(f.turnover * 100).toFixed(1), profit_change_pct: f.growth == null ? null : +(f.growth * 100).toFixed(1), return_on_equity_pct: f.roe == null ? null : +(f.roe * 100).toFixed(1), capitalisation_rate_pct: f.cap ?? null,
+        peers: f.pe ? { median_ev_ebitda: f.pe.mult, companies: f.pe.peers.map(p => `${p.name} ${p.m}x`) } : null }; });
+    const out = await aiCall("weights", { context: { note: "company a = transferee_issues_shares, company b = transferor_merges_in", methods_allowed: allowed, rule_based_weights: Object.fromEntries(ORDER.map((m, j) => [m, ruleW[j]])), ...ctx } });
+    if (st !== run || D !== d || run.g1 || key !== aiWeightKey(d, factSuggest(d, "a").w)) return;   /* the case changed meanwhile */
+    const ok = checkAiWeights(d, ruleW, out?.weights);
+    if (ok.error) throw new Error(`The AI's suggestion was refused: ${ok.error}.`);
+    if (!["a","b"].every(co => allowed.every(m => String(out[co]?.[m] || "").trim()))) throw new Error("The AI's suggestion was refused: it gave no reasoning for some methods.");
+    const before = { a: suggest("a"), b: suggest("b") }, txt = co => Object.fromEntries(ORDER.map(m => [m, String(out[co]?.[m] || "").slice(0, 900)]));
+    d.ai = { ...(d.ai || {}), weights: { key, w: Object.fromEntries(ORDER.map((m, j) => [m, ok.w[j]])), confidence: ["High","Medium","Low"].includes(out.confidence) ? out.confidence : null, summary: String(out.summary || "").slice(0, 600), a: txt("a"), b: txt("b"), by: AI.name } };
+    saveCaseAi(d); log(`AI (${AI.name}) suggested weights ${ok.w.join("/")}; FinValue's rules alone give ${ruleW.join("/")}`);
+    aiW.busy = null; refreshSuggestion(before);
+  } catch (e) { if (D === d) aiW.msg = e.message; if (!user) aiW.tried = null; }
+  finally { if (aiW.busy === d) aiW.busy = null; paintAiWeights(); }
 }
 async function aiFairness(){
   if (!st.g1) return;
@@ -2646,6 +2740,7 @@ const SECTOR_PEERS = {
   "Gas distribution": ["GAIL (India)","Petronet LNG","Indraprastha Gas","Mahanagar Gas","Adani Total Gas"],
   "Defence": ["Bharat Electronics","Hindustan Aeronautics","Bharat Dynamics","Mazagon Dock Shipbuilders","Cochin Shipyard","Garden Reach Shipbuilders & Engineers"]
 };
+const RELATED_SECTOR = { "Two-wheelers": "Automobiles", "Automobiles": "Two-wheelers", "Solar & wind equipment": "Electrical & power equipment" };
 /* the sector of a company FinValue already has on its peer lists: surer than counting words in its report */
 const PEER_SECTOR = new Map(Object.entries(SECTOR_PEERS).flatMap(([sec, names]) => names.map(n => [normCo(n), sec])));
 const knownSector = n => PEER_SECTOR.get(normCo(n)) || null;
@@ -2925,10 +3020,10 @@ $("docRows").addEventListener("click", e => { const b = e.target.closest("[data-
   if (D.arx) list.forEach(c => { if (sectors[c] && sectors[c] !== caseSector(c)) D.arx.sectorPick = { ...(D.arx.sectorPick || {}), [c]: sectors[c] }; });
   fetchPeers(list, sectors); });
 /* prices first, then peers: adding a price reloads the case, which must not start a second round alongside the first */
-let autoFilling = false;
+let autoFilling = false, pesBusy = false;
 async function autoFillCase(){
   if (autoFilling) return; autoFilling = true;
-  try { let d; do { d = D; await autoPricesForCase(false); await autoPeersForCase(); } while (D !== d); }   /* another case was opened meanwhile: fill that one too */
+  try { let d; do { d = D; await autoPricesForCase(false); await autoPeersForCase(); } while (D !== d); if (!pesBusy) aiWeights(); }   /* another case was opened meanwhile: fill that one too */
   finally { autoFilling = false; } }
 /* a case built from annual reports fetches any missing peers by itself when it opens (once per company per visit) */
 const peTried = new Set();
@@ -2940,6 +3035,9 @@ async function autoPeersForCase(){
   await fetchPeers(list, Object.fromEntries(list.map(c => [c, caseSector(c)])), true);
 }
 async function fetchPeers(list, sectors, auto){
+  pesBusy = true; try { await fetchPeersNow(list, sectors, auto); } finally { pesBusy = false; }
+  if (!auto) autoFillCase(); }   /* both companies' peers are in: now the AI can weigh the methods */
+async function fetchPeersNow(list, sectors, auto){
   const d = D;
   const say = (cls, t) => { const out = $("autoPeMsg"); if (out) { out.className = "small " + cls; out.textContent = t; } };
   if (st.g1) { say("fail", "The weights are already approved at Gate 1. Start the case again to add peers."); return; }
@@ -2963,7 +3061,7 @@ async function fetchPeers(list, sectors, auto){
       await applyPeers(c, file, (cls, t) => { if (cls === "fail") err = t; }, auto);
       if (err) { log(`${who} peers: ${err}`); problems.push(`${who}: ${/negative equity/i.test(err) ? "not used (negative value)" : err.replace(/\s*\(.*?\)/g,"")}`); } else {
         const basis = String(D.arx?.basis?.[i] || "");
-        done.push(`${who}: ${got.n} peers${got.consolidated && /standalone/i.test(basis) ? " (consolidated vs standalone)" : ""}`);
+        done.push(`${who}: ${got.n} peers${got.related ? ` (incl. ${got.related.toLowerCase()})` : ""}${got.consolidated && /standalone/i.test(basis) ? " (consolidated vs standalone)" : ""}`);
         if (got.noPrice.length || got.flagged.length) log(`${who} peers left out: ${[...got.noPrice, ...got.flagged].join(", ")}`);
         log(`Fetched ${who.toLowerCase()} peers automatically (${sector}): ${got.n} companies, data from ${got.srcs.join(" and ")}`); }
     } catch (err) { problems.push(`${who}: ${err.message || err}`); }
@@ -3294,7 +3392,7 @@ function buildPdf(){
   /* 4 weights and reasons */
   h1("4. Basis of weights: why each weight was taken");
   para(suggestFor(D,"a").byRule
-    ? "The weights below follow from the two companies' own facts, taken from their annual reports: whether the shares are listed and a market price was provided, which earnings-based methods have a value, whether each business carries on after the merger, and what the profit and equity figures show. The same rule is applied to both companies so that methods both have are weighted alike. The Registered Valuer approves or changes each weight at Gate 1."
+    ? (suggestFor(D,"a").byAi ? `The weights below were suggested by an AI model (${suggestFor(D,"a").ai.by}) from the two companies' facts, starting from FinValue's rule-based weights (${wf(suggestFor(D,"a").ruleW)}) and limited to ${AI_W_MAX} points either way. ` : "") + "The rule-based weights follow from the two companies' own facts, taken from their annual reports: whether the shares are listed and a market price was provided, which earnings-based methods have a value, whether each business carries on after the merger, and what the profit and equity figures show. The same rule is applied to both companies so that methods both have are weighted alike. The Registered Valuer approves or changes each weight at Gate 1."
     : "For each company FinValue suggests weights from the five most similar companies in its library of 20 published Indian merger valuations, leaving the case being valued out. The Registered Valuer approves or changes each weight at Gate 1. The reasons below combine the precedents' valuers' reasoning and, for published cases, this case's own report.", 9.2, mute);
   ["a","b"].forEach(co => { const s = suggestFor(D, co), wv = co==="a"?st.wA:st.wB;
     h2(`${co==="a"?"4.1":"4.2"} ${D[co].name} (${co==="a"?"transferee":"transferor"}) - suggestion confidence ${s.conf}`);
@@ -3415,13 +3513,21 @@ $("dlRep").addEventListener("click", () => {
 });
 
 
+$("wTables").addEventListener("click", e => {
+  const w = e.target.closest("[data-whyb]");
+  if (w) { const row = $(w.getAttribute("aria-controls")); row.hidden = !row.hidden; w.setAttribute("aria-expanded", String(!row.hidden)); return; }
+  const b = e.target.closest("[data-aiw]"); if (!b || st.g1) return;
+  if (b.dataset.aiw === "ask") return aiWeights(true);
+  const before = { a: suggest("a"), b: suggest("b") }; D.ai.weights.off = b.dataset.aiw === "rules"; saveCaseAi(D);
+  log(b.dataset.aiw === "rules" ? "Switched to the rule-based weights" : "Switched to the AI's weights"); refreshSuggestion(before);
+});
 $("wTables").addEventListener("input", e => {
   const t = e.target; if (!t.dataset.co || st.g1) return;
   (t.dataset.co==="a" ? st.wA : st.wB)[+t.dataset.i] = Math.max(0, Math.min(100, +t.value || 0));
   paint();
 });
 $("g1name").addEventListener("input", paint); $("g1tick").addEventListener("change", paint);
-$("g1btn").addEventListener("click", () => { st.g1 = true; st.by = $("g1name").value.trim(); log(`Gate 1 approved by ${st.by}: ${D.a.name} ${st.wA.join("/")}, ${D.b.name} ${st.wB.join("/")}`); paint(); aiFairness(); $("step4").scrollIntoView({behavior:"smooth"}); });
+$("g1btn").addEventListener("click", () => { st.g1 = true; st.by = $("g1name").value.trim(); log(`Gate 1 approved by ${st.by}: ${D.a.name} ${st.wA.join("/")}, ${D.b.name} ${st.wB.join("/")}`); paint(); paintAiWeights(); aiFairness(); $("step4").scrollIntoView({behavior:"smooth"}); });
 document.querySelectorAll(".chk").forEach(c => c.addEventListener("change", paint));
 $("g2btn").addEventListener("click", () => { st.g2 = true; log(`Gate 2 signed by ${st.by}: final ratio ${$("ratioBig").textContent}. Run locked.`); paint(); $("step6").scrollIntoView({behavior:"smooth"}); });
 $("reset").addEventListener("click", () => { loadCase(D, "again"); $("gate1").scrollIntoView({behavior:"smooth"}); });

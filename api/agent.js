@@ -77,6 +77,14 @@ const TOOLS = {
   reasons: { name: "weight_reasons", description: "Give the reason for each method's suggested weight, for both companies.",
     input_schema: { type: "object", required: ["a", "b"], properties: Object.fromEntries(["a", "b"].map(co => [co, { type: "object", required: ["MP", "CCM", "DCF", "ECV", "NAV"],
       properties: Object.fromEntries(["MP", "CCM", "DCF", "ECV", "NAV"].map(m => [m, { type: "string" }])) }])) } },
+  weights: { name: "suggest_weights", description: "Suggest one weight per valuation method, used for both companies, with the reasoning.",
+    input_schema: { type: "object", required: ["weights", "confidence", "summary", "a", "b"], properties: {
+      weights: { type: "object", required: ["MP", "CCM", "DCF", "ECV", "NAV"], description: "percent, multiples of 5, total exactly 100",
+        properties: Object.fromEntries(["MP", "CCM", "DCF", "ECV", "NAV"].map(m => [m, { type: "integer" }])) },
+      confidence: { type: "string", enum: ["High", "Medium", "Low"] },
+      summary: { type: "string", description: "1 or 2 sentences: the main judgement behind the weights" },
+      ...Object.fromEntries(["a", "b"].map(co => [co, { type: "object", description: `reasoning for company ${co}`, required: ["MP", "CCM", "DCF", "ECV", "NAV"],
+        properties: Object.fromEntries(["MP", "CCM", "DCF", "ECV", "NAV"].map(m => [m, { type: "string" }])) }])) } } },
   listing: { name: "pick_listing", description: "Pick which exchange listing (if any) is this company's equity share.",
     input_schema: { type: "object", required: ["isin", "confidence", "reason"], properties: {
       isin: { type: "string", description: "the ISIN of one candidate exactly as given, or empty string if none is this company" },
@@ -102,6 +110,15 @@ Rules:
 - In issues, check: total equity = share capital + other equity; profit before tax − total tax = profit for the year (explain discontinued operations or associates if not); profit ÷ EPS ≈ equity shares outstanding (share capital ÷ face value); the unit is consistent; anything unusual (exceptional items, a demerger, losses, very large other income). Keep each note to one sentence.`,
   reasons: `You assist a Registered Valuer in India who is fixing method weights for a merger share exchange ratio (methods: MP market price/VWAP, CCM comparable companies EV/EBITDA, DCF, ECV earnings capitalisation, NAV net asset value).
 For each company and method, write ONE sentence (max 35 words) explaining why the suggested weight fits this company: listing and trading frequency, profitability, asset-heaviness, holding company, data quality, closeness to precedents. If the weight is 0 say why the method is not adopted. If the method has no value, say so. Plain English, no hedging, no invented facts: use only what the case data says.`,
+  weights: `You assist a Registered Valuer in India who is fixing method weights for a merger share exchange ratio (methods: MP market price/VWAP, CCM comparable companies EV/EBITDA, DCF, ECV earnings capitalisation, NAV net asset value). You suggest; the valuer decides.
+You get each company's facts, the value per share under each method, and weights worked out by fixed rules with what drove them. Judge how reliable each method is for THESE two companies and suggest weights.
+Hard rules:
+- One weight per method, the same for both companies, so the ratio compares like with like. Multiples of 5. Total exactly 100.
+- Weight only the methods listed in "methods_allowed"; every other method is 0.
+- No weight may differ from the rule-based weight by more than 20 points. Differ from the rules only for a reason in the case data; agreeing with them is fine.
+- Judge the evidence, not the outcome: never pick weights because they favour one company or move the ratio.
+What matters: how heavily the shares trade; whether profit is stable, volatile or includes one-off items; whether the DCF rests on management projections or on one year's figures; how many peers there are, whether they are really in the same business and how far their multiples spread; whether a method's value is far away from the others (a sign its inputs need care); holding or financial companies; return on equity against the capitalisation rate.
+For each company and method write 2 to 3 short sentences (max 60 words): why the weight is that size for this company, quoting the figures that matter, and what limits the method here. If the weight is 0, say why. If it differs from the rule-based weight, say what moved it. Plain English. Use only the case data; never invent facts, laws or numbers.`,
   fairness: `You review a share exchange ratio computed for an Indian merger, as an assistant to a Registered Valuer. This is NOT the statutory fairness opinion (that comes from a SEBI-registered merchant banker).
 Judge from the case data only: arithmetic, consistency of dates/currency/methods between the two companies, whether the approved weights are reasonable for each company's facts, the spread of method values, where the ratio sits in the scenario range, the published ratio if any, and anything the valuer should double-check.
 Give 3 to 6 points, each with a short title, ok true/false, and one or two sentences of detail. Verdict "Fair" only if nothing material needs review.`,
@@ -295,8 +312,8 @@ async function run(task, b) {
     return ai({ kind: "main", system: SYSTEM.read, tool: TOOLS.read, maxTokens: 4000, messages: msg(join(12000)),
       compact: msg(join(Math.floor(GROQ_MAX_CHARS / list.length)).slice(0, GROQ_MAX_CHARS)) });
   }
-  if (task === "reasons" || task === "fairness") {
-    return ai({ kind: "main", system: SYSTEM[task], tool: TOOLS[task], maxTokens: task === "reasons" ? 2500 : 2000,
+  if (task === "reasons" || task === "fairness" || task === "weights") {
+    return ai({ kind: "main", system: SYSTEM[task], tool: TOOLS[task], maxTokens: task === "fairness" ? 2000 : task === "weights" ? 3500 : 2500,
       messages: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), 30000)}` }],
       compact: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), GROQ_MAX_CHARS)}` }] });
   }

@@ -6,8 +6,8 @@ const cut=(a,b)=>{const i=html.indexOf(a), j=html.indexOf(b,i); if(i<0||j<0) thr
 const fmtLine = html.match(/const fmt = [^\n]*\n/)[0];
 eval(fmtLine.replace("const fmt","global.fmt") );
 global.sum = w => w.reduce((a,b)=>a+b,0);
-const src = cut("const ORDER","/* FinValue case library") + cut("const FEAT_W","/* Annual-report cases") + "const LIBRARY=[];" + cut("function arFacts","/* what's still missing") + cut("/* How reliable each method","/* one line on screen") + cut("function arValues","/* share price history") + cut("function parsePeersCSV","/* words that mark");
-eval(src + ";Object.assign(global,{factSuggest,factReason,methodFactors,parsePeersCSV,ORDER,METH,arValues,suggestFor,sugCache});");
+const src = cut("const ORDER","/* FinValue case library") + cut("const FEAT_W","/* Annual-report cases") + "const LIBRARY=[];" + cut("function arFacts","/* what's still missing") + cut("/* How reliable each method","function reason(m, co){") + cut("function arValues","/* share price history") + cut("function parsePeersCSV","/* words that mark");
+eval(src + ";Object.assign(global,{factSuggest,factReason,methodFactors,parsePeersCSV,ORDER,METH,arValues,suggestFor,sugCache,checkAiWeights,withAiWeights,aiWeightKey});");
 global.esc = s => s;
 function mk(id, A, B){ // A,B: {pat,patPrev,pbt,fin,dep,oi,equity,debt,cash,shares,vwap,turn,n240,peers,fin_,holding}
   const figs={}; ["pat","patPrev","pbt","fin","dep","oi","equity","debt","cash","shares"].forEach(k=>figs[k]=[A[k],B[k],"",""]);
@@ -36,4 +36,17 @@ ok(new Set(Object.values(W).map(w => w.a.join())).size === 3, "different cases g
 ok(W.thin.a[0] < W.eicher.a[0], "thinly traded shares lower the market price weight");
 ok(W.thin.a[4] > 0 && W.eicher.a[4] === 0, "a bank gets weight on net asset value; a high-return going concern doesn't");
 ok(W.ril.a[4] > 0, "return on equity below the capitalisation rate gives book value some weight");
+/* AI suggestions: used only inside the limits, and only for the figures they were made for */
+{ const c = cases[0], rule = factSuggest(c, "a").w, O = w => Object.fromEntries(ORDER.map((m, j) => [m, w[j]]));
+  const hi = rule.indexOf(Math.max(...rule)), lo = rule.findIndex((v, j) => j !== hi && v > 0), mv = n => rule.map((v, j) => j === hi ? v - n : j === lo ? v + n : v);
+  ok(!checkAiWeights(c, rule, O(mv(5))).error, "AI weights 5 points from the rules are accepted");
+  ok(!!checkAiWeights(c, rule, O(mv(25))).error, "AI weights more than 20 points from the rules are refused");
+  ok(!!checkAiWeights(c, rule, O(rule.map((v, j) => j === hi ? v + 5 : v))).error, "AI weights that don't total 100 are refused");
+  ok(!!checkAiWeights(c, rule, O(rule.map((v, j) => j === hi ? v - 3 : j === lo ? v + 3 : v))).error, "AI weights that aren't multiples of 5 are refused");
+  const c2 = { ...c, rows: { ...c.rows, CCM: [null, 5] } }, r2 = factSuggest(c2, "a").w, h2 = r2.indexOf(Math.max(...r2));
+  ok(!!checkAiWeights(c2, r2, O(r2.map((v, j) => ORDER[j] === "CCM" ? 5 : j === h2 ? v - 5 : v))).error, "AI can't weight a method one company has no value for");
+  c.ai = { weights: { key: aiWeightKey(c, rule), w: O(mv(5)), a: {}, b: {} } };
+  ok(withAiWeights(c, factSuggest(c, "a")).w.join() === mv(5).join(), "an accepted AI suggestion replaces the rule-based one");
+  c.ai.weights.off = true; ok(withAiWeights(c, factSuggest(c, "a")).w.join() === rule.join(), "the valuer can switch back to the rules");
+  c.ai.weights = { ...c.ai.weights, off: false, key: "old figures" }; ok(!withAiWeights(c, factSuggest(c, "a")).byAi, "a suggestion for old figures is dropped"); }
 console.log(failed ? `\n${failed} failed` : "\nall weight tests pass"); process.exit(failed ? 1 : 0);
