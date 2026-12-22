@@ -89,6 +89,8 @@ const TOOLS = {
     input_schema: { type: "object", required: ["summary", "points"], properties: { summary: { type: "string", description: "1 or 2 sentences" },
       points: { type: "array", description: "0 to 5 points, most important first", items: { type: "object", required: ["title", "severity", "detail", "action"], properties: {
         title: { type: "string" }, severity: { type: "string", enum: ["high", "normal"] }, detail: { type: "string" }, action: { type: "string" } } } } } } },
+  board: { name: "board_summary", description: "Write the Board's summary of a merger share exchange ratio and explain what moves it.",
+    input_schema: { type: "object", required: ["summary", "drivers"], properties: { summary: { type: "string", description: "120 to 180 words in 3 short paragraphs separated by a blank line" }, drivers: { type: "string", description: "2 to 3 sentences" } } } },
   sector: { name: "company_sector", description: "Say which sector an Indian company's main business is in.",
     input_schema: { type: "object", required: ["sector", "confidence"], properties: { sector: { type: "string", enum: SECTORS }, confidence: { type: "string", enum: ["High", "Medium", "Low"] } } } },
   listing: { name: "pick_listing", description: "Pick which exchange listing (if any) is this company's equity share.",
@@ -128,6 +130,10 @@ For each company and method write 2 to 3 short sentences (max 60 words): why the
   review: `You review the inputs of an Indian merger valuation case for a Registered Valuer, before the weights are approved. Look for figures that can't be right or need explaining.
 Test in particular: shares used against profit ÷ EPS (a large gap means a misread figure, and every value per share is wrong by that factor); more than about 300% of shares traded in 240 days (usually a wrong share count); one method's value far from the others for the same company; peers that aren't in the same business or whose multiples spread widely; profit after tax above profit before tax; prices that end well before the valuation date; negative or tiny EBITDA; different bases or dates for the two companies.
 Rules: use only the case data and quote the figures. Do the arithmetic before you claim something. Severity "high" only if the ratio could be materially wrong. "action" says exactly what to look at or correct. Don't repeat a point, don't pad: if nothing looks wrong, say so and give no points. Never suggest a ratio or say the case is approved. Plain English, each detail under 45 words.`,
+  board: `You help a Registered Valuer in India explain a merger share exchange ratio to company directors who aren't valuers.
+"summary": paragraph 1, the ratio in plain words (who gives and who gets what) and the relative values behind it; paragraph 2, which methods carried the most weight and how far the ratio moves under the other weightings; paragraph 3, what the Board should ask about: the checks to explain and any concern in the fairness review. State problems plainly; don't reassure.
+"drivers": which one or two values move the ratio most, in which direction, and what that means for how carefully they should be checked.
+Rules: use only numbers given in the data, copied exactly; do no arithmetic of your own and cite no laws or sections. Don't recommend approving or rejecting, and don't call the ratio fair. Plain English, short sentences, no headings or bullets.`,
   sector: `You classify Indian companies by main business. Choose one sector from the list. Answer confidence "High" only if you clearly know this exact company or its name states its business. If you don't know the company, it is a holding company, a bank or lender, or no listed sector fits, answer "Other". Never guess.`,
   fairness: `You review a share exchange ratio computed for an Indian merger, as an assistant to a Registered Valuer. This is NOT the statutory fairness opinion (that comes from a SEBI-registered merchant banker).
 Judge from the case data only: arithmetic, consistency of dates/currency/methods between the two companies, whether the approved weights are reasonable for each company's facts, the spread of method values, where the ratio sits in the scenario range, the published ratio if any, and anything the valuer should double-check.
@@ -322,7 +328,7 @@ async function run(task, b) {
     return ai({ kind: "main", system: SYSTEM.read, tool: TOOLS.read, maxTokens: 4000, messages: msg(join(12000)),
       compact: msg(join(Math.floor(GROQ_MAX_CHARS / list.length)).slice(0, GROQ_MAX_CHARS)) });
   }
-  if (task === "reasons" || task === "fairness" || task === "weights" || task === "review") {
+  if (task === "reasons" || task === "fairness" || task === "weights" || task === "review" || task === "board") {
     return ai({ kind: "main", system: SYSTEM[task], tool: TOOLS[task], maxTokens: task === "fairness" ? 2000 : task === "weights" ? 3500 : 2500,
       messages: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), 30000)}` }],
       compact: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), GROQ_MAX_CHARS)}` }] });
