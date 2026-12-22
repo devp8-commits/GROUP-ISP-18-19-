@@ -82,7 +82,12 @@ The free quota resets daily (midnight Pacific time); until then FinValue runs ru
 
 If Gemini is busy, down or out of its daily free quota, the agent asks Groq instead (model `openai/gpt-oss-120b`, falling back to `llama-3.3-70b-versatile`; change with `GROQ_MODEL`).
 Groq's free tier allows only a few thousand tokens a minute, so it gets a shorter version of long report pages and may read fewer figures than Gemini.
-Order tried: Gemini → Claude → Groq, skipping any without a key (`AI_PROVIDER` picks which goes first). Only when every one fails does FinValue fall back to its rule-based results.
+#### Add OpenRouter as a last backup
+1. Go to https://openrouter.ai, create an API key, and copy it.
+2. Vercel → Settings → Environment Variables: add `OPENROUTER_API_KEY`. Redeploy.
+3. `/api/agent` should now list `"OpenRouter"` among the backups. The model is `openrouter/free` by default; change it with `OPENROUTER_MODEL`.
+
+Order tried: Gemini → Claude → Groq → OpenRouter, skipping any without a key (`AI_PROVIDER` picks which goes first). Only when every one fails does FinValue fall back to its rule-based results.
 
 #### Switch to Claude later (paid)
 Add `ANTHROPIC_API_KEY` from https://console.anthropic.com (add credits and set a spend limit there) and set `AI_PROVIDER=claude`, then redeploy.

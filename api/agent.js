@@ -5,10 +5,12 @@
    Vercel → Project → Settings → Environment Variables (set at least one key; every key set becomes a backup for the one before):
      GEMINI_API_KEY      Google Gemini key from aistudio.google.com (free tier)            - tried first
      ANTHROPIC_API_KEY   Claude key from console.anthropic.com (paid)                       - tried next
-     GROQ_API_KEY        Groq key from console.groq.com (free tier, smaller limits)         - backup, tried last (the name GROQ_API also works)
-     AI_PROVIDER         (optional) "gemini", "claude" or "groq": which one to try first
+     GROQ_API_KEY        Groq key from console.groq.com (free tier, smaller limits)         - tried after Claude (the name GROQ_API also works)
+     OPENROUTER_API_KEY  OpenRouter key from openrouter.ai (free models available)          - last backup, tried after Groq
+     AI_PROVIDER         (optional) "gemini", "claude", "groq" or "openrouter": which one to try first
      FINVALUE_MODEL / FINVALUE_CHAT_MODEL   (optional) model of the first provider (defaults below)
      GROQ_MODEL          (optional) Groq model, default openai/gpt-oss-120b
+     OPENROUTER_MODEL    (optional) OpenRouter model, default openrouter/free
      ALLOWED_ORIGINS     (optional) extra sites allowed to call this, comma-separated (the Vercel site itself is always allowed)
      SUPABASE_URL, SUPABASE_ANON_KEY (optional) default to the project in index.html
 
@@ -21,11 +23,13 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIs
 const P = {
   gemini: { name: "Gemini", key: () => process.env.GEMINI_API_KEY, main: "gemini-3.8-flash", chat: "gemini-3.8-flash" },
   claude: { name: "Claude", key: () => process.env.ANTHROPIC_API_KEY, main: "claude-sonnet-5-5", chat: "claude-haiku-5-5" },
-  groq:   { name: "Groq",   key: () => process.env.GROQ_API_KEY || process.env.GROQ_API, main: process.env.GROQ_MODEL || "openai/gpt-oss-120b", chat: process.env.GROQ_MODEL || "openai/gpt-oss-120b" }
+  groq:   { name: "Groq",   key: () => process.env.GROQ_API_KEY || process.env.GROQ_API, main: process.env.GROQ_MODEL || "openai/gpt-oss-120b", chat: process.env.GROQ_MODEL || "openai/gpt-oss-120b" },
+  openrouter: { name: "OpenRouter", key: () => process.env.OPENROUTER_API_KEY, main: process.env.OPENROUTER_MODEL || "openrouter/free", chat: process.env.OPENROUTER_MODEL || "openrouter/free" }
 };
 const CHAIN = () => { const first = String(process.env.AI_PROVIDER || "").toLowerCase();
-  return [...new Set([first, "gemini", "claude", "groq"])].filter(k => P[k] && P[k].key()); };
-const modelFor = (k, kind, isFirst) => isFirst && k !== "groq" && process.env[kind === "chat" ? "FINVALUE_CHAT_MODEL" : "FINVALUE_MODEL"] || P[k][kind];
+  return [...new Set([first, "gemini", "claude", "groq", "openrouter"])].filter(k => P[k] && P[k].key()); };
+/* only the first provider in the chain takes FINVALUE_MODEL; Groq and OpenRouter always use their own model setting */
+const modelFor = (k, kind, isFirst) => isFirst && !["groq", "openrouter"].includes(k) && process.env[kind === "chat" ? "FINVALUE_CHAT_MODEL" : "FINVALUE_MODEL"] || P[k][kind];
 const GEMINI_FALLBACK = "gemini-3.6-flash";   /* used if the default model isn't available to the key, or its daily quota is used up (2.5 models now return 404) */
 const GEMINI_LITE = "gemini-3.5-flash-lite";   /* last Gemini try: a lighter model with a larger free daily quota */
 const GROQ_FALLBACK = "llama-3.3-70b-versatile";
@@ -141,10 +145,11 @@ const TOTAL_MS = 54000, CHAT_MS = 12000, TASK_MS = 35000, KEEP_MS = 12000;
 async function ai({ kind, compact, ...args }) {
   const chain = CHAIN(), end = Date.now() + TOTAL_MS; let lastErr = null, allOff = true;
   for (let i = 0; i < chain.length; i++) {
-    const k = chain[i], fn = { gemini, claude, groq }[k];
+    const k = chain[i], fn = { gemini, claude, groq, openrouter }[k];
     const left = end - Date.now(), ms = Math.max(1000, i < chain.length - 1 ? Math.min(kind === "chat" ? CHAT_MS : TASK_MS, left - KEEP_MS) : left), signal = AbortSignal.timeout(ms);
     try {
-      const out = await fn({ ...args, ...(k === "groq" && compact ? { messages: compact } : {}), model: modelFor(k, kind, i === 0), signal });
+      /* the shorter (compact) prompt goes to the two free tiers with small token limits */
+      const out = await fn({ ...args, ...((k === "groq" || k === "openrouter") && compact ? { messages: compact } : {}), model: modelFor(k, kind, i === 0), signal });
       return { out, by: P[k].name, backup: i > 0 };
     } catch (err) { const e = signal.aborted ? new Error(`${P[k].name} took too long to answer (over ${Math.round(ms / 1000)} s)`) : err;
       console.error(`${P[k].name} failed:`, e.message); lastErr = e; allOff = allOff && !!e.off; }
@@ -179,6 +184,31 @@ async function groq({ model, system, messages, tool, maxTokens, signal }) {
     if (attempt < 1) await new Promise(ok => setTimeout(ok, 2500)); else throw new Error(`Groq is busy or down (${r.status})`);
   }
   throw new Error(`Groq API error ${last}`);
+}
+
+/* OpenRouter (OpenAI-compatible): the last backup. Free models differ in JSON support, so the schema is put in the
+   system prompt and the reply is parsed; a daily-quota or key error tells the page to stop using the AI for now */
+async function openrouter({ model, system, messages, tool, maxTokens, signal }) {
+  const sys = tool ? `${system}\n\nReply ONLY with a JSON object for "${tool.name}" (${tool.description}) matching this JSON schema:\n${JSON.stringify(tool.input_schema)}` : system;
+  let last = "";
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const r = await timed(`openrouter ${model}`, fetch("https://openrouter.ai/api/v1/chat/completions", { method: "POST", signal,
+      headers: { authorization: `Bearer ${P.openrouter.key()}`, "content-type": "application/json" },
+      body: JSON.stringify({ model, messages: [{ role: "system", content: sys }, ...messages], temperature: 0.2, max_tokens: Math.max(maxTokens * 2, 6000) }) }));
+    if (r.ok) {
+      const j = await r.json(), text = String(j.choices?.[0]?.message?.content || "").trim();
+      if (j.error || !text) { last = `${j.error?.message || "empty answer"}`; break; }
+      if (!tool) return text;
+      try { return JSON.parse(text.replace(/^```(json)?\s*|\s*```$/g, "")); } catch (e) { last = "the AI's JSON couldn't be read"; break; }
+    }
+    const txt = (await r.text()).slice(0, 400); last = `${r.status} ${txt}`;
+    if (r.status === 401 || r.status === 403) throw off("The OpenRouter API key on the server is invalid. Replace OPENROUTER_API_KEY in Vercel.");
+    if (r.status === 402) throw off("OpenRouter credits are used up. Top up OpenRouter or use a free model.");
+    if (r.status === 429 && /per.?day|daily|credits?/i.test(txt)) throw off("The free OpenRouter quota for today is used up.");
+    if (![429, 500, 502, 503, 504].includes(r.status)) throw new Error(`OpenRouter API error ${last}`);
+    if (attempt < 1) await new Promise(ok => setTimeout(ok, 2500)); else throw new Error(`OpenRouter is busy or down (${r.status})`);
+  }
+  throw new Error(`OpenRouter API error ${last}`);
 }
 
 /* Google Gemini: structured output via a JSON schema. The REST field names changed over time, so it tries the
