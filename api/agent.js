@@ -134,28 +134,33 @@ function allowed(id) {
 }
 
 const off = msg => Object.assign(new Error(msg), { code: 503, off: true });
+/* time limits: a provider that hangs must not use up Vercel's 60 s, or the backup never gets a turn.
+   A provider with a backup behind it gets 12 s for chat and 35 s for longer tasks (reading reports, reviews); the last one gets the time left. */
+const TOTAL_MS = 54000, CHAT_MS = 12000, TASK_MS = 35000, KEEP_MS = 12000;
 /* try each configured provider in turn; the answer says which one replied */
 async function ai({ kind, compact, ...args }) {
-  const chain = CHAIN(); let lastErr = null, allOff = true;
+  const chain = CHAIN(), end = Date.now() + TOTAL_MS; let lastErr = null, allOff = true;
   for (let i = 0; i < chain.length; i++) {
     const k = chain[i], fn = { gemini, claude, groq }[k];
+    const left = end - Date.now(), ms = Math.max(1000, i < chain.length - 1 ? Math.min(kind === "chat" ? CHAT_MS : TASK_MS, left - KEEP_MS) : left), signal = AbortSignal.timeout(ms);
     try {
-      const out = await fn({ ...args, ...(k === "groq" && compact ? { messages: compact } : {}), model: modelFor(k, kind, i === 0) });
+      const out = await fn({ ...args, ...(k === "groq" && compact ? { messages: compact } : {}), model: modelFor(k, kind, i === 0), signal });
       return { out, by: P[k].name, backup: i > 0 };
-    } catch (e) { console.error(`${P[k].name} failed:`, e.message); lastErr = e; allOff = allOff && !!e.off; }
+    } catch (err) { const e = signal.aborted ? new Error(`${P[k].name} took too long to answer (over ${Math.round(ms / 1000)} s)`) : err;
+      console.error(`${P[k].name} failed:`, e.message); lastErr = e; allOff = allOff && !!e.off; }
   }
   if (chain.length > 1 && lastErr) throw Object.assign(new Error(`${lastErr.message} (all AI services failed: ${chain.map(k => P[k].name).join(", ")})`), { code: allOff ? 503 : 502, off: allOff });
   throw lastErr || off("No AI API key is set on the server.");
 }
 
 /* Groq (OpenAI-compatible): JSON schema output, falling back to JSON object mode, then to a second model */
-async function groq({ model, system, messages, tool, maxTokens }) {
+async function groq({ model, system, messages, tool, maxTokens, signal }) {
   const sys = tool ? `${system}\n\nReply ONLY with a JSON object for "${tool.name}" (${tool.description}) matching this JSON schema:\n${JSON.stringify(tool.input_schema)}` : system;
   const formats = tool ? [{ type: "json_schema", json_schema: { name: tool.name, strict: false, schema: tool.input_schema } }, { type: "json_object" }] : [null];
   const models = [model, ...(model !== GROQ_FALLBACK && !process.env.GROQ_MODEL ? [GROQ_FALLBACK] : [])];
   let last = "";
   models: for (const mdl of models) for (const fmt of formats) for (let attempt = 0; attempt < 2; attempt++) {
-    const r = await timed(`groq ${mdl} ${fmt?.type || "text"}`, fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST",
+    const r = await timed(`groq ${mdl} ${fmt?.type || "text"}`, fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", signal,
       headers: { authorization: `Bearer ${P.groq.key()}`, "content-type": "application/json" },
       body: JSON.stringify({ model: mdl, messages: [{ role: "system", content: sys }, ...messages], temperature: 0.2, max_completion_tokens: Math.max(maxTokens * 2, 6000), ...(fmt ? { response_format: fmt } : {}) }) }));
     if (r.ok) {
@@ -178,7 +183,7 @@ async function groq({ model, system, messages, tool, maxTokens }) {
 
 /* Google Gemini: structured output via a JSON schema. The REST field names changed over time, so it tries the
    current format, then the older one, then plain JSON mode with the schema in the prompt. */
-async function gemini({ model, system, messages, tool, maxTokens }) {
+async function gemini({ model, system, messages, tool, maxTokens, signal }) {
   const contents = messages.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
   const sys = tool ? `${system}\n\nReply ONLY with a JSON object for "${tool.name}" (${tool.description}) matching this JSON schema:\n${JSON.stringify(tool.input_schema)}` : system;
   const formats = tool ? [
@@ -188,7 +193,7 @@ async function gemini({ model, system, messages, tool, maxTokens }) {
   const models = process.env.FINVALUE_MODEL ? [model] : [...new Set([model, GEMINI_FALLBACK, GEMINI_LITE])];
   let last = "", think = true, quotaOut = false, missing = [];   /* low thinking keeps answers fast enough for Vercel's time limit; dropped if a model rejects it */
   models: for (const mdl of models) for (let f = 0; f < formats.length; f++) for (let attempt = 0; attempt < 3; attempt++) {
-    const r = await timed(`gemini ${mdl} f${f}${think ? " low" : ""}`, fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`, { method: "POST",
+    const r = await timed(`gemini ${mdl} f${f}${think ? " low" : ""}`, fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`, { method: "POST", signal,
       headers: { "x-goog-api-key": process.env.GEMINI_API_KEY, "content-type": "application/json" },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { maxOutputTokens: Math.max(maxTokens * 2, 8192), temperature: 0.2,
         ...(think ? { thinkingConfig: { thinkingLevel: "low" } } : {}), ...formats[f] } }) }));
@@ -214,12 +219,12 @@ async function gemini({ model, system, messages, tool, maxTokens }) {
   throw new Error(`Gemini API error ${last}${missing.length ? ` (${missing.join(", ")} not available to this key)` : ""}`);
 }
 
-async function claude({ model, system, messages, tool, maxTokens }) {
+async function claude({ model, system, messages, tool, maxTokens, signal }) {
   const body = { model, max_tokens: maxTokens, system, messages };
   if (tool) { body.tools = [tool]; body.tool_choice = { type: "tool", name: tool.name }; }
   let last = "";
   for (let attempt = 0; attempt < 3; attempt++) {
-    const r = await timed(`claude ${model}`, fetch("https://api.anthropic.com/v1/messages", { method: "POST",
+    const r = await timed(`claude ${model}`, fetch("https://api.anthropic.com/v1/messages", { method: "POST", signal,
       headers: { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" }, body: JSON.stringify(body) }));
     if (r.ok) {
       const j = await r.json();
