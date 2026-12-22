@@ -85,6 +85,12 @@ const TOOLS = {
       summary: { type: "string", description: "1 or 2 sentences: the main judgement behind the weights" },
       ...Object.fromEntries(["a", "b"].map(co => [co, { type: "object", description: `reasoning for company ${co}`, required: ["MP", "CCM", "DCF", "ECV", "NAV"],
         properties: Object.fromEntries(["MP", "CCM", "DCF", "ECV", "NAV"].map(m => [m, { type: "string" }])) }])) } } },
+  review: { name: "review_inputs", description: "Review a merger valuation case's inputs and list what the valuer should check.",
+    input_schema: { type: "object", required: ["summary", "points"], properties: { summary: { type: "string", description: "1 or 2 sentences" },
+      points: { type: "array", description: "0 to 5 points, most important first", items: { type: "object", required: ["title", "severity", "detail", "action"], properties: {
+        title: { type: "string" }, severity: { type: "string", enum: ["high", "normal"] }, detail: { type: "string" }, action: { type: "string" } } } } } } },
+  sector: { name: "company_sector", description: "Say which sector an Indian company's main business is in.",
+    input_schema: { type: "object", required: ["sector", "confidence"], properties: { sector: { type: "string", enum: SECTORS }, confidence: { type: "string", enum: ["High", "Medium", "Low"] } } } },
   listing: { name: "pick_listing", description: "Pick which exchange listing (if any) is this company's equity share.",
     input_schema: { type: "object", required: ["isin", "confidence", "reason"], properties: {
       isin: { type: "string", description: "the ISIN of one candidate exactly as given, or empty string if none is this company" },
@@ -119,6 +125,10 @@ Hard rules:
 - Judge the evidence, not the outcome: never pick weights because they favour one company or move the ratio.
 What matters: how heavily the shares trade; whether profit is stable, volatile or includes one-off items; whether the DCF rests on management projections or on one year's figures; how many peers there are, whether they are really in the same business and how far their multiples spread; whether a method's value is far away from the others (a sign its inputs need care); holding or financial companies; return on equity against the capitalisation rate.
 For each company and method write 2 to 3 short sentences (max 60 words): why the weight is that size for this company, quoting the figures that matter, and what limits the method here. If the weight is 0, say why. If it differs from the rule-based weight, say what moved it. Plain English. Use only the case data; never invent facts, laws or numbers.`,
+  review: `You review the inputs of an Indian merger valuation case for a Registered Valuer, before the weights are approved. Look for figures that can't be right or need explaining.
+Test in particular: shares used against profit ÷ EPS (a large gap means a misread figure, and every value per share is wrong by that factor); more than about 300% of shares traded in 240 days (usually a wrong share count); one method's value far from the others for the same company; peers that aren't in the same business or whose multiples spread widely; profit after tax above profit before tax; prices that end well before the valuation date; negative or tiny EBITDA; different bases or dates for the two companies.
+Rules: use only the case data and quote the figures. Do the arithmetic before you claim something. Severity "high" only if the ratio could be materially wrong. "action" says exactly what to look at or correct. Don't repeat a point, don't pad: if nothing looks wrong, say so and give no points. Never suggest a ratio or say the case is approved. Plain English, each detail under 45 words.`,
+  sector: `You classify Indian companies by main business. Choose one sector from the list. Answer confidence "High" only if you clearly know this exact company or its name states its business. If you don't know the company, it is a holding company, a bank or lender, or no listed sector fits, answer "Other". Never guess.`,
   fairness: `You review a share exchange ratio computed for an Indian merger, as an assistant to a Registered Valuer. This is NOT the statutory fairness opinion (that comes from a SEBI-registered merchant banker).
 Judge from the case data only: arithmetic, consistency of dates/currency/methods between the two companies, whether the approved weights are reasonable for each company's facts, the spread of method values, where the ratio sits in the scenario range, the published ratio if any, and anything the valuer should double-check.
 Give 3 to 6 points, each with a short title, ok true/false, and one or two sentences of detail. Verdict "Fair" only if nothing material needs review.`,
@@ -312,10 +322,14 @@ async function run(task, b) {
     return ai({ kind: "main", system: SYSTEM.read, tool: TOOLS.read, maxTokens: 4000, messages: msg(join(12000)),
       compact: msg(join(Math.floor(GROQ_MAX_CHARS / list.length)).slice(0, GROQ_MAX_CHARS)) });
   }
-  if (task === "reasons" || task === "fairness" || task === "weights") {
+  if (task === "reasons" || task === "fairness" || task === "weights" || task === "review") {
     return ai({ kind: "main", system: SYSTEM[task], tool: TOOLS[task], maxTokens: task === "fairness" ? 2000 : task === "weights" ? 3500 : 2500,
       messages: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), 30000)}` }],
       compact: [{ role: "user", content: `Case data (JSON):\n${clip(JSON.stringify(b.context), GROQ_MAX_CHARS)}` }] });
+  }
+  if (task === "sector") {
+    const name = clip(b.company?.name, 200).trim(); if (!name) throw Object.assign(new Error("Give the company name"), { code: 400 });
+    return ai({ kind: "chat", system: SYSTEM.sector, tool: TOOLS.sector, maxTokens: 200, messages: [{ role: "user", content: `Company: ${name}\nCIN: ${clip(b.company?.cin, 25) || "not known"}` }] });
   }
   if (task === "listing") {
     const co = b.company || {}, cands = (Array.isArray(b.candidates) ? b.candidates : []).slice(0, 15)

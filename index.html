@@ -792,7 +792,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
     <div><h3>KYC</h3><p>PAN and IBBI number.</p></div>
     <div><h3>Find the case</h3><p>Or create one from two annual reports.</p></div>
     <div><h3>Case file</h3><p>Prices and peers fetched for you.</p></div>
-    <div><h3>Checks &amp; values</h3><p>Six checks, five methods.</p></div>
+    <div><h3>Checks &amp; values</h3><p>Automatic checks, five methods.</p></div>
     <div class="g"><h3>Approve weights</h3><p>Gate 1: the valuer sets each weight.</p></div>
     <div><h3>Ratio &amp; fairness</h3><p>1000 : N, with its range.</p></div>
     <div class="g"><h3>Sign off</h3><p>Gate 2: the run locks.</p></div>
@@ -926,7 +926,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
 
     <div class="card" id="s2">
       <h3>Step 5 · Checks &amp; values</h3>
-      <div id="fixBox"></div>
+      <div id="fixBox"></div><div id="aiReview" role="status"></div>
       <div class="kpis"><div><b id="kChk">—</b>checks passed</div><div><b id="kMeth">—</b>methods valued (A · B)</div><div><b id="kIss">—</b><span id="kIssL">issues to resolve</span></div></div>
       <div class="scroll"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody id="chkRows"></tbody></table></div>
       <div class="scroll" style="margin-top:20px"><table><thead><tr><th>Value per share (₹)</th><th class="num" id="hA"></th><th class="num" id="hB"></th></tr></thead><tbody id="valRows"></tbody></table></div>
@@ -1702,7 +1702,7 @@ async function autoPeers(c, r, date){
   if (arState.pe[c] && !arState.pe[c].auto) return;
   /* several businesses of similar weight: use the one the report mentions most, and say so */
   const mixed = !knownSector(r.name) && !r.sector && !r.sectorOther && r.diversified;
-  const sector = knownSector(r.name) || r.sector || (mixed ? r.diversified[0] : sectorByName(r.name));
+  const sector = knownSector(r.name) || r.sector || (!mixed && !sectorByName(r.name) ? await aiSector(r.name, r.cin) : null) || (mixed ? r.diversified[0] : sectorByName(r.name));
   if (!sector) return say("", `Couldn't tell the ${who}'s sector from its report, so peers weren't picked automatically. Choose the sector in the case file (step 4) and press Fetch, or add a peers file.`);
   r.sector = sector;   /* kept with the case */
   const target = [r.pbt, r.fin, r.dep].every(v => v != null) ? r.pbt + r.fin + r.dep - (r.oi || 0) : null;
@@ -1928,8 +1928,7 @@ function docsFor(c){
     { k:"wA", label:`${c.a.name}: ${c.ars ? "annual report and valuation workings" : "valuation workings"}`, req:true, have: c.ars?.a ? `Annual report ${c.ars.a} + FinValue workings` : pre },
     { k:"wB", label:`${c.b.name}: ${c.ars ? "annual report and valuation workings" : "valuation workings"}`, req:true, have: c.ars?.b ? `Annual report ${c.ars.b} + FinValue workings` : pre },
     { k:"price", label:"Share price data for VWAP (NSE/BSE)", req:listed, have: pre || (c.ars && (c.ars.pa || c.ars.pb) ? "Price history " + [c.ars.pa, c.ars.pb].filter(Boolean).join(", ") : null) },
-    { k:"peers", label:"Comparable companies (peers)", req:false, have: pre || (c.ars && (c.ars.ca || c.ars.cb) ? "Peers " + [c.ars.ca, c.ars.cb].filter(Boolean).join(", ") : null) },
-    { k:"board", label:"Audit Committee / Board appointment letter", req:false, have: null } ];
+    { k:"peers", label:"Comparable companies (peers)", req:false, have: pre || (c.ars && (c.ars.ca || c.ars.cb) ? "Peers " + [c.ars.ca, c.ars.cb].filter(Boolean).join(", ") : null) } ];
 }
 function docRowsHTML(){
   if (!st.found) return '<tr><td colspan="3" class="mute">No case open yet.</td></tr>';
@@ -1967,8 +1966,23 @@ function checks(){
     ["Weights add up to 100% for each company", sum(st.wA)===100 && sum(st.wB)===100, `${sum(st.wA)}% · ${sum(st.wB)}%`],
     (() => { const both = ORDER.filter(m => val(m,"a")!=null && val(m,"b")!=null), odd = both.filter(m => (st.wA[ORDER.indexOf(m)]>0) !== (st.wB[ORDER.indexOf(m)]>0));
       return ["Methods available for both companies are weighted alike", !odd.length, odd.length ? `Weighted for only one company: ${odd.join(", ")} (explain why in the report)` : `${usedA.join(", ")||"none"} · ${usedB.join(", ")||"none"}`]; })(),
-    ["Weighted method values within 3× of each other", spread("a")<=3 && spread("b")<=3, `highest/lowest ${spread("a").toFixed(1)}× · ${spread("b").toFixed(1)}×`]
+    ["Weighted method values within 3× of each other", spread("a")<=3 && spread("b")<=3, `highest/lowest ${spread("a").toFixed(1)}× · ${spread("b").toFixed(1)}×`],
+    ...(D.arx?.figs ? [["Shares outstanding match profit ÷ EPS", !["a","b"].some(co => { const g = shareCheck(co); return g && g.gap > SHARE_OK; }),
+      ["a","b"].map(co => { const g = shareCheck(co); return g ? `${D[co].name}: ${fmt(g.used)} cr used, profit ÷ EPS gives ${fmt(g.eps)} cr` : ""; }).filter(Boolean).join(" · ")]] : [])
   ];
+}
+function shareCheck(co){ const i = co==="a" ? 0 : 1, g = k => D.arx?.figs?.[k]?.[i], e = epsShares(g("pat"), g("eps")), gap = shareGap(g("shares"), e); return gap ? { used: g("shares"), eps: e, gap } : null; }
+/* put the share count from profit ÷ EPS into an open case and work its values out again (the valuer presses the button) */
+function fixShares(co){
+  const g = shareCheck(co); if (!g || st.g1) return;
+  const i = co==="a" ? 0 : 1, C = co==="a" ? "A" : "B", who = co==="a" ? "Transferee" : "Transferor", fig = D.arx.figs.shares, n = Math.round(g.eps * 10000) / 10000;
+  fig[i] = n; fig[i+2] = `profit for the year ÷ basic EPS (was ${fmt(g.used)}, corrected by the valuer)`;
+  const fg = Object.fromEntries(Object.entries(D.arx.figs).map(([k, v]) => [k, v[i]])), res = arValues(fg, { cap: D.arx.assume?.cap, mult: D.arx.pe?.[C]?.mult ?? D.arx.assume?.["mult"+C], vwap: D.rows.MP?.[i], dcf: D.arx.assume });
+  ["CCM","DCF","ECV","NAV"].forEach(m => { if (!D.rows[m]) return; if (D.rows[m][i] != null || res.res[m] != null) { D.rows[m][i] = res.res[m] ?? null;
+    D.notes[m] = [D.notes[m], `${who}, after correcting the shares to ${fmt(n)} cr (this replaces the earlier working): ${res.why[m] || "no value"}`].filter(Boolean).join(" "); } });
+  saveMyCases(myCases().map(x => x.id === D.id ? D : x)); sugCache.clear();
+  log(`${who} shares corrected from ${fmt(g.used)} to ${fmt(n)} cr (profit ÷ EPS); values per share worked out again`);
+  loadCase(D, "case " + D.caseNo, true);
 }
 
 function scenarios(){
@@ -2021,6 +2035,8 @@ function paint(){
   st.checksOk = ck.slice(0,4).every(c=>c[1]);   /* date, currency, values, 100% must pass; the last two are advisory */
   const advisory = ck.slice(4).filter(c=>!c[1]).length;
   $("fixBox").innerHTML = st.ready && st.checksOk && advisory ? `<div class="note warn fixnote"><div><b>${advisory} check${advisory>1?"s":""} to explain in the report.</b></div></div>` : st.ready && !st.checksOk ? '<div class="note warn fixnote"><div><b>A check fails.</b> Fix inputs (step 4) or weights (step 6).</div><button type="button" class="btn ghost" id="goFix">Go to step 4</button></div>' : "";
+  if (D.arx?.figs && !st.g1) $("fixBox").innerHTML += ["a","b"].map(co => [co, shareCheck(co)]).filter(([, g]) => g && g.gap > SHARE_BAD).map(([co, g]) => `<div class="note warn fixnote"><div><b>${esc(D[co].name)}'s share count looks misread.</b> The case uses ${fmt(g.used)} cr shares, but profit ÷ EPS gives ${fmt(g.eps)} cr, so its values per share are about ${g.gap >= 10 ? Math.round(g.gap) : g.gap.toFixed(1)}× too ${g.used < g.eps ? "high" : "low"}. Check the annual report, then:</div><button type="button" class="btn ghost" data-fixsh="${co}">Use ${fmt(g.eps)} cr shares</button></div>`).join("");
+  paintAiReview();
   $("kChk").textContent = `${okN} / ${ck.length}`; $("kMeth").textContent = `${avail("a").length} · ${avail("b").length}`; $("kIss").textContent = ck.length-okN; $("kIssL").textContent = ck.length-okN===1 ? "issue to resolve" : "issues to resolve";
   $("chkRows").innerHTML = ck.map(([t,ok,d])=>`<tr class="${ok?"ckok":"ckrev"}"><td>${esc(t)}${ok?"":`<br><span class="small mute">${esc(d)}</span>`}</td><td class="${ok?"pass":"fail"}">${ok?"✓":"Review"}</td></tr>`).join("");
   const A = rel(st.wA,"a"), B = rel(st.wB,"b"), r = B/A, okR = !blocking && A>0 && B>0;
@@ -2143,6 +2159,40 @@ async function aiWeights(force){
   } catch (e) { if (D === d) aiW.msg = e.message; if (!user) aiW.tried = null; }
   finally { if (aiW.busy === d) aiW.busy = null; paintAiWeights(); }
 }
+/* AI review of a case's inputs (step 5): what looks wrong or needs explaining. It only points things out; it never changes a figure */
+const aiR = { busy: null, tried: null, msg: "" };
+const reviewKey = d => JSON.stringify([ORDER.map(m => (d.rows[m] || []).slice(0, 2)), d.arx?.figs?.shares?.slice(0, 2), d.arx?.pe?.A?.mult, d.arx?.pe?.B?.mult]);
+function paintAiReview(){
+  const box = $("aiReview"); if (!box) return;
+  if (!D.arx || !st.found) { box.innerHTML = ""; return; }
+  const v = D.ai?.review, ok = v && v.key === reviewKey(D);
+  if (!ok) { box.innerHTML = aiR.busy === D ? '<div class="note"><b>AI is reviewing the figures…</b></div>' : aiR.msg ? `<div class="note"><b>AI review not run.</b> ${esc(aiR.msg)}</div>` : ""; return; }
+  box.innerHTML = `<div class="note${v.points.some(p => p.severity === "high") ? " warn" : ""}"><b>AI review of the figures.</b> ${esc(v.summary)}${v.points.length ? `<ul class="small" style="margin:8px 0 0;padding-left:18px">${v.points.map(p => `<li style="margin-bottom:6px"><b>${esc(p.title)}${p.severity === "high" ? " (important)" : ""}.</b> ${esc(p.detail)} <b>To do:</b> ${esc(p.action)}</li>`).join("")}</ul>` : ""}<div class="small mute" style="margin-top:6px">The AI can miss things. You still check every figure.</div></div>`;
+}
+async function aiReview(){
+  const d = D, run = st; if (!d?.arx?.figs || run.g1 || aiR.busy === d) return;
+  const key = reviewKey(d); if (d.ai?.review?.key === key || aiR.tried === d.id + key) return;
+  aiR.tried = d.id + key; aiR.msg = ""; aiR.busy = d; paintAiReview();
+  try {
+    if (!(await aiReady())) throw new Error(`AI is offline (${AI.why}).`);
+    if (!user) throw new Error("Sign in to use the AI review.");
+    const extra = Object.fromEntries(["a","b"].map(co => { const f = arFacts(d, co), g = shareCheck(co); return [co, { name: d[co].name, sector: caseSector(co === "a" ? "A" : "B"), shares_used_cr: f.shares, shares_from_profit_over_eps_cr: g ? +g.eps.toFixed(2) : null, shares_traded_240_days_pct: f.turnover == null ? null : +(f.turnover * 100).toFixed(1),
+      ebitda_cr: f.ebitda, return_on_equity_pct: f.roe == null ? null : +(f.roe * 100).toFixed(1), peers: f.pe ? { median: f.pe.mult, companies: f.pe.peers.map(p => `${p.name} ${p.m}x`) } : null, vwap_to: f.px?.to ?? null }]; }));
+    const { ratio, scenarios, published_ratio, relative_values, ...ctx } = caseContext();
+    const out = await aiCall("review", { context: { companies: extra, ...ctx } });
+    if (D !== d || key !== reviewKey(d)) return;
+    const str = (x, n) => String(x || "").trim().slice(0, n), pts = (Array.isArray(out?.points) ? out.points : []).slice(0, 5).map(p => ({ title: str(p.title, 90).replace(/\.$/, ""), detail: str(p.detail, 400), action: str(p.action, 250), severity: p.severity === "high" ? "high" : "normal" })).filter(p => p.title && p.detail);
+    if (!str(out?.summary, 500)) throw new Error("The AI gave no review.");
+    d.ai = { ...(d.ai || {}), review: { key, summary: str(out.summary, 500), points: pts, by: AI.name } }; saveCaseAi(d);
+    if (st === run) log(`AI (${AI.name}) reviewed the figures: ${pts.length} point${pts.length === 1 ? "" : "s"} to check`);
+  } catch (e) { if (D === d) aiR.msg = e.message; if (!user) aiR.tried = null; }
+  finally { if (aiR.busy === d) aiR.busy = null; if (D === d) paint(); }
+}
+/* the sector of a company the lists, the report and its name don't settle. Used only when the AI is sure; otherwise the valuer chooses */
+async function aiSector(name, cin){
+  try { if (!name || !user || !(await aiReady())) return null;
+    const out = await aiCall("sector", { company: { name, cin: cin || "" } });
+    return SECTOR_PEERS[out?.sector] && out.confidence === "High" ? out.sector : null; } catch (e) { return null; } }
 async function aiFairness(){
   if (!st.g1) return;
   const run = st, msg = $("aiFairMsg");
@@ -2544,6 +2594,30 @@ function parseAnnualReport(st){
   if (out.dep != null && out.dep > 0 && out.dep < 10 && out.pbt > 1000) out.chk.dep = "check: very small next to profit; it may be a note number";
   return out;
 }
+/* Shares outstanding, checked against two other sources: profit ÷ EPS from the same report, and the count in the company's NSE filing
+   (any year: a share count rarely moves much). A misread share capital makes every value per share wrong by the same factor.
+   within 15%: fine · up to 2×: warn (shares issued during the year can do this) · more: a misread. It is corrected only when the NSE filing
+   settles which figure is right; otherwise the reading is kept, flagged, and the case isn't created until the valuer confirms it. */
+const SHARE_OK = 1.15, SHARE_BAD = 2;
+const shareGap = (a, b) => a > 0 && b > 0 ? Math.max(a / b, b / a) : null;
+const epsShares = (pat, eps) => pat && eps && pat / eps > 0 ? pat / eps : null;
+function checkShares(r){
+  r.chk = r.chk || {}; r.sharesBad = false;
+  const E = epsShares(r.pat, r.eps), W = r.filedShares?.n > 0 ? r.filedShares.n : null, S = r.shares, n2 = x => x.toFixed(2);
+  if (!(S > 0)) return r;
+  const gE = shareGap(S, E), gW = shareGap(S, W);
+  if (gE == null && gW == null) return r;
+  if (gE != null && gE <= SHARE_OK) { r.chk.shares = "✓ close to profit ÷ EPS"; return r; }
+  if (gE != null && gE > SHARE_BAD && W && shareGap(E, W) <= SHARE_OK) {
+    r.shares = E; r.sharesHow = `profit for the year ÷ basic EPS (${n2(E)})`; r.pg.shares = r.pg.eps ?? null; r.sharesFixed = { was: S, now: E };
+    if (r.xb) delete r.xb.shares; if (r.ai) delete r.ai.shares;
+    r.chk.shares = `corrected: share capital ÷ face value gave ${n2(S)} cr, but profit ÷ EPS gives ${n2(E)} and the NSE filing (year to ${r.filedShares.y}) ${n2(W)}`; return r; }
+  if (gW != null && gW <= SHARE_OK) { r.chk.shares = gE == null ? "✓ close to the NSE filing" : `✓ close to the NSE filing; but profit ÷ EPS gives ${n2(E)} cr, so check the profit and EPS`; return r; }
+  if (gE == null) { if (gW > SHARE_BAD) { r.sharesBad = true; r.chk.shares = `check: the NSE filing (year to ${r.filedShares.y}) gives ${n2(W)} cr shares`; } return r; }
+  r.sharesBad = gE > SHARE_BAD;
+  r.chk.shares = `check: profit ÷ EPS gives ${n2(E)} cr shares, not ${n2(S)}${r.sharesBad ? "; one of these figures is misread" : "; shares may have changed during the year"}`;
+  return r;
+}
 function arValues(f, o){
   /* f: checked figures (₹ crore, shares in crore); o: { cap %, mult, vwap } -> values per share (₹) and how each was worked out */
   const res = {}, why = {}, sh = f.shares;
@@ -2871,6 +2945,8 @@ async function xbrlRead(r){
   const doc = await mdFundamentals(isin);
   if (!doc?.years) { r.xbInfo = `No NSE results filing on file for ISIN ${isin} (unlisted, BSE-only, a bank's filing format, or not downloaded yet). Figures are from the report only.`; return; }
   const want = /consol/i.test(r.basis || "") ? "consolidated" : "standalone";
+  { const ys = Object.keys(doc.years).sort().reverse(), y0 = ys.find(y => (doc.years[y].standalone || doc.years[y].consolidated)?.shares > 0);
+    if (y0) r.filedShares = { n: (doc.years[y0].standalone || doc.years[y0].consolidated).shares, y: y0 }; }   /* used by checkShares, whichever year the report covers */
   const years = Object.keys(doc.years).sort().reverse().filter(y => doc.years[y][want]);
   const near = (a, b, tol = 0.005) => a != null && b != null && Math.abs(a - b) <= Math.max(0.6, Math.abs(b) * tol);
   const pdfHas = ["pbt","pat","equity","eps"].some(k => r[k] != null);
@@ -2925,7 +3001,7 @@ function arFill(c, f, fileName){
     const ai = f.ai?.[k]; if (ai) el.textContent += ` · ${ai.t}`;
     if (xb?.t) el.textContent = el.textContent ? `${el.textContent} · ${xb.t}` : xb.t;
     el.textContent = el.textContent.replace(/^ · /, "");
-    el.classList.toggle("fail", (f[k] == null && !AR_OPTIONAL.includes(k)) || /^check/.test(f.chk?.[k] || "") || (k === "exc" && f.excCheck) || !!ai?.bad || !!xb?.bad); });
+    el.classList.toggle("fail", (f[k] == null && !AR_OPTIONAL.includes(k)) || /^(check|corrected)/.test(f.chk?.[k] || "") || (k === "exc" && f.excCheck) || !!ai?.bad || !!xb?.bad); });
 }
 /* put a VWAP into the open case (until the weights are approved): market price value, DCF equity weight, notes, case file */
 function addPxToCase(c, px){
@@ -3023,7 +3099,7 @@ $("docRows").addEventListener("click", e => { const b = e.target.closest("[data-
 let autoFilling = false, pesBusy = false;
 async function autoFillCase(){
   if (autoFilling) return; autoFilling = true;
-  try { let d; do { d = D; await autoPricesForCase(false); await autoPeersForCase(); } while (D !== d); if (!pesBusy) aiWeights(); }   /* another case was opened meanwhile: fill that one too */
+  try { let d; do { d = D; await autoPricesForCase(false); await autoPeersForCase(); } while (D !== d); if (!pesBusy) { aiWeights(); aiReview(); } }   /* another case was opened meanwhile: fill that one too */
   finally { autoFilling = false; } }
 /* a case built from annual reports fetches any missing peers by itself when it opens (once per company per visit) */
 const peTried = new Set();
@@ -3047,7 +3123,8 @@ async function fetchPeersNow(list, sectors, auto){
   for (const c of list) {
     if (D !== d) return;   /* another case was opened meanwhile */
     const co = c==="A" ? "a" : "b", i = c==="A" ? 0 : 1, who = c==="A" ? "Transferee" : "Transferor";
-    const sector = sectors[c], fg = k => D.arx?.figs?.[k]?.[i];
+    let sector = sectors[c]; if (!sector) { sector = await aiSector(D[co].name, D[co].cin); if (D !== d || st.g1) return; if (sector && D.arx) { D.arx.sector = { ...(D.arx.sector || {}), [c]: sector }; log(`AI (${AI.name}) recognised ${D[co].name}'s sector: ${sector}`); } }
+    const fg = k => D.arx?.figs?.[k]?.[i];
     const target = ["pbt","fin","dep"].every(k => fg(k) != null) ? fg("pbt") + fg("fin") + fg("dep") - (fg("oi") || 0) : null;
     if (!sector) { problems.push(`${who}: sector not recognised. Choose it under "Change sector", then press Fetch`); continue; }
     try {
@@ -3100,6 +3177,7 @@ $("arRead").addEventListener("click", async () => {
       await xbrlRead(r);   /* listed company: the figures it filed with NSE fill gaps and settle disagreements */
       if (!r.basis) throw new Error(`Couldn't find the balance sheet and statement of profit and loss in ${f.name} (${st.total} pages). If it's a scanned PDF it has no text to read: enter the figures by hand instead.`);
       r.readInfo = `${st.total} pages, ${st.read} checked in ${((performance.now()-t0)/1000).toFixed(1)} s${st.how==="bookmark" ? " via bookmarks" : ""}; ${r.xbOnly ? `statements not found in the PDF: figures from the NSE filing (year to ${r.xbYear})` : `statements on p.${r.pagesUsed.join(", ")}`}`;
+      checkShares(r); if (r.sharesFixed) log(`${c==="A" ? "Transferee" : "Transferor"} shares corrected from ${r.sharesFixed.was.toFixed(2)} to ${r.sharesFixed.now.toFixed(2)} cr (profit ÷ EPS, confirmed by the NSE filing)`);
       arState[c] = r; arState.files[c] = f.name; arFill(c, r, f.name); arAiPanel();
       /* fill the name and CIN from the report unless the valuer typed their own (a value FinValue filled from an earlier report is replaced) */
       const nmEl = $(`nc${c}name`), cinEl = $(`nc${c}cin`);
@@ -3121,7 +3199,9 @@ $("arRead").addEventListener("click", async () => {
     /* automatic flow: when every figure was found and at least one method has a value for both companies,
        create the case straight away; FinValue then attaches the reports, runs the checks and suggests the weights.
        The valuer still approves the weights (Gate 1) and signs off (Gate 2). */
-    if (!miss.length && arState.used) {
+    const badShares = ["A","B"].filter(c => arState[c].sharesBad);
+    if (badShares.length) say("fail", `Check ${badShares.map(c => arState[c].name || (c==="A" ? "the transferee" : "the transferor")).join(" and ")}'s shares outstanding below: they don't match profit ÷ EPS, so the values per share could be far off. Correct the figure, then press "Create case".`);
+    else if (!miss.length && arState.used) {
       const { errs } = ncCollect();
       if (!errs.length) {
         say("pass", "Read both reports, worked out the values and created the case. Check the suggested weights below and approve them.");
@@ -3288,7 +3368,7 @@ function buildGuidePdf(){
    ["2. KYC", "PAN and IBBI registration number. Only verified Registered Valuers go further; if KYC fails, fix and retry. PAN is kept only masked and hashed."],
    ["3. Find or create the case", "Search by case, company or registration number. If the case isn't there, create one: upload both companies' annual reports and FinValue reads the statements and works out the value per share by each method, or enter the values yourself."],
    ["4. Case file", "Valuation inputs, both companies' workings, NSE/BSE price data and a peers file. If a required file is missing, the run stays locked. Nothing missing is ever filled in."],
-   ["5. Checks & values", "Six checks: same valuation date, same currency, every weighted method has a value, weights add to 100%, methods weighted alike, values within 3x of each other. Value per share by five methods."],
+   ["5. Checks & values", "Checks: same valuation date, same currency, every weighted method has a value, weights add to 100%, methods weighted alike, values within 3x of each other. Value per share by five methods."],
    ["6. Gate 1: weights", "FinValue suggests a weight for each method, with reasons from the company's facts or the most similar real cases. The valuer sets the final weights and approves with name and tick."],
    ["7. Ratio & fairness", "The ratio stated as 1000 : N, how it moves under other weightings, and an AI fairness review with a verdict and confidence."],
    ["8. Gate 2: sign-off", "The valuer adds what the files can't supply, works through a checklist and signs. The run then locks."],
@@ -3812,7 +3892,7 @@ function armReveal(){ if (!revealIO) return; document.querySelectorAll(".view.on
 addEventListener("hashchange", () => setTimeout(armReveal, 30));
 
 $("stepper").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.t.startsWith("#")) location.hash = b.dataset.t.slice(1); else $(b.dataset.t).scrollIntoView({behavior:"smooth", block:"start"}); });
-$("fixBox").addEventListener("click", e => { if (e.target.id==="goFix") $("s4").scrollIntoView({behavior:"smooth", block:"start"}); });
+$("fixBox").addEventListener("click", e => { const sh = e.target.closest("[data-fixsh]"); if (sh) return fixShares(sh.dataset.fixsh); if (e.target.id==="goFix") $("s4").scrollIntoView({behavior:"smooth", block:"start"}); });
 route(); paintAuth(); armReveal();
 }
 </script>
