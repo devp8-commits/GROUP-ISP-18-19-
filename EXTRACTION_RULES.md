@@ -81,3 +81,19 @@ Each figure that is still missing says why:
 Adani Enterprises, Reliance Industries, Vedanta, Tata Power, Waaree Energies, Eicher Motors, KSH International (all FY26), and the synthetic sample. Run `node tests/run-reader-tests.js`.
 
 What happens to the figures next (values per share, weights, checks, ratio) is in `CALCULATION_RULES.md`.
+
+## Checks after reading (added Dec 2026)
+
+Three sources are combined: the rules above, the AI, and the results the company filed with NSE.
+
+1. **AI against the rules** (`aiRead`): an AI figure counts only if its number is printed on the line it quotes. If the two disagree, the AI's figure is used, unless the rules' figure passed an accounting check or the AI read another unit or basis. Both readings are shown.
+2. **NSE filing** (`xbrlRead`): when a filing for the same year is found, its figures replace different readings, and the report's reading is shown for the valuer to check. This includes the face value.
+3. **Final checks** (`finalChecks`):
+   - Shares outstanding against profit ÷ EPS and the NSE filing.
+   - Total equity = share capital + other equity.
+   - One-off items: the sign is confirmed by total income − total expenses.
+   - A part-year previous period is left out.
+   - A newer filed year gives a warning.
+4. If something can't be settled, the case isn't created automatically, and the valuer is told what to check.
+
+Tests: `node tests/run-ai-read-tests.js`, `run-shares-tests.js` and `run-report-checks-tests.js`.

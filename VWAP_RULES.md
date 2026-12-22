@@ -22,6 +22,8 @@ Try these in order and stop at the first one that has a price file.
 - the exchange name is 24 or more characters long (NSE cuts names short). It may then drop its last words, and a trailing `L`, `LT`, `LIM`… (the start of LIMITED) is ignored (score 1). For example, `SUN PHARMACEUTICAL IND L`, or
 - the exchange name is one word that equals the initials of the report's name, with at least 3 letters (score 1).
 
+**Does the listing fit the company?** (`listingMisfit`) A listing found by name or by the AI is rejected if it trades far too little for the company's size (average daily turnover in rupees below 10 × equity in ₹ crore, for equity over ₹100 crore), or if its share count in the NSE filing is more than 2× away from the report's. This stopped JSL Industries' prices being used for Jindal Steel.
+
 At least two words must match. If two different ISINs get the same best score, nothing is chosen and step 3 decides.
 
 ## Step 2 · Read the price file (`mdPrices`)
@@ -53,10 +55,10 @@ At least two words must match. If two different ISINs get the same best score, n
 
 ## Peers (automatic, uses the same data)
 
-1. **Sector:** taken from the report's keywords (`SECTOR_RX`). A diversified company, or one whose sector can't be found, gets no automatic peers and a note asking for a peers file.
+1. **Sector**, in this order: the valuer's own choice, the peer lists (`tools/market_data/peers_universe.json`), the AI's or keyword reading of the report, the company's name, then the AI if it is highly confident. If none of these settles it, the valuer is asked. A sector is never guessed. For a company with several businesses, the one its report mentions most is used, with a caution.
 2. **Candidates:** companies in the same sector from `peers_fundamentals.csv` on the `market-data` branch (Yahoo Finance, refreshed weekly) and `data/peers_fundamentals.csv` (hand-built rows replace automatic ones for the same ISIN). The company itself is always left out, by the ISIN found in step 1 and by name.
 3. **Market cap** = the close on the last trading day before the valuation date (the same cut-off as the VWAP) × shares. Peers with no price on that day are left out and listed.
-4. **EV/EBITDA:** take the median of at least 3 peers that pass the data checks. With fewer than 3, there's no comparable companies value, and the note says why.
+4. **EV/EBITDA:** take the median of at least 3 peers that pass the data checks. With fewer than 3, a few small sectors are topped up from a related sector. Otherwise there's no comparable companies value, and the note says why.
 5. If peer figures are consolidated and the company's are standalone, show a warning so the valuer can pick like-for-like figures.
 
 ## Tests

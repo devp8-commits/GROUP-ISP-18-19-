@@ -55,6 +55,15 @@ This prints the swap ratio and writes `reports/swap_ratio_report.md`. To try oth
 ## FinValue website
 
 The website is the user-facing FinValue app: `index.html` with the sample case CSVs in `cases/` and `samples/`, the AI agent server function in `api/agent.js`, and `vercel.json`. It is deployed on Vercel. Edit `CONFIG` at the bottom of index.html to set the Supabase URL and anon key. Reader tests: `node tests/run-reader-tests.js`.
+### How the numbers are worked out
+
+- [CALCULATION_RULES.md](CALCULATION_RULES.md): values per share, weights, checks and the ratio
+- [docs/WORKED_EXAMPLE.md](docs/WORKED_EXAMPLE.md): one whole case, step by step, checked by a second program
+- [EXTRACTION_RULES.md](EXTRACTION_RULES.md): how figures are read from annual reports
+- [VWAP_RULES.md](VWAP_RULES.md): how share prices and peers are fetched
+
+Run every website test: `for t in tests/run-*.js; do node "$t" || break; done`
+
 ### AI agent (Google Gemini free tier, or Claude)
 
 FinValue uses an AI model, through the server function `api/agent.js`, to read the annual reports' statement pages, check every extracted figure,

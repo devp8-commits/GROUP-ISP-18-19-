@@ -2,6 +2,8 @@
 
 These are the rules the website (`index.html`) follows after the figures have been read from the annual reports (see `EXTRACTION_RULES.md`). The Python report engine has its own notes in `docs/valuation-rules.md` on the `main` branch.
 
+**Checked 22 Dec 2026:** every formula below was compared with the website's code, and one whole case was recalculated by a separate program. See [docs/WORKED_EXAMPLE.md](docs/WORKED_EXAMPLE.md) for the case step by step, and run `node tests/run-worked-example-test.js` to repeat the check.
+
 All amounts are in ₹ crore and shares in crore, unless stated otherwise. A method with no value stays NA: FinValue never fills in a missing value.
 
 ## 1 · Value per share by method (`arValues`)
@@ -18,6 +20,9 @@ Definitions used across the methods:
 
 - **Maintainable profit (ECV):** each year's profit, with exceptional items removed. In a year that had exceptional items, profit = (PBT − exceptional items) × (1 − tax rate). Maintainable profit is the average of this year and last year, or this year alone if last year is missing.
 - **EBITDA:** (PBT − exceptional items) + finance costs + depreciation − other income.
+- **Shares outstanding:** share capital ÷ face value, tested against profit ÷ EPS and the count in the NSE filing (`checkShares`). Within 15% is fine. Up to 2× apart gives a warning. More than 2× apart is treated as a misread: it is corrected only if the NSE filing confirms it, otherwise the valuer is asked before the case is created.
+- **Previous year:** left out when the previous column covers less than a full year (`arPeriod`), so a part-year profit is never averaged with a full year.
+- **Market capitalisation:** market price (VWAP) × shares. Shown for size only.
 - **VWAP:** total turnover ÷ total volume over the window, taken from the NSE or BSE CSV, ending the day before the valuation date (or before the merger announcement).
 
 ### DCF without management projections
@@ -40,6 +45,7 @@ Free cash flow is built from this year's annual report:
 2. Drop a peer if its EBITDA ≤ 0, its EV ≤ 0, or it has no market cap.
 3. With 5 or more peers, drop multiples outside 1.5 × the interquartile range.
 4. Use the **median** of the peers that are left. 4 to 8 peers are recommended.
+5. Automatic peers are up to 8 companies in the same sector, closest in EBITDA. Two-wheelers, automobiles, and solar and wind equipment are topped up from a related sector when fewer than 3 peers are usable, and the result says so.
 
 ### Thin trading (SEBI ICDR "frequently traded" test)
 
@@ -69,10 +75,22 @@ Until Dec 2026 this was a fixed table (market price 50%, the rest split equally)
 
 **4. Round:** scale to 100%, round to multiples of 5%, keep at least 5% for any method the model weights, and give any remainder to the largest weight.
 
+- **Known effect of rounding:** the whole remainder goes to the largest weight, so that weight can end up a few points above its unrounded value. In the worked example market price is 43.7% before rounding and 50% after. At the unrounded weights the ratio would be 1,000 : 64 instead of 1,000 : 66.
 - Each reason on screen and in the PDF says which facts moved the weight.
 - **Confidence:** High with 3 or more weighted methods and an average factor of at least 0.8; Medium with 2 methods or lower factors; Low with 1.
 - Tests: `node tests/run-weight-tests.js`.
 - A method with a value for only one company gets 0%, with a note saying what to add for the other company.
+
+### AI suggestion (`checkAiWeights`)
+
+For cases built from annual reports, the AI may suggest weights after the rules have run. It is given the facts and the rule-based weights, but not the ratio. Its suggestion is used only if all of these hold, otherwise the rule-based weights stay:
+
+1. Only methods with a value for both companies are weighted, and both companies get the same weights.
+2. Every weight is a multiple of 5, and they total 100%.
+3. No weight is more than 20 points from the rule-based weight.
+4. A reason is given for every method.
+
+It belongs to the exact values it was made for and is dropped if they change. Different AI models can suggest different weights for the same case, so the rule-based weights are always shown beside it and can be used instead.
 
 ### Published cases in the library (`suggestFor`, nearest precedent)
 
@@ -87,14 +105,15 @@ The Registered Valuer approves or changes the weights at **Gate 1**. The suggest
 
 ## 3 · Consistency checks (`checks`)
 
-Checks 1–4 must pass before the valuer can approve the weights at Gate 1. Checks 5 and 6 are advisory: they don't block Gate 1, but the reason must be explained in the report.
+Checks 1–4 must pass before the valuer can approve the weights at Gate 1. Checks 5 to 7 are advisory: they don't block Gate 1, but the reason must be explained in the report.
 
 1. Same valuation date for both companies.
 2. Same currency.
 3. Every weighted method has a value.
 4. Weights add up to 100% for each company.
 5. *(advisory)* Methods available for both companies are weighted alike.
-6. *(advisory)* Weighted method values for each company are within 3× of each other (highest ÷ lowest).
+6. *(advisory)* Weighted method values for each company are within 3× of each other (highest ÷ lowest). When they aren't, the check says "Explain" and names the two methods, their values and weights.
+7. *(advisory, annual-report cases)* Shares outstanding match profit ÷ EPS within 15%.
 
 ## 4 · Ratio (`ratioOf`, `ratioPair`)
 
@@ -104,6 +123,9 @@ Checks 1–4 must pass before the valuer can approve the weights at Gate 1. Chec
   - **Fixed transferee shares:** "1000 shares of the transferee for every N of the transferor", where N = 1000 ÷ ratio, rounded.
   - **Fixed transferor shares:** "N shares of the transferee for every 100 (or 10) of the transferor", where N = ratio × 100 (or 10), rounded.
 - Fractional entitlements are consolidated and sold by a trustee.
+- **Ownership after the merger** (`ownership`): new shares = transferor's shares × the stated ratio. Each side's share = its shares ÷ (transferee's shares + new shares). It assumes neither company holds the other's shares.
+- **Check against the market** (`marketCheck`): market-only ratio = transferor's VWAP ÷ transferee's VWAP, which splits the merged company exactly as market cap does. The difference = exchange ratio ÷ market-only ratio − 1. It is information only and never changes the ratio.
+- **What moves the ratio** (`ratioDrivers`): the ratio worked out again with one weighted value 10% higher, everything else unchanged.
 
 ## 5 · Scenarios and the fairness review
 
@@ -117,10 +139,13 @@ Checks 1–4 must pass before the valuer can approve the weights at Gate 1. Chec
    - The approved ratio sits inside the scenario range.
 
    The review supports the valuer, Audit Committee and merchant banker. It is **not** the statutory fairness opinion.
-3. The Registered Valuer signs off the final ratio at **Gate 2**, after the Rule 8(3) details are complete.
+3. **AI text never supplies numbers.** The Board summary and the explanation of the ratio are refused if they contain a number that isn't in the case (`strayNumbers`).
+4. The Registered Valuer signs off the final ratio at **Gate 2**, after the Rule 8(3) details are complete.
 
 ## Not modelled yet
 
+- **Consolidated figures.** Company figures are standalone, while market prices and peer multiples cover whole groups. In the worked example, a rough estimate on consolidated figures moves the ratio from 1,000 : 66 to between 1,000 : 63 and 1,000 : 65.
+- **Bank deposits and investments.** Only cash and cash equivalents are added back in the comparable companies and DCF methods, although other income is left out of EBITDA.
 - Management projections for the DCF. The DCF is built from one year's figures.
 - Weighted-average profit (weights 1, 2, 3) and more than two years of profit for ECV.
 - Adjustments to book equity for NAV: revaluation of assets, removing goodwill or fictitious assets, contingent liabilities.

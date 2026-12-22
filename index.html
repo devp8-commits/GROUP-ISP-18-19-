@@ -1516,11 +1516,14 @@ function arFacts(c, co){
   const f = { name: c[co].name, cin, listed: /^L/.test(cin) || (c.rows.MP?.[i] != null && !c[co].unlisted), unlistedKnown: !!c[co].unlisted,
     pat: g("pat"), patPrev: g("patPrev"), pbt: g("pbt"), fin: g("fin"), dep: g("dep"), oi: g("oi"), equity: g("equity"), debt: g("debt"), cash: g("cash"), shares: g("shares"), eps: g("eps"),
     pgPat: pg("pat"), pgEq: pg("equity"), cap, unit: x.unit?.[i] || "₹ crore" };
-  f.fmp = f.pat != null ? (f.patPrev != null ? (f.pat + f.patPrev)/2 : f.pat) : null;
+  /* the same definitions as arValues, so the reasons quote the figures the values were worked out from: one-off items are left out */
+  f.exc = g("exc") || 0; const excP = g("excPrev") || 0, txN = (x.assume?.tax > 0 ? x.assume.tax : 25.17)/100, clean = (p, b, e) => e && b != null ? (b - e) * (1 - txN) : p;
+  const p1 = clean(f.pat, f.pbt, f.exc), p0 = f.patPrev != null ? clean(f.patPrev, g("pbtPrev"), excP) : null; f.oneOffs = !!(f.exc || excP);
+  f.fmp = p1 != null ? (p0 != null ? (p1 + p0)/2 : p1) : null;
   f.growth = f.pat != null && f.patPrev > 0 ? f.pat / f.patPrev - 1 : null;
   f.roe = f.pat != null && f.equity > 0 ? f.pat / f.equity : null;
   f.de = f.debt != null && f.equity > 0 ? f.debt / f.equity : null;
-  f.ebitda = [f.pbt, f.fin, f.dep].every(v => v != null) ? f.pbt + f.fin + f.dep - (f.oi || 0) : null;
+  f.ebitda = [f.pbt, f.fin, f.dep].every(v => v != null) ? f.pbt - f.exc + f.fin + f.dep - (f.oi || 0) : null;
   f.oneOff = f.pat != null && f.pbt != null && f.pat > f.pbt * 1.15;
   const C = co==="a" ? "A" : "B"; f.px = x.px?.[C] || null; f.pe = x.pe?.[C] || null;
   /* SEBI ICDR "frequently traded": shares traded in the 240 trading days before the relevant date ≥ 10% of shares outstanding */
@@ -1732,7 +1735,7 @@ async function autoPeers(c, r, date){
   const sector = knownSector(r.name) || r.sector || (!mixed && !sectorByName(r.name) ? await aiSector(r.name, r.cin) : null) || (mixed ? r.diversified[0] : sectorByName(r.name));
   if (!sector) return say("", `Couldn't tell the ${who}'s sector from its report, so peers weren't picked automatically. Choose the sector in the case file (step 4) and press Fetch, or add a peers file.`);
   r.sector = sector;   /* kept with the case */
-  const target = [r.pbt, r.fin, r.dep].every(v => v != null) ? r.pbt + r.fin + r.dep - (r.oi || 0) : null;
+  const target = [r.pbt, r.fin, r.dep].every(v => v != null) ? r.pbt - (r.exc || 0) + r.fin + r.dep - (r.oi || 0) : null;
   const got = await pickPeers(sector, r.name, r.pxIsin || r.isin || "", target, date);   /* the company itself is never its own peer */
   if (got.error) return say("", `Peers: the ${who} looks like ${sector}, but ${got.error}. Add a peers CSV in step 4.`);
   const noPrice = got.noPrice;
@@ -1877,7 +1880,7 @@ function factReason(m, co){
     if (v != null) { const pe = f.pe, mult = D.arx?.assume?.["mult"+(co==="a"?"A":"B")];
       const peerTxt = pe ? ` The ${fmt(pe.mult)}× multiple is the median of ${pe.n} listed peers (${pe.peers.map(x => `${x.name} ${fmt(x.m,1)}×`).join(", ")})${pe.dropped.length ? `; left out: ${pe.dropped.map(d => `${d.name} (${d.why})`).join(", ")}` : ""}. The median is used because one unusual peer can't move it much.${pe.warn ? " Caution: "+pe.warn+"." : ""}` : "";
       const ccmW = scaled("CCM", 20);
-      return `${share}EBITDA ${crf(f.ebitda)} (profit before tax + finance costs + depreciation − other income) × ${mult ? fmt(mult)+"× " : ""}peer EV/EBITDA, less borrowings ${crf(f.debt)}, plus cash ${crf(f.cash)}, gives the equity value. This shows what investors pay today for similar listed businesses, so it checks the earnings method against the market, and EBITDA is less affected than profit by differences in borrowing and depreciation.${peerTxt}${ccmW}`; }
+      return `${share}EBITDA ${crf(f.ebitda)} (profit before tax${f.exc ? " and one-off items" : ""} + finance costs + depreciation − other income) × ${mult ? fmt(mult)+"× " : ""}peer EV/EBITDA, less borrowings ${crf(f.debt)}, plus cash ${crf(f.cash)}, gives the equity value. This shows what investors pay today for similar listed businesses, so it checks the earnings method against the market, and EBITDA is less affected than profit by differences in borrowing and depreciation.${peerTxt}${ccmW}`; }
     return `Not used. No comparable companies file was given.${f.ebitda > 0 ? ` The report gives an EBITDA of ${crf(f.ebitda)}, so 4 to 8 listed peers (press Fetch peers in step 4) are all this method needs.` : ""}`;
   }
   if (m === "ECV") {
@@ -1885,7 +1888,7 @@ function factReason(m, co){
     const parts = [];
     parts.push(`${nm} made a profit of ${crf(f.pat)}${f.patPrev != null ? ` this year and ${crf(f.patPrev)} last year` : ""}${pages(f.pgPat)}.`);
     parts.push(`Both businesses carry on after the merger, so what each one contributes to the merged company, and what its shareholders should get for it, depends mainly on the profit it earns.`);
-    parts.push(`Maintainable profit ${crf(f.fmp)}${f.patPrev != null ? " (two-year average, so one good or bad year doesn't swing the ratio)" : ""} is capitalised at ${f.cap}%, giving ₹${fmt(v)} per share.`);
+    parts.push(`Maintainable profit ${crf(f.fmp)}${f.patPrev != null ? " (two-year average, so one good or bad year doesn't swing the ratio)" : ""}${f.oneOffs ? ", after removing one-off items," : ""} is capitalised at ${f.cap}%, giving ₹${fmt(v)} per share.`);
     parts.push(`The same ${f.cap}% rate is applied to both companies, so the comparison is like for like.`);
     if (f.growth != null && Math.abs(f.growth) >= 0.2) parts.push(`Profit ${f.growth > 0 ? "rose" : "fell"} ${pct(Math.abs(f.growth))} in one year, another reason to average the two years.`);
     if (f.oneOff) parts.push(`Check before approving: profit after tax (${crf(f.pat)}) is higher than profit before tax (${crf(f.pbt)}). This usually means exceptional items or profit from discontinued operations (for example a demerger). If so, replace the profit with the continuing figure, because one-off profit isn't maintainable.`);
@@ -3354,7 +3357,7 @@ async function fetchPeersNow(list, sectors, auto){
     const co = c==="A" ? "a" : "b", i = c==="A" ? 0 : 1, who = c==="A" ? "Transferee" : "Transferor";
     let sector = sectors[c]; if (!sector) { sector = await aiSector(D[co].name, D[co].cin); if (D !== d || st.g1) return; if (sector && D.arx) { D.arx.sector = { ...(D.arx.sector || {}), [c]: sector }; log(`AI (${AI.name}) recognised ${D[co].name}'s sector: ${sector}`); } }
     const fg = k => D.arx?.figs?.[k]?.[i];
-    const target = ["pbt","fin","dep"].every(k => fg(k) != null) ? fg("pbt") + fg("fin") + fg("dep") - (fg("oi") || 0) : null;
+    const target = ["pbt","fin","dep"].every(k => fg(k) != null) ? fg("pbt") - (fg("exc") || 0) + fg("fin") + fg("dep") - (fg("oi") || 0) : null;
     if (!sector) { problems.push(`${who}: sector not recognised. Choose it under "Change sector", then press Fetch`); continue; }
     try {
       const got = await pickPeers(sector, D[co].name, D.arx?.px?.[c]?.isin || "", target, date);
@@ -3779,7 +3782,9 @@ function buildPdf(){
   /* Annexure 4: AI weight suggestions */
   if (suggestFor(D,"a").byRule) {
     h1("Annexure 4: How the weights were suggested");
-    para("1. Listed shares with a market price: market price 50% (25% if fewer than 10% of the shares traded in the last 240 trading days, SEBI's frequently-traded test), the earnings-based methods (earnings capitalisation, comparable companies, DCF) share the other 50% equally. 2. No market price: the earnings-based methods share 100% equally. 3. Net asset value: 0% while the business carries on after the merger and an earnings-based method has a value; it is used only when no earnings-based method has one. 4. A method with no value always gets 0%; FinValue never fills in a missing value.", 9);
+    para("1. Only methods with a value for both companies are weighted, and both companies get the same weights. 2. Starting weights: market price 40, comparable companies 20, DCF 20, earnings capitalisation 20, net asset value 0. 3. Each starting weight is multiplied by the average of the two companies' reliability factors: how much the shares trade (SEBI's 240-day test), how steady profit is, whether the DCF rests on one year's figures, and how many peers there are and how far they spread. Net asset value starts at 20 for a bank or holding company and at 10 when return on equity is below the capitalisation rate. 4. The result is scaled to 100% and rounded to multiples of 5%. 5. A method with no value always gets 0%; FinValue never fills in a missing value.", 9);
+    if (suggestFor(D,"a").ai) para(`The AI model may move each weight by at most ${AI_W_MAX} points from this result. It isn't shown the ratio.`, 9);
+    table(["Starting weight × average reliability factor", D.a.name, D.b.name, "Rule-based weight"], ORDER.filter(m => m !== "NAV").map(m => { const dv = suggestFor(D,"a").drivers, j = ORDER.indexOf(m); return [`${METH[m]}: ${BASE_W[m]}`, `× ${dv.a.x[m].toFixed(2)}`, `× ${dv.b.x[m].toFixed(2)}`, `${suggestFor(D,"a").ruleW[j]}%`]; }), { styles:{...body, fontSize:8.3} });
     table(["Key figure (₹ crore unless stated)", D.a.name, D.b.name], (() => { const A = arFacts(D,"a"), B = arFacts(D,"b"), r = x => x==null ? "-" : x.toLocaleString("en-IN",{maximumFractionDigits:2}), p = x => x==null ? "-" : (x*100).toFixed(1)+"%";
       return [["Profit for the year", r(A.pat), r(B.pat)], ["Profit, previous year", r(A.patPrev), r(B.patPrev)], ["Change in profit", p(A.growth), p(B.growth)], ["Profit before tax", r(A.pbt), r(B.pbt)],
         ["Total equity", r(A.equity), r(B.equity)], ["Return on equity", p(A.roe), p(B.roe)], ["Borrowings ÷ equity", A.de==null?"-":A.de.toFixed(2)+"×", B.de==null?"-":B.de.toFixed(2)+"×"], ["EBITDA", r(A.ebitda), r(B.ebitda)], ["Market capitalisation (VWAP × shares)", r(marketCap("a")), r(marketCap("b"))], ["Listed", A.listed?"Yes":"No", B.listed?"Yes":"No"]]; })(),
