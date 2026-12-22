@@ -763,7 +763,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
   <span class="kick">The process</span><h2>Nine steps, <b>two signatures.</b></h2>
   <div class="flow">
     <div><h3>Sign in</h3><p>Work email and password.</p></div>
-    <div><h3>KYC</h3><p>PAN, IBBI number and mobile OTP.</p></div>
+    <div><h3>KYC</h3><p>PAN and IBBI number.</p></div>
     <div><h3>Find the case</h3><p>Or create one from two annual reports.</p></div>
     <div><h3>Case file</h3><p>Prices and peers fetched for you.</p></div>
     <div><h3>Checks &amp; values</h3><p>Six checks, five methods.</p></div>
@@ -986,7 +986,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
   <div>
     <span class="eyebrow"><b>Step 2</b>KYC for Registered Valuers</span>
     <h1>Verify your identity and <b>IBBI registration.</b></h1>
-    <p class="mute">PAN, IBBI number and a mobile OTP. Takes two minutes.</p>
+    <p class="mute">PAN and IBBI number. Takes two minutes.</p>
     <ol class="flow9" id="flow9"></ol>
   </div>
   <div class="kcard">
@@ -1005,10 +1005,6 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
         <div><label class="f" for="kClass">Asset class</label><select id="kClass"><option>Securities or Financial Assets</option><option>Land and Building</option><option>Plant and Machinery</option></select></div>
         <div style="grid-column:1/-1"><label class="f" for="kRvo">Registered Valuers Organisation</label><input id="kRvo" type="text" placeholder="Your RVO's name"></div>
       </div>
-      <label class="f" for="kMob">Mobile number <span id="kMobState"></span></label>
-      <div class="otp"><input id="kMob" type="tel" inputmode="numeric" placeholder="98XXXXXXXX" maxlength="13" autocomplete="tel"><button class="btn ghost" type="button" id="kSend">Send OTP</button></div>
-      <div class="otp" id="kOtpRow" hidden style="margin-top:10px"><input id="kOtp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP" autocomplete="one-time-code"><button class="btn ghost" type="button" id="kVerify">Verify OTP</button></div>
-      <p class="small" id="kOtpMsg" role="status"></p>
       <label class="chkrow"><input type="checkbox" id="kD1"> I am registered with IBBI as a Registered Valuer and these details are true.</label>
       <label class="chkrow"><input type="checkbox" id="kD2"> I agree that FinValue may check my registration on IBBI's public register.</label>
       <button class="btn" id="kSubmit" type="submit" style="margin-top:8px">Submit KYC</button>
@@ -1185,7 +1181,7 @@ function renderGate(){
   const needIn = configured && !user, needKyc = configured && user && kyc?.status !== "approved";
   $("sandbox").hidden = needIn || needKyc;
   $("authGate").innerHTML = needIn ? '<div class="card" style="text-align:center;padding:48px"><h2>Step 1 · Sign in</h2><p class="mute" style="margin:0 auto 20px">The valuation workspace is for KYC-verified Registered Valuers.</p><a class="btn" href="#login">Sign in</a></div>'
-    : needKyc ? '<div class="card" style="text-align:center;padding:48px"><h2>Step 2 · Complete your KYC</h2><p class="mute" style="margin:0 auto 20px">Verify your PAN, IBBI registration number and mobile number to open the workspace.</p><a class="btn" href="#kyc">Go to KYC</a></div>' : "";
+    : needKyc ? '<div class="card" style="text-align:center;padding:48px"><h2>Step 2 · Complete your KYC</h2><p class="mute" style="margin:0 auto 20px">Verify your PAN and IBBI registration number to open the workspace.</p><a class="btn" href="#kyc">Go to KYC</a></div>' : "";
 }
 $("setupNote").hidden = configured;
 let mode = "login";   // login | signup | forgot | reset
@@ -1242,41 +1238,20 @@ $("authForm").addEventListener("submit", async e => {
   $("pw").value = ""; const k = await admit(data.user); say("ok", "Signed in."); goNext(k);
 });
 
-/* ---------- step 2: KYC (PAN, IBBI no., mobile OTP); server checks everything in submit_kyc ---------- */
+/* ---------- step 2: KYC (PAN, IBBI no.); server checks everything in submit_kyc ---------- */
 const IBBI_RE = /^IBBI\/RV(-E)?\/\d{2}\/\d{4}\/\d{2,6}$/, PAN_RE = /^[A-Z]{5}\d{4}[A-Z]$/;
-const normMob = s => { const d = String(s).replace(/\D/g,""); const n = d.length===12 && d.startsWith("91") ? d.slice(2) : d; return /^[6-9]\d{9}$/.test(n) ? "+91"+n : null; };
-let otpPhone = null;
 function renderKyc(){
   if (!$("kycForm")) return;
   const signedIn = !configured || !!user, ok = kyc?.status==="approved";
   $("kNeedSignin").hidden = signedIn; $("kycForm").hidden = !signedIn || ok; $("kDone").hidden = !ok;
   if (user) $("kWho").textContent = "· " + user.email;
-  const phoneOk = !!(user?.phone_confirmed_at || user?.phone && user?.phone_confirmed_at);
-  $("kMobState").innerHTML = phoneOk ? `<span class="badge ok">verified · +${esc(user.phone)}</span>` : '<span class="mute">(we send a one-time password)</span>';
   if (ok) $("kDone").innerHTML = `<div class="kok"><span class="badge ok">KYC verified</span><h2 style="font-size:26px;margin:12px 0 6px">${esc(kyc.full_name)}</h2>
-    <p class="small mute" style="margin:0">${esc(kyc.ibbi_reg_no)} · ${esc(kyc.asset_class||"")} · ${esc(kyc.rvo||"")}<br>PAN ${esc(kyc.pan_masked||"—")} · Mobile ${esc(kyc.mobile ? "+"+kyc.mobile : "—")} · verified ${kyc.verified_at ? new Date(kyc.verified_at).toLocaleString() : "by the FinValue team"}</p></div>
+    <p class="small mute" style="margin:0">${esc(kyc.ibbi_reg_no)} · ${esc(kyc.asset_class||"")} · ${esc(kyc.rvo||"")}<br>PAN ${esc(kyc.pan_masked||"—")} · verified ${kyc.verified_at ? new Date(kyc.verified_at).toLocaleString() : "by the FinValue team"}</p></div>
     <a class="btn" href="#try" style="margin-top:18px">Continue to step 3 · Find the case</a>`;
   if (kyc?.status==="rejected" && !ok){ $("kFail").hidden = false; $("kFail").innerHTML = `<b>KYC rejected by the FinValue team</b><p class="small" style="margin:6px 0 0">${esc(kyc.reviewer_note||"Contact the FinValue team.")}</p>`; }
 }
 $("kPan").addEventListener("input", e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,""); });
 $("kIbbi").addEventListener("blur", e => { e.target.value = e.target.value.trim().toUpperCase().replace(/\s+/g,""); });
-const otpSay = (c,t) => { const m = $("kOtpMsg"); m.className = "small "+c; m.textContent = t; };
-$("kSend").addEventListener("click", async () => {
-  const ph = normMob($("kMob").value); if (!ph) return otpSay("fail", "Enter a 10-digit Indian mobile number.");
-  if (!sb || !user) return otpSay("fail", "Sign in first.");
-  otpSay("", "Sending OTP…"); $("kSend").disabled = true;
-  const { error } = await sb.auth.updateUser({ phone: ph });
-  $("kSend").disabled = false;
-  if (error) return otpSay("fail", /provider|sms|phone.*(disabled|not enabled)|unsupported/i.test(error.message) ? "Mobile OTP isn't switched on yet: the FinValue team still has to connect an SMS provider. Please contact them." : error.message);
-  otpPhone = ph; $("kOtpRow").hidden = false; $("kOtp").focus(); otpSay("pass", `OTP sent to ${ph}. It expires in a few minutes.`);
-});
-$("kVerify").addEventListener("click", async () => {
-  const token = $("kOtp").value.replace(/\D/g,""); if (token.length !== 6) return otpSay("fail", "Enter the 6-digit OTP.");
-  otpSay("", "Verifying…");
-  const { data, error } = await sb.auth.verifyOtp({ phone: otpPhone, token, type: "phone_change" });
-  if (error) return otpSay("fail", "That OTP didn't match or has expired. Fix it and retry, or send a new one.");
-  const { data:u } = await sb.auth.getUser(); user = u?.user || data.user || user; $("kOtpRow").hidden = true; otpSay("pass", "Mobile number verified."); renderKyc();
-});
 $("kycForm").addEventListener("submit", async e => {
   e.preventDefault();
   const v = id => $(id).value.trim(), pan = v("kPan").toUpperCase(), ibbi = v("kIbbi").toUpperCase().replace(/\s+/g,""), local = [];
@@ -3136,7 +3111,7 @@ function buildGuidePdf(){
   doc.addPage(); Y = 64;
   h1("The steps");
   [["1. Sign in", "Work email and password, with a forgot-password link by email (Supabase Auth)."],
-   ["2. KYC", "PAN, IBBI registration number and mobile OTP. Only verified Registered Valuers go further; if KYC fails, fix and retry. PAN is kept only masked and hashed."],
+   ["2. KYC", "PAN and IBBI registration number. Only verified Registered Valuers go further; if KYC fails, fix and retry. PAN is kept only masked and hashed."],
    ["3. Find or create the case", "Search by case, company or registration number. If the case isn't there, create one: upload both companies' annual reports and FinValue reads the statements and works out the value per share by each method, or enter the values yourself."],
    ["4. Case file", "Valuation inputs, both companies' workings, NSE/BSE price data and a peers file. If a required file is missing, the run stays locked. Nothing missing is ever filled in."],
    ["5. Checks & values", "Six checks: same valuation date, same currency, every weighted method has a value, weights add to 100%, methods weighted alike, values within 3x of each other. Value per share by five methods."],
@@ -3154,7 +3129,7 @@ function buildGuidePdf(){
    ["Precedents", "20 real cases: figures and reasons from valuation reports companies published with their merger schemes."],
    ["Never used", "No bank, demat or investor account details."]].forEach(([h, t]) => item(h, t));
   Y += 10; h1("Where the valuer decides");
-  [["KYC", "Only a Registered Valuer whose PAN, IBBI number and mobile are verified can open a case."],
+  [["KYC", "Only a Registered Valuer whose PAN and IBBI number are verified can open a case."],
    ["Gate 1", "Steps 7 to 9 stay locked until the valuer sets each weight, accepts the key assumptions and approves with their name."],
    ["Gate 2", "The final ratio exists only once the valuer signs. The run then locks and every decision is in the log."],
    ["Never on its own", "The AI review is not the statutory fairness opinion, which must come from a SEBI-registered merchant banker. FinValue never files, sends or moves anything."]].forEach(([h, t]) => item(h, t));
