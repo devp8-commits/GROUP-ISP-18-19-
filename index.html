@@ -711,6 +711,8 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
 .ownbar{height:14px;background:#ffe600;margin-top:10px;overflow:hidden}.ownbar i{display:block;height:100%;background:#6ff7ff}
 .caselist{list-style:none;margin:8px 0 0;padding:0}.caselist li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .cbtn{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.cbtn .btn{min-height:32px;padding:0 10px;font-size:13px}
+/* the header stays above every section, so its buttons can always be clicked */
+body>header{position:sticky;top:0;z-index:40}
 </style>
 </head>
 <body>
@@ -1146,13 +1148,13 @@ function route(){
   if (v==="login" && guardMsg && typeof setMode==="function") { setMode("login", ["err", guardMsg]); } guardMsg = "";
   /* one page: home, how it works, trust and team scroll one after another and the login options close the page;
      the valuation workspace and KYC open on their own after sign-in */
-  const landing = ONE_PAGE.includes(v), wasLanding = document.body.classList.contains("onepage");
+  const jump = jumpTo, landing = ONE_PAGE.includes(v), wasLanding = document.body.classList.contains("onepage");
   views.forEach(n => $("v-"+n).classList.toggle("on", landing ? ONE_PAGE.includes(n) : n===v));
   document.body.classList.toggle("onepage", landing);
   document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href")==="#"+v));
   if (v==="try") renderGate(); if (v==="kyc") renderKyc();
   if (!landing || v==="home") window.scrollTo({ top: 0, behavior: landing && wasLanding ? "smooth" : "auto" });
-  else requestAnimationFrame(() => $("v-"+v).scrollIntoView({ behavior: wasLanding ? "smooth" : "auto", block: "start" }));
+  else requestAnimationFrame(() => $("v-"+v).scrollIntoView({ behavior: jump ? "instant" : wasLanding ? "smooth" : "auto", block: "start" }));
 }
 const ONE_PAGE = ["home","how","trust","team","login"];
 /* the menu follows the scroll on the one page */
@@ -1221,7 +1223,16 @@ function paintAuth(){
   if (kyc?.full_name && window.$ && $("g1name") && !$("g1name").value) $("g1name").value = kyc.full_name;
 }
 $("lpOut")?.addEventListener("click", () => $("authBtn").click());
-$("authBtn").addEventListener("click", async e => { if (user && sb){ e.preventDefault(); await sb.auth.signOut(); user = null; kyc = null; paintAuth(); setMode("login", ["ok","Signed out."]); location.hash = "login"; route(); } });
+/* go straight to the sign-in form, also when the address already ends in #login (then the link alone does nothing) */
+let jumpTo = false;
+function goLogin(){ if (location.hash !== "#login") history.pushState(null, "", location.pathname + location.search + "#login"); jumpTo = true; route(); jumpTo = false; }
+$("authBtn").addEventListener("click", async e => { e.preventDefault(); const b = $("authBtn"); if (b.dataset.busy) return;
+  if (!(user && sb)) return goLogin();
+  b.dataset.busy = "1"; b.textContent = "Signing out…";
+  let failed = null; try { failed = (await sb.auth.signOut({ scope: "local" })).error; } catch (x) { failed = x; }   /* this browser only; other devices stay signed in */
+  delete b.dataset.busy;
+  if (failed && (await sb.auth.getSession().catch(() => ({ data: {} }))).data?.session) { paintAuth(); b.textContent = "Couldn't sign out. Try again"; return; }
+  user = null; kyc = null; setMode("login", ["ok","Signed out."]); paintAuth(); goLogin(); });
 function renderGate(){
   const needIn = configured && !user, needKyc = configured && user && kyc?.status !== "approved";
   $("sandbox").hidden = needIn || needKyc;
