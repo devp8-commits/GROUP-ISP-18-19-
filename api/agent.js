@@ -22,14 +22,16 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || "eyJhbGciOiJIUzI1NiIs
 /* providers in the order they are tried; one that has no key is skipped */
 const P = {
   gemini: { name: "Gemini", key: () => process.env.GEMINI_API_KEY, main: "gemini-3.8-flash", chat: "gemini-3.8-flash" },
+  gemini2: { name: "Gemini (backup key)", key: () => process.env.GEMINI_API_KEY_BACKUP, main: "gemini-3.8-flash", chat: "gemini-3.8-flash" },
   claude: { name: "Claude", key: () => process.env.ANTHROPIC_API_KEY, main: "claude-sonnet-5-5", chat: "claude-haiku-5-5" },
   groq:   { name: "Groq",   key: () => process.env.GROQ_API_KEY || process.env.GROQ_API, main: process.env.GROQ_MODEL || "openai/gpt-oss-120b", chat: process.env.GROQ_MODEL || "openai/gpt-oss-120b" },
-  openrouter: { name: "OpenRouter", key: () => process.env.OPENROUTER_API_KEY, main: process.env.OPENROUTER_MODEL || "openrouter/free", chat: process.env.OPENROUTER_MODEL || "openrouter/free" }
+  openrouter: { name: "OpenRouter", key: () => process.env.OPENROUTER_API_KEY, main: process.env.OPENROUTER_MODEL || "openrouter/free", chat: process.env.OPENROUTER_MODEL || "openrouter/free" },
+  openrouter2: { name: "OpenRouter (backup key)", key: () => process.env.OPENROUTER_API_KEY_BACKUP, main: process.env.OPENROUTER_MODEL || "openrouter/free", chat: process.env.OPENROUTER_MODEL || "openrouter/free" }
 };
 const CHAIN = () => { const first = String(process.env.AI_PROVIDER || "").toLowerCase();
-  return [...new Set([first, "gemini", "claude", "groq", "openrouter"])].filter(k => P[k] && P[k].key()); };
+  return [...new Set([first, "gemini", "gemini2", "claude", "groq", "openrouter", "openrouter2"])].filter(k => P[k] && P[k].key()); };
 /* only the first provider in the chain takes FINVALUE_MODEL; Groq and OpenRouter always use their own model setting */
-const modelFor = (k, kind, isFirst) => isFirst && !["groq", "openrouter"].includes(k) && process.env[kind === "chat" ? "FINVALUE_CHAT_MODEL" : "FINVALUE_MODEL"] || P[k][kind];
+const modelFor = (k, kind, isFirst) => isFirst && !["groq", "openrouter", "openrouter2"].includes(k) && process.env[kind === "chat" ? "FINVALUE_CHAT_MODEL" : "FINVALUE_MODEL"] || P[k][kind];
 const GEMINI_FALLBACK = "gemini-3.6-flash";   /* used if the default model isn't available to the key, or its daily quota is used up (2.5 models now return 404) */
 const GEMINI_LITE = "gemini-3.5-flash-lite";   /* last Gemini try: a lighter model with a larger free daily quota */
 const GROQ_FALLBACK = "llama-3.3-70b-versatile";
@@ -145,7 +147,7 @@ const TOTAL_MS = 54000, CHAT_MS = 12000, TASK_MS = 35000, KEEP_MS = 12000;
 async function ai({ kind, compact, ...args }) {
   const chain = CHAIN(), end = Date.now() + TOTAL_MS; let lastErr = null, allOff = true;
   for (let i = 0; i < chain.length; i++) {
-    const k = chain[i], fn = { gemini, claude, groq, openrouter }[k];
+    const k = chain[i], fn = { gemini, gemini2: a => gemini({ ...a, apiKey: P.gemini2.key() }), claude, groq, openrouter, openrouter2: a => openrouter({ ...a, apiKey: P.openrouter2.key() }) }[k];
     const left = end - Date.now(), ms = Math.max(1000, i < chain.length - 1 ? Math.min(kind === "chat" ? CHAT_MS : TASK_MS, left - KEEP_MS) : left), signal = AbortSignal.timeout(ms);
     try {
       /* the shorter (compact) prompt goes to the two free tiers with small token limits */
@@ -188,12 +190,12 @@ async function groq({ model, system, messages, tool, maxTokens, signal }) {
 
 /* OpenRouter (OpenAI-compatible): the last backup. Free models differ in JSON support, so the schema is put in the
    system prompt and the reply is parsed; a daily-quota or key error tells the page to stop using the AI for now */
-async function openrouter({ model, system, messages, tool, maxTokens, signal }) {
+async function openrouter({ model, system, messages, tool, maxTokens, signal, apiKey }) {
   const sys = tool ? `${system}\n\nReply ONLY with a JSON object for "${tool.name}" (${tool.description}) matching this JSON schema:\n${JSON.stringify(tool.input_schema)}` : system;
   let last = "";
   for (let attempt = 0; attempt < 2; attempt++) {
     const r = await timed(`openrouter ${model}`, fetch("https://openrouter.ai/api/v1/chat/completions", { method: "POST", signal,
-      headers: { authorization: `Bearer ${P.openrouter.key()}`, "content-type": "application/json" },
+      headers: { authorization: `Bearer ${apiKey || P.openrouter.key()}`, "content-type": "application/json" },
       body: JSON.stringify({ model, messages: [{ role: "system", content: sys }, ...messages], temperature: 0.2, max_tokens: Math.max(maxTokens * 2, 6000) }) }));
     if (r.ok) {
       const j = await r.json(), text = String(j.choices?.[0]?.message?.content || "").trim();
@@ -213,7 +215,7 @@ async function openrouter({ model, system, messages, tool, maxTokens, signal }) 
 
 /* Google Gemini: structured output via a JSON schema. The REST field names changed over time, so it tries the
    current format, then the older one, then plain JSON mode with the schema in the prompt. */
-async function gemini({ model, system, messages, tool, maxTokens, signal }) {
+async function gemini({ model, system, messages, tool, maxTokens, signal, apiKey }) {
   const contents = messages.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] }));
   const sys = tool ? `${system}\n\nReply ONLY with a JSON object for "${tool.name}" (${tool.description}) matching this JSON schema:\n${JSON.stringify(tool.input_schema)}` : system;
   const formats = tool ? [
@@ -224,7 +226,7 @@ async function gemini({ model, system, messages, tool, maxTokens, signal }) {
   let last = "", think = true, quotaOut = false, missing = [];   /* low thinking keeps answers fast enough for Vercel's time limit; dropped if a model rejects it */
   models: for (const mdl of models) for (let f = 0; f < formats.length; f++) for (let attempt = 0; attempt < 3; attempt++) {
     const r = await timed(`gemini ${mdl} f${f}${think ? " low" : ""}`, fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`, { method: "POST", signal,
-      headers: { "x-goog-api-key": process.env.GEMINI_API_KEY, "content-type": "application/json" },
+      headers: { "x-goog-api-key": apiKey || process.env.GEMINI_API_KEY, "content-type": "application/json" },
       body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents, generationConfig: { maxOutputTokens: Math.max(maxTokens * 2, 8192), temperature: 0.2,
         ...(think ? { thinkingConfig: { thinkingLevel: "low" } } : {}), ...formats[f] } }) }));
     if (r.ok) {
