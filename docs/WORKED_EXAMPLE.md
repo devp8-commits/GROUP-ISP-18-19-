@@ -9,7 +9,7 @@ One whole case, calculated step by step under the rules in [CALCULATION_RULES.md
 
 ## Result
 
-**1,000 equity shares of Adani Power (₹2 each) for every 66 equity shares of Waaree Energies (₹10 each).**
+**10,000 equity shares of Adani Power (₹2 each) for every 635 equity shares of Waaree Energies (₹10 each).**
 
 ## 1 · Inputs
 
@@ -87,42 +87,42 @@ Starting weight × the average of the two companies' reliability factors, scaled
 
 | Method | Start | Adani Power factor | Waaree factor | Scaled | **Weight** | Main reason |
 |---|---|---|---|---|---|---|
-| Market price | 40 | 1.00 | 1.25 | 45 | **50%** | 42% and 106% of shares traded in 240 days |
+| Market price | 40 | 1.00 | 1.25 | 45 | **45%** | 42% and 106% of shares traded in 240 days |
 | Comparable companies | 20 | 1.10 | 1.10 | 22 | **20%** | 6 and 5 usable peers |
-| Discounted cash flow | 20 | 0.80 | 1.00 | 18 | **15%** | No management projections; Waaree's profit grew 111% |
+| Discounted cash flow | 20 | 0.80 | 1.00 | 18 | **20%** | No management projections; Waaree's profit grew 111% |
 | Earnings capitalisation | 20 | 1.15 | 0.65 | 18 | **15%** | Adani Power's profit is steady (−5%); Waaree's is volatile |
 | Net asset value | 0 | – | – | 0 | **0%** | Both earn more on equity than the 12% rate, so earnings set the value |
 
-The scaled figures add up to 103, so market price is 45 ÷ 103 = 43.7%. After rounding, the weights add up to 95%, and the missing 5% goes to the largest weight (market price: 45% → 50%).
+The scaled figures add up to 103, so market price is 45 ÷ 103 = 43.7%. The exact weights are 43.7 / 21.4 / 17.5 / 17.5. Whole steps of 5% give 40 / 20 / 15 / 15, which leaves two steps. The first goes to market price, which lost the most. The DCF and earnings methods tie for the second, and it goes to the DCF because its weaker factor (0.80) is higher than the earnings method's (0.65).
 
 ## 4 · Ratio
 
 | Method | Weight | Adani Power | Waaree Energies | Ratio on its own |
 |---|---|---|---|---|
-| Market price | 50% | 192.78 | 2,402.78 | 1,000 : 80 |
-| Comparable companies | 20% | 91.44 | 1,901.24 | 1,000 : 48 |
-| Discounted cash flow | 15% | 45.82 | 1,637.75 | 1,000 : 28 |
-| Earnings capitalisation | 15% | 48.72 | 828.46 | 1,000 : 59 |
-| Net asset value | 0% | 27.49 | 456.45 | 1,000 : 60 |
-| **Relative value per share** | 100% | **128.86** | **1,951.57** | |
+| Market price | 45% | 192.78 | 2,402.78 | 10,000 : 802 |
+| Comparable companies | 20% | 91.44 | 1,901.24 | 10,000 : 481 |
+| Discounted cash flow | 20% | 45.82 | 1,637.75 | 10,000 : 280 |
+| Earnings capitalisation | 15% | 48.72 | 828.46 | 10,000 : 588 |
+| Net asset value | 0% | 27.49 | 456.45 | 10,000 : 602 |
+| **Relative value per share** | 100% | **121.51** | **1,913.32** | |
 
-1,951.57 ÷ 128.86 = **15.1450** Adani Power shares for each Waaree share. 1,000 ÷ 15.1450 = 66.03, stated as **1,000 : 66**. Rounding changes the ratio by 0.04%.
+1,913.32 ÷ 121.51 = **15.7460** Adani Power shares for each Waaree share. 10,000 ÷ 15.7460 = 635.08, stated as **10,000 : 635**. Rounding changes the ratio by 0.01%. On 1,000 shares it would be 1,000 : 63.51, and rounding that to 64 would change it by 0.77%, so the finer base is used.
 
 ## 5 · Check against the market
 
 | | Ratio | Adani Power's shareholders | Waaree's shareholders |
 |---|---|---|---|
-| Recommended | 1,000 : 66 | 81.6% | 18.4% |
-| Market prices only (same as market cap) | 1,000 : 80 | 84.3% | 15.7% |
+| Recommended | 10,000 : 635 | 81.0% | 19.0% |
+| Market prices only (same as market cap) | 10,000 : 802 | 84.3% | 15.7% |
 
-- New shares issued: 435.83 crore.
-- The recommended ratio gives Waaree's shareholders **21.5% more** than market prices alone, because every other method values Waaree higher against Adani Power than the market does.
+- New shares issued: 452.99 crore.
+- The recommended ratio gives Waaree's shareholders **26.3% more** than market prices alone, because every other method values Waaree higher against Adani Power than the market does.
 
 ## 6 · What to explain, and limits
 
 - **Adani Power's market price is 4.2× its DCF value**, above the 3× advisory limit. The DCF rests on one year's figures without management projections, so it may not capture the growth investors expect.
-- **Rounding the weights to 5% matters.** Market price is 43.7% before rounding and 50% after. At the unrounded weights the ratio would be 1,000 : 64.
-- **Standalone and consolidated figures are mixed.** Market prices and peer multiples cover whole groups, while the company figures are standalone. A rough estimate on consolidated figures gives 1,000 : 63 to 1,000 : 65.
+- **Rounding the weights to 5%.** At the exact weights the ratio would be about 1,000 : 63.7, against 1,000 : 63.5 here.
+- **Standalone and consolidated figures are mixed.** Market prices and peer multiples cover whole groups, while the company figures are standalone. A rough estimate on consolidated figures gives about 1,000 : 61 to 1,000 : 62.
 - Only "cash and cash equivalents" is added back. Other bank deposits and investments aren't, although other income is left out of EBITDA, so companies holding large deposits are undervalued by the comparable companies and DCF methods.
 - Peers' figures come from Yahoo Finance and can change when it updates them. A small change in the peer multiple moves the value per share slightly.
 - The weights here are the rule-based ones. The AI may suggest others, within 20 points, and the Registered Valuer decides.

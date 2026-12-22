@@ -18,5 +18,7 @@ sides.forEach((s, i) => { const co = inp.companies[s], C = "AB"[i]; c["ab"[i]] =
 sides.forEach((s, i) => { const w = py.workings[s]; ORDER.forEach(m => ok(`${inp.companies[s].name} ${m}`, c.rows[m][i], py.values[s][m]));
   ok(`${inp.companies[s].name} peer multiple`, c.arx.pe["AB"[i]].mult, w.multiple); const f = arFacts(c, "ab"[i]); ok(`${inp.companies[s].name} EBITDA quoted in the reasons`, f.ebitda, w.ebitda); ok(`${inp.companies[s].name} maintainable profit quoted in the reasons`, f.fmp, w.maintainable); });
 const W = factSuggest(c, "a").w; ORDER.forEach((m, j) => ok(`weight ${m}`, W[j], py.weights[j], 0));
-const rel = i => ORDER.reduce((t, m, j) => t + c.rows[m][i] * W[j] / 100, 0); ok("ratio", +(rel(1) / rel(0)).toFixed(4), +py.ratio.toFixed(4), 0.0001); ok("stated as 1000 :", Math.round(1000 * rel(0) / rel(1)), py.stated[1], 0);
+const relV = i => ORDER.reduce((t, m, j) => t + c.rows[m][i] * W[j] / 100, 0); ok("ratio", +(relV(1) / relV(0)).toFixed(4), +py.ratio.toFixed(4), 0.0001); 
+global.D = { form: "fixA", basis: 1000, arx: {} }; global.st = { wA: W, wB: W }; global.rel = (w, co) => relV(co === "a" ? 0 : 1); eval(cut("const pairOn =", "const ratioStr") + ";global.ratioPair = ratioPair;");
+ratioPair(relV(1) / relV(0)).forEach((v, i) => ok(i ? "stated ratio, transferor shares" : "stated ratio, transferee shares", v, py.stated[i], 0));
 console.log(bad ? `\n${bad} differ` : "\nboth calculations agree"); process.exit(bad ? 1 : 0);

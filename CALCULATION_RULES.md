@@ -73,9 +73,9 @@ Until Dec 2026 this was a fixed table (market price 50%, the rest split equally)
 
 **3. Combine:** a method is weighted only if it has a value for **both** companies. Its weight = starting weight × the average of the two companies' factors (NAV: the larger of the two starting shares). Both companies get the same weights, so the ratio compares like with like.
 
-**4. Round:** scale to 100%, round to multiples of 5%, keep at least 5% for any method the model weights, and give any remainder to the largest weight.
+**4. Round** (`roundWeights`): scale to 100% in steps of 5%. Each method first gets its whole steps, with at least 5% for any method the model weights. The steps left over go one by one to the methods that lost the most in rounding down. If two are equal, the step goes to the method whose weaker factor is higher, because it is more reliable for both companies.
 
-- **Known effect of rounding:** the whole remainder goes to the largest weight, so that weight can end up a few points above its unrounded value. In the worked example market price is 43.7% before rounding and 50% after. At the unrounded weights the ratio would be 1,000 : 64 instead of 1,000 : 66.
+- **Changed 22 Dec 2026:** the whole leftover used to go to the largest weight, which could push it several points above its exact value. In the worked example market price was 43.7% before rounding but 50% after; it is now 45%.
 - Each reason on screen and in the PDF says which facts moved the weight.
 - **Confidence:** High with 3 or more weighted methods and an average factor of at least 0.8; Medium with 2 methods or lower factors; Low with 1.
 - Tests: `node tests/run-weight-tests.js`.
@@ -122,6 +122,7 @@ Checks 1–4 must pass before the valuer can approve the weights at Gate 1. Chec
 - **The ratio is stated in one of two forms,** with face values given as the standard wording requires:
   - **Fixed transferee shares:** "1000 shares of the transferee for every N of the transferor", where N = 1000 ÷ ratio, rounded.
   - **Fixed transferor shares:** "N shares of the transferee for every 100 (or 10) of the transferor", where N = ratio × 100 (or 10), rounded.
+- **Finer base when rounding matters** (`ratioBasis`, annual-report cases): if stating the ratio in whole shares would move it by more than 0.25%, ten times as many shares are used, for example 10,000 : 635 instead of 1,000 : 64. Every ratio in the case then uses the same base.
 - Fractional entitlements are consolidated and sold by a trustee.
 - **Ownership after the merger** (`ownership`): new shares = transferor's shares × the stated ratio. Each side's share = its shares ÷ (transferee's shares + new shares). It assumes neither company holds the other's shares.
 - **Check against the market** (`marketCheck`): market-only ratio = transferor's VWAP ÷ transferee's VWAP, which splits the merged company exactly as market cap does. The difference = exchange ratio ÷ market-only ratio − 1. It is information only and never changes the ratio.
@@ -144,7 +145,7 @@ Checks 1–4 must pass before the valuer can approve the weights at Gate 1. Chec
 
 ## Not modelled yet
 
-- **Consolidated figures.** Company figures are standalone, while market prices and peer multiples cover whole groups. In the worked example, a rough estimate on consolidated figures moves the ratio from 1,000 : 66 to between 1,000 : 63 and 1,000 : 65.
+- **Consolidated figures.** Company figures are standalone, while market prices and peer multiples cover whole groups. In the worked example, a rough estimate on consolidated figures moves the ratio from about 1,000 : 63.5 to between 1,000 : 61 and 1,000 : 62.
 - **Bank deposits and investments.** Only cash and cash equivalents are added back in the comparable companies and DCF methods, although other income is left out of EBITDA.
 - Management projections for the DCF. The DCF is built from one year's figures.
 - Weighted-average profit (weights 1, 2, 3) and more than two years of profit for ECV.

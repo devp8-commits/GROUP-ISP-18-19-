@@ -7,7 +7,7 @@ const fmtLine = html.match(/const fmt = [^\n]*\n/)[0];
 eval(fmtLine.replace("const fmt","global.fmt") );
 global.sum = w => w.reduce((a,b)=>a+b,0);
 const src = cut("const ORDER","/* FinValue case library") + cut("const FEAT_W","/* Annual-report cases") + "const LIBRARY=[];" + cut("function arFacts","/* what's still missing") + cut("/* How reliable each method","function reason(m, co){") + cut("function arValues","/* share price history") + cut("function parsePeersCSV","/* words that mark");
-eval(src + ";Object.assign(global,{factSuggest,factReason,methodFactors,parsePeersCSV,ORDER,METH,arValues,suggestFor,sugCache,checkAiWeights,withAiWeights,aiWeightKey});");
+eval(src + ";Object.assign(global,{factSuggest,factReason,methodFactors,parsePeersCSV,ORDER,METH,arValues,suggestFor,sugCache,roundWeights,checkAiWeights,withAiWeights,aiWeightKey});");
 global.esc = s => s;
 function mk(id, A, B){ // A,B: {pat,patPrev,pbt,fin,dep,oi,equity,debt,cash,shares,vwap,turn,n240,peers,fin_,holding}
   const figs={}; ["pat","patPrev","pbt","fin","dep","oi","equity","debt","cash","shares"].forEach(k=>figs[k]=[A[k],B[k],"",""]);
@@ -36,6 +36,14 @@ ok(new Set(Object.values(W).map(w => w.a.join())).size === 3, "different cases g
 ok(W.thin.a[0] < W.eicher.a[0], "thinly traded shares lower the market price weight");
 ok(W.thin.a[4] > 0 && W.eicher.a[4] === 0, "a bank gets weight on net asset value; a high-return going concern doesn't");
 ok(W.ril.a[4] > 0, "return on equity below the capitalisation rate gives book value some weight");
+/* rounding: the leftover goes to whoever lost most, not all to the biggest weight */
+{ const eq = (a, b) => a.join() === b.join();
+  ok(eq(roundWeights([45, 22, 18, 18, 0], [1, 1.1, 0.8, 0.65, 0]), [45, 20, 20, 15, 0]), "45/22/18/18 rounds to 45/20/20/15 (it used to be 50/20/15/15)");
+  ok(eq(roundWeights([45, 22, 18, 18, 0], [1, 1.1, 0.5, 0.65, 0]), [45, 20, 15, 20, 0]), "a tie goes to the method more reliable for both companies");
+  ok(eq(roundWeights([97, 1, 1, 1, 0], []), [85, 5, 5, 5, 0]), "a method with weight in the model keeps at least 5%");
+  ok(eq(roundWeights([0, 0, 0, 0, 40], []), [0, 0, 0, 0, 100]) && eq(roundWeights([0, 0, 0, 0, 0], []), [0, 0, 0, 0, 0]), "one method gets 100%, none gets 0%");
+  let bad = 0; for (let i = 0; i < 5000; i++) { const raw = [40, 20, 20, 20, 20].map(b => Math.random() < 0.2 ? 0 : b * (0.3 + Math.random())), t = sum(raw), r = roundWeights(raw, []); if (t && (sum(r) !== 100 || r.some((v, j) => v % 5 || (raw[j] > 0) !== (v > 0) || (raw.every(x => !x || x / t >= 0.05) && Math.abs(v - raw[j] / t * 100) >= 5)))) bad++; }
+  ok(!bad, "5,000 random cases: totals 100%, multiples of 5%, never 5 points or more from the exact weight"); }
 /* AI suggestions: used only inside the limits, and only for the figures they were made for */
 { const c = cases[0], rule = factSuggest(c, "a").w, O = w => Object.fromEntries(ORDER.map((m, j) => [m, w[j]]));
   const hi = rule.indexOf(Math.max(...rule)), lo = rule.findIndex((v, j) => j !== hi && v > 0), mv = n => rule.map((v, j) => j === hi ? v - n : j === lo ? v + n : v);

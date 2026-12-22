@@ -81,9 +81,14 @@ def value(c, a):
 
 def weights(xa, xb):
     raw = [40 * (xa["MP"] + xb["MP"]) / 2, 20 * (xa["CCM"] + xb["CCM"]) / 2, 20 * (xa["DCF"] + xb["DCF"]) / 2, 20 * (xa["ECV"] + xb["ECV"]) / 2, max(xa["NAV"], xb["NAV"])]
-    w = [int(r / sum(raw) * 20 + .5) * 5 for r in raw]
-    w = [5 if r > 0 and not i else i for r, i in zip(raw, w)]
-    w[w.index(max(w))] += 100 - sum(w)
+    # largest remainder in steps of 5%; a tie goes to the method whose weaker factor is higher
+    tie = [min(xa[m], xb[m]) if m != "NAV" else 0 for m in METHODS]
+    exact = [r / sum(raw) * 20 for r in raw]
+    steps = [max(1, int(e + 1e-9)) if e > 0 else 0 for e in exact]
+    queue = sorted((i for i, r in enumerate(raw) if r > 0), key=lambda i: (-round(exact[i] - steps[i], 9), -tie[i], i))
+    for i in queue[:20 - sum(steps)]:
+        steps[i] += 1
+    w = [s * 5 for s in steps]
     return raw, w
 
 
@@ -93,9 +98,9 @@ def run():
     (va, wa), (vb, wb) = value(A, d["assumptions"]), value(B, d["assumptions"])
     raw, w = weights(wa["factors"], wb["factors"])
     ra, rb = (sum(v[m] * i / 100 for m, i in zip(METHODS, w)) for v in (va, vb))
-    r = rb / ra; n = round(1000 / r); sa, sb = A["figures"]["shares"], B["figures"]["shares"]; new = sb * 1000 / n
-    return {"values": {"transferee": va, "transferor": vb}, "raw_weights": raw, "weights": w, "relative": [ra, rb], "ratio": r, "stated": [1000, n],
-            "ownership_pct": [sa / (sa + new) * 100, new / (sa + new) * 100], "new_shares_cr": new, "market_only_ratio": [1000, round(1000 * va["MP"] / vb["MP"])],
+    r = rb / ra; base = 1000 if abs(1000 / round(1000 / r) / r - 1) <= .0025 else 10000; n = round(base / r); sa, sb = A["figures"]["shares"], B["figures"]["shares"]; new = sb * base / n
+    return {"values": {"transferee": va, "transferor": vb}, "raw_weights": raw, "weights": w, "relative": [ra, rb], "ratio": r, "stated": [base, n],
+            "ownership_pct": [sa / (sa + new) * 100, new / (sa + new) * 100], "new_shares_cr": new, "market_only_ratio": [base, round(base * va["MP"] / vb["MP"])],
             "market_cap_pct": [wa["market_cap"] / (wa["market_cap"] + wb["market_cap"]) * 100, wb["market_cap"] / (wa["market_cap"] + wb["market_cap"]) * 100],
             "premium_pct": (r / (vb["MP"] / va["MP"]) - 1) * 100, "workings": {"transferee": wa, "transferor": wb}}
 

@@ -804,7 +804,7 @@ h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:
     <div><h3>Case file</h3><p>Prices and peers fetched for you.</p></div>
     <div><h3>Checks &amp; values</h3><p>Automatic checks, five methods.</p></div>
     <div class="g"><h3>Approve weights</h3><p>Gate 1: the valuer sets each weight.</p></div>
-    <div><h3>Ratio &amp; fairness</h3><p>1000 : N, with its range.</p></div>
+    <div><h3>Ratio &amp; fairness</h3><p>The ratio, with its range.</p></div>
     <div class="g"><h3>Sign off</h3><p>Gate 2: the run locks.</p></div>
     <div><h3>Report</h3><p>PDF with charts and workings.</p></div>
   </div>
@@ -1818,6 +1818,16 @@ function methodFactors(c, co){
   else why.NAV.push(f.roe != null && f.cap ? `return on equity ${pc0(f.roe)} above the ${f.cap}% capitalisation rate: earnings, not book value, set the value` : "going concern: earnings, not book value, set the value");
   return { x, why };
 }
+/* scale to 100% in steps of 5%: every method gets its whole steps, then the steps left over go one by one to the methods that lost most in
+   rounding down. A method with weight in the model keeps at least 5%. */
+function roundWeights(raw, tie){
+  const tot = sum(raw); if (!(tot > 0)) return raw.map(() => 0);
+  const u = raw.map(v => v / tot * 20), k = u.map(v => v > 0 ? Math.max(1, Math.floor(v + 1e-9)) : 0);
+  const order = u.map((v, j) => j).filter(j => raw[j] > 0).sort((a, b) => { const d = (u[b] - k[b]) - (u[a] - k[a]); return Math.abs(d) > 1e-9 ? d : (tie?.[b] || 0) - (tie?.[a] || 0) || a - b; });
+  let left = 20 - sum(k);
+  for (let i = 0; left > 0; i++, left--) k[order[i % order.length]]++;
+  while (left < 0) { k[k.indexOf(Math.max(...k))]--; left++; }   /* the 5% minimum used up more than there was */
+  return k.map(v => v * 5); }
 const BASE_W = { MP:40, CCM:20, DCF:20, ECV:20 };
 function factSuggest(c, co){
   /* only methods with a value for BOTH companies are weighted, and both get the same weights (the two companies' factors are averaged),
@@ -1829,11 +1839,8 @@ function factSuggest(c, co){
     if (!has(m)) return 0;
     if (m === "NAV") return earn.length ? Math.max(A.x.NAVbase, B.x.NAVbase) : 40;
     return BASE_W[m] * (A.x[m] + B.x[m]) / 2; });
-  let tot = sum(raw);
-  const w = tot ? raw.map(v => Math.round(v / tot * 100 / 5) * 5) : ORDER.map(() => 0);
-  /* a method with weight in the model keeps at least 5%; the rounding remainder goes to the largest weight */
-  raw.forEach((v, j) => { if (v > 0 && !w[j]) w[j] = 5; });
-  const dd = 100 - sum(w); if (tot && dd) w[w.indexOf(Math.max(...w))] += dd;
+  /* a tie in rounding goes to the method that is more reliable for both companies (the higher of the two lowest factors) */
+  const w = roundWeights(raw, ORDER.map(m => m === "NAV" ? 0 : Math.min(A.x[m], B.x[m])));
   const rule = has("MP") && earn.length ? "mp+earn" : has("MP") ? "mp-only" : earn.length ? "earn" : has("NAV") ? "nav-only" : null;
   const r = w;
   const n = ORDER.filter(has).filter(m => r[ORDER.indexOf(m)] > 0).length;
@@ -1979,7 +1986,14 @@ const val = (m,co) => D.rows[m]?.[co==="a"?0:1] ?? null;
 const avail = co => ORDER.filter(m => val(m,co)!=null);
 const rel = (w,co) => ORDER.reduce((s,m,i) => s + (val(m,co)??0)*w[i]/100, 0);
 const ratioOf = (wa,wb) => rel(wb,"b")/rel(wa,"a");
-const ratioPair = r => D.form==="fixA" ? [D.basis, Math.round(D.basis/r)] : [Math.round(r*D.basis), D.basis];
+/* whole shares only, so stating the ratio rounds it. In a case from annual reports, when that would move the recommended ratio by more than 0.25%,
+   it is stated on ten times as many shares (10000 : 635 instead of 1000 : 64). Every ratio in the case uses the same base, so they can be compared */
+const pairOn = (r, basis) => D.form==="fixA" ? [basis, Math.round(basis/r)] : [Math.round(r*basis), basis];
+function ratioBasis(){
+  if (!D.arx || D.published || !st) return D.basis;
+  const r = rel(st.wB,"b") / rel(st.wA,"a"); if (!(r > 0 && isFinite(r))) return D.basis;
+  const [x, y] = pairOn(r, D.basis); return y > 0 && x > 0 && Math.abs(x / y / r - 1) <= 0.0025 ? D.basis : D.basis * 10; }
+const ratioPair = r => pairOn(r, ratioBasis());
 const ratioStr = r => { const [x,y] = ratioPair(r); return `${x} : ${y}`; };
 const reportW = co => D.rows.MP?.length>2 ? ORDER.map(m => D.rows[m]?.[co==="a"?2:3] ?? 0) : null;
 
@@ -3757,8 +3771,8 @@ function buildPdf(){
   const implied = (x/y)*A, diffPct = (implied/B - 1)*100;
   table(["Step","Working","Result"], [
     ["1. Shares of transferee per share of transferor", `${fmt(B)} / ${fmt(A)}`, r.toFixed(6)],
-    ["2. Express on the scheme basis", D.form==="fixA" ? `Transferee fixed at ${D.basis}: ${D.basis} / ${r.toFixed(6)} = ${(D.basis/r).toFixed(4)}` : `Transferor fixed at ${D.basis}: ${r.toFixed(6)} x ${D.basis} = ${(r*D.basis).toFixed(4)}`, D.form==="fixA" ? `${(D.basis/r).toFixed(4)}` : `${(r*D.basis).toFixed(4)}`],
-    ["3. Round to whole shares", D.form==="fixA" ? `round(${(D.basis/r).toFixed(4)}) = ${y}` : `round(${(r*D.basis).toFixed(4)}) = ${x}`, `${x} : ${y}`],
+    ["2. Express on the scheme basis", D.form==="fixA" ? `Transferee fixed at ${ratioBasis()}: ${ratioBasis()} / ${r.toFixed(6)} = ${(ratioBasis()/r).toFixed(4)}` : `Transferor fixed at ${ratioBasis()}: ${r.toFixed(6)} x ${ratioBasis()} = ${(r*ratioBasis()).toFixed(4)}`, D.form==="fixA" ? `${(ratioBasis()/r).toFixed(4)}` : `${(r*ratioBasis()).toFixed(4)}`],
+    ["3. Round to whole shares", D.form==="fixA" ? `round(${(ratioBasis()/r).toFixed(4)}) = ${y}` : `round(${(r*ratioBasis()).toFixed(4)}) = ${x}`, `${x} : ${y}`],
     ["4. Ratio implied after rounding", `${x} / ${y}`, (x/y).toFixed(6)],
     ["5. Value received per transferor share", `(${x} / ${y}) x ${fmt(A)}`, `INR ${fmt(implied)}`],
     ["6. Compared with transferor relative value", `${fmt(implied)} vs ${fmt(B)}`, `${diffPct>=0?"+":""}${diffPct.toFixed(2)}% (rounding effect)`]],
@@ -3782,7 +3796,7 @@ function buildPdf(){
   /* Annexure 4: AI weight suggestions */
   if (suggestFor(D,"a").byRule) {
     h1("Annexure 4: How the weights were suggested");
-    para("1. Only methods with a value for both companies are weighted, and both companies get the same weights. 2. Starting weights: market price 40, comparable companies 20, DCF 20, earnings capitalisation 20, net asset value 0. 3. Each starting weight is multiplied by the average of the two companies' reliability factors: how much the shares trade (SEBI's 240-day test), how steady profit is, whether the DCF rests on one year's figures, and how many peers there are and how far they spread. Net asset value starts at 20 for a bank or holding company and at 10 when return on equity is below the capitalisation rate. 4. The result is scaled to 100% and rounded to multiples of 5%. 5. A method with no value always gets 0%; FinValue never fills in a missing value.", 9);
+    para("1. Only methods with a value for both companies are weighted, and both companies get the same weights. 2. Starting weights: market price 40, comparable companies 20, DCF 20, earnings capitalisation 20, net asset value 0. 3. Each starting weight is multiplied by the average of the two companies' reliability factors: how much the shares trade (SEBI's 240-day test), how steady profit is, whether the DCF rests on one year's figures, and how many peers there are and how far they spread. Net asset value starts at 20 for a bank or holding company and at 10 when return on equity is below the capitalisation rate. 4. The result is scaled to 100% in steps of 5%; the steps left over go to the methods that lost most in rounding down. 5. A method with no value always gets 0%; FinValue never fills in a missing value.", 9);
     if (suggestFor(D,"a").ai) para(`The AI model may move each weight by at most ${AI_W_MAX} points from this result. It isn't shown the ratio.`, 9);
     table(["Starting weight × average reliability factor", D.a.name, D.b.name, "Rule-based weight"], ORDER.filter(m => m !== "NAV").map(m => { const dv = suggestFor(D,"a").drivers, j = ORDER.indexOf(m); return [`${METH[m]}: ${BASE_W[m]}`, `× ${dv.a.x[m].toFixed(2)}`, `× ${dv.b.x[m].toFixed(2)}`, `${suggestFor(D,"a").ruleW[j]}%`]; }), { styles:{...body, fontSize:8.3} });
     table(["Key figure (₹ crore unless stated)", D.a.name, D.b.name], (() => { const A = arFacts(D,"a"), B = arFacts(D,"b"), r = x => x==null ? "-" : x.toLocaleString("en-IN",{maximumFractionDigits:2}), p = x => x==null ? "-" : (x*100).toFixed(1)+"%";
