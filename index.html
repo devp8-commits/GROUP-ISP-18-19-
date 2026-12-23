@@ -632,6 +632,10 @@ body:not(.onepage) header{z-index:30}
 /* ---- one style across the whole site, taken from the intro ---- */
 :root,:root[data-theme=light],:root[data-theme=dark]{--acc:#ffe600;--cy:#6ff7ff;--ye:#ffe600}
 .kick{display:inline-block;font-family:var(--mono,ui-monospace,monospace);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6ff7ff;border:1px solid rgba(111,247,255,.35);padding:5px 10px;margin-bottom:18px;background:rgba(111,247,255,.06);line-height:1.4}
+.plain{position:relative;z-index:2;background:#000;border-block:1px solid var(--line)}
+.plain h2{max-width:14ch}.plain .big{font-size:clamp(19px,2vw,25px);line-height:1.45;max-width:40ch;color:#d8d6d0;margin:0}.plain .big b{color:#ffe600}
+.plain .swap{display:flex;align-items:center;gap:clamp(12px,3vw,28px);margin:32px 0 40px}.plain .swap strong{display:block;font:800 clamp(38px,7vw,72px)/1 var(--disp)}.plain .swap span{display:block;margin-top:8px;font:12px/1.4 var(--mono);color:#a9a7a1}.plain .swap i{font:400 clamp(28px,4vw,44px)/1 var(--disp);color:#6ff7ff}.plain .swap .y strong{color:#ffe600}
+.plain .cols{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.plain .cols>div{border-top:2px solid #333;padding-top:18px}.plain .cols>div:last-child{border-top-color:#ffe600}.plain .cols p{color:#c4c2bc;margin:0}
 .kick+h1,.kick+h2{margin-top:0}
 h1:not(.ratio3d):not(.bigratio),h2:not(.ratio3d):not(.bigratio),.auth .art .big{text-shadow:0 0 30px rgba(111,247,255,.25)}
 h1 b,h2 b,.gate h2 span,.auth .art .big b{color:#ffe600;-webkit-text-fill-color:#ffe600;font-weight:inherit;background:none;padding:0;text-shadow:0 0 24px rgba(255,230,0,.45)}
@@ -740,9 +744,22 @@ body>header{position:sticky;top:0;z-index:40}
       <div class="tags" hidden><span id="teamTag">Team FinValue</span><span id="boothTag" hidden></span></div>
     </div>
   </div>
-  <a class="scrollcue" href="#how" aria-label="Scroll"></a>
+  <a class="scrollcue" href="#basics" onclick="event.preventDefault();document.getElementById('basics').scrollIntoView({behavior:'smooth'})" aria-label="Scroll"></a>
   <div class="ratio-tag"><mark>Approved ratio · sample</mark><span class="big">1000 : 1463</span><span class="small" style="color:#9c9b95">Alpha Textiles : Beta Fabrics</span></div>
 </div>
+
+<section class="plain" id="basics" aria-label="The basics in plain words"><div class="wrap">
+  <span class="kick">In plain words</span><h2>What is a <b>swap ratio?</b></h2>
+  <p class="big">Two companies become one. Shareholders of the company that closes swap their old shares for new ones. The swap ratio says <b>how many they get.</b></p>
+  <div class="swap" role="img" aria-label="Example: 1,463 Beta shares are swapped for 1,000 Alpha shares">
+    <div><strong>1,463</strong><span>Beta shares you hold</span></div><i aria-hidden="true">→</i><div class="y"><strong>1,000</strong><span>Alpha shares you get</span></div>
+  </div>
+  <div class="cols">
+    <div><h3>Why it matters</h3><p>Set it wrong and one side loses money. Too low, and Beta's owners are short-changed. Too high, and Alpha's owners pay for it.</p></div>
+    <div><h3>Why now</h3><p>In September 2025 India opened its faster merger route to more companies. A Registered Valuer's report is still needed, and doing one by hand is slow work.</p></div>
+    <div><h3>What our AI does</h3><p>Reads the annual reports, fetches share prices, values both companies five ways, suggests the ratio with reasons and drafts the report. A human valuer approves it.</p></div>
+  </div>
+</div></section>
 
 <section class="merge3d" id="merge3d" aria-label="What a merger does to the shares">
   <div class="pin"><div class="wrap">
