@@ -446,6 +446,7 @@ details.fold.sm[open]>summary{margin-bottom:10px}
 .vcell{position:relative;min-width:150px}
 .vcell .vbar{position:absolute;right:12px;top:50%;height:22px;margin-top:-11px;width:calc((100% - 24px) * var(--w) / 100);background:linear-gradient(90deg,transparent,rgba(245,243,238,.14));border-right:2px solid var(--ink);pointer-events:none}
 .vcell .vnum{position:relative}
+#valRows tr:has(+.caprow)>td{border-bottom:0}#valRows .caprow>td{padding-top:0;font-size:13.5px;color:var(--mute)}#valRows .caprow>td.num{white-space:nowrap}#valRows .caprow span{white-space:nowrap}
 .dtab td{padding-block:12px}
 .dtab td.pass{font-size:13px;font-weight:500}
 .dtab ul{padding-left:16px}
@@ -2139,8 +2140,10 @@ function loadCase(d, how, found){
     (D.source ? ` <a href="${esc(D.source)}" target="_blank" rel="noopener">Open the source report</a>` : "");
   $("hA").textContent = D.a.name; $("hB").textContent = D.b.name;
   $("rvAl").textContent = "Relative value · "+D.a.name; $("rvBl").textContent = "Relative value · "+D.b.name;
-  { const mx = co => Math.max(...ORDER.map(m => val(m,co) || 0)) || 1, cell = (m,co) => { const v = val(m,co); return `<td class="num vcell">${v==null ? '<span class="na">NA</span>' : `<span class="vbar" style="--w:${(v/mx(co)*100).toFixed(1)}"></span><span class="vnum">${fmt(v)}</span>${m==="MP" && marketCap(co) ? `<br><span class="small mute vnum">Market cap ${crf(marketCap(co))}</span>` : ""}`}</td>`; };
-    $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td>${cell(m,"a")}${cell(m,"b")}</tr>`).join(""); }
+  { const mx = co => Math.max(...ORDER.map(m => val(m,co) || 0)) || 1, cell = (m,co) => { const v = val(m,co); return `<td class="num vcell">${v==null ? '<span class="na">NA</span>' : `<span class="vbar" style="--w:${(v/mx(co)*100).toFixed(1)}"></span><span class="vnum">${fmt(v)}</span>`}</td>`; },
+      /* Market cap is a company total, not a value per share, so it gets its own line under the market price row, with no bar. */
+      capRow = marketCap("a") || marketCap("b") ? `<tr class="caprow"><td>Market cap <span>(VWAP × shares)</span></td>${["a","b"].map(co => `<td class="num">${crf(marketCap(co))}</td>`).join("")}</tr>` : "";
+    $("valRows").innerHTML = ORDER.map(m => `<tr><td>${METH[m]}</td>${cell(m,"a")}${cell(m,"b")}</tr>${m==="MP" ? capRow : ""}`).join(""); }
   const rw = co => reportW(co);
   const wT = co => `<p style="font-weight:600;margin:20px 0 8px">${esc(D[co].name)} <span class="small mute">confidence <span data-conf="${co}">${esc(suggestFor(D,co).conf)}</span></span></p><div class="scroll"><table class="wtab"><thead><tr><th>Method <span class="mute" style="font-weight:400">· tap ⓘ for why</span></th><th class="num">Value</th><th class="num">Suggested</th>${rw(co)?'<th class="num">Report</th>':""}<th class="num">Your weight</th></tr></thead><tbody>${ORDER.map((m,i)=>`<tr><td><button type="button" class="whyb" data-whyb="${co}:${m}" aria-expanded="false" aria-controls="why_${co}_${m}" aria-label="${METH[m]}: why this weight"><b>${METH[m]}</b></button></td><td class="num" data-l="Value">${fmt(val(m,co))}</td><td class="num" data-l="Suggested" data-sug="${co}:${i}">${suggest(co)[i]}%</td>${rw(co)?`<td class="num" data-l="Report">${rw(co)[i]}%</td>`:""}<td class="num" data-l="Your weight"><input class="wt" type="number" min="0" max="100" step="5" id="w${co}${i}" data-co="${co}" data-i="${i}" aria-label="${esc(D[co].name)} ${METH[m]} weight"> %</td></tr><tr class="whyrow" id="why_${co}_${m}" hidden><td colspan="${rw(co)?5:4}"><div class="whybox" data-why="${co}:${m}">${whyHTML(m,co)}</div></td></tr>`).join("")}<tr><td>Total</td><td></td><td></td>${rw(co)?"<td></td>":""}<td class="num tot" id="tot${co}"></td></tr></tbody></table></div>`;
   $("wTables").innerHTML = gapPanel() + '<div id="aiWeightBox" role="status"></div>' + wT("a") + wT("b"); paintAiWeights();
