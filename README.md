@@ -19,7 +19,7 @@ Full idea cards are in ideas.md.
 An agent for analysts at registered valuers, merchant bankers or company finance teams working on an Indian merger or amalgamation. It values both merging companies with several methods, tests how different method weightings change the result, and drafts the share exchange ratio report. A registered valuer still decides the weights, key assumptions and final ratio. See Idea 4 in ideas.md for the full idea card.
 ## Project Objectives
 1. Read both companies' financials and share price history from input files.
-2. Value each company with five methods: market price (VWAP), comparable companies (EV/EBITDA), DCF, earnings capitalisation value (ECV) and net asset value. Method rules follow the FAC 112 notes; see `docs/valuation-rules.md`.
+2. Value each company with five methods: market price (VWAP), comparable companies (EV/EBITDA), DCF, earnings capitalisation value (ECV) and net asset value. Method rules are set out in `docs/valuation-rules.md`.
 3. Show how different method weightings change the share exchange ratio. The asset approach (NAV) carries nil weight in a going-concern merger.
 4. Check that both valuations use consistent assumptions and flag any mismatches.
 5. Draft a share exchange ratio report in which every number is traced to its source.
