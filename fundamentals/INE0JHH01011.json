@@ -1,0 +1,49 @@
+{
+ "isin": "INE0JHH01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 39.9488,
+    "face": 10.0,
+    "revenue": 225.1577,
+    "oi": 0.2703,
+    "fin": 3.6968,
+    "dep": 2.9863,
+    "exc": 0.0,
+    "pbt": 10.6256,
+    "eps": 2.27,
+    "cash": 1.9023,
+    "shares": 3.9949,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 18:08:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1677650_30052026060811_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_164859_30052026180811_iXBRL_WEB.html",
+    "seq": 164859
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.968,
+    "face": 10.0,
+    "revenue": 237.4304,
+    "oi": 0.0265,
+    "fin": 3.338,
+    "dep": 2.5178,
+    "exc": 0.0,
+    "pbt": 10.4953,
+    "eps": 3.32,
+    "cash": 0.8142,
+    "shares": 2.4968,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 20:39:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1460420_30052025083905_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_97114_30052025203905_iXBRL_WEB.html",
+    "seq": 97114
+   }
+  }
+ },
+ "symbol": "DOLLEX",
+ "name": "Dollex Agrotech Limited"
+}

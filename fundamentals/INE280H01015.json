@@ -1,0 +1,63 @@
+{
+ "isin": "INE280H01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.95,
+    "face": 10.0,
+    "revenue": 678.73,
+    "oi": 6.14,
+    "fin": 3.33,
+    "dep": 24.52,
+    "pbtx": 39.37,
+    "exc": -0.64,
+    "pbt": 38.73,
+    "pat": 29.0,
+    "eps": 26.5,
+    "cash": 6.72,
+    "oeq": 395.14,
+    "equity": 406.09,
+    "debt_nc": 0.05,
+    "debt_c": 16.29,
+    "debt": 16.34,
+    "shares": 1.095,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-May-2026 18:51:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665316_09052026065114_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156551_09052026185114_iXBRL_WEB.html",
+    "seq": 156551
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.95,
+    "face": 10.0,
+    "revenue": 605.22,
+    "oi": 3.57,
+    "fin": 7.02,
+    "dep": 24.83,
+    "pbtx": 26.18,
+    "exc": 0.0,
+    "pbt": 26.18,
+    "pat": 19.46,
+    "eps": 17.78,
+    "cash": 1.93,
+    "oeq": 367.34,
+    "equity": 378.29,
+    "debt_nc": 7.12,
+    "debt_c": 71.0,
+    "debt": 78.12,
+    "shares": 1.095,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 22:15:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451997_26052025101552_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94053_26052025221553_iXBRL_WEB.html",
+    "seq": 94053
+   }
+  }
+ },
+ "symbol": "SAHYADRI",
+ "name": "Sahyadri Industries Limited"
+}

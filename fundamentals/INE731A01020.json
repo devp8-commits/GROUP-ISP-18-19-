@@ -1,0 +1,63 @@
+{
+ "isin": "INE731A01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 6.7562,
+    "face": 2.0,
+    "revenue": 56.097,
+    "oi": 6.0678,
+    "fin": 3.9186,
+    "dep": 5.2033,
+    "pbtx": -4.8442,
+    "exc": 0.0,
+    "pbt": -4.8442,
+    "pat": -4.297,
+    "eps": -1.27,
+    "cash": 0.2013,
+    "oeq": 118.4119,
+    "equity": 125.1681,
+    "debt_nc": 2.6489,
+    "debt_c": 29.5052,
+    "debt": 32.1541,
+    "shares": 3.3781,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 17:44:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677610_30052026054426_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164829_30052026174427_iXBRL_WEB.html",
+    "seq": 164829
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 6.7562,
+    "face": 2.0,
+    "revenue": 69.7054,
+    "oi": 6.8725,
+    "fin": 4.8545,
+    "dep": 7.344,
+    "pbtx": -2.7256,
+    "exc": 0.0,
+    "pbt": -2.7256,
+    "pat": -1.4629,
+    "eps": -0.43,
+    "cash": 0.4569,
+    "oeq": 123.4496,
+    "equity": 130.2058,
+    "debt_nc": 0.0262,
+    "debt_c": 30.1693,
+    "debt": 30.1955,
+    "shares": 3.3781,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 21:59:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460745_30052025095941_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97237_30052025215941_iXBRL_WEB.html",
+    "seq": 97237
+   }
+  }
+ },
+ "symbol": "ARCHIES",
+ "name": "Archies Limited"
+}

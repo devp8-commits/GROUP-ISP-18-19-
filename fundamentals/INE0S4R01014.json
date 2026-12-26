@@ -1,0 +1,61 @@
+{
+ "isin": "INE0S4R01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 34.9965,
+    "face": 2.0,
+    "revenue": 266.5758,
+    "oi": 27.7748,
+    "fin": 0.0135,
+    "dep": 26.1183,
+    "pbtx": 224.104,
+    "exc": 0.0,
+    "pbt": 224.104,
+    "pat": 166.8502,
+    "eps": 9.54,
+    "cash": 7.5727,
+    "oeq": 520.1689,
+    "equity": 555.1654,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 17.4982,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "25-May-2026 14:33:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672270_25052026023349_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160740_25052026143349_iXBRL_WEB.html",
+    "seq": 160740
+   },
+   "consolidated": {
+    "cap": 34.9965,
+    "face": 2.0,
+    "revenue": 1042.1571,
+    "oi": 28.9613,
+    "fin": 0.0658,
+    "dep": 27.3629,
+    "pbtx": 287.2172,
+    "exc": 0.0,
+    "pbt": 287.2172,
+    "pat": 219.1777,
+    "eps": 12.52,
+    "cash": 135.5434,
+    "oeq": 549.5996,
+    "equity": 592.4433,
+    "debt_nc": 0.8755,
+    "debt_c": 0.0,
+    "debt": 0.8755,
+    "shares": 17.4982,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 14:31:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672268_25052026023247_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160738_25052026143247_iXBRL_WEB.html",
+    "seq": 160738
+   }
+  }
+ },
+ "symbol": "CRIZAC",
+ "name": "Crizac Limited"
+}

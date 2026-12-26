@@ -1,0 +1,63 @@
+{
+ "isin": "INE679V01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.91,
+    "face": 1.0,
+    "revenue": 2671.62,
+    "oi": 9.87,
+    "fin": 38.89,
+    "dep": 40.46,
+    "pbtx": 158.42,
+    "exc": -1.53,
+    "pbt": 156.89,
+    "pat": 116.92,
+    "eps": 9.07,
+    "cash": 30.29,
+    "oeq": 675.51,
+    "equity": 688.42,
+    "debt_nc": 0.0,
+    "debt_c": 330.66,
+    "debt": 330.66,
+    "shares": 12.91,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 22:30:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665169_08052026103136_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156463_08052026223136_iXBRL_WEB.html",
+    "seq": 156463
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.86,
+    "face": 1.0,
+    "revenue": 2259.77,
+    "oi": 7.78,
+    "fin": 31.7,
+    "dep": 37.02,
+    "pbtx": 143.12,
+    "exc": 0.0,
+    "pbt": 143.12,
+    "pat": 105.49,
+    "eps": 8.21,
+    "cash": 26.11,
+    "oeq": 570.79,
+    "equity": 583.65,
+    "debt_nc": 0.0,
+    "debt_c": 278.35,
+    "debt": 278.35,
+    "shares": 12.86,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-May-2025 18:52:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1435155_09052025065234_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90027_09052025185234_iXBRL_WEB.html",
+    "seq": 90027
+   }
+  }
+ },
+ "symbol": "AVL",
+ "name": "Aditya Vision Limited"
+}

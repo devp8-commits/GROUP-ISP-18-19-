@@ -1,0 +1,57 @@
+{
+ "isin": "INE216P01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 79.2827,
+    "face": 10.0,
+    "revenue": 2683.4564,
+    "oi": 1.3784,
+    "fin": 1094.8382,
+    "dep": 43.1138,
+    "pbtx": 840.4409,
+    "exc": 0.0,
+    "pbt": 840.4409,
+    "pat": 654.8813,
+    "eps": 82.72,
+    "cash": 228.5674,
+    "oeq": 4971.5628,
+    "equity": 5050.8455,
+    "shares": 7.9283,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2026 19:00:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1663797_05052026070121_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_155643_05052026190121_iXBRL_WEB.html",
+    "seq": 155643
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 79.1537,
+    "face": 10.0,
+    "revenue": 2354.5052,
+    "oi": 3.9098,
+    "fin": 1007.4684,
+    "dep": 36.4515,
+    "pbtx": 732.5891,
+    "exc": 0.0,
+    "pbt": 732.5891,
+    "pat": 574.1082,
+    "eps": 72.54,
+    "cash": 11.313,
+    "oeq": 4281.6786,
+    "equity": 4360.8323,
+    "shares": 7.9154,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-Apr-2025 18:42:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1424166_24042025064232_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_86600_24042025184232_iXBRL_WEB.html",
+    "seq": 86600
+   }
+  }
+ },
+ "symbol": "AAVAS",
+ "name": "Aavas Financiers Limited"
+}

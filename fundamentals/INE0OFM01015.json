@@ -1,0 +1,61 @@
+{
+ "isin": "INE0OFM01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.3984,
+    "face": 2.0,
+    "revenue": 385.5508,
+    "oi": 2.1587,
+    "fin": 1.4549,
+    "dep": 8.5048,
+    "pbtx": -4.1307,
+    "exc": 0.0,
+    "pbt": -4.1307,
+    "pat": -4.2949,
+    "eps": -0.49,
+    "cash": 21.1139,
+    "oeq": 182.9695,
+    "equity": 200.3679,
+    "debt_nc": 0.0,
+    "debt_c": 7.8306,
+    "debt": 7.8306,
+    "shares": 8.6992,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 22:56:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669677_19052026105639_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159104_19052026225639_iXBRL_WEB.html",
+    "seq": 159104
+   },
+   "consolidated": {
+    "cap": 17.3984,
+    "face": 2.0,
+    "revenue": 385.5508,
+    "oi": 3.1781,
+    "fin": 1.4549,
+    "dep": 8.5019,
+    "pbtx": -3.1372,
+    "exc": 0.0,
+    "pbt": -3.1372,
+    "pat": -3.5264,
+    "eps": -0.41,
+    "cash": 21.1989,
+    "oeq": 193.6053,
+    "equity": 211.0037,
+    "debt_nc": 0.0,
+    "debt_c": 7.8306,
+    "debt": 7.8306,
+    "shares": 8.6992,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 23:17:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669684_19052026111759_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159108_19052026231759_iXBRL_WEB.html",
+    "seq": 159108
+   }
+  }
+ },
+ "symbol": "DSFCL",
+ "name": "DCM Shriram Fine Chemicals Limited"
+}

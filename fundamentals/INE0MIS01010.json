@@ -1,0 +1,63 @@
+{
+ "isin": "INE0MIS01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 36.7848,
+    "face": 10.0,
+    "revenue": 680.9084,
+    "oi": 2.8792,
+    "fin": 7.5343,
+    "dep": 11.9298,
+    "pbtx": 39.4624,
+    "exc": 0.0,
+    "pbt": 39.4624,
+    "pat": 28.8178,
+    "eps": 7.93,
+    "cash": 0.3995,
+    "oeq": 239.8866,
+    "equity": 276.6714,
+    "debt_nc": 72.9386,
+    "debt_c": 110.453,
+    "debt": 183.3916,
+    "shares": 3.6785,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 16:09:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666478_13052026040917_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157197_13052026160917_iXBRL_WEB.html",
+    "seq": 157197
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 36.7848,
+    "face": 10.0,
+    "revenue": 591.3355,
+    "oi": 3.8008,
+    "fin": 2.6969,
+    "dep": 7.9489,
+    "pbtx": 36.1288,
+    "exc": 0.0,
+    "pbt": 36.1288,
+    "pat": 26.6725,
+    "eps": 7.38,
+    "cash": 0.6217,
+    "oeq": 212.5434,
+    "equity": 249.3282,
+    "debt_nc": 27.6153,
+    "debt_c": 26.7547,
+    "debt": 54.37,
+    "shares": 3.6785,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "12-Nov-2025 16:46:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1572229_12112025044605_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_126542_12112025164606_iXBRL_WEB.html",
+    "seq": 126542
+   }
+  }
+ },
+ "symbol": "PYRAMID",
+ "name": "Pyramid Technoplast Limited"
+}

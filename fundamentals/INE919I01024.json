@@ -1,0 +1,63 @@
+{
+ "isin": "INE919I01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 69.1371,
+    "face": 2.0,
+    "revenue": 174.4325,
+    "oi": 26.7544,
+    "fin": 10.409,
+    "dep": 27.5653,
+    "pbtx": -55.6507,
+    "exc": 0.0,
+    "pbt": -55.6507,
+    "pat": -53.3241,
+    "eps": -1.54,
+    "cash": 4.1352,
+    "oeq": 376.206,
+    "equity": 445.3431,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 34.5686,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 18:30:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670762_21052026063040_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159753_21052026183041_iXBRL_WEB.html",
+    "seq": 159753
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 69.1371,
+    "face": 2.0,
+    "revenue": 234.4811,
+    "oi": 26.8646,
+    "fin": 11.5904,
+    "dep": 34.6177,
+    "pbtx": -41.6366,
+    "exc": 0.0,
+    "pbt": -41.6366,
+    "pat": -33.837,
+    "eps": -0.98,
+    "cash": 9.0983,
+    "oeq": 428.5996,
+    "equity": 497.7367,
+    "debt_nc": 0.0,
+    "debt_c": 100.1897,
+    "debt": 100.1897,
+    "shares": 34.5686,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 20:11:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444864_20052025081126_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92258_20052025201126_iXBRL_WEB.html",
+    "seq": 92258
+   }
+  }
+ },
+ "symbol": "RADIOCITY",
+ "name": "Music Broadcast Limited"
+}

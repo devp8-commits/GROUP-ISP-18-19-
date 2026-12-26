@@ -1,0 +1,35 @@
+{
+ "isin": "INE217K01011",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 485.0588,
+    "face": 10.0,
+    "revenue": 0.2226,
+    "oi": 0.0,
+    "fin": 0.9004,
+    "dep": 0.0,
+    "pbtx": -4.123,
+    "exc": 28.2305,
+    "pbt": 24.1075,
+    "pat": 24.1735,
+    "eps": 0.5,
+    "cash": 0.5037,
+    "oeq": -538.0668,
+    "equity": -53.008,
+    "debt_nc": 9.2388,
+    "debt_c": 0.0,
+    "debt": 9.2388,
+    "shares": 48.5059,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 13:00:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448388_23052025010004_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93135_23052025130004_iXBRL_WEB.html",
+    "seq": 93135
+   }
+  }
+ },
+ "symbol": "RHFL",
+ "name": "Reliance Home Finance Limited"
+}

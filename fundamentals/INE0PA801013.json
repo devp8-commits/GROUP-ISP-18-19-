@@ -1,0 +1,63 @@
+{
+ "isin": "INE0PA801013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 19.12,
+    "face": 2.0,
+    "revenue": 1318.6,
+    "oi": 16.2,
+    "fin": 5.25,
+    "dep": 57.9,
+    "pbtx": 92.96,
+    "exc": 0.0,
+    "pbt": 92.96,
+    "pat": 70.37,
+    "eps": 7.36,
+    "cash": 0.69,
+    "oeq": 1483.37,
+    "equity": 1502.49,
+    "debt_nc": 0.0,
+    "debt_c": 134.22,
+    "debt": 134.22,
+    "shares": 9.56,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2026 18:21:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662359_30042026062121_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_154923_30042026182121_iXBRL_WEB.html",
+    "seq": 154923
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 19.12,
+    "face": 2.0,
+    "revenue": 1161.16,
+    "oi": 6.96,
+    "fin": 2.74,
+    "dep": 50.65,
+    "pbtx": 63.29,
+    "exc": 0.0,
+    "pbt": 63.29,
+    "pat": 55.97,
+    "eps": 5.86,
+    "cash": 2.22,
+    "oeq": 1418.26,
+    "equity": 1437.38,
+    "debt_nc": 2.73,
+    "debt_c": 60.6,
+    "debt": 63.33,
+    "shares": 9.56,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2025 22:02:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1431942_05052025100206_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89349_05052025220206_iXBRL_WEB.html",
+    "seq": 89349
+   }
+  }
+ },
+ "symbol": "GHCLTEXTIL",
+ "name": "Ghcl Textiles Limited"
+}

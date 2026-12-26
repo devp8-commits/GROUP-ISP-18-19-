@@ -1,0 +1,63 @@
+{
+ "isin": "INE592A01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.2196,
+    "face": 1.0,
+    "revenue": 905.9514,
+    "oi": 17.4539,
+    "fin": 24.5367,
+    "dep": 58.1234,
+    "pbtx": -103.4162,
+    "exc": 0.0,
+    "pbt": -103.4162,
+    "pat": -28.8056,
+    "eps": -1.36,
+    "cash": 0.5674,
+    "oeq": 1446.9794,
+    "equity": 1468.199,
+    "debt_nc": 136.3864,
+    "debt_c": 150.4448,
+    "debt": 286.8312,
+    "shares": 21.2196,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-May-2026 18:39:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665309_09052026063914_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156548_09052026183914_iXBRL_WEB.html",
+    "seq": 156548
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 21.2196,
+    "face": 1.0,
+    "revenue": 895.7883,
+    "oi": 15.7732,
+    "fin": 32.4815,
+    "dep": 51.3522,
+    "pbtx": -88.9005,
+    "exc": 0.0,
+    "pbt": -88.9005,
+    "pat": -54.6584,
+    "eps": -2.58,
+    "cash": 0.9624,
+    "oeq": 1513.859,
+    "equity": 1535.0786,
+    "debt_nc": 145.2443,
+    "debt_c": 251.7724,
+    "debt": 397.0167,
+    "shares": 21.2196,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 19:15:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447590_22052025071502_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92920_22052025191502_iXBRL_WEB.html",
+    "seq": 92920
+   }
+  }
+ },
+ "symbol": "ORIENTPPR",
+ "name": "Orient Paper & Industries Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE508K01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.2917,
+    "face": 10.0,
+    "revenue": 148.2702,
+    "oi": 17.4841,
+    "fin": 15.9397,
+    "dep": 17.2035,
+    "pbtx": 33.6599,
+    "exc": 0.0,
+    "pbt": 33.6599,
+    "pat": 24.7025,
+    "eps": 14.29,
+    "cash": 2.6803,
+    "oeq": 724.7758,
+    "equity": 742.0675,
+    "debt_nc": 143.2728,
+    "debt_c": 8.3664,
+    "debt": 151.6392,
+    "shares": 1.7292,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 20:55:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675403_28052026085540_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163129_28052026205540_iXBRL_WEB.html",
+    "seq": 163129
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.2917,
+    "face": 1729.17,
+    "revenue": 136.2804,
+    "oi": 19.9333,
+    "fin": 16.2618,
+    "dep": 17.5308,
+    "pbtx": 22.087,
+    "exc": 0.0,
+    "pbt": 22.087,
+    "pat": 16.4589,
+    "eps": 9.52,
+    "cash": 11.4344,
+    "oeq": 699.9315,
+    "equity": 717.2232,
+    "debt_nc": 146.72,
+    "debt_c": 7.68,
+    "debt": 154.4,
+    "shares": 0.01,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 17:56:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453028_27052025055618_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94356_27052025175618_iXBRL_WEB.html",
+    "seq": 94356
+   }
+  }
+ },
+ "symbol": "RHL",
+ "name": "Robust Hotels Limited"
+}

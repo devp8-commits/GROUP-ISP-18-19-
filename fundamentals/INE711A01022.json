@@ -1,0 +1,63 @@
+{
+ "isin": "INE711A01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.57,
+    "face": 2.0,
+    "revenue": 275.19,
+    "oi": 21.07,
+    "fin": 38.45,
+    "dep": 11.03,
+    "pbtx": -13.99,
+    "exc": -0.69,
+    "pbt": -14.68,
+    "pat": -14.68,
+    "eps": -2.17,
+    "cash": 20.09,
+    "oeq": 345.22,
+    "equity": 358.79,
+    "debt_nc": 33.38,
+    "debt_c": 185.52,
+    "debt": 218.9,
+    "shares": 6.785,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "13-Jul-2026 12:13:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1691189_13072026121340_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_173987_13072026121340_iXBRL_WEB.html",
+    "seq": 173987
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.49,
+    "face": 2.0,
+    "revenue": 259.18,
+    "oi": 35.66,
+    "fin": 43.89,
+    "dep": 10.64,
+    "pbtx": -90.15,
+    "exc": 4.12,
+    "pbt": -86.03,
+    "pat": -86.03,
+    "eps": -14.73,
+    "cash": 54.96,
+    "oeq": 359.42,
+    "equity": 372.91,
+    "debt_nc": 51.44,
+    "debt_c": 142.06,
+    "debt": 193.5,
+    "shares": 6.745,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 21:23:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447939_22052025092331_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93014_22052025212332_iXBRL_WEB.html",
+    "seq": 93014
+   }
+  }
+ },
+ "symbol": "WALCHANNAG",
+ "name": "Walchandnagar Industries Limited"
+}

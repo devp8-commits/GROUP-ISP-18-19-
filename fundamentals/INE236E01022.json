@@ -1,0 +1,35 @@
+{
+ "isin": "INE236E01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 28.187,
+    "face": 2.0,
+    "revenue": 341.582,
+    "oi": 50.049,
+    "fin": 9.49,
+    "dep": 21.482,
+    "pbtx": 135.294,
+    "exc": 0.0,
+    "pbt": 135.294,
+    "pat": 104.4,
+    "eps": 7.54,
+    "cash": 1.225,
+    "oeq": 948.954,
+    "equity": 977.141,
+    "debt_nc": 59.418,
+    "debt_c": 120.695,
+    "debt": 180.113,
+    "shares": 14.0935,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "31-Jul-2026 20:28:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1706374_31072026082848_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_181367_31072026202849_iXBRL_WEB.html",
+    "seq": 181367
+   }
+  }
+ },
+ "symbol": "ELLEN",
+ "name": "Ellenbarrie Industrial Gases Limited"
+}

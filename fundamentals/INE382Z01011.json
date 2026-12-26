@@ -1,0 +1,63 @@
+{
+ "isin": "INE382Z01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 114.552,
+    "face": 10.0,
+    "revenue": 7002.1578,
+    "oi": 274.386,
+    "fin": 16.1169,
+    "dep": 48.8738,
+    "pbtx": 1004.6959,
+    "exc": 0.0,
+    "pbt": 1004.6959,
+    "pat": 747.9344,
+    "eps": 65.29,
+    "cash": 17.2658,
+    "oeq": 2511.5652,
+    "equity": 2626.1172,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 11.4552,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-Apr-2026 19:27:49",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1660572_28042026072749_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153796_28042026192749_iXBRL_WEB.html",
+    "seq": 153796
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 114.552,
+    "face": 10.0,
+    "revenue": 5075.6877,
+    "oi": 334.8375,
+    "fin": 10.3228,
+    "dep": 42.4923,
+    "pbtx": 703.2897,
+    "exc": 0.0,
+    "pbt": 703.2897,
+    "pat": 527.4038,
+    "eps": 46.04,
+    "cash": 3.8827,
+    "oeq": 1964.7104,
+    "equity": 2079.2624,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 11.4552,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2025 19:02:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1437652_13052025070200_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90537_13052025190201_iXBRL_WEB.html",
+    "seq": 90537
+   }
+  }
+ },
+ "symbol": "GRSE",
+ "name": "Garden Reach Shipbuilders & Engineers Limited"
+}

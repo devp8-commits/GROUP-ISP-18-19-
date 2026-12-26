@@ -1,0 +1,57 @@
+{
+ "isin": "INE389K01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 3.6545,
+    "face": 10.0,
+    "revenue": 5.1986,
+    "oi": 0.0253,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": 4.0616,
+    "exc": 0.0,
+    "pbt": 4.0616,
+    "pat": 3.0306,
+    "eps": 8.29,
+    "cash": 5.3332,
+    "oeq": 668.0132,
+    "equity": 671.6677,
+    "shares": 0.3654,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 19:40:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1671652_22052026074018_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_160329_22052026194018_iXBRL_WEB.html",
+    "seq": 160329
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 3.6545,
+    "face": 10.0,
+    "revenue": 5.2468,
+    "oi": 0.0135,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": 4.91,
+    "exc": 0.0,
+    "pbt": 4.91,
+    "pat": 3.7025,
+    "eps": 10.13,
+    "cash": 0.1134,
+    "oeq": 725.5742,
+    "equity": 729.2287,
+    "shares": 0.3654,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 20:17:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1444872_20052025081716_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_92259_20052025201717_iXBRL_WEB.html",
+    "seq": 92259
+   }
+  }
+ },
+ "symbol": "WELINV",
+ "name": "Welspun Investments and Commercials Limited"
+}

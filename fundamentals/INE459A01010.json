@@ -1,0 +1,63 @@
+{
+ "isin": "INE459A01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.5397,
+    "face": 10.0,
+    "revenue": 1916.6727,
+    "oi": 42.9555,
+    "fin": 2.0839,
+    "dep": 61.1002,
+    "pbtx": 177.4692,
+    "exc": 0.0,
+    "pbt": 177.4692,
+    "pat": 147.9164,
+    "eps": 117.96,
+    "cash": 13.3888,
+    "oeq": 1900.8556,
+    "equity": 1913.3953,
+    "debt_nc": 3.4189,
+    "debt_c": 5.3195,
+    "debt": 8.7384,
+    "shares": 1.254,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 20:22:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674437_27052026082220_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162312_27052026202220_iXBRL_WEB.html",
+    "seq": 162312
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.5397,
+    "face": 10.0,
+    "revenue": 1792.974,
+    "oi": 26.2702,
+    "fin": 15.784,
+    "dep": 58.5119,
+    "pbtx": 162.2557,
+    "exc": 0.0,
+    "pbt": 162.2557,
+    "pat": 104.6681,
+    "eps": 83.47,
+    "cash": 1.306,
+    "oeq": 1766.3466,
+    "equity": 1778.8863,
+    "debt_nc": 8.7383,
+    "debt_c": 140.8982,
+    "debt": 149.6365,
+    "shares": 1.254,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 18:37:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455043_28052025063700_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95054_28052025183700_iXBRL_WEB.html",
+    "seq": 95054
+   }
+  }
+ },
+ "symbol": "BANARISUG",
+ "name": "Bannari Amman Sugars Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE14LE01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 1220.52,
+    "face": 10.0,
+    "revenue": 8373.14,
+    "oi": 84.04,
+    "fin": 355.94,
+    "dep": 788.09,
+    "pbtx": 228.43,
+    "exc": -48.97,
+    "pbt": 179.46,
+    "pat": 134.6,
+    "eps": 1.11,
+    "cash": 88.98,
+    "oeq": 172.59,
+    "equity": 1393.11,
+    "debt_nc": 500.08,
+    "debt_c": 219.49,
+    "debt": 719.57,
+    "shares": 122.052,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "01-Aug-2026 19:19:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1706683_01082026071912_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_181558_01082026191912_iXBRL_WEB.html",
+    "seq": 181558
+   },
+   "consolidated": {
+    "cap": 1220.52,
+    "face": 10.0,
+    "revenue": 8395.81,
+    "oi": 85.05,
+    "fin": 364.44,
+    "dep": 795.39,
+    "pbtx": 269.23,
+    "exc": -49.03,
+    "pbt": 220.2,
+    "pat": 171.05,
+    "eps": 1.41,
+    "cash": 90.96,
+    "oeq": 191.66,
+    "equity": 1412.18,
+    "debt_nc": 580.96,
+    "debt_c": 252.73,
+    "debt": 833.69,
+    "shares": 122.052,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "01-Aug-2026 19:20:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1706685_01082026072013_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_181560_01082026192013_iXBRL_WEB.html",
+    "seq": 181560
+   }
+  }
+ },
+ "symbol": "ABLBL",
+ "name": "Aditya Birla Lifestyle Brands Limited"
+}

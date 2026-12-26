@@ -1,0 +1,35 @@
+{
+ "isin": "INE887D01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 47.5281,
+    "face": 10.0,
+    "revenue": 63.2725,
+    "oi": 5.8615,
+    "fin": 0.8008,
+    "dep": 0.4424,
+    "pbtx": 55.1865,
+    "exc": 0.0,
+    "pbt": 55.1865,
+    "pat": 41.0778,
+    "eps": 10.42,
+    "cash": 2.8887,
+    "oeq": 1431.564,
+    "equity": 1479.0921,
+    "debt_nc": 6.0393,
+    "debt_c": 0.0,
+    "debt": 6.0393,
+    "shares": 4.7528,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "16-Oct-2026 13:13:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1739676_16102026011303_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_201704_16102026131304_iXBRL_WEB.html",
+    "seq": 201704
+   }
+  }
+ },
+ "symbol": "TCC",
+ "name": "TCC Concept Limited"
+}

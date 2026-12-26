@@ -1,0 +1,63 @@
+{
+ "isin": "INE623A01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 118.849,
+    "face": 10.0,
+    "revenue": 898.9702,
+    "oi": 86.4009,
+    "fin": 98.4153,
+    "dep": 37.9829,
+    "pbtx": 38.1109,
+    "exc": 0.0,
+    "pbt": 38.1109,
+    "pat": 28.1345,
+    "eps": 2.37,
+    "cash": 5.7762,
+    "oeq": 109.3715,
+    "equity": 228.2205,
+    "debt_nc": 619.466,
+    "debt_c": 100.4361,
+    "debt": 719.9021,
+    "shares": 11.8849,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 17:28:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672445_25052026052824_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160839_25052026172825_iXBRL_WEB.html",
+    "seq": 160839
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 118.849,
+    "face": 10.0,
+    "revenue": 928.5406,
+    "oi": 60.788,
+    "fin": 105.2439,
+    "dep": 37.1011,
+    "pbtx": 4.8479,
+    "exc": 42.0941,
+    "pbt": 46.942,
+    "pat": 79.9712,
+    "eps": 6.73,
+    "cash": 5.291,
+    "oeq": 79.7995,
+    "equity": 198.6485,
+    "debt_nc": 671.626,
+    "debt_c": 111.588,
+    "debt": 783.214,
+    "shares": 11.8849,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 16:31:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1452726_27052025043144_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94281_27052025163144_iXBRL_WEB.html",
+    "seq": 94281
+   }
+  }
+ },
+ "symbol": "SAKHTISUG",
+ "name": "Sakthi Sugars Limited"
+}

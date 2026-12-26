@@ -1,0 +1,61 @@
+{
+ "isin": "INE0LP301011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 285.97,
+    "face": 1.0,
+    "revenue": 3244.56,
+    "oi": 251.33,
+    "fin": 93.12,
+    "dep": 337.19,
+    "pbtx": 71.97,
+    "exc": -87.74,
+    "pbt": -15.77,
+    "pat": -39.92,
+    "eps": -0.15,
+    "cash": 309.06,
+    "oeq": 4825.68,
+    "equity": 5111.65,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 285.97,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 22:12:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674559_27052026101230_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162412_27052026221230_iXBRL_WEB.html",
+    "seq": 162412
+   },
+   "consolidated": {
+    "cap": 285.99,
+    "face": 1.0,
+    "revenue": 3899.54,
+    "oi": 231.5,
+    "fin": 101.89,
+    "dep": 437.39,
+    "pbtx": 62.23,
+    "exc": -52.57,
+    "pbt": 9.66,
+    "pat": -24.17,
+    "eps": -0.08,
+    "cash": 359.5,
+    "oeq": 4234.4,
+    "equity": 4570.76,
+    "debt_nc": 0.2,
+    "debt_c": 10.3,
+    "debt": 10.5,
+    "shares": 285.99,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 22:24:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674575_27052026102416_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162420_27052026222416_iXBRL_WEB.html",
+    "seq": 162420
+   }
+  }
+ },
+ "symbol": "PWL",
+ "name": "Physicswallah Limited"
+}

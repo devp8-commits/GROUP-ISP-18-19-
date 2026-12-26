@@ -1,0 +1,57 @@
+{
+ "isin": "INE046W01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 167.767,
+    "face": 10.0,
+    "revenue": 2369.568,
+    "oi": 11.129,
+    "fin": 874.464,
+    "dep": 43.134,
+    "pbtx": 208.91,
+    "exc": 0.0,
+    "pbt": 208.91,
+    "pat": 170.267,
+    "eps": 10.16,
+    "cash": 701.148,
+    "oeq": 2686.545,
+    "equity": 2854.312,
+    "shares": 16.7767,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 20:02:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1664212_06052026080240_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_155880_06052026200240_iXBRL_WEB.html",
+    "seq": 155880
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 167.597,
+    "face": 10.0,
+    "revenue": 2561.693,
+    "oi": 2.747,
+    "fin": 930.105,
+    "dep": 42.837,
+    "pbtx": -288.904,
+    "exc": 0.0,
+    "pbt": -288.904,
+    "pat": -222.523,
+    "eps": -13.29,
+    "cash": 697.25,
+    "oeq": 2464.63,
+    "equity": 2632.227,
+    "shares": 16.7597,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2025 19:31:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1434250_08052025073140_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_89809_08052025193140_iXBRL_WEB.html",
+    "seq": 89809
+   }
+  }
+ },
+ "symbol": "MUTHOOTMF",
+ "name": "Muthoot Microfin Limited"
+}

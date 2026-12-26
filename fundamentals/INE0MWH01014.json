@@ -1,0 +1,61 @@
+{
+ "isin": "INE0MWH01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 85.7526,
+    "face": 10.0,
+    "revenue": 1704.6534,
+    "oi": 68.2835,
+    "fin": 157.852,
+    "dep": 84.0908,
+    "pbtx": 109.4748,
+    "exc": 0.0,
+    "pbt": 109.4748,
+    "pat": 80.03,
+    "eps": 10.23,
+    "cash": 48.0555,
+    "oeq": 1427.7481,
+    "equity": 1513.5007,
+    "debt_nc": 930.3081,
+    "debt_c": 650.1542,
+    "debt": 1580.4623,
+    "shares": 8.5753,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "25-Sep-2026 12:06:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1727939_25092026120605_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_196497_25092026120605_iXBRL_WEB.html",
+    "seq": 196497
+   },
+   "consolidated": {
+    "cap": 85.7526,
+    "face": 10.0,
+    "revenue": 1727.5062,
+    "oi": 86.4525,
+    "fin": 160.0241,
+    "dep": 86.2276,
+    "pbtx": 129.9547,
+    "exc": 0.0,
+    "pbt": 129.9547,
+    "pat": 96.8698,
+    "eps": 12.3,
+    "cash": 88.2602,
+    "oeq": 1434.5792,
+    "equity": 1578.335,
+    "debt_nc": 988.6812,
+    "debt_c": 657.0712,
+    "debt": 1645.7524,
+    "shares": 8.5753,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "25-Sep-2026 12:05:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1727935_25092026120534_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_196493_25092026120534_iXBRL_WEB.html",
+    "seq": 196493
+   }
+  }
+ },
+ "symbol": "TRUALT",
+ "name": "TruAlt Bioenergy Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE112D01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.6203,
+    "face": 10.0,
+    "revenue": 111.9737,
+    "oi": 4.1948,
+    "fin": 0.6575,
+    "dep": 3.8413,
+    "pbtx": 29.4158,
+    "exc": 0.0,
+    "pbt": 29.4158,
+    "pat": 21.7821,
+    "eps": 20.51,
+    "cash": 16.3952,
+    "oeq": 80.0542,
+    "equity": 90.6745,
+    "debt_nc": 0.0416,
+    "debt_c": 11.6059,
+    "debt": 11.6475,
+    "shares": 1.062,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 13:08:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675723_29052026010814_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163374_29052026130814_iXBRL_WEB.html",
+    "seq": 163374
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.6203,
+    "face": 10.0,
+    "revenue": 92.1224,
+    "oi": 2.6937,
+    "fin": 1.0654,
+    "dep": 3.7464,
+    "pbtx": 21.9276,
+    "exc": 0.0,
+    "pbt": 21.9276,
+    "pat": 16.7771,
+    "eps": 15.8,
+    "cash": 12.202,
+    "oeq": 58.1067,
+    "equity": 68.727,
+    "debt_nc": 2.5511,
+    "debt_c": 12.0698,
+    "debt": 14.6209,
+    "shares": 1.062,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "10-Jun-2025 15:11:51",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1465009_10062025031150_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_98064_10062025151150_iXBRL_WEB.html",
+    "seq": 98064
+   }
+  }
+ },
+ "symbol": "MHLXMIRU",
+ "name": "Mahalaxmi Rubtech Limited"
+}

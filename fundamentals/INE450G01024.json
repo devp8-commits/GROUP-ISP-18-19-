@@ -1,0 +1,63 @@
+{
+ "isin": "INE450G01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.0259,
+    "face": 2.0,
+    "revenue": 253.8285,
+    "oi": 1.0387,
+    "fin": 8.791,
+    "dep": 2.6303,
+    "pbtx": 12.5061,
+    "exc": 0.0,
+    "pbt": 12.5061,
+    "pat": 9.8096,
+    "eps": 1.09,
+    "cash": 0.7452,
+    "oeq": 176.3444,
+    "equity": 194.3703,
+    "debt_nc": 0.2465,
+    "debt_c": 65.5558,
+    "debt": 65.8023,
+    "shares": 9.013,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 20:30:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674447_27052026083248_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162323_27052026203248_iXBRL_WEB.html",
+    "seq": 162323
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 18.0259,
+    "face": 2.0,
+    "revenue": 236.8869,
+    "oi": 1.3603,
+    "fin": 8.0465,
+    "dep": 2.9395,
+    "pbtx": 7.0228,
+    "exc": 0.0,
+    "pbt": 7.0228,
+    "pat": 5.4565,
+    "eps": 0.63,
+    "cash": 0.7072,
+    "oeq": 166.5331,
+    "equity": 184.559,
+    "debt_nc": 0.9362,
+    "debt_c": 76.7652,
+    "debt": 77.7014,
+    "shares": 9.013,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 17:55:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448956_23052025055539_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93272_23052025175539_iXBRL_WEB.html",
+    "seq": 93272
+   }
+  }
+ },
+ "symbol": "VIPCLOTHNG",
+ "name": "VIP Clothing Limited"
+}

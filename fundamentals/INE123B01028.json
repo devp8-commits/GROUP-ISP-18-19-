@@ -1,0 +1,63 @@
+{
+ "isin": "INE123B01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.6298,
+    "face": 5.0,
+    "revenue": 511.1802,
+    "oi": 1.354,
+    "fin": 13.2018,
+    "dep": 3.9557,
+    "pbtx": 4.0677,
+    "exc": 0.0,
+    "pbt": 4.0677,
+    "pat": 3.0618,
+    "eps": 0.98,
+    "cash": 1.7704,
+    "oeq": 143.5986,
+    "equity": 159.2284,
+    "debt_nc": 22.6014,
+    "debt_c": 150.1823,
+    "debt": 172.7837,
+    "shares": 3.126,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 20:51:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676760_29052026085153_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164141_29052026205153_iXBRL_WEB.html",
+    "seq": 164141
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.6298,
+    "face": 5.0,
+    "revenue": 528.8629,
+    "oi": 0.8491,
+    "fin": 14.1441,
+    "dep": 7.1123,
+    "pbtx": 4.0142,
+    "exc": 0.0,
+    "pbt": 4.0142,
+    "pat": 3.1648,
+    "eps": 1.01,
+    "cash": 3.8882,
+    "oeq": 137.6367,
+    "equity": 153.2665,
+    "debt_nc": 18.4695,
+    "debt_c": 146.6535,
+    "debt": 165.123,
+    "shares": 3.126,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 21:04:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458001_29052025090448_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96122_29052025210448_iXBRL_WEB.html",
+    "seq": 96122
+   }
+  }
+ },
+ "symbol": "NAGREEKEXP",
+ "name": "Nagreeka Exports Limited"
+}

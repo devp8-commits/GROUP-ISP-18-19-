@@ -1,0 +1,63 @@
+{
+ "isin": "INE0JA001018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.716,
+    "face": 10.0,
+    "revenue": 1166.848,
+    "oi": 11.632,
+    "fin": 40.841,
+    "dep": 23.582,
+    "pbtx": 137.788,
+    "exc": -0.458,
+    "pbt": 137.33,
+    "pat": 101.962,
+    "eps": 49.51,
+    "cash": 6.182,
+    "oeq": 647.763,
+    "equity": 668.479,
+    "debt_nc": 90.574,
+    "debt_c": 194.954,
+    "debt": 285.528,
+    "shares": 2.0716,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 17:30:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673182_26052026053253_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161356_26052026173253_iXBRL_WEB.html",
+    "seq": 161356
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 20.431,
+    "face": 10.0,
+    "revenue": 958.526,
+    "oi": 10.653,
+    "fin": 34.355,
+    "dep": 18.532,
+    "pbtx": 125.366,
+    "exc": 0.0,
+    "pbt": 125.366,
+    "pat": 125.366,
+    "eps": 45.65,
+    "cash": 2.935,
+    "oeq": 511.049,
+    "equity": 531.48,
+    "debt_nc": 28.02,
+    "debt_c": 163.523,
+    "debt": 191.543,
+    "shares": 2.0431,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 12:58:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1452416_27052025125834_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94170_27052025125834_iXBRL_WEB.html",
+    "seq": 94170
+   }
+  }
+ },
+ "symbol": "VENUSPIPES",
+ "name": "Venus Pipes & Tubes Limited"
+}

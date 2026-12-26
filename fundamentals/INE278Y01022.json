@@ -1,0 +1,63 @@
+{
+ "isin": "INE278Y01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 152.8,
+    "face": 5.0,
+    "revenue": 1774.12,
+    "oi": 22.84,
+    "fin": 24.26,
+    "dep": 88.3,
+    "pbtx": 202.17,
+    "exc": 0.0,
+    "pbt": 202.17,
+    "pat": 150.09,
+    "eps": 4.91,
+    "cash": 3.96,
+    "oeq": 753.45,
+    "equity": 906.25,
+    "debt_nc": 0.0,
+    "debt_c": 36.28,
+    "debt": 36.28,
+    "shares": 30.56,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 16:38:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672380_25052026043822_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160800_25052026163822_iXBRL_WEB.html",
+    "seq": 160800
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 152.7,
+    "face": 5.0,
+    "revenue": 1592.96,
+    "oi": 14.69,
+    "fin": 18.79,
+    "dep": 75.49,
+    "pbtx": 163.94,
+    "exc": 0.0,
+    "pbt": 163.94,
+    "pat": 121.18,
+    "eps": 3.97,
+    "cash": 17.44,
+    "oeq": 603.81,
+    "equity": 756.51,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 30.54,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 15:44:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456655_29052025034413_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95616_29052025154413_iXBRL_WEB.html",
+    "seq": 95616
+   }
+  }
+ },
+ "symbol": "CAMPUS",
+ "name": "Campus Activewear Limited"
+}

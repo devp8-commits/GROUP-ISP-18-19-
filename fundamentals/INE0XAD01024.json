@@ -1,0 +1,61 @@
+{
+ "isin": "INE0XAD01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.08,
+    "face": 5.0,
+    "revenue": 421.771,
+    "oi": 16.993,
+    "fin": 8.417,
+    "dep": 19.03,
+    "pbtx": 131.55,
+    "exc": 0.0,
+    "pbt": 131.55,
+    "pat": 97.628,
+    "eps": 28.0,
+    "cash": 44.861,
+    "oeq": 801.687,
+    "equity": 819.767,
+    "debt_nc": 32.174,
+    "debt_c": 18.758,
+    "debt": 50.932,
+    "shares": 3.616,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 20:52:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673532_26052026085218_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161589_26052026205218_iXBRL_WEB.html",
+    "seq": 161589
+   },
+   "consolidated": {
+    "cap": 18.08,
+    "face": 5.0,
+    "revenue": 645.618,
+    "oi": 14.157,
+    "fin": 13.775,
+    "dep": 31.018,
+    "pbtx": 143.733,
+    "exc": 0.0,
+    "pbt": 143.733,
+    "pat": 106.476,
+    "eps": 29.45,
+    "cash": 63.371,
+    "oeq": 944.291,
+    "equity": 978.521,
+    "debt_nc": 129.924,
+    "debt_c": 41.903,
+    "debt": 171.827,
+    "shares": 3.616,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 20:53:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673533_26052026085316_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161590_26052026205316_iXBRL_WEB.html",
+    "seq": 161590
+   }
+  }
+ },
+ "symbol": "MIDWESTLTD",
+ "name": "Midwest Limited"
+}

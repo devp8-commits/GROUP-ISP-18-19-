@@ -1,0 +1,35 @@
+{
+ "isin": "INE704J01044",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 4.67,
+    "face": 2.0,
+    "revenue": 365.94,
+    "oi": 13.83,
+    "fin": 56.62,
+    "dep": 45.43,
+    "pbtx": -190.51,
+    "exc": 0.0,
+    "pbt": -190.51,
+    "pat": -190.51,
+    "eps": -81.53,
+    "cash": 9.14,
+    "oeq": -478.86,
+    "equity": -474.19,
+    "debt_nc": 0.0,
+    "debt_c": 682.51,
+    "debt": 682.51,
+    "shares": 2.335,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-Jun-2026 16:56:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1682041_16062026050320_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167331_16062026170320_iXBRL_WEB.html",
+    "seq": 167331
+   }
+  }
+ },
+ "symbol": "VOGL",
+ "name": "Vedanta Oil and Gas Limited"
+}

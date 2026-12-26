@@ -1,0 +1,63 @@
+{
+ "isin": "INE598C01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.4,
+    "face": 10.0,
+    "revenue": 261.96,
+    "oi": 1.32,
+    "fin": 6.88,
+    "dep": 2.87,
+    "pbtx": 4.56,
+    "exc": 0.0,
+    "pbt": 4.56,
+    "pat": 3.38,
+    "eps": 6.41,
+    "cash": 0.27,
+    "oeq": 60.34,
+    "equity": 65.74,
+    "debt_nc": 22.31,
+    "debt_c": 64.24,
+    "debt": 86.55,
+    "shares": 0.54,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 15:41:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677402_30052026034122_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164654_30052026154122_iXBRL_WEB.html",
+    "seq": 164654
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.4,
+    "face": 10.0,
+    "revenue": 244.83,
+    "oi": 0.73,
+    "fin": 8.67,
+    "dep": 2.73,
+    "pbtx": 4.27,
+    "exc": 0.0,
+    "pbt": 4.27,
+    "pat": 3.18,
+    "eps": 5.89,
+    "cash": 0.19,
+    "oeq": 57.41,
+    "equity": 62.81,
+    "debt_nc": 20.91,
+    "debt_c": 49.46,
+    "debt": 70.37,
+    "shares": 0.54,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 15:51:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454540_28052025035121_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94817_28052025155121_iXBRL_WEB.html",
+    "seq": 94817
+   }
+  }
+ },
+ "symbol": "HISARMETAL",
+ "name": "Hisar Metal Industries Limited"
+}

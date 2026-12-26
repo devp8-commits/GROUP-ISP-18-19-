@@ -1,0 +1,61 @@
+{
+ "isin": "INE08N601015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 57.1482,
+    "face": 10.0,
+    "revenue": 1084.7834,
+    "oi": 16.805,
+    "fin": 17.2809,
+    "dep": 14.992,
+    "pbtx": 106.5969,
+    "exc": -0.9914,
+    "pbt": 105.6055,
+    "pat": 78.7626,
+    "eps": 14.4,
+    "cash": 89.4323,
+    "oeq": 598.8129,
+    "equity": 655.9611,
+    "debt_nc": 0.0,
+    "debt_c": 78.978,
+    "debt": 78.978,
+    "shares": 5.7148,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 13:40:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665855_12052026014011_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156842_12052026134012_iXBRL_WEB.html",
+    "seq": 156842
+   },
+   "consolidated": {
+    "cap": 57.1482,
+    "face": 10.0,
+    "revenue": 1259.7219,
+    "oi": 15.6662,
+    "fin": 17.4193,
+    "dep": 15.0582,
+    "pbtx": 124.7145,
+    "exc": -1.1522,
+    "pbt": 123.5623,
+    "pat": 92.6358,
+    "eps": 16.94,
+    "cash": 95.7577,
+    "oeq": 599.9505,
+    "equity": 657.0987,
+    "debt_nc": 0.0,
+    "debt_c": 78.978,
+    "debt": 78.978,
+    "shares": 5.7148,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 13:43:01",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665858_12052026014301_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156845_12052026134301_iXBRL_WEB.html",
+    "seq": 156845
+   }
+  }
+ },
+ "symbol": "MBEL",
+ "name": "M & B Engineering Limited"
+}

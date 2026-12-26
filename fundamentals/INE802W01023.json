@@ -1,0 +1,63 @@
+{
+ "isin": "INE802W01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.1722,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.002,
+    "fin": 0.0009,
+    "dep": 1.3243,
+    "pbtx": -3.1849,
+    "exc": 0.0,
+    "pbt": -3.1849,
+    "pat": -2.9703,
+    "eps": -1.4,
+    "cash": 16.2999,
+    "oeq": 52.615,
+    "equity": 73.7872,
+    "debt_nc": 1.1807,
+    "debt_c": 0.0,
+    "debt": 1.1807,
+    "shares": 2.1172,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 18:21:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676313_29052026062141_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163807_29052026182141_iXBRL_WEB.html",
+    "seq": 163807
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.2972,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 0.0001,
+    "dep": 1.3473,
+    "pbtx": -3.909,
+    "exc": 0.0,
+    "pbt": -3.909,
+    "pat": -3.6833,
+    "eps": -2.58,
+    "cash": 0.0307,
+    "oeq": 38.8404,
+    "equity": 53.1376,
+    "debt_nc": 1.0248,
+    "debt_c": 0.0,
+    "debt": 1.0248,
+    "shares": 1.4297,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 19:17:43",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457544_29052025071743_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95973_29052025191743_iXBRL_WEB.html",
+    "seq": 95973
+   }
+  }
+ },
+ "symbol": "BOHRAIND",
+ "name": "Bohra Industries Limited"
+}

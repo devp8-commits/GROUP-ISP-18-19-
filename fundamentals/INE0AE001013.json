@@ -1,0 +1,63 @@
+{
+ "isin": "INE0AE001013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 124.644,
+    "face": 10.0,
+    "revenue": 851.195,
+    "oi": 10.2,
+    "fin": 73.845,
+    "dep": 21.567,
+    "pbtx": -167.296,
+    "exc": -9.964,
+    "pbt": -177.26,
+    "pat": -150.116,
+    "eps": -12.04,
+    "cash": 0.816,
+    "oeq": 505.306,
+    "equity": 629.95,
+    "debt_nc": 59.451,
+    "debt_c": 590.094,
+    "debt": 649.545,
+    "shares": 12.4644,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 20:06:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677896_30052026080620_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165029_30052026200620_iXBRL_WEB.html",
+    "seq": 165029
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 124.644,
+    "face": 10.0,
+    "revenue": 1237.418,
+    "oi": 8.78,
+    "fin": 67.787,
+    "dep": 15.924,
+    "pbtx": 80.524,
+    "exc": 0.0,
+    "pbt": 80.524,
+    "pat": 58.596,
+    "eps": 4.7,
+    "cash": 5.338,
+    "oeq": 654.666,
+    "equity": 779.31,
+    "debt_nc": 80.049,
+    "debt_c": 627.176,
+    "debt": 707.225,
+    "shares": 12.4644,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-Oct-2025 14:34:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1559709_29102025023403_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_122634_29102025143404_iXBRL_WEB.html",
+    "seq": 122634
+   }
+  }
+ },
+ "symbol": "VPRPL",
+ "name": "Vishnu Prakash R Punglia Limited"
+}

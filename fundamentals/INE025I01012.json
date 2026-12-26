@@ -1,0 +1,63 @@
+{
+ "isin": "INE025I01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.1084,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 1.8301,
+    "dep": 0.003,
+    "pbtx": -2.5527,
+    "exc": 0.0,
+    "pbt": -2.5527,
+    "pat": -2.574,
+    "eps": -5.04,
+    "cash": 0.0544,
+    "oeq": -18.3845,
+    "equity": -13.2761,
+    "debt_nc": 20.8479,
+    "debt_c": 1.0085,
+    "debt": 21.8564,
+    "shares": 0.5108,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "10-Jun-2026 18:21:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1680754_10062026062114_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_166742_10062026182114_iXBRL_WEB.html",
+    "seq": 166742
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.1084,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.16,
+    "fin": 1.803,
+    "dep": 0.0026,
+    "pbtx": -2.2651,
+    "exc": 0.0,
+    "pbt": -2.2651,
+    "pat": -2.2888,
+    "eps": -8.96,
+    "cash": 0.1495,
+    "oeq": -15.8105,
+    "equity": -10.7021,
+    "debt_nc": 21.7509,
+    "debt_c": 0.8908,
+    "debt": 22.6417,
+    "shares": 0.5108,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-May-2025 21:25:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460622_30052025092546_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97190_30052025212546_iXBRL_WEB.html",
+    "seq": 97190
+   }
+  }
+ },
+ "symbol": "INDUSFILA",
+ "name": "Indus Fila Limited"
+}

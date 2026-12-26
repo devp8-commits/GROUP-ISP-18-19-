@@ -1,0 +1,63 @@
+{
+ "isin": "INE835A01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 48.3019,
+    "face": 1.0,
+    "revenue": 236.7039,
+    "oi": 9.172,
+    "fin": 8.985,
+    "dep": 6.7199,
+    "pbtx": 7.6813,
+    "exc": 0.0,
+    "pbt": 7.6813,
+    "pat": 7.6813,
+    "eps": 0.17,
+    "cash": 0.2771,
+    "oeq": -245.4829,
+    "equity": -197.181,
+    "debt_nc": 0.0,
+    "debt_c": 55.1227,
+    "debt": 55.1227,
+    "shares": 48.3019,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 20:04:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676583_29052026080419_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164016_29052026200419_iXBRL_WEB.html",
+    "seq": 164016
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 45.8894,
+    "face": 1.0,
+    "revenue": 284.9824,
+    "oi": 26.085,
+    "fin": 14.0778,
+    "dep": 8.9834,
+    "pbtx": 14.924,
+    "exc": 0.0,
+    "pbt": 14.924,
+    "pat": 14.924,
+    "eps": 0.45,
+    "cash": 0.3815,
+    "oeq": -273.2808,
+    "equity": -227.3914,
+    "debt_nc": 16.2041,
+    "debt_c": 33.4482,
+    "debt": 49.6523,
+    "shares": 45.8894,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 19:15:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460051_30052025071545_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96964_30052025191545_iXBRL_WEB.html",
+    "seq": 96964
+   }
+  }
+ },
+ "symbol": "VARDMNPOLY",
+ "name": "Vardhman Polytex Limited"
+}

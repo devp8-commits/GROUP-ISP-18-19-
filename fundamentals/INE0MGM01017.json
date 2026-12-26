@@ -1,0 +1,87 @@
+{
+ "isin": "INE0MGM01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.82,
+    "face": 10.0,
+    "revenue": 414.9227,
+    "oi": 0.8176,
+    "fin": 15.544,
+    "dep": 8.7525,
+    "exc": -0.0102,
+    "pbt": 32.7277,
+    "eps": 10.57,
+    "cash": 7.5493,
+    "shares": 2.182,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 19:45:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1676537_29052026074558_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_163983_29052026194558_iXBRL_WEB.html",
+    "seq": 163983
+   },
+   "consolidated": {
+    "cap": 21.82,
+    "face": 10.0,
+    "revenue": 520.0805,
+    "oi": 1.4988,
+    "fin": 17.2255,
+    "dep": 12.1132,
+    "exc": -0.2653,
+    "pbt": 44.3004,
+    "eps": 14.38,
+    "cash": 14.516,
+    "shares": 2.182,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 19:47:33",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1676539_29052026074733_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_163986_29052026194733_iXBRL_WEB.html",
+    "seq": 163986
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 21.82,
+    "face": 10.0,
+    "revenue": 374.0998,
+    "oi": 0.7071,
+    "fin": 10.539,
+    "dep": 8.3345,
+    "exc": 1.4003,
+    "pbt": 25.3875,
+    "eps": 9.46,
+    "cash": 28.1108,
+    "shares": 2.182,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 21:46:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1458159_29052025094644_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_96180_29052025214644_iXBRL_WEB.html",
+    "seq": 96180
+   },
+   "consolidated": {
+    "cap": 21.82,
+    "face": 10.0,
+    "revenue": 407.9706,
+    "oi": 0.743,
+    "fin": 11.2216,
+    "dep": 9.5587,
+    "exc": 1.8346,
+    "pbt": 28.9386,
+    "eps": 10.84,
+    "cash": 29.7488,
+    "shares": 2.182,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 21:51:52",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1458178_29052025095151_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_96195_29052025215152_iXBRL_WEB.html",
+    "seq": 96195
+   }
+  }
+ },
+ "symbol": "ANNAPURNA",
+ "name": "Annapurna Swadisht Limited"
+}

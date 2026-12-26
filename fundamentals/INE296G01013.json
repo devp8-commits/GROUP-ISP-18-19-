@@ -1,0 +1,57 @@
+{
+ "isin": "INE296G01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.4475,
+    "face": 10.0,
+    "revenue": 620.5463,
+    "oi": 11.9752,
+    "fin": 315.2142,
+    "dep": 7.3161,
+    "pbtx": 17.3024,
+    "exc": -1.6842,
+    "pbt": 15.6182,
+    "pat": 11.1733,
+    "eps": 6.79,
+    "cash": 364.8618,
+    "oeq": 653.9733,
+    "equity": 670.4208,
+    "shares": 1.6448,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 21:35:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1665150_08052026093508_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_156449_08052026213508_iXBRL_WEB.html",
+    "seq": 156449
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.4475,
+    "face": 10.0,
+    "revenue": 471.6531,
+    "oi": 4.8422,
+    "fin": 223.5603,
+    "dep": 4.7724,
+    "pbtx": 60.3977,
+    "exc": 0.0,
+    "pbt": 60.3977,
+    "pat": 45.7461,
+    "eps": 27.81,
+    "cash": 296.9139,
+    "oeq": 641.6161,
+    "equity": 658.0636,
+    "shares": 1.6448,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2025 17:18:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1439903_15052025051819_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_91058_15052025171820_iXBRL_WEB.html",
+    "seq": 91058
+   }
+  }
+ },
+ "symbol": "MUTHOOTCAP",
+ "name": "Muthoot Capital Services Limited"
+}

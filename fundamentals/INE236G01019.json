@@ -1,0 +1,63 @@
+{
+ "isin": "INE236G01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.65,
+    "face": 10.0,
+    "revenue": 455.2,
+    "oi": 5.31,
+    "fin": 6.89,
+    "dep": 16.68,
+    "pbtx": 1.29,
+    "exc": -0.74,
+    "pbt": 0.55,
+    "pat": 1.26,
+    "eps": 0.67,
+    "cash": 2.21,
+    "oeq": 77.3,
+    "equity": 95.95,
+    "debt_nc": 5.28,
+    "debt_c": 36.26,
+    "debt": 41.54,
+    "shares": 1.865,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 18:55:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671568_22052026065514_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160284_22052026185514_iXBRL_WEB.html",
+    "seq": 160284
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 18.65,
+    "face": 10.0,
+    "revenue": 430.5,
+    "oi": 2.6,
+    "fin": 5.36,
+    "dep": 15.07,
+    "pbtx": -6.35,
+    "exc": 0.0,
+    "pbt": -6.35,
+    "pat": -3.8,
+    "eps": -2.03,
+    "cash": 2.65,
+    "oeq": 74.29,
+    "equity": 92.94,
+    "debt_nc": 10.16,
+    "debt_c": 21.12,
+    "debt": 31.28,
+    "shares": 1.865,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-May-2025 20:49:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1442458_17052025084946_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91720_17052025204947_iXBRL_WEB.html",
+    "seq": 91720
+   }
+  }
+ },
+ "symbol": "TVSELECT",
+ "name": "TVS Electronics Limited"
+}

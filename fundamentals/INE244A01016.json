@@ -1,0 +1,63 @@
+{
+ "isin": "INE244A01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.3086,
+    "face": 10.0,
+    "revenue": 121.6231,
+    "oi": 7.3546,
+    "fin": 0.0,
+    "dep": 2.0355,
+    "pbtx": 11.9997,
+    "exc": 0.0,
+    "pbt": 11.9997,
+    "pat": 9.0554,
+    "eps": 17.06,
+    "cash": 16.9612,
+    "oeq": 124.0329,
+    "equity": 129.3415,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.5309,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "04-May-2026 17:47:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663314_04052026054736_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155428_04052026174737_iXBRL_WEB.html",
+    "seq": 155428
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.3086,
+    "face": 10.0,
+    "revenue": 68.5824,
+    "oi": 5.8643,
+    "fin": 0.0,
+    "dep": 1.7011,
+    "pbtx": 2.7556,
+    "exc": 0.0,
+    "pbt": 2.7556,
+    "pat": 1.6929,
+    "eps": 3.19,
+    "cash": 8.0465,
+    "oeq": 114.8415,
+    "equity": 120.1501,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.5309,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Apr-2025 19:54:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1428374_29042025075442_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_88277_29042025195442_iXBRL_WEB.html",
+    "seq": 88277
+   }
+  }
+ },
+ "symbol": "DENORA",
+ "name": "De Nora India Limited"
+}

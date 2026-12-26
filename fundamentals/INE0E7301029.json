@@ -1,0 +1,35 @@
+{
+ "isin": "INE0E7301029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 32.997,
+    "face": 1.0,
+    "revenue": 1488.943,
+    "oi": 45.429,
+    "fin": 28.07,
+    "dep": 104.454,
+    "pbtx": 94.863,
+    "exc": -3.759,
+    "pbt": 91.104,
+    "pat": 189.175,
+    "eps": 6.03,
+    "cash": 88.486,
+    "oeq": 1098.823,
+    "equity": 1131.82,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 32.997,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 21:04:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670984_21052026090416_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159925_21052026210416_iXBRL_WEB.html",
+    "seq": 159925
+   }
+  }
+ },
+ "symbol": "WAKEFIT",
+ "name": "Wakefit Innovations Limited"
+}

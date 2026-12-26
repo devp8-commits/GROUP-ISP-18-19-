@@ -1,0 +1,63 @@
+{
+ "isin": "INE844A01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.8268,
+    "face": 10.0,
+    "revenue": 19.7031,
+    "oi": 2.9505,
+    "fin": 0.0476,
+    "dep": 0.4908,
+    "pbtx": -4.9151,
+    "exc": 0.0,
+    "pbt": -4.9151,
+    "pat": -4.7688,
+    "eps": -2.83,
+    "cash": 0.3635,
+    "oeq": 12.0437,
+    "equity": 28.8705,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.6827,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 17:15:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673159_26052026051753_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161335_26052026171753_iXBRL_WEB.html",
+    "seq": 161335
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.8268,
+    "face": 10.0,
+    "revenue": 21.9721,
+    "oi": 3.196,
+    "fin": 0.0553,
+    "dep": 0.4863,
+    "pbtx": -5.2713,
+    "exc": 0.0,
+    "pbt": -5.2713,
+    "pat": -5.12,
+    "eps": -3.04,
+    "cash": 0.7569,
+    "oeq": 16.5736,
+    "equity": 33.4004,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.6827,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jun-2025 11:57:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1474308_30062025115659_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_101015_30062025115659_iXBRL_WEB.html",
+    "seq": 101015
+   }
+  }
+ },
+ "symbol": "PEARLPOLY",
+ "name": "Pearl Polymers Limited"
+}

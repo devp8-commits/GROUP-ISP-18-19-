@@ -1,0 +1,35 @@
+{
+ "isin": "INE647U01026",
+ "years": {
+  "2026-03-31": {
+   "consolidated": {
+    "cap": 11.708,
+    "face": 1.0,
+    "revenue": 1912.873,
+    "oi": 162.341,
+    "fin": 785.922,
+    "dep": 379.912,
+    "pbtx": 128.729,
+    "exc": 0.0,
+    "pbt": 128.729,
+    "pat": 85.577,
+    "eps": 9.1,
+    "cash": 1201.96,
+    "oeq": 4626.558,
+    "equity": 5523.535,
+    "debt_nc": 11312.422,
+    "debt_c": 1098.342,
+    "debt": 12410.764,
+    "shares": 11.708,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 23:11:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666272_12052026111118_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157103_12052026231118_iXBRL_WEB.html",
+    "seq": 157103
+   }
+  }
+ },
+ "symbol": "CLEANMAX",
+ "name": "Clean Max Enviro Energy Solutions Limited"
+}

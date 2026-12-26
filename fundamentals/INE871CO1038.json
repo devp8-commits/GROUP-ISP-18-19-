@@ -1,0 +1,61 @@
+{
+ "isin": "INE871CO1038",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.6246,
+    "face": 1.0,
+    "revenue": 4432.6622,
+    "oi": 130.548,
+    "fin": 0.4839,
+    "dep": 26.2144,
+    "pbtx": 658.7376,
+    "exc": 0.0,
+    "pbt": 658.7376,
+    "pat": 492.2998,
+    "eps": 36.13,
+    "cash": 20.6348,
+    "oeq": 2370.7899,
+    "equity": 2384.4145,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 13.6246,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 18:00:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454919_28052025060002_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94994_28052025180003_iXBRL_WEB.html",
+    "seq": 94994
+   },
+   "consolidated": {
+    "cap": 13.6246,
+    "face": 1.0,
+    "revenue": 5612.2607,
+    "oi": 165.4762,
+    "fin": 2.25,
+    "dep": 59.0218,
+    "pbtx": 737.2421,
+    "exc": 0.0,
+    "pbt": 737.2421,
+    "pat": 557.0523,
+    "eps": 38.81,
+    "cash": 26.1336,
+    "oeq": 2787.3383,
+    "equity": 3174.8411,
+    "debt_nc": 10.4603,
+    "debt_c": 2.7894,
+    "debt": 13.2497,
+    "shares": 13.6246,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 18:02:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454924_28052025060220_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94999_28052025180220_iXBRL_WEB.html",
+    "seq": 94999
+   }
+  }
+ },
+ "symbol": "AVANTIFEED",
+ "name": "Avanti Feeds Limited"
+}

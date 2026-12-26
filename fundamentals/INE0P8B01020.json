@@ -1,0 +1,61 @@
+{
+ "isin": "INE0P8B01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 36.3934,
+    "face": 5.0,
+    "revenue": 71.5785,
+    "oi": 0.4981,
+    "fin": 3.3619,
+    "dep": 2.4366,
+    "pbtx": 29.2655,
+    "exc": 0.0,
+    "pbt": 29.2655,
+    "pat": 22.2877,
+    "eps": 3.59,
+    "cash": 8.5369,
+    "oeq": 112.8714,
+    "equity": 149.2648,
+    "debt_nc": 0.0,
+    "debt_c": 21.0995,
+    "debt": 21.0995,
+    "shares": 7.2787,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 01:25:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675585_29052026012510_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163260_29052026012510_iXBRL_WEB.html",
+    "seq": 163260
+   },
+   "consolidated": {
+    "cap": 36.3934,
+    "face": 5.0,
+    "revenue": 104.357,
+    "oi": 0.5312,
+    "fin": 3.4916,
+    "dep": 2.5479,
+    "pbtx": 32.1956,
+    "exc": 0.0,
+    "pbt": 32.1956,
+    "pat": 24.4609,
+    "eps": 3.92,
+    "cash": 8.7857,
+    "oeq": 115.9087,
+    "equity": 152.3021,
+    "debt_nc": 0.0,
+    "debt_c": 23.0748,
+    "debt": 23.0748,
+    "shares": 7.2787,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 01:28:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675586_29052026012810_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163261_29052026012810_iXBRL_WEB.html",
+    "seq": 163261
+   }
+  }
+ },
+ "symbol": "GAUDIUMIVF",
+ "name": "Gaudium IVF and Women Health Limited"
+}

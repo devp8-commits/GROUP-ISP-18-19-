@@ -1,0 +1,63 @@
+{
+ "isin": "INE473D01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.5514,
+    "face": 10.0,
+    "revenue": 1995.5515,
+    "oi": 20.6474,
+    "fin": 3.7549,
+    "dep": 28.3803,
+    "pbtx": 249.9053,
+    "exc": 0.0,
+    "pbt": 249.9053,
+    "pat": 185.2585,
+    "eps": 144.1,
+    "cash": 135.583,
+    "oeq": 1385.7573,
+    "equity": 1399.3087,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.3551,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:00:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676798_29052026090012_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164175_29052026210012_iXBRL_WEB.html",
+    "seq": 164175
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.1105,
+    "face": 12110461.0,
+    "revenue": 1744.6906,
+    "oi": 9.3751,
+    "fin": 6.6552,
+    "dep": 21.7147,
+    "pbtx": 206.0795,
+    "exc": 0.0,
+    "pbt": 206.0795,
+    "pat": 152.8552,
+    "eps": 126.22,
+    "cash": 23.4803,
+    "oeq": 716.4984,
+    "equity": 728.6089,
+    "debt_nc": 0.0,
+    "debt_c": 39.1443,
+    "debt": 39.1443,
+    "shares": 0.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 20:15:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1455427_28052025081550_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_95179_28052025201550_iXBRL_WEB.html",
+    "seq": 95179
+   }
+  }
+ },
+ "symbol": "KINGFA",
+ "name": "Kingfa Science & Technology (India) Limited"
+}

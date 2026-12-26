@@ -1,0 +1,35 @@
+{
+ "isin": "INED50D01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 192.33,
+    "face": 10.0,
+    "revenue": 7743.98,
+    "oi": 172.54,
+    "fin": 86.3,
+    "dep": 128.1,
+    "pbtx": 729.78,
+    "exc": -53.42,
+    "pbt": 676.36,
+    "pat": 526.26,
+    "eps": 27.36,
+    "cash": 284.49,
+    "oeq": 2703.19,
+    "equity": 2895.52,
+    "debt_nc": 711.81,
+    "debt_c": 46.67,
+    "debt": 758.48,
+    "shares": 19.233,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2026 22:02:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662668_30042026100228_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155107_30042026220229_iXBRL_WEB.html",
+    "seq": 155107
+   }
+  }
+ },
+ "symbol": "GODREJAGRO",
+ "name": "Godrej Agrovet Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE813V01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.5714,
+    "face": 5.0,
+    "revenue": 234.2023,
+    "oi": 1.5079,
+    "fin": 3.2836,
+    "dep": 1.6603,
+    "pbtx": 7.0148,
+    "exc": 0.0,
+    "pbt": 7.0148,
+    "pat": 5.3445,
+    "eps": 1.65,
+    "cash": 0.4035,
+    "oeq": 36.6258,
+    "equity": 50.1972,
+    "debt_nc": 0.5439,
+    "debt_c": 41.0667,
+    "debt": 41.6106,
+    "shares": 2.7143,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 18:39:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674226_27052026063916_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162137_27052026183916_iXBRL_WEB.html",
+    "seq": 162137
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.5714,
+    "face": 5.0,
+    "revenue": 124.5947,
+    "oi": 0.7984,
+    "fin": 1.8453,
+    "dep": 1.6636,
+    "pbtx": 3.4539,
+    "exc": 0.0,
+    "pbt": 3.4539,
+    "pat": 4.6877,
+    "eps": 3.46,
+    "cash": 0.1694,
+    "oeq": 32.138,
+    "equity": 45.7094,
+    "debt_nc": 2.1806,
+    "debt_c": 23.5295,
+    "debt": 25.7101,
+    "shares": 2.7143,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 18:57:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453288_27052025065723_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94450_27052025185724_iXBRL_WEB.html",
+    "seq": 94450
+   }
+  }
+ },
+ "symbol": "MCL",
+ "name": "Madhav Copper Limited"
+}

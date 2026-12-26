@@ -1,0 +1,63 @@
+{
+ "isin": "INE831A01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 36.96,
+    "face": 1.0,
+    "revenue": 660.01,
+    "oi": 10.82,
+    "fin": 16.39,
+    "dep": 6.49,
+    "pbtx": -61.02,
+    "exc": -13.72,
+    "pbt": -74.74,
+    "pat": -74.74,
+    "eps": -2.45,
+    "cash": 13.47,
+    "oeq": 200.82,
+    "equity": 237.78,
+    "debt_nc": 37.18,
+    "debt_c": 36.71,
+    "debt": 73.89,
+    "shares": 36.96,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 23:27:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670372_20052026112712_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159516_20052026232712_iXBRL_WEB.html",
+    "seq": 159516
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 23.11,
+    "face": 1.0,
+    "revenue": 746.69,
+    "oi": 10.73,
+    "fin": 14.6,
+    "dep": 6.57,
+    "pbtx": -2.3,
+    "exc": 0.0,
+    "pbt": -2.3,
+    "pat": -2.3,
+    "eps": -0.1,
+    "cash": 4.34,
+    "oeq": 102.61,
+    "equity": 125.72,
+    "debt_nc": 14.01,
+    "debt_c": 87.36,
+    "debt": 101.37,
+    "shares": 23.11,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 19:35:43",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444786_20052025073543_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92228_20052025193543_iXBRL_WEB.html",
+    "seq": 92228
+   }
+  }
+ },
+ "symbol": "ONIDA",
+ "name": "MIRC Electronics Limited"
+}

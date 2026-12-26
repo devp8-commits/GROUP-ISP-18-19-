@@ -1,0 +1,61 @@
+{
+ "isin": "INE343B01030",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 29.526,
+    "face": 1.0,
+    "revenue": 9188.805,
+    "oi": 102.675,
+    "fin": 150.73,
+    "dep": 0.663,
+    "pbtx": 38.749,
+    "exc": 0.0,
+    "pbt": 38.749,
+    "pat": 32.092,
+    "eps": 1.09,
+    "cash": 27.332,
+    "oeq": 5061.265,
+    "equity": 5090.791,
+    "debt_nc": 0.0,
+    "debt_c": 1000.114,
+    "debt": 1000.114,
+    "shares": 29.526,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "15-Jun-2026 13:10:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1681677_15062026011016_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167148_15062026131016_iXBRL_WEB.html",
+    "seq": 167148
+   },
+   "consolidated": {
+    "cap": 29.526,
+    "face": 1.0,
+    "revenue": 778716.04,
+    "oi": 273.095,
+    "fin": 163.289,
+    "dep": 52.397,
+    "pbtx": 164.359,
+    "exc": 0.0,
+    "pbt": 164.359,
+    "pat": 112.498,
+    "eps": 3.81,
+    "cash": 1731.012,
+    "oeq": 17239.207,
+    "equity": 17416.703,
+    "debt_nc": 0.0,
+    "debt_c": 1015.895,
+    "debt": 1015.895,
+    "shares": 29.526,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "15-Jun-2026 13:10:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1681678_15062026011025_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167149_15062026131025_iXBRL_WEB.html",
+    "seq": 167149
+   }
+  }
+ },
+ "symbol": "RAJESHEXPO",
+ "name": "Rajesh Exports Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE502K01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 31.0049,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.1429,
+    "fin": 0.0,
+    "dep": 10.794,
+    "pbtx": -11.853,
+    "exc": -75.53,
+    "pbt": -87.383,
+    "pat": -87.383,
+    "eps": -2.82,
+    "cash": 0.0025,
+    "oeq": 112.8364,
+    "equity": 143.8413,
+    "debt_nc": 0.0,
+    "debt_c": 10.0,
+    "debt": 10.0,
+    "shares": 3.1005,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2026 04:07:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678241_31052026040730_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165294_31052026040730_iXBRL_WEB.html",
+    "seq": 165294
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 31.0049,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0362,
+    "fin": 0.0,
+    "dep": 20.268,
+    "pbtx": -20.9286,
+    "exc": 0.0,
+    "pbt": -20.9286,
+    "pat": -20.9286,
+    "eps": -0.68,
+    "cash": 30.5642,
+    "oeq": -8.5589,
+    "equity": 22.446,
+    "debt_nc": 175.7959,
+    "debt_c": 10.0,
+    "debt": 185.7959,
+    "shares": 3.1005,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2026 03:33:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678233_31052026033323_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165290_31052026033324_iXBRL_WEB.html",
+    "seq": 165290
+   }
+  }
+ },
+ "symbol": "TALWALKARS",
+ "name": "Talwalkars Better Value Fitness Limited"
+}

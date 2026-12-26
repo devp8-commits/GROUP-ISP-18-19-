@@ -1,0 +1,61 @@
+{
+ "isin": "INE0H9F01037",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 22.09,
+    "face": 5.0,
+    "revenue": 162.252,
+    "oi": 2.741,
+    "fin": 8.77,
+    "dep": 5.783,
+    "pbtx": 18.769,
+    "exc": 0.0,
+    "pbt": 18.769,
+    "pat": 16.777,
+    "eps": 5.13,
+    "cash": 410.281,
+    "oeq": 464.894,
+    "equity": 486.984,
+    "debt_nc": 42.231,
+    "debt_c": 90.975,
+    "debt": 133.206,
+    "shares": 4.418,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2026 18:01:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672038_23052026060241_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160596_23052026180241_iXBRL_WEB.html",
+    "seq": 160596
+   },
+   "consolidated": {
+    "cap": 22.09,
+    "face": 5.0,
+    "revenue": 380.998,
+    "oi": 8.52,
+    "fin": 18.438,
+    "dep": 16.852,
+    "pbtx": 11.928,
+    "exc": 0.0,
+    "pbt": 11.928,
+    "pat": 14.259,
+    "eps": 4.36,
+    "cash": 416.966,
+    "oeq": 468.683,
+    "equity": 495.127,
+    "debt_nc": 90.412,
+    "debt_c": 229.073,
+    "debt": 319.485,
+    "shares": 4.418,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2026 18:02:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672040_23052026060251_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160598_23052026180251_iXBRL_WEB.html",
+    "seq": 160598
+   }
+  }
+ },
+ "symbol": "SAIPARENT",
+ "name": "Sai Parenterals Limited"
+}

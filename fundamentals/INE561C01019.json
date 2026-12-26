@@ -1,0 +1,63 @@
+{
+ "isin": "INE561C01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.3551,
+    "face": 10.0,
+    "revenue": 784.1748,
+    "oi": 6.3275,
+    "fin": 14.0041,
+    "dep": 22.5703,
+    "pbtx": 22.0188,
+    "exc": 0.0,
+    "pbt": 22.0188,
+    "pat": 16.5041,
+    "eps": 10.75,
+    "cash": 0.0607,
+    "oeq": 115.834,
+    "equity": 131.1891,
+    "debt_nc": 17.2173,
+    "debt_c": 40.9417,
+    "debt": 58.159,
+    "shares": 1.5355,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-May-2026 16:00:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677429_30052026040041_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164679_30052026160041_iXBRL_WEB.html",
+    "seq": 164679
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.3551,
+    "face": 10.0,
+    "revenue": 647.5319,
+    "oi": 2.5133,
+    "fin": 17.0807,
+    "dep": 23.6314,
+    "pbtx": -12.9037,
+    "exc": 16.8377,
+    "pbt": 3.934,
+    "pat": 3.1881,
+    "eps": 2.08,
+    "cash": 0.0648,
+    "oeq": 97.5339,
+    "equity": 112.889,
+    "debt_nc": 33.3844,
+    "debt_c": 27.9506,
+    "debt": 61.335,
+    "shares": 1.5355,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 14:05:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448477_23052025020531_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93156_23052025140531_iXBRL_WEB.html",
+    "seq": 93156
+   }
+  }
+ },
+ "symbol": "BHARATGEAR",
+ "name": "Bharat Gears Limited"
+}

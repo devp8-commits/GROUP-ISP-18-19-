@@ -1,0 +1,63 @@
+{
+ "isin": "INE256Z01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 78.7468,
+    "face": 1.0,
+    "revenue": 117.2812,
+    "oi": 3.8137,
+    "fin": 0.4117,
+    "dep": 6.8494,
+    "pbtx": -8.1003,
+    "exc": 0.0,
+    "pbt": -8.1003,
+    "pat": -7.3894,
+    "eps": -0.09,
+    "cash": 0.0201,
+    "oeq": 2.1168,
+    "equity": 80.8636,
+    "debt_nc": 3.1181,
+    "debt_c": 1.9162,
+    "debt": 5.0343,
+    "shares": 78.7468,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "17-Jun-2026 15:58:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1682270_17062026035819_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167472_17062026155819_iXBRL_WEB.html",
+    "seq": 167472
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 78.7468,
+    "face": 1.0,
+    "revenue": 116.7691,
+    "oi": 2.2779,
+    "fin": 1.0895,
+    "dep": 4.6389,
+    "pbtx": -5.8775,
+    "exc": 0.0,
+    "pbt": -5.8775,
+    "pat": -4.448,
+    "eps": -0.08,
+    "cash": 0.0321,
+    "oeq": 9.4647,
+    "equity": 88.2115,
+    "debt_nc": 3.8746,
+    "debt_c": 2.0666,
+    "debt": 5.9412,
+    "shares": 78.7468,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 15:22:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436168_12052025032234_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90241_12052025152235_iXBRL_WEB.html",
+    "seq": 90241
+   }
+  }
+ },
+ "symbol": "AKSHAR",
+ "name": "Akshar Spintex Limited"
+}

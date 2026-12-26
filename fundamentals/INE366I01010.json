@@ -1,0 +1,63 @@
+{
+ "isin": "INE366I01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 174.94,
+    "face": 10.0,
+    "revenue": 3221.11,
+    "oi": 23.67,
+    "fin": 94.98,
+    "dep": 261.03,
+    "pbtx": 317.88,
+    "exc": 0.0,
+    "pbt": 317.88,
+    "pat": 236.83,
+    "eps": 13.54,
+    "cash": 15.48,
+    "oeq": 967.5,
+    "equity": 1142.44,
+    "debt_nc": 334.14,
+    "debt_c": 121.55,
+    "debt": 455.69,
+    "shares": 17.494,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-May-2026 16:04:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668642_18052026040415_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158539_18052026160415_iXBRL_WEB.html",
+    "seq": 158539
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 87.4685,
+    "face": 10.0,
+    "revenue": 3160.948,
+    "oi": 25.4585,
+    "fin": 94.8375,
+    "dep": 253.6246,
+    "pbtx": 249.9556,
+    "exc": 0.0,
+    "pbt": 249.9556,
+    "pat": 182.9329,
+    "eps": 20.91,
+    "cash": 53.1304,
+    "oeq": 997.0871,
+    "equity": 1084.5556,
+    "debt_nc": 368.3638,
+    "debt_c": 78.7538,
+    "debt": 447.1176,
+    "shares": 8.7469,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 18:02:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1445907_21052025060212_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92504_21052025180213_iXBRL_WEB.html",
+    "seq": 92504
+   }
+  }
+ },
+ "symbol": "VRLLOG",
+ "name": "VRL Logistics Limited"
+}

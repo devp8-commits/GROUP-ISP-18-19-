@@ -1,0 +1,63 @@
+{
+ "isin": "INE293B01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 60.6684,
+    "face": 2.0,
+    "revenue": 13.5113,
+    "oi": 1.408,
+    "fin": 4.7855,
+    "dep": 2.4758,
+    "pbtx": -5.7029,
+    "exc": 0.0,
+    "pbt": -5.7029,
+    "pat": -5.0373,
+    "eps": -0.06,
+    "cash": 0.165,
+    "oeq": -40.1708,
+    "equity": 20.4976,
+    "debt_nc": 0.1524,
+    "debt_c": 10.6495,
+    "debt": 10.8019,
+    "shares": 30.3342,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 21:02:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674493_27052026090319_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162356_27052026210319_iXBRL_WEB.html",
+    "seq": 162356
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 60.6684,
+    "face": 2.0,
+    "revenue": 14.5816,
+    "oi": 1.2599,
+    "fin": 4.5269,
+    "dep": 2.3173,
+    "pbtx": -4.6716,
+    "exc": 0.0,
+    "pbt": -4.6716,
+    "pat": -4.2658,
+    "eps": -0.14,
+    "cash": 0.4796,
+    "oeq": -35.1543,
+    "equity": 25.5141,
+    "debt_nc": 1.4436,
+    "debt_c": 5.4213,
+    "debt": 6.8649,
+    "shares": 30.3342,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 21:06:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453667_27052025090625_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94560_27052025210626_iXBRL_WEB.html",
+    "seq": 94560
+   }
+  }
+ },
+ "symbol": "HAVISHA",
+ "name": "Sri Havisha Hospitality and Infrastructure Limited"
+}

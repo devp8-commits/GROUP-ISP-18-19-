@@ -1,0 +1,61 @@
+{
+ "isin": "INE00VM01036",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.9417,
+    "face": 2.0,
+    "revenue": 1357.6973,
+    "oi": 11.3552,
+    "fin": 37.5487,
+    "dep": 25.5576,
+    "pbtx": 315.9589,
+    "exc": 0.0,
+    "pbt": 315.9589,
+    "pat": 233.2196,
+    "eps": 39.06,
+    "cash": 7.4308,
+    "oeq": 682.9195,
+    "equity": 694.8612,
+    "debt_nc": 33.6789,
+    "debt_c": 321.791,
+    "debt": 355.4699,
+    "shares": 5.9709,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 19:16:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665639_11052026071735_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156700_11052026191735_iXBRL_WEB.html",
+    "seq": 156700
+   },
+   "consolidated": {
+    "cap": 11.9417,
+    "face": 2.0,
+    "revenue": 1366.7389,
+    "oi": 10.3532,
+    "fin": 37.8724,
+    "dep": 25.6515,
+    "pbtx": 308.162,
+    "exc": 0.0,
+    "pbt": 308.162,
+    "pat": 224.918,
+    "eps": 37.67,
+    "cash": 9.9405,
+    "oeq": 670.1872,
+    "equity": 682.1289,
+    "debt_nc": 33.6789,
+    "debt_c": 322.0806,
+    "debt": 355.7595,
+    "shares": 5.9709,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "11-May-2026 23:19:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665780_11052026111934_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156799_11052026231935_iXBRL_WEB.html",
+    "seq": 156799
+   }
+  }
+ },
+ "symbol": "MANORAMA",
+ "name": "Manorama Industries Limited"
+}

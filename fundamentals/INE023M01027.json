@@ -1,0 +1,34 @@
+{
+ "isin": "INE023M01027",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.5678,
+    "face": 0.0,
+    "revenue": 0.0,
+    "oi": 0.2322,
+    "fin": 0.0,
+    "dep": 0.7501,
+    "pbtx": -1.5097,
+    "exc": 0.0,
+    "pbt": -1.5097,
+    "pat": -1.8486,
+    "eps": -0.15,
+    "cash": 2.929,
+    "oeq": 32.5744,
+    "equity": 45.1422,
+    "debt_nc": 0.0,
+    "debt_c": 71.6511,
+    "debt": 71.6511,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "10-Mar-2026 17:44:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1634292_10032026054418_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_145076_10032026174418_iXBRL_WEB.html",
+    "seq": 145076
+   }
+  }
+ },
+ "symbol": "SETUINFRA",
+ "name": "Setubandhan Infrastructure Limited"
+}

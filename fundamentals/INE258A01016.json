@@ -1,0 +1,61 @@
+{
+ "isin": "INE258A01016",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 41.7722,
+    "face": 10.0,
+    "revenue": 4022.2227,
+    "oi": 24.9099,
+    "fin": 54.3108,
+    "dep": 71.2477,
+    "pbtx": 405.4263,
+    "exc": 0.0,
+    "pbt": 405.4263,
+    "pat": 294.1857,
+    "eps": 70.64,
+    "cash": 4.3761,
+    "oeq": 2812.188,
+    "equity": 2853.9602,
+    "debt_nc": 9.0717,
+    "debt_c": 219.5335,
+    "debt": 228.6052,
+    "shares": 4.1772,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 16:05:49",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448636_23052025040549_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93196_23052025160549_iXBRL_WEB.html",
+    "seq": 93196
+   },
+   "consolidated": {
+    "cap": 41.7722,
+    "face": 10.0,
+    "revenue": 4022.2227,
+    "oi": 23.7271,
+    "fin": 54.3108,
+    "dep": 71.3378,
+    "pbtx": 403.7612,
+    "exc": 0.0,
+    "pbt": 403.7612,
+    "pat": 292.5206,
+    "eps": 70.24,
+    "cash": 4.3789,
+    "oeq": 2845.6087,
+    "equity": 2886.889,
+    "debt_nc": 9.0717,
+    "debt_c": 219.5608,
+    "debt": 228.6325,
+    "shares": 4.1772,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 16:01:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448630_23052025040126_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93194_23052025160126_iXBRL_WEB.html",
+    "seq": 93194
+   }
+  }
+ },
+ "symbol": "BEML",
+ "name": "BEML Limited"
+}

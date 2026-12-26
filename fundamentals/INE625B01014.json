@@ -1,0 +1,63 @@
+{
+ "isin": "INE625B01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 153.5395,
+    "face": 10.0,
+    "revenue": 1743.4414,
+    "oi": 30.8685,
+    "fin": 29.6152,
+    "dep": 37.9389,
+    "pbtx": 4.0093,
+    "exc": 32.3754,
+    "pbt": 36.3847,
+    "pat": 23.814,
+    "eps": 1.55,
+    "cash": 34.1897,
+    "oeq": 446.1138,
+    "equity": 599.6533,
+    "debt_nc": 77.8241,
+    "debt_c": 243.3397,
+    "debt": 321.1638,
+    "shares": 15.354,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "16-Jul-2026 13:26:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1693964_16072026012633_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_174983_16072026132633_iXBRL_WEB.html",
+    "seq": 174983
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 153.5395,
+    "face": 10.0,
+    "revenue": 1712.7902,
+    "oi": 33.7708,
+    "fin": 33.5981,
+    "dep": 27.1183,
+    "pbtx": 44.1112,
+    "exc": 0.0,
+    "pbt": 44.1112,
+    "pat": 34.3829,
+    "eps": 2.24,
+    "cash": 41.2425,
+    "oeq": 421.7299,
+    "equity": 575.2694,
+    "debt_nc": 86.8232,
+    "debt_c": 301.7605,
+    "debt": 388.5837,
+    "shares": 15.354,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-Jun-2025 16:36:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1469395_21062025043617_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_98805_21062025163617_iXBRL_WEB.html",
+    "seq": 98805
+   }
+  }
+ },
+ "symbol": "RANASUG",
+ "name": "Rana Sugars Limited"
+}

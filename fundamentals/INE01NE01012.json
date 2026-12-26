@@ -1,0 +1,63 @@
+{
+ "isin": "INE01NE01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 63.9668,
+    "face": 10.0,
+    "revenue": 464.8086,
+    "oi": 0.0273,
+    "fin": 1.1633,
+    "dep": 0.1258,
+    "pbtx": 18.1539,
+    "exc": 0.0,
+    "pbt": 18.1539,
+    "pat": 13.4907,
+    "eps": 2.11,
+    "cash": 0.1277,
+    "oeq": 58.8165,
+    "equity": 122.7833,
+    "debt_nc": 0.0,
+    "debt_c": 25.3711,
+    "debt": 25.3711,
+    "shares": 6.3967,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "15-Jul-2026 13:55:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1692997_15072026015520_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_174633_15072026135520_iXBRL_WEB.html",
+    "seq": 174633
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 63.9668,
+    "face": 10.0,
+    "revenue": 401.7843,
+    "oi": 0.0009,
+    "fin": 0.9235,
+    "dep": 0.1032,
+    "pbtx": 15.4295,
+    "exc": 0.0,
+    "pbt": 15.4295,
+    "pat": 11.3925,
+    "eps": 1.78,
+    "cash": 1.4172,
+    "oeq": 45.6455,
+    "equity": 109.6123,
+    "debt_nc": 0.0,
+    "debt_c": 17.8534,
+    "debt": 17.8534,
+    "shares": 6.3967,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "15-Jul-2026 13:54:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1692995_15072026015418_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_174631_15072026135418_iXBRL_WEB.html",
+    "seq": 174631
+   }
+  }
+ },
+ "symbol": "SRD",
+ "name": "Shankar Lal Rampal Dye-Chem Limited"
+}

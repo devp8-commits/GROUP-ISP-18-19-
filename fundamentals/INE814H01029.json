@@ -1,0 +1,61 @@
+{
+ "isin": "INE814H01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 3856.94,
+    "face": 2.0,
+    "revenue": 45288.78,
+    "oi": 4271.7,
+    "fin": 3374.97,
+    "dep": 3773.13,
+    "pbtx": 14306.47,
+    "exc": 0.0,
+    "pbt": 14306.47,
+    "pat": 10987.67,
+    "eps": 5.67,
+    "cash": 783.41,
+    "oeq": 49157.59,
+    "equity": 53014.53,
+    "debt_nc": 40228.53,
+    "debt_c": 7765.91,
+    "debt": 47994.44,
+    "shares": 1928.47,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Apr-2026 19:57:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1661510_29042026075739_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_154387_29042026195740_iXBRL_WEB.html",
+    "seq": 154387
+   },
+   "consolidated": {
+    "cap": 3856.94,
+    "face": 2.0,
+    "revenue": 54240.52,
+    "oi": 3624.76,
+    "fin": 3366.83,
+    "dep": 4564.53,
+    "pbtx": 15499.51,
+    "exc": 0.0,
+    "pbt": 15499.51,
+    "pat": 12971.08,
+    "eps": 6.62,
+    "cash": 927.88,
+    "oeq": 61079.94,
+    "equity": 66401.92,
+    "debt_nc": 42829.6,
+    "debt_c": 10725.94,
+    "debt": 53555.54,
+    "shares": 1928.47,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Apr-2026 20:00:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1661512_29042026080224_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_154388_29042026200224_iXBRL_WEB.html",
+    "seq": 154388
+   }
+  }
+ },
+ "symbol": "ADANIPOWER",
+ "name": "Adani Power Limited"
+}

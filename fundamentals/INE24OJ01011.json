@@ -1,0 +1,61 @@
+{
+ "isin": "INE24OJ01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.25,
+    "face": 10.0,
+    "revenue": 6824.65,
+    "oi": 1.49,
+    "fin": 42.19,
+    "dep": 9.72,
+    "pbtx": 175.82,
+    "exc": -2.61,
+    "pbt": 173.21,
+    "pat": 127.56,
+    "eps": 52.6,
+    "cash": 62.67,
+    "oeq": 521.21,
+    "equity": 545.46,
+    "debt_nc": 0.0,
+    "debt_c": 60.81,
+    "debt": 60.81,
+    "shares": 2.425,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 19:04:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669492_19052026070414_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158968_19052026190414_iXBRL_WEB.html",
+    "seq": 158968
+   },
+   "consolidated": {
+    "cap": 24.25,
+    "face": 10.0,
+    "revenue": 6825.71,
+    "oi": 1.4,
+    "fin": 42.24,
+    "dep": 9.72,
+    "pbtx": 176.37,
+    "exc": -2.61,
+    "pbt": 173.76,
+    "pat": 127.96,
+    "eps": 52.77,
+    "cash": 62.83,
+    "oeq": 521.39,
+    "equity": 545.87,
+    "debt_nc": 0.0,
+    "debt_c": 60.81,
+    "debt": 60.81,
+    "shares": 2.425,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 19:32:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669516_19052026073242_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158983_19052026193242_iXBRL_WEB.html",
+    "seq": 158983
+   }
+  }
+ },
+ "symbol": "BUILDPRO",
+ "name": "Shankara Buildpro Limited"
+}

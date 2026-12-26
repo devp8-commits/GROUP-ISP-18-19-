@@ -1,0 +1,35 @@
+{
+ "isin": "INE218I01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 199.4174,
+    "face": 10.0,
+    "revenue": 424.945,
+    "oi": 29.7115,
+    "fin": 1.9565,
+    "dep": 7.4208,
+    "pbtx": 274.6269,
+    "exc": 0.0,
+    "pbt": 274.6269,
+    "pat": 203.8047,
+    "eps": 10.22,
+    "cash": 2.1774,
+    "oeq": 546.4062,
+    "equity": 745.8236,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 19.9417,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "01-May-2026 20:17:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662885_01052026081720_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155224_01052026201720_iXBRL_WEB.html",
+    "seq": 155224
+   }
+  }
+ },
+ "symbol": "CRAMC",
+ "name": "Canara Robeco Asset Management Company Limited"
+}

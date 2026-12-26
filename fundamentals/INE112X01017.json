@@ -1,0 +1,61 @@
+{
+ "isin": "INE112X01017",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 21.84,
+    "face": 10.0,
+    "revenue": 61.748,
+    "oi": 0.7522,
+    "fin": 0.376,
+    "dep": 0.6865,
+    "pbtx": 6.0372,
+    "exc": 0.0,
+    "pbt": 6.0372,
+    "pat": 4.2709,
+    "eps": 2.41,
+    "cash": 0.1286,
+    "oeq": 59.543,
+    "equity": 81.383,
+    "debt_nc": 1.2403,
+    "debt_c": 2.8752,
+    "debt": 4.1155,
+    "shares": 2.184,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 14:02:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448473_23052025020219_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93154_23052025140219_iXBRL_WEB.html",
+    "seq": 93154
+   },
+   "consolidated": {
+    "cap": 21.84,
+    "face": 10.0,
+    "revenue": 61.748,
+    "oi": 0.7522,
+    "fin": 0.376,
+    "dep": 0.6865,
+    "pbtx": 6.0372,
+    "exc": 0.0,
+    "pbt": 6.0372,
+    "pat": 4.2709,
+    "eps": 2.41,
+    "cash": 0.1386,
+    "oeq": 59.543,
+    "equity": 81.383,
+    "debt_nc": 1.2403,
+    "debt_c": 2.8752,
+    "debt": 4.1155,
+    "shares": 2.184,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 14:03:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448476_23052025020359_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93155_23052025140359_iXBRL_WEB.html",
+    "seq": 93155
+   }
+  }
+ },
+ "symbol": "SIKKO",
+ "name": "Sikko Industries Limited"
+}

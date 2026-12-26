@@ -1,0 +1,63 @@
+{
+ "isin": "INE600Y01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 48.4586,
+    "face": 10.0,
+    "revenue": 1197.8173,
+    "oi": 6.7548,
+    "fin": 11.4842,
+    "dep": 11.7669,
+    "pbtx": 113.0599,
+    "exc": 0.0,
+    "pbt": 113.0599,
+    "pat": 84.4366,
+    "eps": 17.42,
+    "cash": 0.1539,
+    "oeq": 408.784,
+    "equity": 457.2426,
+    "debt_nc": 4.3144,
+    "debt_c": 36.0755,
+    "debt": 40.3899,
+    "shares": 4.8459,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "12-May-2026 20:24:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666192_12052026082410_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157044_12052026202410_iXBRL_WEB.html",
+    "seq": 157044
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.2293,
+    "face": 10.0,
+    "revenue": 1025.3734,
+    "oi": 6.5148,
+    "fin": 15.2662,
+    "dep": 10.9292,
+    "pbtx": 85.6844,
+    "exc": 0.0,
+    "pbt": 85.6844,
+    "pat": 64.8205,
+    "eps": 27.31,
+    "cash": 0.148,
+    "oeq": 349.6581,
+    "equity": 373.8874,
+    "debt_nc": 3.8233,
+    "debt_c": 54.1339,
+    "debt": 57.9572,
+    "shares": 2.4229,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2025 18:22:46",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1437572_13052025062246_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90520_13052025182247_iXBRL_WEB.html",
+    "seq": 90520
+   }
+  }
+ },
+ "symbol": "DYCL",
+ "name": "Dynamic Cables Limited"
+}

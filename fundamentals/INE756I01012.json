@@ -1,0 +1,32 @@
+{
+ "isin": "INE756I01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 830.327,
+    "face": 10.0,
+    "revenue": 18429.671,
+    "oi": 0.0,
+    "fin": 6820.15,
+    "dep": 209.29,
+    "pbtx": 3386.321,
+    "exc": 0.0,
+    "pbt": 3386.321,
+    "pat": 2543.775,
+    "eps": 30.97,
+    "cash": 1246.12,
+    "oeq": 19833.71,
+    "equity": 20664.037,
+    "shares": 83.0327,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-Apr-2026 19:23:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1651712_15042026072312_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_150909_15042026192312_iXBRL_WEB.html",
+    "seq": 150909
+   }
+  }
+ },
+ "symbol": "HDBFS",
+ "name": "HDB Financial Services Limited"
+}

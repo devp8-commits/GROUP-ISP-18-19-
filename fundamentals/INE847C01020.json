@@ -1,0 +1,63 @@
+{
+ "isin": "INE847C01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 7.54,
+    "face": 2.0,
+    "revenue": 226.2,
+    "oi": 4.79,
+    "fin": 6.79,
+    "dep": 5.18,
+    "pbtx": 17.74,
+    "exc": -0.24,
+    "pbt": 17.5,
+    "pat": 15.86,
+    "eps": 4.21,
+    "cash": 0.39,
+    "oeq": 192.21,
+    "equity": 199.75,
+    "debt_nc": 37.48,
+    "debt_c": 27.15,
+    "debt": 64.63,
+    "shares": 3.77,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 21:37:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671013_21052026093718_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159947_21052026213718_iXBRL_WEB.html",
+    "seq": 159947
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 7.54,
+    "face": 2.0,
+    "revenue": 181.56,
+    "oi": 3.65,
+    "fin": 3.82,
+    "dep": 4.67,
+    "pbtx": 21.22,
+    "exc": -0.14,
+    "pbt": 21.08,
+    "pat": 19.69,
+    "eps": 5.22,
+    "cash": 0.64,
+    "oeq": 182.33,
+    "equity": 189.87,
+    "debt_nc": 42.75,
+    "debt_c": 43.47,
+    "debt": 86.22,
+    "shares": 3.77,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 19:37:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455290_28052025073747_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95135_28052025193747_iXBRL_WEB.html",
+    "seq": 95135
+   }
+  }
+ },
+ "symbol": "ROSSELLIND",
+ "name": "Rossell India Limited"
+}

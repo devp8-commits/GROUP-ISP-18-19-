@@ -1,0 +1,63 @@
+{
+ "isin": "INE0CHO01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.5663,
+    "face": 10.0,
+    "revenue": 46.3323,
+    "oi": 1.455,
+    "fin": 1.7926,
+    "dep": 1.5159,
+    "pbtx": 0.1483,
+    "exc": -0.1597,
+    "pbt": -0.0114,
+    "pat": 0.002,
+    "eps": 0.0,
+    "cash": 0.3905,
+    "oeq": 45.2675,
+    "equity": 50.8338,
+    "debt_nc": 0.096,
+    "debt_c": 17.6522,
+    "debt": 17.7482,
+    "shares": 0.5566,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 13:42:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675759_29052026014222_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163402_29052026134222_iXBRL_WEB.html",
+    "seq": 163402
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.5663,
+    "face": 10.0,
+    "revenue": 52.4815,
+    "oi": 1.2389,
+    "fin": 2.2174,
+    "dep": 1.8458,
+    "pbtx": 0.0975,
+    "exc": 0.0218,
+    "pbt": 0.1193,
+    "pat": 0.0565,
+    "eps": 0.1,
+    "cash": 0.3954,
+    "oeq": 45.202,
+    "equity": 50.7683,
+    "debt_nc": 0.2153,
+    "debt_c": 19.3384,
+    "debt": 19.5537,
+    "shares": 0.5566,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 13:13:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456417_29052025011350_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95511_29052025131350_iXBRL_WEB.html",
+    "seq": 95511
+   }
+  }
+ },
+ "symbol": "ADL",
+ "name": "Archidply Decor Limited"
+}

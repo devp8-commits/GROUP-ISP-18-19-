@@ -1,0 +1,63 @@
+{
+ "isin": "INE043C01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.33,
+    "face": 10.0,
+    "revenue": 594.55,
+    "oi": 4.28,
+    "fin": 7.37,
+    "dep": 6.01,
+    "pbtx": 25.6,
+    "exc": -0.46,
+    "pbt": 25.14,
+    "pat": 18.68,
+    "eps": 18.09,
+    "cash": 3.14,
+    "oeq": 146.76,
+    "equity": 157.09,
+    "debt_nc": 0.0,
+    "debt_c": 65.37,
+    "debt": 65.37,
+    "shares": 1.033,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 18:52:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670794_21052026065229_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159774_21052026185229_iXBRL_WEB.html",
+    "seq": 159774
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.33,
+    "face": 10.0,
+    "revenue": 538.99,
+    "oi": 3.58,
+    "fin": 7.79,
+    "dep": 5.73,
+    "pbtx": 15.26,
+    "exc": 0.0,
+    "pbt": 15.26,
+    "pat": 11.31,
+    "eps": 10.96,
+    "cash": 1.08,
+    "oeq": 129.0,
+    "equity": 139.33,
+    "debt_nc": 0.0,
+    "debt_c": 104.42,
+    "debt": 104.42,
+    "shares": 1.033,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2025 22:38:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440655_15052025103854_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91256_15052025223854_iXBRL_WEB.html",
+    "seq": 91256
+   }
+  }
+ },
+ "symbol": "IVP",
+ "name": "IVP Limited"
+}

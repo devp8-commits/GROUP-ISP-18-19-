@@ -1,0 +1,63 @@
+{
+ "isin": "INE172H01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 7.81,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 1.523,
+    "fin": 0.0,
+    "dep": 0.303,
+    "pbtx": -0.404,
+    "exc": 0.0,
+    "pbt": -0.404,
+    "pat": -0.404,
+    "eps": -0.52,
+    "cash": 0.447,
+    "oeq": -6.7,
+    "equity": 1.11,
+    "debt_nc": 0.0,
+    "debt_c": 0.09,
+    "debt": 0.09,
+    "shares": 0.781,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 17:37:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675044_28052026053712_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162824_28052026173712_iXBRL_WEB.html",
+    "seq": 162824
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 7.81,
+    "face": 10.0,
+    "revenue": 0.14,
+    "oi": 3.22,
+    "fin": 0.0,
+    "dep": 0.784,
+    "pbtx": 0.077,
+    "exc": 0.0,
+    "pbt": 0.077,
+    "pat": 0.077,
+    "eps": 0.1,
+    "cash": 0.639,
+    "oeq": -6.296,
+    "equity": 1.514,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.781,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 15:32:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454501_28052025033250_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94799_28052025153250_iXBRL_WEB.html",
+    "seq": 94799
+   }
+  }
+ },
+ "symbol": "RMCL",
+ "name": "Radha Madhav Corporation Limited"
+}

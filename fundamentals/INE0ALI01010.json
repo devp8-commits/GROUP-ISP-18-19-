@@ -1,0 +1,61 @@
+{
+ "isin": "INE0ALI01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.943,
+    "face": 10.0,
+    "revenue": 447.6858,
+    "oi": 9.9408,
+    "fin": 14.6577,
+    "dep": 3.4852,
+    "pbtx": 62.4495,
+    "exc": -0.034,
+    "pbt": 62.4155,
+    "pat": 46.2428,
+    "eps": 42.41,
+    "cash": 21.6604,
+    "oeq": 250.3144,
+    "equity": 261.2574,
+    "debt_nc": 22.6008,
+    "debt_c": 65.7782,
+    "debt": 88.379,
+    "shares": 1.0943,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 23:51:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674646_27052026115114_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162474_27052026235114_iXBRL_WEB.html",
+    "seq": 162474
+   },
+   "consolidated": {
+    "cap": 10.943,
+    "face": 10.0,
+    "revenue": 714.5244,
+    "oi": 12.7232,
+    "fin": 15.0904,
+    "dep": 3.5402,
+    "pbtx": 77.8751,
+    "exc": 0.0,
+    "pbt": 77.8751,
+    "pat": 55.0653,
+    "eps": 47.43,
+    "cash": 24.7313,
+    "oeq": 267.1795,
+    "equity": 290.9476,
+    "debt_nc": 22.6008,
+    "debt_c": 66.7023,
+    "debt": 89.3031,
+    "shares": 1.0943,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 23:05:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674605_27052026110510_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162442_27052026230510_iXBRL_WEB.html",
+    "seq": 162442
+   }
+  }
+ },
+ "symbol": "ADVAIT",
+ "name": "Advait Energy Transitions Limited"
+}

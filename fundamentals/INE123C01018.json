@@ -1,0 +1,63 @@
+{
+ "isin": "INE123C01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 9.3639,
+    "face": 10.0,
+    "revenue": 17.8331,
+    "oi": 13.2346,
+    "fin": 0.0017,
+    "dep": 0.3483,
+    "pbtx": 13.3362,
+    "exc": 0.0,
+    "pbt": 13.3362,
+    "pat": 10.7853,
+    "eps": 11.52,
+    "cash": 0.603,
+    "oeq": 162.8173,
+    "equity": 172.1812,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.9364,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 17:47:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670016_20052026054736_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159283_20052026174736_iXBRL_WEB.html",
+    "seq": 159283
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 9.3639,
+    "face": 10.0,
+    "revenue": 16.417,
+    "oi": 5.3991,
+    "fin": 0.0141,
+    "dep": 0.3849,
+    "pbtx": 6.2798,
+    "exc": 0.0,
+    "pbt": 6.2798,
+    "pat": 4.9195,
+    "eps": 5.25,
+    "cash": 1.3874,
+    "oeq": 144.2563,
+    "equity": 153.6202,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.9364,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 17:07:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447093_22052025050700_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92804_22052025170700_iXBRL_WEB.html",
+    "seq": 92804
+   }
+  }
+ },
+ "symbol": "TAINWALCHM",
+ "name": "Tainwala Chemical and Plastic (I) Limited"
+}

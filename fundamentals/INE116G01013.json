@@ -1,0 +1,63 @@
+{
+ "isin": "INE116G01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 80.36,
+    "face": 10.0,
+    "revenue": 318.57,
+    "oi": 15.22,
+    "fin": 0.15,
+    "dep": 2.89,
+    "pbtx": 28.86,
+    "exc": 0.0,
+    "pbt": 28.86,
+    "pat": 27.25,
+    "eps": 3.39,
+    "cash": 3.23,
+    "oeq": 173.56,
+    "equity": 253.92,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 8.036,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-May-2026 16:45:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662970_02052026044532_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155262_02052026164532_iXBRL_WEB.html",
+    "seq": 155262
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 80.36,
+    "face": 10.0,
+    "revenue": 281.57,
+    "oi": 15.61,
+    "fin": 0.25,
+    "dep": 3.0,
+    "pbtx": 16.06,
+    "exc": 0.0,
+    "pbt": 16.06,
+    "pat": 11.83,
+    "eps": 1.47,
+    "cash": 0.77,
+    "oeq": 158.29,
+    "equity": 238.65,
+    "debt_nc": 0.0,
+    "debt_c": 0.18,
+    "debt": 0.18,
+    "shares": 8.036,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-May-2025 12:01:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1430354_02052025120122_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89086_02052025120123_iXBRL_WEB.html",
+    "seq": 89086
+   }
+  }
+ },
+ "symbol": "VARDHACRLC",
+ "name": "Vardhman Acrylics Limited"
+}

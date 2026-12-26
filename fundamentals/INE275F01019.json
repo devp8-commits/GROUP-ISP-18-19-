@@ -1,0 +1,63 @@
+{
+ "isin": "INE275F01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.3228,
+    "face": 10.0,
+    "revenue": 0.15,
+    "oi": 0.0,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": -0.129,
+    "exc": 0.0,
+    "pbt": -0.129,
+    "pat": -0.129,
+    "eps": 0.09,
+    "cash": 0.0444,
+    "oeq": -15.2073,
+    "equity": -0.8845,
+    "debt_nc": 1.0349,
+    "debt_c": 0.0,
+    "debt": 1.0349,
+    "shares": 1.4323,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 18:47:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673344_26052026064747_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161460_26052026184747_iXBRL_WEB.html",
+    "seq": 161460
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.3228,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.02,
+    "fin": 0.0007,
+    "dep": 0.0003,
+    "pbtx": -0.2084,
+    "exc": 0.0,
+    "pbt": -0.2084,
+    "pat": -0.2084,
+    "eps": 0.15,
+    "cash": 0.0047,
+    "oeq": -15.0787,
+    "equity": -0.7559,
+    "debt_nc": 0.7184,
+    "debt_c": 0.0,
+    "debt": 0.7184,
+    "shares": 1.4323,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 20:30:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451707_26052025083041_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93996_26052025203042_iXBRL_WEB.html",
+    "seq": 93996
+   }
+  }
+ },
+ "symbol": "UNIVAFOODS",
+ "name": "Univa Foods Limited"
+}

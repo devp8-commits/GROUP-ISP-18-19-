@@ -1,0 +1,61 @@
+{
+ "isin": "INE713R01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 46.519,
+    "face": 10.0,
+    "revenue": 1605.906,
+    "oi": 21.702,
+    "fin": 32.052,
+    "dep": 16.384,
+    "pbtx": 123.326,
+    "exc": -4.441,
+    "pbt": 118.885,
+    "pat": 89.835,
+    "eps": 22.88,
+    "cash": 153.825,
+    "oeq": 687.947,
+    "equity": 734.466,
+    "debt_nc": 2.317,
+    "debt_c": 213.441,
+    "debt": 215.758,
+    "shares": 4.6519,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 20:29:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676677_29052026082938_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164088_29052026202938_iXBRL_WEB.html",
+    "seq": 164088
+   },
+   "consolidated": {
+    "cap": 46.519,
+    "face": 10.0,
+    "revenue": 1517.106,
+    "oi": 13.764,
+    "fin": 36.87,
+    "dep": 30.288,
+    "pbtx": 131.738,
+    "exc": -4.556,
+    "pbt": 127.182,
+    "pat": 94.711,
+    "eps": 24.93,
+    "cash": 155.321,
+    "oeq": 725.144,
+    "equity": 770.281,
+    "debt_nc": 37.104,
+    "debt_c": 223.305,
+    "debt": 260.409,
+    "shares": 4.6519,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 20:22:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673503_26052026082225_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161559_26052026202225_iXBRL_WEB.html",
+    "seq": 161559
+   }
+  }
+ },
+ "symbol": "GSPCROP",
+ "name": "GSP Crop Science Limited"
+}

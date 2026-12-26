@@ -1,0 +1,32 @@
+{
+ "isin": "INE618R01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 65.2672,
+    "face": 10.0,
+    "revenue": 333.4128,
+    "oi": 0.2464,
+    "fin": 134.4563,
+    "dep": 0.6806,
+    "pbtx": 171.5497,
+    "exc": 0.0,
+    "pbt": 171.5497,
+    "pat": 127.6572,
+    "eps": 22.75,
+    "cash": 151.5567,
+    "oeq": 1394.9546,
+    "equity": 1460.2218,
+    "shares": 6.5267,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-Apr-2026 20:05:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1652702_16042026080520_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_151096_16042026200520_iXBRL_WEB.html",
+    "seq": 151096
+   }
+  }
+ },
+ "symbol": "SGFIN",
+ "name": "SG Finserve Limited"
+}

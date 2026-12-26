@@ -1,0 +1,61 @@
+{
+ "isin": "INE0V0W01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.7686,
+    "face": 2.0,
+    "revenue": 40.1002,
+    "oi": 0.4945,
+    "fin": 1.1493,
+    "dep": 2.9418,
+    "pbtx": 12.547,
+    "exc": 0.0,
+    "pbt": 12.547,
+    "pat": 9.9014,
+    "eps": 1.59,
+    "cash": 7.4156,
+    "oeq": 230.69,
+    "equity": 246.4586,
+    "debt_nc": 2.7825,
+    "debt_c": 12.962,
+    "debt": 15.7445,
+    "shares": 7.8843,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 00:21:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675574_29052026122343_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163252_29052026002343_iXBRL_WEB.html",
+    "seq": 163252
+   },
+   "consolidated": {
+    "cap": 15.7686,
+    "face": 2.0,
+    "revenue": 82.0134,
+    "oi": 0.8726,
+    "fin": 1.8782,
+    "dep": 4.6996,
+    "pbtx": 21.2347,
+    "exc": 0.0,
+    "pbt": 21.2347,
+    "pat": 16.8118,
+    "eps": 2.49,
+    "cash": 13.2822,
+    "oeq": 236.7436,
+    "equity": 254.7355,
+    "debt_nc": 1.7861,
+    "debt_c": 13.9299,
+    "debt": 15.716,
+    "shares": 7.8843,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "25-Jul-2026 14:04:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1701467_25072026020406_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178226_25072026140406_iXBRL_WEB.html",
+    "seq": 178226
+   }
+  }
+ },
+ "symbol": "GKSL",
+ "name": "Gujarat Kidney And Super Speciality Limited"
+}

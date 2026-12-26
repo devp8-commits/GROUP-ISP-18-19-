@@ -1,0 +1,63 @@
+{
+ "isin": "INE326T01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 0.6,
+    "face": 10.0,
+    "revenue": 3.6219,
+    "oi": 1.4602,
+    "fin": 0.0231,
+    "dep": 0.1496,
+    "pbtx": 2.1973,
+    "exc": 0.0,
+    "pbt": 2.1973,
+    "pat": 1.6244,
+    "eps": 27.07,
+    "cash": 0.0114,
+    "oeq": 15.33,
+    "equity": 15.93,
+    "debt_nc": 4.2561,
+    "debt_c": 0.2956,
+    "debt": 4.5517,
+    "shares": 0.06,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 18:38:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672550_25052026063802_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160901_25052026183803_iXBRL_WEB.html",
+    "seq": 160901
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 0.6,
+    "face": 10.0,
+    "revenue": 3.7159,
+    "oi": 1.063,
+    "fin": 0.0098,
+    "dep": 0.1683,
+    "pbtx": 1.7835,
+    "exc": 0.0,
+    "pbt": 1.7835,
+    "pat": 1.3357,
+    "eps": 22.26,
+    "cash": 0.0288,
+    "oeq": 13.7056,
+    "equity": 14.3056,
+    "debt_nc": 4.1521,
+    "debt_c": 0.409,
+    "debt": 4.5611,
+    "shares": 0.06,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 18:23:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454991_28052025062345_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95029_28052025182345_iXBRL_WEB.html",
+    "seq": 95029
+   }
+  }
+ },
+ "symbol": "NIRAJISPAT",
+ "name": "Niraj Ispat Industries Limited"
+}

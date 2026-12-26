@@ -1,0 +1,63 @@
+{
+ "isin": "INE143A01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 256.8092,
+    "face": 10.0,
+    "revenue": 36.8069,
+    "oi": 68.6862,
+    "fin": 0.7437,
+    "dep": 2.9347,
+    "pbtx": 42.0072,
+    "exc": -101.2219,
+    "pbt": -59.2147,
+    "pat": -62.4186,
+    "eps": -4.86,
+    "cash": 5.6104,
+    "oeq": 2127.8021,
+    "equity": 2384.6113,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 25.6809,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 22:09:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673620_26052026100914_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161669_26052026220915_iXBRL_WEB.html",
+    "seq": 161669
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 256.8092,
+    "face": 10.0,
+    "revenue": 65.9576,
+    "oi": 26.7695,
+    "fin": 0.9631,
+    "dep": 3.5448,
+    "pbtx": 9.8216,
+    "exc": 0.0,
+    "pbt": 9.8216,
+    "pat": 8.5321,
+    "eps": 0.66,
+    "cash": 3.39,
+    "oeq": 2243.1855,
+    "equity": 2499.9947,
+    "debt_nc": 4.4104,
+    "debt_c": 0.2759,
+    "debt": 4.6863,
+    "shares": 25.6809,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 19:16:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1446147_21052025071628_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92566_21052025191628_iXBRL_WEB.html",
+    "seq": 92566
+   }
+  }
+ },
+ "symbol": "OSWALGREEN",
+ "name": "Oswal Greentech Limited"
+}

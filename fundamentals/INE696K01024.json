@@ -1,0 +1,63 @@
+{
+ "isin": "INE696K01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.5,
+    "face": 1.0,
+    "revenue": 90.7467,
+    "oi": 0.3646,
+    "fin": 0.0652,
+    "dep": 0.8874,
+    "pbtx": 1.141,
+    "exc": 0.0,
+    "pbt": 1.141,
+    "pat": 0.8387,
+    "eps": 0.05,
+    "cash": 0.3236,
+    "oeq": -7.7715,
+    "equity": 9.7285,
+    "debt_nc": 0.1831,
+    "debt_c": 0.1497,
+    "debt": 0.3328,
+    "shares": 17.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-May-2026 18:28:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675136_28052026062830_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162908_28052026182830_iXBRL_WEB.html",
+    "seq": 162908
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.5,
+    "face": 1.0,
+    "revenue": 76.5686,
+    "oi": 1.4506,
+    "fin": 0.0975,
+    "dep": 0.9266,
+    "pbtx": 1.9664,
+    "exc": 0.0,
+    "pbt": 1.9664,
+    "pat": 1.2957,
+    "eps": 0.07,
+    "cash": 0.264,
+    "oeq": -8.5966,
+    "equity": 8.9034,
+    "debt_nc": 0.0,
+    "debt_c": 3.9032,
+    "debt": 3.9032,
+    "shares": 17.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 20:47:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451772_26052025084755_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94005_26052025204755_iXBRL_WEB.html",
+    "seq": 94005
+   }
+  }
+ },
+ "symbol": "PRAKASHSTL",
+ "name": "Prakash Steelage Limited"
+}

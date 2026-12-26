@@ -1,0 +1,57 @@
+{
+ "isin": "INE916Y01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 42.675,
+    "face": 1.0,
+    "revenue": 149.0573,
+    "oi": 0.047,
+    "fin": 56.3853,
+    "dep": 1.0431,
+    "pbtx": 53.9874,
+    "exc": 0.0,
+    "pbt": 53.9874,
+    "pat": 42.3214,
+    "eps": 0.99,
+    "cash": 45.2186,
+    "oeq": 381.196,
+    "equity": 423.871,
+    "shares": 42.675,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 19:49:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1664198_06052026074958_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_155873_06052026194958_iXBRL_WEB.html",
+    "seq": 155873
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 42.675,
+    "face": 10.0,
+    "revenue": 102.4509,
+    "oi": 0.2698,
+    "fin": 35.7263,
+    "dep": 0.5398,
+    "pbtx": 42.8862,
+    "exc": 0.0,
+    "pbt": 42.8862,
+    "pat": 33.2319,
+    "eps": 8.28,
+    "cash": 18.665,
+    "oeq": 339.5318,
+    "equity": 382.2068,
+    "shares": 4.2675,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 20:12:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1436666_12052025081202_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_90341_12052025201202_iXBRL_WEB.html",
+    "seq": 90341
+   }
+  }
+ },
+ "symbol": "AFIL",
+ "name": "Akme Fintrade (India) Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE535F01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.8675,
+    "face": 1.0,
+    "revenue": 298.2851,
+    "oi": 9.1498,
+    "fin": 1.1912,
+    "dep": 4.732,
+    "pbtx": 57.7456,
+    "exc": 0.0,
+    "pbt": 57.7456,
+    "pat": 43.2813,
+    "eps": 2.49,
+    "cash": 15.1774,
+    "oeq": 313.9007,
+    "equity": 331.7682,
+    "debt_nc": 8.2985,
+    "debt_c": 1.6594,
+    "debt": 9.9579,
+    "shares": 17.8675,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-Apr-2026 20:21:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1660629_28042026082154_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153833_28042026202154_iXBRL_WEB.html",
+    "seq": 153833
+   },
+   "consolidated": {
+    "cap": 17.8675,
+    "face": 1.0,
+    "revenue": 344.2529,
+    "oi": 9.6862,
+    "fin": 2.1575,
+    "dep": 6.5989,
+    "pbtx": 62.1045,
+    "exc": 0.0,
+    "pbt": 62.1045,
+    "pat": 48.8958,
+    "eps": 2.74,
+    "cash": 16.8944,
+    "oeq": 327.5059,
+    "equity": 359.5595,
+    "debt_nc": 8.4493,
+    "debt_c": 15.7079,
+    "debt": 24.1572,
+    "shares": 17.8675,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-Apr-2026 20:24:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1660654_28042026082415_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153848_28042026202415_iXBRL_WEB.html",
+    "seq": 153848
+   }
+  }
+ },
+ "symbol": "RAJOOENG",
+ "name": "Rajoo Engineers Limited"
+}

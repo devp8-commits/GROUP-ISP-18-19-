@@ -1,0 +1,61 @@
+{
+ "isin": "INE198501012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.22,
+    "face": 1.0,
+    "revenue": 209.8923,
+    "oi": 12.5501,
+    "fin": 0.997,
+    "dep": 3.9767,
+    "pbtx": 74.0388,
+    "exc": -7.8879,
+    "pbt": 66.1509,
+    "pat": 51.0758,
+    "eps": 5.02,
+    "cash": 6.9971,
+    "oeq": 257.51,
+    "equity": 267.73,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 10.22,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 23:39:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666289_12052026113917_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157114_12052026233917_iXBRL_WEB.html",
+    "seq": 157114
+   },
+   "consolidated": {
+    "cap": 10.22,
+    "face": 1.0,
+    "revenue": 334.9618,
+    "oi": 8.0807,
+    "fin": 3.168,
+    "dep": 6.2112,
+    "pbtx": 111.7801,
+    "exc": -7.8879,
+    "pbt": 103.8922,
+    "pat": 77.162,
+    "eps": 7.54,
+    "cash": 16.406,
+    "oeq": 299.7352,
+    "equity": 320.6409,
+    "debt_nc": 3.078,
+    "debt_c": 8.4955,
+    "debt": 11.5735,
+    "shares": 10.22,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "12-May-2026 23:44:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666290_12052026114421_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157115_12052026234421_iXBRL_WEB.html",
+    "seq": 157115
+   }
+  }
+ },
+ "symbol": "EUROPRATIK",
+ "name": "Euro Pratik Sales Limited"
+}

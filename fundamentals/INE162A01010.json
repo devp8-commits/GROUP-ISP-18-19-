@@ -1,0 +1,63 @@
+{
+ "isin": "INE162A01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 155.216,
+    "face": 10.0,
+    "revenue": 1491.123,
+    "oi": 95.1081,
+    "fin": 110.7054,
+    "dep": 277.4955,
+    "pbtx": 244.6653,
+    "exc": 0.0,
+    "pbt": 244.6653,
+    "pat": 402.4072,
+    "eps": 25.93,
+    "cash": 261.1256,
+    "oeq": 3685.0193,
+    "equity": 3840.2353,
+    "debt_nc": 3247.6716,
+    "debt_c": 129.9045,
+    "debt": 3377.5761,
+    "shares": 15.5216,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "01-Jun-2026 16:55:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678449_01062026045511_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165377_01062026165512_iXBRL_WEB.html",
+    "seq": 165377
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 155.216,
+    "face": 10.0,
+    "revenue": 1256.2572,
+    "oi": 68.8262,
+    "fin": 31.9347,
+    "dep": 170.0802,
+    "pbtx": 272.9452,
+    "exc": 0.0,
+    "pbt": 272.9452,
+    "pat": 211.4341,
+    "eps": 13.97,
+    "cash": 467.4559,
+    "oeq": 3368.5872,
+    "equity": 3523.8032,
+    "debt_nc": 1733.4619,
+    "debt_c": 82.1639,
+    "debt": 1815.6258,
+    "shares": 15.5216,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 17:23:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447163_22052025052326_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92819_22052025172326_iXBRL_WEB.html",
+    "seq": 92819
+   }
+  }
+ },
+ "symbol": "GIPCL",
+ "name": "Gujarat Industries Power Company Limited"
+}

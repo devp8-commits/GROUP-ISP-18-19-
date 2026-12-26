@@ -1,0 +1,61 @@
+{
+ "isin": "INE045J01026",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 22.915,
+    "face": 2.0,
+    "revenue": 439.2221,
+    "oi": 27.4851,
+    "fin": 0.5877,
+    "dep": 7.1604,
+    "pbtx": 125.4153,
+    "exc": 0.0,
+    "pbt": 125.4153,
+    "pat": 97.2267,
+    "eps": 8.56,
+    "cash": 16.3598,
+    "oeq": 606.4226,
+    "equity": 629.3376,
+    "debt_nc": 0.0,
+    "debt_c": 0.046,
+    "debt": 0.046,
+    "shares": 11.4575,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 22:39:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1445085_20052025103958_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92318_20052025223958_iXBRL_WEB.html",
+    "seq": 92318
+   },
+   "consolidated": {
+    "cap": 22.915,
+    "face": 2.0,
+    "revenue": 533.3328,
+    "oi": 24.3067,
+    "fin": 1.0689,
+    "dep": 9.2205,
+    "pbtx": 141.2432,
+    "exc": 0.0,
+    "pbt": 141.2432,
+    "pat": 109.2082,
+    "eps": 9.53,
+    "cash": 29.2904,
+    "oeq": 708.4041,
+    "equity": 738.8708,
+    "debt_nc": 0.0,
+    "debt_c": 0.2174,
+    "debt": 0.2174,
+    "shares": 11.4575,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 22:40:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1445088_20052025104034_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92320_20052025224034_iXBRL_WEB.html",
+    "seq": 92320
+   }
+  }
+ },
+ "symbol": "FCL",
+ "name": "Fineotex Chemical Limited"
+}

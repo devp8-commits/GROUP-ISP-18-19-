@@ -1,0 +1,61 @@
+{
+ "isin": "INE0TGX01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.4483,
+    "face": 5.0,
+    "revenue": 73.6475,
+    "oi": 4.5043,
+    "fin": 0.0875,
+    "dep": 2.2222,
+    "pbtx": 11.7959,
+    "exc": 0.0,
+    "pbt": 11.7959,
+    "pat": 10.3889,
+    "eps": 3.86,
+    "cash": 4.0251,
+    "oeq": 87.3732,
+    "equity": 100.8215,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.6897,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2026 19:27:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668383_16052026072714_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158372_16052026192714_iXBRL_WEB.html",
+    "seq": 158372
+   },
+   "consolidated": {
+    "cap": 13.4483,
+    "face": 5.0,
+    "revenue": 326.1506,
+    "oi": 3.9568,
+    "fin": 0.6828,
+    "dep": 5.3535,
+    "pbtx": 45.259,
+    "exc": 0.0,
+    "pbt": 45.259,
+    "pat": 34.7802,
+    "eps": 12.93,
+    "cash": 12.1047,
+    "oeq": 193.5393,
+    "equity": 207.4229,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.6897,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2026 19:27:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668384_16052026072722_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158373_16052026192722_iXBRL_WEB.html",
+    "seq": 158373
+   }
+  }
+ },
+ "symbol": "CHEMBONDCH",
+ "name": "Chembond Chemicals Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE546Y01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 92.9061,
+    "face": 5.0,
+    "revenue": 95.6621,
+    "oi": 11.8586,
+    "fin": 21.1785,
+    "dep": 20.6402,
+    "pbtx": -61.0152,
+    "exc": -5.6,
+    "pbt": -66.6152,
+    "pat": -66.6152,
+    "eps": -4.03,
+    "cash": 7.6864,
+    "oeq": -170.0584,
+    "equity": -77.1523,
+    "debt_nc": 34.318,
+    "debt_c": 18.3429,
+    "debt": 52.6609,
+    "shares": 18.5812,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:20:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676871_29052026092033_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164240_29052026212033_iXBRL_WEB.html",
+    "seq": 164240
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 67.6091,
+    "face": 5.0,
+    "revenue": 118.9696,
+    "oi": 39.1469,
+    "fin": 16.7154,
+    "dep": 27.4548,
+    "pbtx": -34.9785,
+    "exc": 0.0,
+    "pbt": -34.9785,
+    "pat": -34.9785,
+    "eps": -2.69,
+    "cash": 1.7214,
+    "oeq": -129.0956,
+    "equity": -61.4865,
+    "debt_nc": 0.0,
+    "debt_c": 117.8315,
+    "debt": 117.8315,
+    "shares": 13.5218,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2025 13:23:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1437102_13052025012314_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90439_13052025132314_iXBRL_WEB.html",
+    "seq": 90439
+   }
+  }
+ },
+ "symbol": "PRAXIS",
+ "name": "Praxis Home Retail Limited"
+}

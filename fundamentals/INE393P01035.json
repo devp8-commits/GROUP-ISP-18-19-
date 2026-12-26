@@ -1,0 +1,63 @@
+{
+ "isin": "INE393P01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.9518,
+    "face": 5.0,
+    "revenue": 1724.6541,
+    "oi": 8.4139,
+    "fin": 6.5392,
+    "dep": 66.9302,
+    "pbtx": 16.7516,
+    "exc": -1.5798,
+    "pbt": 15.1718,
+    "pat": 9.7157,
+    "eps": 4.07,
+    "cash": 32.8825,
+    "oeq": 687.7287,
+    "equity": 699.6805,
+    "debt_nc": 10.0,
+    "debt_c": 4.0,
+    "debt": 14.0,
+    "shares": 2.3904,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 21:23:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1659808_27042026092310_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153349_27042026212311_iXBRL_WEB.html",
+    "seq": 153349
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.9367,
+    "face": 5.0,
+    "revenue": 1707.7042,
+    "oi": 9.6558,
+    "fin": 6.8057,
+    "dep": 69.1872,
+    "pbtx": -17.6477,
+    "exc": -25.4072,
+    "pbt": -43.0549,
+    "pat": -34.2745,
+    "eps": -14.36,
+    "cash": 11.1578,
+    "oeq": 678.3135,
+    "equity": 690.2502,
+    "debt_nc": 14.0,
+    "debt_c": 25.71,
+    "debt": 39.71,
+    "shares": 2.3873,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2025 21:57:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1431940_05052025095745_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89347_05052025215746_iXBRL_WEB.html",
+    "seq": 89347
+   }
+  }
+ },
+ "symbol": "DIAMONDYD",
+ "name": "Prataap Snacks Limited"
+}

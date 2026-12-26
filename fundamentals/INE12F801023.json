@@ -1,0 +1,61 @@
+{
+ "isin": "INE12F801023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.878,
+    "face": 1.0,
+    "revenue": 698.174,
+    "oi": 36.129,
+    "fin": 3.187,
+    "dep": 13.167,
+    "pbtx": 192.085,
+    "exc": 0.0,
+    "pbt": 192.085,
+    "pat": 144.124,
+    "eps": 23.97,
+    "cash": 23.584,
+    "oeq": 952.179,
+    "equity": 964.057,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 11.878,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 20:12:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674423_27052026081244_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162300_27052026201244_iXBRL_WEB.html",
+    "seq": 162300
+   },
+   "consolidated": {
+    "cap": 11.878,
+    "face": 1.0,
+    "revenue": 2179.246,
+    "oi": 29.883,
+    "fin": 282.251,
+    "dep": 21.617,
+    "pbtx": 376.684,
+    "exc": 0.0,
+    "pbt": 376.684,
+    "pat": 281.452,
+    "eps": 46.8,
+    "cash": 209.456,
+    "oeq": 1330.906,
+    "equity": 1342.784,
+    "debt_nc": 127.524,
+    "debt_c": 964.745,
+    "debt": 1092.269,
+    "shares": 11.878,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 20:13:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674425_27052026081337_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162301_27052026201337_iXBRL_WEB.html",
+    "seq": 162301
+   }
+  }
+ },
+ "symbol": "KISSHT",
+ "name": "OnEMI Technology Solutions Limited"
+}

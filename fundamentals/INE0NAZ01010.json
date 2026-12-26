@@ -1,0 +1,61 @@
+{
+ "isin": "INE0NAZ01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 114.263,
+    "face": 10.0,
+    "revenue": 1746.011,
+    "oi": 55.194,
+    "fin": 360.805,
+    "dep": 804.257,
+    "pbtx": 9.372,
+    "exc": 0.0,
+    "pbt": 9.372,
+    "pat": 7.013,
+    "eps": 0.63,
+    "cash": 66.139,
+    "oeq": 415.419,
+    "equity": 529.682,
+    "debt_nc": 135.398,
+    "debt_c": 71.572,
+    "debt": 206.97,
+    "shares": 11.4263,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2026 15:40:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662011_30042026034022_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_154716_30042026154022_iXBRL_WEB.html",
+    "seq": 154716
+   },
+   "consolidated": {
+    "cap": 114.263,
+    "face": 10.0,
+    "revenue": 1795.805,
+    "oi": 54.099,
+    "fin": 366.112,
+    "dep": 829.258,
+    "pbtx": 13.85,
+    "exc": 0.0,
+    "pbt": 13.85,
+    "pat": 10.528,
+    "eps": 0.95,
+    "cash": 87.92,
+    "oeq": 416.414,
+    "equity": 530.677,
+    "debt_nc": 135.398,
+    "debt_c": 71.572,
+    "debt": 206.97,
+    "shares": 11.4263,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2026 15:40:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662012_30042026034030_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_154717_30042026154030_iXBRL_WEB.html",
+    "seq": 154717
+   }
+  }
+ },
+ "symbol": "SMARTWORKS",
+ "name": "Smartworks Coworking Spaces Limited"
+}

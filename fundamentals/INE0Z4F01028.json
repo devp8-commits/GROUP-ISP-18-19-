@@ -1,0 +1,61 @@
+{
+ "isin": "INE0Z4F01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.3793,
+    "face": 2.0,
+    "revenue": 1851.3225,
+    "oi": 19.8832,
+    "fin": 56.7277,
+    "dep": 15.8782,
+    "pbtx": 294.0895,
+    "exc": -1.2387,
+    "pbt": 292.8508,
+    "pat": 217.071,
+    "eps": 29.23,
+    "cash": 5.1242,
+    "oeq": 929.1349,
+    "equity": 944.5142,
+    "debt_nc": 3.1221,
+    "debt_c": 43.5007,
+    "debt": 46.6228,
+    "shares": 7.6897,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-May-2026 18:15:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665304_09052026061527_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156544_09052026181527_iXBRL_WEB.html",
+    "seq": 156544
+   },
+   "consolidated": {
+    "cap": 15.3793,
+    "face": 2.0,
+    "revenue": 1851.5173,
+    "oi": 15.6532,
+    "fin": 56.5564,
+    "dep": 26.1154,
+    "pbtx": 277.4205,
+    "exc": -1.2386,
+    "pbt": 276.1819,
+    "pat": 201.7653,
+    "eps": 27.17,
+    "cash": 6.6882,
+    "oeq": 913.8068,
+    "equity": 929.1861,
+    "debt_nc": 3.1221,
+    "debt_c": 43.5007,
+    "debt": 46.6228,
+    "shares": 7.6897,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-May-2026 18:15:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665305_09052026061555_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156545_09052026181555_iXBRL_WEB.html",
+    "seq": 156545
+   }
+  }
+ },
+ "symbol": "ATLANTAELE",
+ "name": "Atlanta Electricals Limited"
+}

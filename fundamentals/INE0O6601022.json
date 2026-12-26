@@ -1,0 +1,63 @@
+{
+ "isin": "INE0O6601022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 32.255,
+    "face": 5.0,
+    "revenue": 673.201,
+    "oi": 4.248,
+    "fin": 8.07,
+    "dep": 9.083,
+    "pbtx": 75.042,
+    "exc": 0.0,
+    "pbt": 75.042,
+    "pat": 55.214,
+    "eps": 8.56,
+    "cash": 4.44,
+    "oeq": 457.51,
+    "equity": 489.765,
+    "debt_nc": 30.17,
+    "debt_c": 23.552,
+    "debt": 53.722,
+    "shares": 6.451,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 21:18:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666237_12052026091835_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157080_12052026211835_iXBRL_WEB.html",
+    "seq": 157080
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 32.255,
+    "face": 5.0,
+    "revenue": 620.41,
+    "oi": 5.272,
+    "fin": 12.286,
+    "dep": 6.846,
+    "pbtx": 67.39,
+    "exc": 0.0,
+    "pbt": 67.39,
+    "pat": 48.029,
+    "eps": 8.04,
+    "cash": 82.843,
+    "oeq": 402.248,
+    "equity": 434.503,
+    "debt_nc": 5.326,
+    "debt_c": 27.336,
+    "debt": 32.662,
+    "shares": 6.451,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2025 21:42:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1441774_16052025094209_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91563_16052025214209_iXBRL_WEB.html",
+    "seq": 91563
+   }
+  }
+ },
+ "symbol": "KROSS",
+ "name": "Kross Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE643A01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 27.7397,
+    "face": 1.0,
+    "revenue": 2665.5751,
+    "oi": 24.903,
+    "fin": 14.9441,
+    "dep": 99.364,
+    "pbtx": 111.0789,
+    "exc": -5.9754,
+    "pbt": 105.1035,
+    "pat": 76.8908,
+    "eps": 2.84,
+    "cash": 37.8685,
+    "oeq": 1158.0714,
+    "equity": 1185.8111,
+    "debt_nc": 199.0963,
+    "debt_c": 138.2117,
+    "debt": 337.308,
+    "shares": 27.7397,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 16:56:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667068_14052026045653_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157522_14052026165654_iXBRL_WEB.html",
+    "seq": 157522
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 25.428,
+    "face": 1.0,
+    "revenue": 2399.3362,
+    "oi": 9.6703,
+    "fin": 10.3165,
+    "dep": 82.5785,
+    "pbtx": 101.6062,
+    "exc": 0.7378,
+    "pbt": 102.344,
+    "pat": 75.2631,
+    "eps": 2.96,
+    "cash": 16.3082,
+    "oeq": 854.4503,
+    "equity": 879.8783,
+    "debt_nc": 76.8163,
+    "debt_c": 76.4005,
+    "debt": 153.2168,
+    "shares": 25.428,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 15:00:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448514_23052025030009_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93166_23052025150010_iXBRL_WEB.html",
+    "seq": 93166
+   }
+  }
+ },
+ "symbol": "JTEKTINDIA",
+ "name": "Jtekt India Limited"
+}

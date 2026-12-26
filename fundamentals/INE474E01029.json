@@ -1,0 +1,63 @@
+{
+ "isin": "INE474E01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 33.2956,
+    "face": 1.0,
+    "revenue": 280.3373,
+    "oi": 0.3768,
+    "fin": 10.6427,
+    "dep": 6.9507,
+    "pbtx": 10.437,
+    "exc": 0.0,
+    "pbt": 10.437,
+    "pat": 7.7683,
+    "eps": 0.23,
+    "cash": 19.1452,
+    "oeq": 150.0474,
+    "equity": 183.343,
+    "debt_nc": 17.776,
+    "debt_c": 83.405,
+    "debt": 101.181,
+    "shares": 33.2956,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 17:49:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676229_29052026054948_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163741_29052026174948_iXBRL_WEB.html",
+    "seq": 163741
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.005,
+    "face": 1.0,
+    "revenue": 278.5545,
+    "oi": 0.2676,
+    "fin": 11.3606,
+    "dep": 6.8666,
+    "pbtx": 10.1904,
+    "exc": 0.0,
+    "pbt": 10.1904,
+    "pat": 7.7132,
+    "eps": 0.32,
+    "cash": 0.4295,
+    "oeq": 129.1412,
+    "equity": 153.1462,
+    "debt_nc": 20.7053,
+    "debt_c": 76.3407,
+    "debt": 97.046,
+    "shares": 24.005,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 17:57:51",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459656_30052025055751_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96791_30052025175751_iXBRL_WEB.html",
+    "seq": 96791
+   }
+  }
+ },
+ "symbol": "BHANDARI",
+ "name": "Bhandari Hosiery Exports Limited"
+}

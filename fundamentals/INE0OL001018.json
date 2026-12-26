@@ -1,0 +1,87 @@
+{
+ "isin": "INE0OL001018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 23.093,
+    "face": 230.93,
+    "revenue": 1437.101,
+    "oi": 3.853,
+    "fin": 3.464,
+    "dep": 2.839,
+    "exc": 0.0,
+    "pbt": 11.515,
+    "eps": 5.28,
+    "cash": 49.295,
+    "shares": 0.1,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 17:02:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1673999_27052026050248_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_161967_27052026170248_iXBRL_WEB.html",
+    "seq": 161967
+   },
+   "consolidated": {
+    "cap": 23.093,
+    "face": 230.93,
+    "revenue": 1450.419,
+    "oi": 3.798,
+    "fin": 3.464,
+    "dep": 2.839,
+    "exc": 0.0,
+    "pbt": 11.583,
+    "eps": 5.31,
+    "cash": 52.959,
+    "shares": 0.1,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 17:43:33",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1674106_27052026054333_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_162048_27052026174333_iXBRL_WEB.html",
+    "seq": 162048
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 23.093,
+    "face": 230.93,
+    "revenue": 1253.36,
+    "oi": 3.282,
+    "fin": 0.958,
+    "dep": 2.314,
+    "exc": 0.0,
+    "pbt": 7.832,
+    "eps": 2.98,
+    "cash": 33.346,
+    "shares": 0.1,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 21:13:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1453687_27052025091316_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_94566_27052025211316_iXBRL_WEB.html",
+    "seq": 94566
+   },
+   "consolidated": {
+    "cap": 23.093,
+    "face": 10.0,
+    "revenue": 1270.135,
+    "oi": 3.251,
+    "fin": 0.972,
+    "dep": 2.314,
+    "exc": 0.0,
+    "pbt": 8.182,
+    "eps": 3.13,
+    "cash": 36.052,
+    "shares": 2.3093,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 21:14:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1453689_27052025091453_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_94568_27052025211454_iXBRL_WEB.html",
+    "seq": 94568
+   }
+  }
+ },
+ "symbol": "SPECTSTM",
+ "name": "Spectrum Talent Management Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE08NE01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 36.45,
+    "face": 2.0,
+    "revenue": 784.63,
+    "oi": 11.78,
+    "fin": 1.37,
+    "dep": 9.63,
+    "pbtx": 38.44,
+    "exc": 0.0,
+    "pbt": 38.44,
+    "pat": 34.45,
+    "eps": 1.89,
+    "cash": 23.61,
+    "oeq": 657.48,
+    "equity": 693.93,
+    "debt_nc": 9.96,
+    "debt_c": 9.94,
+    "debt": 19.9,
+    "shares": 18.225,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2026 18:25:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672052_23052026062507_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160608_23052026182507_iXBRL_WEB.html",
+    "seq": 160608
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 36.4489,
+    "face": 2.0,
+    "revenue": 953.423,
+    "oi": 18.0308,
+    "fin": 7.5355,
+    "dep": 11.4461,
+    "pbtx": 55.0251,
+    "exc": 0.0,
+    "pbt": 55.0251,
+    "pat": 43.7984,
+    "eps": 5.16,
+    "cash": 121.7343,
+    "oeq": 622.692,
+    "equity": 659.1409,
+    "debt_nc": 14.7379,
+    "debt_c": 12.3344,
+    "debt": 27.0723,
+    "shares": 18.2245,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 20:59:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460526_30052025085928_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97150_30052025205929_iXBRL_WEB.html",
+    "seq": 97150
+   }
+  }
+ },
+ "symbol": "SANSTAR",
+ "name": "Sanstar Limited"
+}

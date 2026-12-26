@@ -1,0 +1,63 @@
+{
+ "isin": "INE319B01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 52.2793,
+    "face": 10.0,
+    "revenue": 106.685,
+    "oi": 1.4788,
+    "fin": 11.8527,
+    "dep": 30.0407,
+    "pbtx": 6.8563,
+    "exc": 0.0,
+    "pbt": 6.8563,
+    "pat": 6.7045,
+    "eps": 1.28,
+    "cash": 3.9654,
+    "oeq": 179.1908,
+    "equity": 231.4701,
+    "debt_nc": 1.7402,
+    "debt_c": 13.7354,
+    "debt": 15.4756,
+    "shares": 5.2279,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-May-2026 15:42:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670541_21052026034220_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159614_21052026154220_iXBRL_WEB.html",
+    "seq": 159614
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 52.2793,
+    "face": 10.0,
+    "revenue": 96.6405,
+    "oi": 2.3795,
+    "fin": 8.8659,
+    "dep": 26.0823,
+    "pbtx": 4.3952,
+    "exc": 0.0,
+    "pbt": 4.3952,
+    "pat": 4.5945,
+    "eps": 0.9,
+    "cash": 5.0192,
+    "oeq": 172.3564,
+    "equity": 224.6357,
+    "debt_nc": 1.9533,
+    "debt_c": 7.5286,
+    "debt": 9.4819,
+    "shares": 5.2279,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 21:03:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455558_28052025090330_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95230_28052025210330_iXBRL_WEB.html",
+    "seq": 95230
+   }
+  }
+ },
+ "symbol": "BYKE",
+ "name": "The Byke Hospitality Ltd"
+}

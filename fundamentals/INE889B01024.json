@@ -1,0 +1,61 @@
+{
+ "isin": "INE889B01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 6.0484,
+    "face": 1.0,
+    "revenue": 11.6002,
+    "oi": 5.6844,
+    "fin": 0.0192,
+    "dep": 0.0,
+    "pbtx": 3.6645,
+    "exc": -0.0075,
+    "pbt": 3.657,
+    "pat": 2.5924,
+    "eps": 0.43,
+    "cash": 0.9353,
+    "oeq": 125.2567,
+    "equity": 131.3051,
+    "debt_nc": 0.0,
+    "debt_c": 0.008,
+    "debt": 0.008,
+    "shares": 6.0484,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 21:39:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674531_27052026093922_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162389_27052026213922_iXBRL_WEB.html",
+    "seq": 162389
+   },
+   "consolidated": {
+    "cap": 6.0484,
+    "face": 1.0,
+    "revenue": 4757.3899,
+    "oi": 5.5767,
+    "fin": 7.6891,
+    "dep": 3.3455,
+    "pbtx": 134.8212,
+    "exc": -0.0075,
+    "pbt": 134.8137,
+    "pat": 108.1476,
+    "eps": 17.91,
+    "cash": 2.1622,
+    "oeq": 231.7519,
+    "equity": 237.6238,
+    "debt_nc": 0.0,
+    "debt_c": 297.5619,
+    "debt": 297.5619,
+    "shares": 6.0484,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 21:39:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674532_27052026093957_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162390_27052026213957_iXBRL_WEB.html",
+    "seq": 162390
+   }
+  }
+ },
+ "symbol": "KUNDANMM",
+ "name": "Kundan Minerals and Metals Limited"
+}

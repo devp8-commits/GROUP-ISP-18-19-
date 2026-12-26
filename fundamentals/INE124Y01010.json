@@ -1,0 +1,61 @@
+{
+ "isin": "INE124Y01010",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.784,
+    "face": 10.0,
+    "revenue": 636.7028,
+    "oi": 13.9639,
+    "fin": 13.1588,
+    "dep": 8.8295,
+    "pbtx": 16.9422,
+    "exc": 0.0,
+    "pbt": 16.9422,
+    "pat": 12.8803,
+    "eps": 8.31,
+    "cash": 2.1451,
+    "oeq": 138.5541,
+    "equity": 154.3381,
+    "debt_nc": 25.5559,
+    "debt_c": 73.8404,
+    "debt": 99.3963,
+    "shares": 1.5784,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 10:44:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1445226_21052025104424_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92356_21052025104424_iXBRL_WEB.html",
+    "seq": 92356
+   },
+   "consolidated": {
+    "cap": 15.784,
+    "face": 10.0,
+    "revenue": 637.4909,
+    "oi": 13.4218,
+    "fin": 13.4106,
+    "dep": 9.1482,
+    "pbtx": 16.9436,
+    "exc": 0.0,
+    "pbt": 16.9436,
+    "pat": 12.8803,
+    "eps": 8.31,
+    "cash": 2.1468,
+    "oeq": 138.5541,
+    "equity": 155.0566,
+    "debt_nc": 25.5559,
+    "debt_c": 87.6672,
+    "debt": 113.2231,
+    "shares": 1.5784,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 10:51:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1445230_21052025105105_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92358_21052025105105_iXBRL_WEB.html",
+    "seq": 92358
+   }
+  }
+ },
+ "symbol": "PASHUPATI",
+ "name": "Pashupati Cotspin Limited"
+}

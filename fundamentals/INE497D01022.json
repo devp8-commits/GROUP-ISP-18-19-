@@ -1,0 +1,63 @@
+{
+ "isin": "INE497D01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.65,
+    "face": 5.0,
+    "revenue": 430.0312,
+    "oi": 9.518,
+    "fin": 17.8053,
+    "dep": 17.1758,
+    "pbtx": 6.4396,
+    "exc": 0.0,
+    "pbt": 6.4396,
+    "pat": 5.3724,
+    "eps": 2.31,
+    "cash": 0.3276,
+    "oeq": 136.2248,
+    "equity": 147.8748,
+    "debt_nc": 46.8101,
+    "debt_c": 120.7316,
+    "debt": 167.5417,
+    "shares": 2.33,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2026 19:44:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667985_15052026074406_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158108_15052026194406_iXBRL_WEB.html",
+    "seq": 158108
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.65,
+    "face": 5.0,
+    "revenue": 421.4354,
+    "oi": 25.212,
+    "fin": 20.812,
+    "dep": 19.9543,
+    "pbtx": 3.396,
+    "exc": 0.0,
+    "pbt": 3.396,
+    "pat": 5.4017,
+    "eps": 2.32,
+    "cash": 0.4259,
+    "oeq": 132.3285,
+    "equity": 143.9785,
+    "debt_nc": 54.2117,
+    "debt_c": 133.9057,
+    "debt": 188.1174,
+    "shares": 2.33,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 18:18:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451265_26052025061831_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93896_26052025181831_iXBRL_WEB.html",
+    "seq": 93896
+   }
+  }
+ },
+ "symbol": "DAMODARIND",
+ "name": "Damodar Industries Limited"
+}

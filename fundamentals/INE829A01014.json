@@ -1,0 +1,63 @@
+{
+ "isin": "INE829A01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.2738,
+    "face": 10.0,
+    "revenue": 28.3952,
+    "oi": 3.0823,
+    "fin": 0.0101,
+    "dep": 0.272,
+    "pbtx": 3.4496,
+    "exc": 0.0,
+    "pbt": 3.4496,
+    "pat": 2.7859,
+    "eps": 1.71,
+    "cash": 0.0639,
+    "oeq": 5.2905,
+    "equity": 21.5643,
+    "debt_nc": 0.0,
+    "debt_c": 3.02,
+    "debt": 3.02,
+    "shares": 1.6274,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 19:08:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677782_30052026070814_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164951_30052026190814_iXBRL_WEB.html",
+    "seq": 164951
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.2738,
+    "face": 10.0,
+    "revenue": 33.4022,
+    "oi": 0.3052,
+    "fin": 0.0369,
+    "dep": 0.3796,
+    "pbtx": 0.7361,
+    "exc": 0.0,
+    "pbt": 0.7361,
+    "pat": 0.5578,
+    "eps": 0.34,
+    "cash": 0.1325,
+    "oeq": 2.5078,
+    "equity": 18.7816,
+    "debt_nc": 0.0,
+    "debt_c": 0.4713,
+    "debt": 0.4713,
+    "shares": 1.6274,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 18:55:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459940_30052025065527_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96923_30052025185527_iXBRL_WEB.html",
+    "seq": 96923
+   }
+  }
+ },
+ "symbol": "BIOFILCHEM",
+ "name": "Biofil Chemicals & Pharmaceuticals Limited"
+}

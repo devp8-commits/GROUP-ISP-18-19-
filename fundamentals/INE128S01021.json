@@ -1,0 +1,57 @@
+{
+ "isin": "INE128S01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 29.5175,
+    "face": 1.0,
+    "revenue": 3218.1235,
+    "oi": 27.8482,
+    "fin": 737.1874,
+    "dep": 37.0467,
+    "pbtx": 1462.817,
+    "exc": 0.0,
+    "pbt": 1462.817,
+    "pat": 1098.7453,
+    "eps": 37.31,
+    "cash": 1617.8952,
+    "oeq": 7350.6361,
+    "equity": 7380.1536,
+    "shares": 29.5175,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Oct-2026 17:06:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1750005_30102026050639_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_207275_30102026170640_iXBRL_WEB.html",
+    "seq": 207275
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 29.4427,
+    "face": 1.0,
+    "revenue": 2847.8396,
+    "oi": 18.1843,
+    "fin": 667.9807,
+    "dep": 30.3791,
+    "pbtx": 1430.5943,
+    "exc": 0.0,
+    "pbt": 1430.5943,
+    "pat": 1072.4899,
+    "eps": 36.61,
+    "cash": 1497.1605,
+    "oeq": 6275.164,
+    "equity": 6304.6067,
+    "shares": 29.4427,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "05-Aug-2026 18:42:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1708553_05082026064220_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_182817_05082026184220_iXBRL_WEB.html",
+    "seq": 182817
+   }
+  }
+ },
+ "symbol": "FIVESTAR",
+ "name": "Five-Star Business Finance Limited"
+}

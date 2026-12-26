@@ -1,0 +1,61 @@
+{
+ "isin": "INE052T01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 35.47,
+    "face": 1.0,
+    "revenue": 907.27,
+    "oi": 9.62,
+    "fin": 30.23,
+    "dep": 6.28,
+    "pbtx": 41.93,
+    "exc": 0.0,
+    "pbt": 41.93,
+    "pat": 30.39,
+    "eps": 0.86,
+    "cash": 25.31,
+    "oeq": 433.6,
+    "equity": 469.07,
+    "debt_nc": 3.21,
+    "debt_c": 198.61,
+    "debt": 201.82,
+    "shares": 35.47,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 19:26:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674343_27052026072612_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162232_27052026192612_iXBRL_WEB.html",
+    "seq": 162232
+   },
+   "consolidated": {
+    "cap": 35.47,
+    "face": 1.0,
+    "revenue": 1256.67,
+    "oi": 4.7,
+    "fin": 53.36,
+    "dep": 41.6,
+    "pbtx": 9.82,
+    "exc": 0.0,
+    "pbt": 9.82,
+    "pat": 8.87,
+    "eps": 0.25,
+    "cash": 34.49,
+    "oeq": 733.3,
+    "equity": 768.77,
+    "debt_nc": 26.73,
+    "debt_c": 406.12,
+    "debt": 432.85,
+    "shares": 35.47,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "03-Jul-2026 12:54:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1687780_03072026125416_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_172358_03072026125417_iXBRL_WEB.html",
+    "seq": 172358
+   }
+  }
+ },
+ "symbol": "BESTAGRO",
+ "name": "Best Agrolife Limited"
+}

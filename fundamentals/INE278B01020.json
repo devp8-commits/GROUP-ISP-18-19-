@@ -1,0 +1,63 @@
+{
+ "isin": "INE278B01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 147.522,
+    "face": 10.0,
+    "revenue": 32.7186,
+    "oi": 6.9157,
+    "fin": 36.9096,
+    "dep": 4.1728,
+    "pbtx": -33.9494,
+    "exc": 0.0,
+    "pbt": -33.9494,
+    "pat": -68.535,
+    "eps": -4.64,
+    "cash": 0.9927,
+    "oeq": -230.1502,
+    "equity": -82.6282,
+    "debt_nc": 350.0,
+    "debt_c": 26.2722,
+    "debt": 376.2722,
+    "shares": 14.7522,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 19:52:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672660_25052026075208_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160971_25052026195208_iXBRL_WEB.html",
+    "seq": 160971
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 147.522,
+    "face": 10.0,
+    "revenue": 44.1321,
+    "oi": 4.6638,
+    "fin": 36.1235,
+    "dep": 4.1729,
+    "pbtx": -28.6139,
+    "exc": 0.0,
+    "pbt": -28.6139,
+    "pat": -106.2869,
+    "eps": -7.21,
+    "cash": 0.0507,
+    "oeq": -161.62,
+    "equity": -14.098,
+    "debt_nc": 350.0,
+    "debt_c": 10.7083,
+    "debt": 360.7083,
+    "shares": 14.7522,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 11:28:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458640_30052025112803_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96350_30052025112803_iXBRL_WEB.html",
+    "seq": 96350
+   }
+  }
+ },
+ "symbol": "RAMANEWS",
+ "name": "Shree Rama Newsprint Limited"
+}

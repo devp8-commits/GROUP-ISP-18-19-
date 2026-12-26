@@ -1,0 +1,35 @@
+{
+ "isin": "INE111F01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.3285,
+    "face": 5.0,
+    "revenue": 218.601,
+    "oi": 12.1086,
+    "fin": 1.114,
+    "dep": 21.3839,
+    "pbtx": 50.4113,
+    "exc": 0.0,
+    "pbt": 50.4113,
+    "pat": 39.3253,
+    "eps": 15.95,
+    "cash": 0.0183,
+    "oeq": 478.7928,
+    "equity": 491.1213,
+    "debt_nc": 60.0,
+    "debt_c": 16.9399,
+    "debt": 76.9399,
+    "shares": 2.4657,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2026 20:19:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663850_05052026081908_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155676_05052026201908_iXBRL_WEB.html",
+    "seq": 155676
+   }
+  }
+ },
+ "symbol": "PAUSHAKLTD",
+ "name": "Paushak Limited"
+}

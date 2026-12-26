@@ -1,0 +1,61 @@
+{
+ "isin": "INE768C01010",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 63.6,
+    "face": 10.0,
+    "revenue": 292.6,
+    "oi": 12.3,
+    "fin": 4.5,
+    "dep": 3.7,
+    "pbtx": 40.7,
+    "exc": 0.0,
+    "pbt": 40.7,
+    "pat": 30.6,
+    "eps": 4.81,
+    "cash": 2.0,
+    "oeq": 3971.0,
+    "equity": 4034.6,
+    "debt_nc": 44.0,
+    "debt_c": 85.0,
+    "debt": 129.0,
+    "shares": 6.36,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2025 20:56:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1443530_19052025085630_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91958_19052025205630_iXBRL_WEB.html",
+    "seq": 91958
+   },
+   "consolidated": {
+    "cap": 63.6,
+    "face": 10.0,
+    "revenue": 2708.9,
+    "oi": 13.6,
+    "fin": 12.0,
+    "dep": 28.4,
+    "pbtx": 352.9,
+    "exc": 5.9,
+    "pbt": 358.8,
+    "pat": 346.9,
+    "eps": 54.52,
+    "cash": 66.7,
+    "oeq": 5608.0,
+    "equity": 5671.6,
+    "debt_nc": 0.0,
+    "debt_c": 185.0,
+    "debt": 185.0,
+    "shares": 6.36,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2025 20:56:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1443531_19052025085639_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91959_19052025205639_iXBRL_WEB.html",
+    "seq": 91959
+   }
+  }
+ },
+ "symbol": "ZYDUSWELL",
+ "name": "Zydus Wellness Limited"
+}

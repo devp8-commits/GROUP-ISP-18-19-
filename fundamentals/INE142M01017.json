@@ -1,0 +1,61 @@
+{
+ "isin": "INE142M01017",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 81.13,
+    "face": 2.0,
+    "revenue": 3024.47,
+    "oi": 485.52,
+    "fin": 12.71,
+    "dep": 79.23,
+    "pbtx": 1010.19,
+    "exc": 0.0,
+    "pbt": 1010.19,
+    "pat": 849.12,
+    "eps": 20.93,
+    "cash": 85.0,
+    "oeq": 1575.26,
+    "equity": 1656.39,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 40.565,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Apr-2025 16:53:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1424862_25042025045311_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_86873_25042025165311_iXBRL_WEB.html",
+    "seq": 86873
+   },
+   "consolidated": {
+    "cap": 81.13,
+    "face": 2.0,
+    "revenue": 5168.45,
+    "oi": 124.13,
+    "fin": 19.63,
+    "dep": 121.21,
+    "pbtx": 917.34,
+    "exc": 0.0,
+    "pbt": 917.34,
+    "pat": 676.95,
+    "eps": 16.69,
+    "cash": 667.49,
+    "oeq": 3498.29,
+    "equity": 3579.42,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 40.565,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Apr-2025 22:07:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1425451_25042025100709_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_87059_25042025220709_iXBRL_WEB.html",
+    "seq": 87059
+   }
+  }
+ },
+ "symbol": "TATATECH",
+ "name": "Tata Technologies Limited"
+}

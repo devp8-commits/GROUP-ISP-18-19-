@@ -1,0 +1,61 @@
+{
+ "isin": "INE056801025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.93,
+    "face": 2.0,
+    "revenue": 988.92,
+    "oi": 19.7,
+    "fin": 10.8,
+    "dep": 6.87,
+    "pbtx": 129.27,
+    "exc": -4.79,
+    "pbt": 124.48,
+    "pat": 93.39,
+    "eps": 17.17,
+    "cash": 105.44,
+    "oeq": 552.41,
+    "equity": 563.34,
+    "debt_nc": 0.0,
+    "debt_c": 43.16,
+    "debt": 43.16,
+    "shares": 5.465,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 19:10:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674306_27052026071019_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162202_27052026191019_iXBRL_WEB.html",
+    "seq": 162202
+   },
+   "consolidated": {
+    "cap": 10.93,
+    "face": 2.0,
+    "revenue": 1055.56,
+    "oi": 19.42,
+    "fin": 11.25,
+    "dep": 6.95,
+    "pbtx": 135.52,
+    "exc": -5.19,
+    "pbt": 130.33,
+    "pat": 98.38,
+    "eps": 18.06,
+    "cash": 119.6,
+    "oeq": 556.95,
+    "equity": 567.19,
+    "debt_nc": 0.0,
+    "debt_c": 46.45,
+    "debt": 46.45,
+    "shares": 5.465,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 19:12:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674313_27052026071229_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162208_27052026191230_iXBRL_WEB.html",
+    "seq": 162208
+   }
+  }
+ },
+ "symbol": "IVALUE",
+ "name": "Ivalue Infosolutions Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE839M01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 47.82,
+    "face": 2.0,
+    "revenue": 2890.63,
+    "oi": 17.98,
+    "fin": 50.75,
+    "dep": 32.27,
+    "pbtx": 305.75,
+    "exc": -14.17,
+    "pbt": 291.58,
+    "pat": 212.56,
+    "eps": 8.89,
+    "cash": 357.85,
+    "oeq": 726.6,
+    "equity": 774.42,
+    "debt_nc": 443.76,
+    "debt_c": 0.0,
+    "debt": 443.76,
+    "shares": 23.91,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 19:21:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675229_28052026072100_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162987_28052026192101_iXBRL_WEB.html",
+    "seq": 162987
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 47.82,
+    "face": 2.0,
+    "revenue": 2636.71,
+    "oi": 24.57,
+    "fin": 49.28,
+    "dep": 25.36,
+    "pbtx": 332.7,
+    "exc": 17.65,
+    "pbt": 350.35,
+    "pat": 267.89,
+    "eps": 11.2,
+    "cash": 258.43,
+    "oeq": 514.06,
+    "equity": 561.88,
+    "debt_nc": 515.57,
+    "debt_c": 6.0,
+    "debt": 521.57,
+    "shares": 23.91,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "10-Jun-2025 13:45:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1464974_10062025014521_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_98060_10062025134522_iXBRL_WEB.html",
+    "seq": 98060
+   }
+  }
+ },
+ "symbol": "SCHNEIDER",
+ "name": "Schneider Electric Infrastructure Limited"
+}

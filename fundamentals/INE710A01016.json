@@ -1,0 +1,63 @@
+{
+ "isin": "INE710A01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 169.86,
+    "face": 10.0,
+    "revenue": 2045.74,
+    "oi": 41.31,
+    "fin": 0.0,
+    "dep": 101.16,
+    "pbtx": 390.04,
+    "exc": 0.0,
+    "pbt": 390.04,
+    "pat": 292.26,
+    "eps": 17.21,
+    "cash": 23.69,
+    "oeq": 1275.81,
+    "equity": 1445.67,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 16.986,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-Apr-2026 21:05:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1652743_16042026090518_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_151105_16042026210518_iXBRL_WEB.html",
+    "seq": 151105
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 169.86,
+    "face": 10.0,
+    "revenue": 1809.43,
+    "oi": 34.81,
+    "fin": 0.0,
+    "dep": 44.49,
+    "pbtx": 269.12,
+    "exc": 100.49,
+    "pbt": 369.61,
+    "pat": 290.4,
+    "eps": 17.1,
+    "cash": 6.34,
+    "oeq": 1152.83,
+    "equity": 1322.69,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 16.986,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Apr-2025 20:20:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1425339_25042025082032_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_87023_25042025202032_iXBRL_WEB.html",
+    "seq": 87023
+   }
+  }
+ },
+ "symbol": "VSTIND",
+ "name": "VST Industries Limited"
+}

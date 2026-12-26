@@ -1,0 +1,63 @@
+{
+ "isin": "INE0PEQ01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 40.0,
+    "face": 10.0,
+    "revenue": 636.4802,
+    "oi": 0.4691,
+    "fin": 14.0709,
+    "dep": 4.32,
+    "pbtx": 73.9388,
+    "exc": 0.0,
+    "pbt": 73.9388,
+    "pat": 54.7961,
+    "eps": 13.7,
+    "cash": 1.0738,
+    "oeq": 259.8231,
+    "equity": 299.8231,
+    "debt_nc": 22.5356,
+    "debt_c": 118.4267,
+    "debt": 140.9623,
+    "shares": 4.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 18:31:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667187_14052026063248_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157603_14052026183248_iXBRL_WEB.html",
+    "seq": 157603
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 40.0,
+    "face": 10.0,
+    "revenue": 530.1485,
+    "oi": 0.6038,
+    "fin": 9.5415,
+    "dep": 2.8433,
+    "pbtx": 52.5093,
+    "exc": 0.0,
+    "pbt": 52.5093,
+    "pat": 38.7985,
+    "eps": 9.7,
+    "cash": 0.7691,
+    "oeq": 205.0418,
+    "equity": 245.0418,
+    "debt_nc": 0.7417,
+    "debt_c": 86.0921,
+    "debt": 86.8338,
+    "shares": 4.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 20:51:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436715_12052025085139_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90355_12052025205140_iXBRL_WEB.html",
+    "seq": 90355
+   }
+  }
+ },
+ "symbol": "RBZJEWEL",
+ "name": "Rbz Jewellers Limited"
+}

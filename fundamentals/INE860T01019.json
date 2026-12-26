@@ -1,0 +1,63 @@
+{
+ "isin": "INE860T01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.4837,
+    "face": 10.0,
+    "revenue": 2.4312,
+    "oi": 0.0043,
+    "fin": 0.0,
+    "dep": 0.6298,
+    "pbtx": -0.4225,
+    "exc": 0.0,
+    "pbt": -0.4225,
+    "pat": -0.4206,
+    "eps": -0.4,
+    "cash": 0.0677,
+    "oeq": -12.897,
+    "equity": -2.4133,
+    "debt_nc": 0.0,
+    "debt_c": 2.0071,
+    "debt": 2.0071,
+    "shares": 1.0484,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 12:41:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675699_29052026124127_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163354_29052026124127_iXBRL_WEB.html",
+    "seq": 163354
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.4837,
+    "face": 10.0,
+    "revenue": 1.7388,
+    "oi": 0.4094,
+    "fin": 0.0003,
+    "dep": 0.7981,
+    "pbtx": -0.7381,
+    "exc": 0.0,
+    "pbt": -0.7381,
+    "pat": -0.7361,
+    "eps": -0.7,
+    "cash": 0.0233,
+    "oeq": -12.4764,
+    "equity": -1.9927,
+    "debt_nc": 0.0,
+    "debt_c": 2.0071,
+    "debt": 2.0071,
+    "shares": 1.0484,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 21:52:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458179_29052025095213_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96196_29052025215213_iXBRL_WEB.html",
+    "seq": 96196
+   }
+  }
+ },
+ "symbol": "SABEVENTS",
+ "name": "Sab Events & Governance Now Media Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE635A01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.27,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.3824,
+    "fin": 0.0,
+    "dep": 0.1342,
+    "pbtx": -5.0175,
+    "exc": 0.0,
+    "pbt": -5.0175,
+    "pat": -5.0203,
+    "eps": -4.44,
+    "cash": 0.1179,
+    "oeq": -44.2898,
+    "equity": -33.0198,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.127,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 18:06:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673265_26052026060616_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161410_26052026180616_iXBRL_WEB.html",
+    "seq": 161410
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.27,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.1386,
+    "fin": 0.0,
+    "dep": 0.1358,
+    "pbtx": -1.7387,
+    "exc": 0.0,
+    "pbt": -1.7387,
+    "pat": -1.8375,
+    "eps": -1.64,
+    "cash": 0.1403,
+    "oeq": -39.2901,
+    "equity": -28.0201,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.127,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 18:57:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453287_27052025065721_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94449_27052025185722_iXBRL_WEB.html",
+    "seq": 94449
+   }
+  }
+ },
+ "symbol": "SHYAMTEL",
+ "name": "Shyam Telecom Limited"
+}

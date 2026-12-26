@@ -1,0 +1,63 @@
+{
+ "isin": "INE988A01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 2.0585,
+    "face": 5.0,
+    "revenue": 119.0231,
+    "oi": 6.8134,
+    "fin": 5.5329,
+    "dep": 5.3752,
+    "pbtx": 3.9309,
+    "exc": 0.0,
+    "pbt": 3.9309,
+    "pat": 3.9309,
+    "eps": 14.05,
+    "cash": 0.2918,
+    "oeq": 44.0693,
+    "equity": 46.1278,
+    "debt_nc": 22.0485,
+    "debt_c": 43.2217,
+    "debt": 65.2702,
+    "shares": 0.4117,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "03-Jun-2026 21:55:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1679332_03062026095514_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165880_03062026215514_iXBRL_WEB.html",
+    "seq": 165880
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 2.0585,
+    "face": 5.0,
+    "revenue": 103.0885,
+    "oi": 2.2113,
+    "fin": 4.3715,
+    "dep": 2.4172,
+    "pbtx": 2.4454,
+    "exc": 0.0,
+    "pbt": 2.4454,
+    "pat": 2.4454,
+    "eps": 9.06,
+    "cash": 0.0407,
+    "oeq": 40.4937,
+    "equity": 42.5522,
+    "debt_nc": 28.4031,
+    "debt_c": 44.7159,
+    "debt": 73.119,
+    "shares": 0.4117,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 23:09:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460992_30052025110940_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97304_30052025230940_iXBRL_WEB.html",
+    "seq": 97304
+   }
+  }
+ },
+ "symbol": "ASIL",
+ "name": "Amit Spinning Industries Limited"
+}

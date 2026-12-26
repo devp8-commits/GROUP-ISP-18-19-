@@ -1,0 +1,63 @@
+{
+ "isin": "INE309M01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.59,
+    "face": 1.0,
+    "revenue": 338.9,
+    "oi": 2.36,
+    "fin": 0.81,
+    "dep": 4.69,
+    "pbtx": 42.8,
+    "exc": 0.0,
+    "pbt": 42.8,
+    "pat": 31.88,
+    "eps": 3.04,
+    "cash": 5.04,
+    "oeq": 136.61,
+    "equity": 147.2,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 10.59,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-May-2026 16:27:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665263_09052026042756_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156519_09052026162757_iXBRL_WEB.html",
+    "seq": 156519
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.59,
+    "face": 1.0,
+    "revenue": 301.39,
+    "oi": 3.25,
+    "fin": 1.16,
+    "dep": 5.07,
+    "pbtx": 34.63,
+    "exc": 0.0,
+    "pbt": 34.63,
+    "pat": 26.0,
+    "eps": 2.48,
+    "cash": 10.85,
+    "oeq": 107.28,
+    "equity": 117.87,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 10.59,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "09-Jun-2025 21:22:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1464833_09062025092232_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_98025_09062025212233_iXBRL_WEB.html",
+    "seq": 98025
+   }
+  }
+ },
+ "symbol": "PREMIERPOL",
+ "name": "Premier Polyfilm Limited"
+}

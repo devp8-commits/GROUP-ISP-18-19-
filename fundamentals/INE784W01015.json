@@ -1,0 +1,63 @@
+{
+ "isin": "INE784W01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.0487,
+    "face": 10.0,
+    "revenue": 710.7033,
+    "oi": 1.5119,
+    "fin": 30.7806,
+    "dep": 29.0826,
+    "pbtx": 26.0164,
+    "exc": 0.0,
+    "pbt": 26.0164,
+    "pat": 19.6415,
+    "eps": 10.88,
+    "cash": 0.4554,
+    "oeq": 152.9138,
+    "equity": 170.9625,
+    "debt_nc": 166.6843,
+    "debt_c": 181.1153,
+    "debt": 347.7996,
+    "shares": 1.8049,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 16:35:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671336_22052026043522_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160164_22052026163522_iXBRL_WEB.html",
+    "seq": 160164
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 18.0487,
+    "face": 10.0,
+    "revenue": 696.9173,
+    "oi": 1.4867,
+    "fin": 31.8016,
+    "dep": 29.3997,
+    "pbtx": 25.8735,
+    "exc": 0.0,
+    "pbt": 25.8735,
+    "pat": 19.2527,
+    "eps": 10.67,
+    "cash": 0.3865,
+    "oeq": 130.1303,
+    "equity": 148.179,
+    "debt_nc": 185.9173,
+    "debt_c": 142.5878,
+    "debt": 328.5051,
+    "shares": 1.8049,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 15:13:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1438378_14052025031326_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90685_14052025151326_iXBRL_WEB.html",
+    "seq": 90685
+   }
+  }
+ },
+ "symbol": "MANOMAY",
+ "name": "Manomay Tex India Limited"
+}

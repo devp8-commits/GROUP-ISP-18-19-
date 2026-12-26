@@ -1,0 +1,61 @@
+{
+ "isin": "INE0Q9301021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 86.432,
+    "face": 2.0,
+    "revenue": 1252.422,
+    "oi": 67.329,
+    "fin": 2.783,
+    "dep": 21.948,
+    "pbtx": 962.245,
+    "exc": 0.0,
+    "pbt": 962.245,
+    "pat": 721.478,
+    "eps": 16.69,
+    "cash": 2.644,
+    "oeq": 2504.403,
+    "equity": 2590.835,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 43.216,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 22:58:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670353_20052026105808_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159504_20052026225808_iXBRL_WEB.html",
+    "seq": 159504
+   },
+   "consolidated": {
+    "cap": 86.432,
+    "face": 2.0,
+    "revenue": 1597.66,
+    "oi": 64.22,
+    "fin": 12.391,
+    "dep": 55.779,
+    "pbtx": 968.702,
+    "exc": 0.0,
+    "pbt": 968.702,
+    "pat": 711.197,
+    "eps": 16.46,
+    "cash": 81.63,
+    "oeq": 1401.564,
+    "equity": 1487.996,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 43.216,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 21:42:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670307_20052026094210_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159467_20052026214210_iXBRL_WEB.html",
+    "seq": 159467
+   }
+  }
+ },
+ "symbol": "IGIL",
+ "name": "International Gemological Institute Limited"
+}

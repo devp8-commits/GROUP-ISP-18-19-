@@ -1,0 +1,61 @@
+{
+ "isin": "INE314T01025",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 29.5087,
+    "face": 2.0,
+    "revenue": 17117.6946,
+    "oi": 28.9041,
+    "fin": 158.0611,
+    "dep": 54.3039,
+    "pbtx": 272.2784,
+    "exc": 0.0,
+    "pbt": 272.2784,
+    "pat": 200.8574,
+    "eps": 13.61,
+    "cash": 7.3718,
+    "oeq": 828.1702,
+    "equity": 857.6789,
+    "debt_nc": 349.6033,
+    "debt_c": 168.761,
+    "debt": 518.3643,
+    "shares": 14.7544,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 19:34:01",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444785_20052025073401_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92227_20052025193401_iXBRL_WEB.html",
+    "seq": 92227
+   },
+   "consolidated": {
+    "cap": 29.5087,
+    "face": 2.0,
+    "revenue": 19550.7505,
+    "oi": 34.0344,
+    "fin": 182.5791,
+    "dep": 54.4561,
+    "pbtx": 325.2812,
+    "exc": 0.0,
+    "pbt": 325.2812,
+    "pat": 245.5843,
+    "eps": 16.64,
+    "cash": 145.0863,
+    "oeq": 1006.4342,
+    "equity": 1035.9429,
+    "debt_nc": 349.6033,
+    "debt_c": 179.6659,
+    "debt": 529.2692,
+    "shares": 14.7544,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 18:34:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444623_20052025063440_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92197_20052025183440_iXBRL_WEB.html",
+    "seq": 92197
+   }
+  }
+ },
+ "symbol": "GOKULAGRO",
+ "name": "Gokul Agro Resources Limited"
+}

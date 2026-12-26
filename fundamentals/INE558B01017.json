@@ -1,0 +1,35 @@
+{
+ "isin": "INE558B01017",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 118.5487,
+    "face": 10.0,
+    "revenue": 3331.8959,
+    "oi": 36.6474,
+    "fin": 76.3958,
+    "dep": 76.1168,
+    "pbtx": 206.0469,
+    "exc": 0.0,
+    "pbt": 206.0469,
+    "pat": 143.7127,
+    "eps": 12.13,
+    "cash": 60.7765,
+    "oeq": 946.133,
+    "equity": 1064.6817,
+    "debt_nc": 249.0431,
+    "debt_c": 492.2369,
+    "debt": 741.28,
+    "shares": 11.8549,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2025 09:35:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433647_08052025093526_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89691_08052025093527_iXBRL_WEB.html",
+    "seq": 89691
+   }
+  }
+ },
+ "symbol": "MANGCHEFER",
+ "name": "Mangalore Chemicals & Fertilizers Limited"
+}

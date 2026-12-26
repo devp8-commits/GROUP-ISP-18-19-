@@ -1,0 +1,35 @@
+{
+ "isin": "INE962C01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 1.0,
+    "face": 2.0,
+    "revenue": 23.7067,
+    "oi": 2.1043,
+    "fin": 0.0077,
+    "dep": 1.5224,
+    "pbtx": -6.8899,
+    "exc": -0.206,
+    "pbt": -7.0959,
+    "pat": -13.6023,
+    "eps": -27.2,
+    "cash": 3.3507,
+    "oeq": 34.825,
+    "equity": 35.825,
+    "debt_nc": 76.3729,
+    "debt_c": 0.0,
+    "debt": 76.3729,
+    "shares": 0.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-Dec-2026 13:38:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1767568_23122026013845_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_220347_23122026133845_iXBRL_WEB.html",
+    "seq": 220347
+   }
+  }
+ },
+ "symbol": "EASTSILK",
+ "name": "Eastern Silk Industries Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE00Z501029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 53.256,
+    "face": 2.0,
+    "revenue": 694.3187,
+    "oi": 3.6403,
+    "fin": 4.2065,
+    "dep": 4.1656,
+    "pbtx": 9.2145,
+    "exc": -1.8755,
+    "pbt": 7.339,
+    "pat": 6.1942,
+    "eps": 0.23,
+    "cash": 0.586,
+    "oeq": 47.5668,
+    "equity": 100.8228,
+    "debt_nc": 0.0266,
+    "debt_c": 54.9379,
+    "debt": 54.9645,
+    "shares": 26.628,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 23:28:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667464_14052026112838_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157803_14052026232838_iXBRL_WEB.html",
+    "seq": 157803
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 53.256,
+    "face": 2.0,
+    "revenue": 744.9836,
+    "oi": 15.3714,
+    "fin": 5.4856,
+    "dep": 4.0427,
+    "pbtx": 14.8024,
+    "exc": 0.0,
+    "pbt": 14.8024,
+    "pat": 10.1348,
+    "eps": 0.38,
+    "cash": 3.3306,
+    "oeq": 41.148,
+    "equity": 94.404,
+    "debt_nc": 0.0958,
+    "debt_c": 51.1337,
+    "debt": 51.2295,
+    "shares": 26.628,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-May-2025 20:18:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1435366_09052025081841_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90076_09052025201841_iXBRL_WEB.html",
+    "seq": 90076
+   }
+  }
+ },
+ "symbol": "KRITIKA",
+ "name": "Kritika Wires Limited"
+}

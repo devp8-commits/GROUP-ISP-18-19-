@@ -1,0 +1,35 @@
+{
+ "isin": "INE00YB01017",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 53.2324,
+    "face": 10.0,
+    "revenue": 208.1688,
+    "oi": 1.7668,
+    "fin": 6.872,
+    "dep": 5.4111,
+    "pbtx": 22.5172,
+    "exc": -0.6615,
+    "pbt": 21.8557,
+    "pat": 16.1214,
+    "eps": 3.36,
+    "cash": 8.601,
+    "oeq": 57.1458,
+    "equity": 110.3782,
+    "debt_nc": 18.937,
+    "debt_c": 64.2381,
+    "debt": 83.1751,
+    "shares": 5.3232,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 18:33:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457270_29052025063309_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95873_29052025183309_iXBRL_WEB.html",
+    "seq": 95873
+   }
+  }
+ },
+ "symbol": "ABINFRA",
+ "name": "A B Infrabuild Limited"
+}

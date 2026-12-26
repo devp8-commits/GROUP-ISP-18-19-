@@ -1,0 +1,63 @@
+{
+ "isin": "INE16SF01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 26.6453,
+    "face": 10.0,
+    "revenue": 388.593,
+    "oi": 8.2149,
+    "fin": 3.4905,
+    "dep": 17.8102,
+    "pbtx": 78.4312,
+    "exc": -0.0342,
+    "pbt": 78.397,
+    "pat": 64.6119,
+    "eps": 24.35,
+    "cash": 1.6844,
+    "oeq": 254.9299,
+    "equity": 281.5752,
+    "debt_nc": 55.656,
+    "debt_c": 13.8485,
+    "debt": 69.5045,
+    "shares": 2.6645,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "25-Jul-2026 16:48:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1701571_25072026044845_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178284_25072026164845_iXBRL_WEB.html",
+    "seq": 178284
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 19.9373,
+    "face": 10.0,
+    "revenue": 290.3104,
+    "oi": 4.7866,
+    "fin": 5.0504,
+    "dep": 13.0603,
+    "pbtx": 49.8527,
+    "exc": -0.7301,
+    "pbt": 49.1226,
+    "pat": 40.2023,
+    "eps": 20.14,
+    "cash": 0.0402,
+    "oeq": 67.6124,
+    "equity": 87.5497,
+    "debt_nc": 37.4427,
+    "debt_c": 21.9272,
+    "debt": 59.3699,
+    "shares": 1.9937,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "10-Jun-2025 22:07:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1465320_10062025100703_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_98109_10062025220704_iXBRL_WEB.html",
+    "seq": 98109
+   }
+  }
+ },
+ "symbol": "BORANA",
+ "name": "Borana Weaves Limited"
+}

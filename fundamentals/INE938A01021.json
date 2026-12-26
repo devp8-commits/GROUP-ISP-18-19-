@@ -1,0 +1,63 @@
+{
+ "isin": "INE938A01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 33.7187,
+    "face": 2.0,
+    "revenue": 0.0308,
+    "oi": 0.0145,
+    "fin": 0.0446,
+    "dep": 0.0023,
+    "pbtx": -0.4935,
+    "exc": 0.0,
+    "pbt": -0.4935,
+    "pat": -0.4935,
+    "eps": -0.03,
+    "cash": 0.0709,
+    "oeq": 9.0101,
+    "equity": 42.7288,
+    "debt_nc": 2.3788,
+    "debt_c": 0.0,
+    "debt": 2.3788,
+    "shares": 16.8593,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 20:20:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676645_29052026082030_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164064_29052026202030_iXBRL_WEB.html",
+    "seq": 164064
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 25.3187,
+    "face": 2.0,
+    "revenue": 0.3589,
+    "oi": 0.1641,
+    "fin": 0.0237,
+    "dep": 0.0103,
+    "pbtx": -1.1399,
+    "exc": -1.0185,
+    "pbt": -2.1584,
+    "pat": -2.1584,
+    "eps": -0.17,
+    "cash": 0.0073,
+    "oeq": -24.6481,
+    "equity": 0.6706,
+    "debt_nc": 0.1637,
+    "debt_c": 1.947,
+    "debt": 2.1107,
+    "shares": 12.6593,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "26-May-2025 17:40:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451159_26052025054038_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93867_26052025174038_iXBRL_WEB.html",
+    "seq": 93867
+   }
+  }
+ },
+ "symbol": "LCCINFOTEC",
+ "name": "LCC Infotech Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE878I01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 23.6563,
+    "face": 10.0,
+    "revenue": 150.6174,
+    "oi": 4.7563,
+    "fin": 3.6611,
+    "dep": 6.0726,
+    "pbtx": 10.9702,
+    "exc": 0.0,
+    "pbt": 10.9702,
+    "pat": 11.0998,
+    "eps": 4.69,
+    "cash": 2.0245,
+    "oeq": 72.4932,
+    "equity": 96.1495,
+    "debt_nc": 17.7822,
+    "debt_c": 19.6511,
+    "debt": 37.4333,
+    "shares": 2.3656,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:05:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676813_29052026090542_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164189_29052026210542_iXBRL_WEB.html",
+    "seq": 164189
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 23.6563,
+    "face": 10.0,
+    "revenue": 145.857,
+    "oi": 2.7422,
+    "fin": 2.7313,
+    "dep": 4.8897,
+    "pbtx": 6.2981,
+    "exc": -2.1456,
+    "pbt": 4.1525,
+    "pat": 4.1525,
+    "eps": 1.76,
+    "cash": 3.4327,
+    "oeq": 61.1502,
+    "equity": 84.8065,
+    "debt_nc": 14.0285,
+    "debt_c": 14.1701,
+    "debt": 28.1986,
+    "shares": 2.3656,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 18:34:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451298_26052025063438_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93898_26052025183438_iXBRL_WEB.html",
+    "seq": 93898
+   }
+  }
+ },
+ "symbol": "BAFNAPH",
+ "name": "Bafna Pharmaceuticals Limited"
+}

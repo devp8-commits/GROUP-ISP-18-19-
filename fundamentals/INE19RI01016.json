@@ -1,0 +1,61 @@
+{
+ "isin": "INE19RI01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 403.604,
+    "face": 10.0,
+    "revenue": 2288.52,
+    "oi": 911.966,
+    "fin": 16.443,
+    "dep": 48.24,
+    "pbtx": 1318.29,
+    "exc": -8.531,
+    "pbt": 1309.759,
+    "pat": 1202.839,
+    "eps": 29.8,
+    "cash": 359.286,
+    "oeq": 5634.464,
+    "equity": 6038.068,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 40.3604,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2026 01:00:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678201_31052026010307_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165281_31052026010308_iXBRL_WEB.html",
+    "seq": 165281
+   },
+   "consolidated": {
+    "cap": 403.604,
+    "face": 10.0,
+    "revenue": 5403.976,
+    "oi": 58.951,
+    "fin": 33.573,
+    "dep": 108.165,
+    "pbtx": 842.68,
+    "exc": -27.168,
+    "pbt": 815.512,
+    "pat": 604.359,
+    "eps": 14.95,
+    "cash": 571.226,
+    "oeq": 793.795,
+    "equity": 1200.529,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 40.3604,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2026 01:01:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678202_31052026010314_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165282_31052026010314_iXBRL_WEB.html",
+    "seq": 165282
+   }
+  }
+ },
+ "symbol": "TENNIND",
+ "name": "Tenneco Clean Air India Limited"
+}

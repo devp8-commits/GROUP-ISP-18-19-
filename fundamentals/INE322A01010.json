@@ -1,0 +1,35 @@
+{
+ "isin": "INE322A01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 32.59,
+    "face": 10.0,
+    "revenue": 3099.53,
+    "oi": 27.89,
+    "fin": 12.06,
+    "dep": 78.54,
+    "pbtx": 880.34,
+    "exc": 0.0,
+    "pbt": 880.34,
+    "pat": 654.31,
+    "eps": 200.8,
+    "cash": 266.82,
+    "oeq": 913.84,
+    "equity": 946.43,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.259,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "05-Aug-2026 19:04:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1708578_05082026070408_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_182837_05082026190408_iXBRL_WEB.html",
+    "seq": 182837
+   }
+  }
+ },
+ "symbol": "GILLETTE",
+ "name": "Gillette India Limited"
+}

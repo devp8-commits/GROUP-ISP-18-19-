@@ -1,0 +1,35 @@
+{
+ "isin": "INE2J8701016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 49.44,
+    "face": 10.0,
+    "revenue": 3440.36,
+    "oi": 59.12,
+    "fin": 0.21,
+    "dep": 31.38,
+    "pbtx": 417.37,
+    "exc": -196.1,
+    "pbt": 221.27,
+    "pat": 217.67,
+    "eps": 44.0,
+    "cash": 569.17,
+    "oeq": 1427.41,
+    "equity": 1476.85,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 4.944,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 00:39:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666299_13052026123918_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157116_13052026003918_iXBRL_WEB.html",
+    "seq": 157116
+   }
+  }
+ },
+ "symbol": "SKFINDUS",
+ "name": "SKF India (Industrial) Limited"
+}

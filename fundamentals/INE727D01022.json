@@ -1,0 +1,63 @@
+{
+ "isin": "INE727D01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.98,
+    "face": 1.0,
+    "revenue": 103.15,
+    "oi": 5.11,
+    "fin": 3.71,
+    "dep": 22.89,
+    "pbtx": -21.4,
+    "exc": 0.0,
+    "pbt": -21.4,
+    "pat": -14.0,
+    "eps": -0.82,
+    "cash": 0.0,
+    "oeq": 0.15,
+    "equity": 17.13,
+    "debt_nc": 25.69,
+    "debt_c": 289.36,
+    "debt": 315.05,
+    "shares": 16.98,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 18:05:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677643_30052026060506_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164854_30052026180506_iXBRL_WEB.html",
+    "seq": 164854
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.98,
+    "face": 1.0,
+    "revenue": 0.0,
+    "oi": 0.02,
+    "fin": 0.0,
+    "dep": 21.39,
+    "pbtx": -22.29,
+    "exc": 0.0,
+    "pbt": -22.29,
+    "pat": -22.29,
+    "eps": -0.54,
+    "cash": 0.0,
+    "oeq": 14.15,
+    "equity": 31.13,
+    "debt_nc": 0.0,
+    "debt_c": 202.83,
+    "debt": 202.83,
+    "shares": 16.98,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-Aug-2025 09:36:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1512420_14082025093602_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_111338_14082025093603_iXBRL_WEB.html",
+    "seq": 111338
+   }
+  }
+ },
+ "symbol": "KSOILS",
+ "name": "K S Oils Limited"
+}

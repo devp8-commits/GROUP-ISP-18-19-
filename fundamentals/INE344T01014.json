@@ -1,0 +1,35 @@
+{
+ "isin": "INE344T01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.3875,
+    "face": 10.0,
+    "revenue": 416.3967,
+    "oi": 3.2948,
+    "fin": 5.3328,
+    "dep": 4.3161,
+    "pbtx": 27.1357,
+    "exc": 0.0,
+    "pbt": 27.1357,
+    "pat": 20.1272,
+    "eps": 15.13,
+    "cash": 0.133,
+    "oeq": 153.6997,
+    "equity": 167.0872,
+    "debt_nc": 0.0,
+    "debt_c": 49.9951,
+    "debt": 49.9951,
+    "shares": 1.3387,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "15-Oct-2026 16:56:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1739026_15102026045625_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_201441_15102026165625_iXBRL_WEB.html",
+    "seq": 201441
+   }
+  }
+ },
+ "symbol": "BELLACASA",
+ "name": "Bella Casa Fashion & Retail Limited"
+}

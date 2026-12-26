@@ -1,0 +1,63 @@
+{
+ "isin": "INE022C01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 8.7402,
+    "face": 10.0,
+    "revenue": 0.1083,
+    "oi": 5.1728,
+    "fin": 2.1938,
+    "dep": 0.6941,
+    "pbtx": -2.1515,
+    "exc": 0.0,
+    "pbt": -2.1515,
+    "pat": -0.7949,
+    "eps": -0.91,
+    "cash": 0.0736,
+    "oeq": -35.6731,
+    "equity": -26.9329,
+    "debt_nc": 5.0,
+    "debt_c": 30.6975,
+    "debt": 35.6975,
+    "shares": 0.874,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "14-Jul-2026 16:29:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1692296_14072026042908_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_174369_14072026162908_iXBRL_WEB.html",
+    "seq": 174369
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 8.7402,
+    "face": 10.0,
+    "revenue": 1.1565,
+    "oi": 6.0296,
+    "fin": 2.3316,
+    "dep": 2.5043,
+    "pbtx": -2.9417,
+    "exc": 0.0,
+    "pbt": -2.9417,
+    "pat": -1.7423,
+    "eps": -1.99,
+    "cash": 0.0462,
+    "oeq": -37.4992,
+    "equity": -28.759,
+    "debt_nc": 5.0,
+    "debt_c": 33.35,
+    "debt": 38.35,
+    "shares": 0.874,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 18:29:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1446006_21052025062902_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92529_21052025182902_iXBRL_WEB.html",
+    "seq": 92529
+   }
+  }
+ },
+ "symbol": "EUROTEXIND",
+ "name": "Eurotex Industries and Exports Limited"
+}

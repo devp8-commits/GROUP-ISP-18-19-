@@ -1,0 +1,63 @@
+{
+ "isin": "INE738V01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.956,
+    "face": 10.0,
+    "revenue": 33.2359,
+    "oi": 0.3612,
+    "fin": 4.1876,
+    "dep": 0.4798,
+    "pbtx": 0.648,
+    "exc": 0.0,
+    "pbt": 0.648,
+    "pat": 0.5199,
+    "eps": 0.21,
+    "cash": 2.6022,
+    "oeq": 12.2837,
+    "equity": 37.2397,
+    "debt_nc": 72.8224,
+    "debt_c": 0.1411,
+    "debt": 72.9635,
+    "shares": 2.4956,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 17:02:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673141_26052026050227_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161320_26052026170228_iXBRL_WEB.html",
+    "seq": 161320
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.956,
+    "face": 10.0,
+    "revenue": 27.3852,
+    "oi": 0.3986,
+    "fin": 1.1258,
+    "dep": 0.5838,
+    "pbtx": 1.9657,
+    "exc": 0.0,
+    "pbt": 1.9657,
+    "pat": 1.9923,
+    "eps": 0.8,
+    "cash": 0.1006,
+    "oeq": 12.3302,
+    "equity": 37.2862,
+    "debt_nc": 17.9578,
+    "debt_c": 0.0978,
+    "debt": 18.0556,
+    "shares": 2.4956,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 20:17:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451664_26052025081714_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93980_26052025201714_iXBRL_WEB.html",
+    "seq": 93980
+   }
+  }
+ },
+ "symbol": "ARTNIRMAN",
+ "name": "Art Nirman Limited"
+}

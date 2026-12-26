@@ -1,0 +1,63 @@
+{
+ "isin": "INE670B01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 106.7273,
+    "face": 5.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 0.0,
+    "dep": 0.0003,
+    "pbtx": -0.0671,
+    "exc": 0.0,
+    "pbt": -0.0671,
+    "pat": -0.0671,
+    "eps": -0.03,
+    "cash": 0.0045,
+    "oeq": -343.5648,
+    "equity": -236.8375,
+    "debt_nc": 0.0,
+    "debt_c": 246.1848,
+    "debt": 246.1848,
+    "shares": 21.3455,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2026 16:03:49",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667678_15052026040348_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157926_15052026160349_iXBRL_WEB.html",
+    "seq": 157926
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 106.7273,
+    "face": 5.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 0.0,
+    "dep": 0.0003,
+    "pbtx": -0.0716,
+    "exc": 0.0,
+    "pbt": -0.0716,
+    "pat": -0.0716,
+    "eps": -0.02,
+    "cash": 0.0045,
+    "oeq": -343.4978,
+    "equity": -236.7705,
+    "debt_nc": 0.0,
+    "debt_c": 246.1094,
+    "debt": 246.1094,
+    "shares": 21.3455,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 16:35:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448717_23052025043536_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93209_23052025163537_iXBRL_WEB.html",
+    "seq": 93209
+   }
+  }
+ },
+ "symbol": "GANGOTRI",
+ "name": "Gangotri Textiles Limited"
+}

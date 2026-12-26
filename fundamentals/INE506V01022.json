@@ -1,0 +1,61 @@
+{
+ "isin": "INE506V01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.509,
+    "face": 1.0,
+    "revenue": 1306.082,
+    "oi": 10.832,
+    "fin": 30.96,
+    "dep": 37.748,
+    "pbtx": 252.779,
+    "exc": 0.0,
+    "pbt": 252.779,
+    "pat": 188.165,
+    "eps": 11.83,
+    "cash": 91.779,
+    "oeq": 1336.764,
+    "equity": 1353.273,
+    "debt_nc": 143.023,
+    "debt_c": 116.346,
+    "debt": 259.369,
+    "shares": 16.509,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 19:35:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676512_29052026073525_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163967_29052026193525_iXBRL_WEB.html",
+    "seq": 163967
+   },
+   "consolidated": {
+    "cap": 16.509,
+    "face": 1.0,
+    "revenue": 1753.956,
+    "oi": 7.727,
+    "fin": 42.168,
+    "dep": 45.262,
+    "pbtx": 320.534,
+    "exc": 0.0,
+    "pbt": 320.534,
+    "pat": 246.735,
+    "eps": 15.52,
+    "cash": 185.654,
+    "oeq": 1272.313,
+    "equity": 1288.823,
+    "debt_nc": 143.023,
+    "debt_c": 116.346,
+    "debt": 259.369,
+    "shares": 16.509,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 19:34:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676510_29052026073447_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163965_29052026193447_iXBRL_WEB.html",
+    "seq": 163965
+   }
+  }
+ },
+ "symbol": "RUBICON",
+ "name": "Rubicon Research Limited"
+}

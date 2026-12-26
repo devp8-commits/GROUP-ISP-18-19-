@@ -1,0 +1,61 @@
+{
+ "isin": "INE259B01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 74.11,
+    "face": 2.0,
+    "revenue": 85.18,
+    "oi": 13.8,
+    "fin": 1123.06,
+    "dep": 1.66,
+    "pbtx": -1188.6,
+    "exc": 0.0,
+    "pbt": -1188.6,
+    "pat": -1189.02,
+    "eps": -32.24,
+    "cash": 0.0,
+    "oeq": -11829.16,
+    "equity": -11755.05,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 37.055,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 18:11:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1680417_09062026023322_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_166506_09062026143323_iXBRL_WEB.html",
+    "seq": 166506
+   },
+   "consolidated": {
+    "cap": 74.11,
+    "face": 2.0,
+    "revenue": 94.48,
+    "oi": 109.35,
+    "fin": 1331.79,
+    "dep": 1.67,
+    "pbtx": -1159.07,
+    "exc": 0.0,
+    "pbt": -1159.07,
+    "pat": -1170.35,
+    "eps": -31.42,
+    "cash": 3.51,
+    "oeq": -13165.78,
+    "equity": -13212.57,
+    "debt_nc": 0.0,
+    "debt_c": 68.18,
+    "debt": 68.18,
+    "shares": 37.055,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 18:12:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1680418_09062026023339_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_166507_09062026143339_iXBRL_WEB.html",
+    "seq": 166507
+   }
+  }
+ },
+ "symbol": "GAMMONIND",
+ "name": "Gammon India Limited"
+}

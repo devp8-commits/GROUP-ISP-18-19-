@@ -1,0 +1,63 @@
+{
+ "isin": "INE818B01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 89.13,
+    "face": 10.0,
+    "revenue": 1010.16,
+    "oi": 8.67,
+    "fin": 12.37,
+    "dep": 12.49,
+    "pbtx": 94.93,
+    "exc": -0.57,
+    "pbt": 94.36,
+    "pat": 69.92,
+    "eps": 7.84,
+    "cash": 42.6,
+    "oeq": 346.29,
+    "equity": 435.42,
+    "debt_nc": 96.39,
+    "debt_c": 10.72,
+    "debt": 107.11,
+    "shares": 8.913,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 19:02:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672585_25052026070240_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160918_25052026190240_iXBRL_WEB.html",
+    "seq": 160918
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 89.14,
+    "face": 10.0,
+    "revenue": 621.43,
+    "oi": 11.37,
+    "fin": 2.5,
+    "dep": 5.99,
+    "pbtx": 47.72,
+    "exc": 0.0,
+    "pbt": 47.72,
+    "pat": 35.38,
+    "eps": 3.97,
+    "cash": 21.66,
+    "oeq": 275.0,
+    "equity": 364.14,
+    "debt_nc": 101.42,
+    "debt_c": 6.33,
+    "debt": 107.75,
+    "shares": 8.914,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "19-May-2025 18:16:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1443239_19052025061636_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91897_19052025181636_iXBRL_WEB.html",
+    "seq": 91897
+   }
+  }
+ },
+ "symbol": "PASUPTAC",
+ "name": "Pasupati Acrylon Limited"
+}

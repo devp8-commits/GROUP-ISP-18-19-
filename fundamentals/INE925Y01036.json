@@ -1,0 +1,63 @@
+{
+ "isin": "INE925Y01036",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 91.374,
+    "face": 1.0,
+    "revenue": 13.795,
+    "oi": 0.0,
+    "fin": 0.4435,
+    "dep": 0.0881,
+    "pbtx": -1.0875,
+    "exc": 0.0,
+    "pbt": -1.0875,
+    "pat": -1.0875,
+    "eps": -0.01,
+    "cash": 0.2602,
+    "oeq": 7.0206,
+    "equity": 98.3946,
+    "debt_nc": 69.2781,
+    "debt_c": 9.6289,
+    "debt": 78.907,
+    "shares": 91.374,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 21:00:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674483_27052026090004_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162349_27052026210004_iXBRL_WEB.html",
+    "seq": 162349
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 91.374,
+    "face": 1.0,
+    "revenue": 175.5538,
+    "oi": 3.9351,
+    "fin": 0.6125,
+    "dep": 0.3696,
+    "pbtx": 9.2527,
+    "exc": 0.0,
+    "pbt": 9.2527,
+    "pat": 7.1714,
+    "eps": 0.08,
+    "cash": 0.3275,
+    "oeq": 8.1081,
+    "equity": 99.4821,
+    "debt_nc": 69.38,
+    "debt_c": 9.2202,
+    "debt": 78.6002,
+    "shares": 91.374,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 15:22:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1450943_26052025032216_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93786_26052025152216_iXBRL_WEB.html",
+    "seq": 93786
+   }
+  }
+ },
+ "symbol": "AURIGROW",
+ "name": "Godha Cabcon & Insulation Limited"
+}

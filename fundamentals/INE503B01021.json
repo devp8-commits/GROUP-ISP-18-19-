@@ -1,0 +1,63 @@
+{
+ "isin": "INE503B01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 124.7221,
+    "face": 1.0,
+    "revenue": 1059.4399,
+    "oi": 6.9785,
+    "fin": 69.4639,
+    "dep": 28.3214,
+    "pbtx": 40.2451,
+    "exc": 0.0,
+    "pbt": 40.2451,
+    "pat": 26.9911,
+    "eps": 0.22,
+    "cash": 0.0841,
+    "oeq": 643.1331,
+    "equity": 767.8552,
+    "debt_nc": 267.9757,
+    "debt_c": 149.5614,
+    "debt": 417.5371,
+    "shares": 124.7221,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 18:25:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672534_25052026062538_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160888_25052026182538_iXBRL_WEB.html",
+    "seq": 160888
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 119.7633,
+    "face": 1.0,
+    "revenue": 1144.0226,
+    "oi": 19.3546,
+    "fin": 74.5367,
+    "dep": 23.5732,
+    "pbtx": 45.4985,
+    "exc": 0.0,
+    "pbt": 45.4985,
+    "pat": 25.9344,
+    "eps": 0.22,
+    "cash": 13.0475,
+    "oeq": 586.2136,
+    "equity": 705.9769,
+    "debt_nc": 240.2143,
+    "debt_c": 117.5707,
+    "debt": 357.785,
+    "shares": 119.7633,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2025 23:16:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1443711_19052025111605_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92007_19052025231606_iXBRL_WEB.html",
+    "seq": 92007
+   }
+  }
+ },
+ "symbol": "STEELXIND",
+ "name": "STEEL EXCHANGE INDIA LIMITED"
+}

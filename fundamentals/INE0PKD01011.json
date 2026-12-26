@@ -1,0 +1,35 @@
+{
+ "isin": "INE0PKD01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 27.6301,
+    "face": 10.0,
+    "revenue": 579.6786,
+    "oi": 7.3105,
+    "fin": 11.6244,
+    "dep": 5.9204,
+    "pbtx": 58.115,
+    "exc": 0.0,
+    "pbt": 58.115,
+    "pat": 43.1709,
+    "eps": 17.46,
+    "cash": 5.794,
+    "oeq": 562.7364,
+    "equity": 590.3665,
+    "debt_nc": 2.0128,
+    "debt_c": 43.4178,
+    "debt": 45.4306,
+    "shares": 2.763,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 20:46:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666718_13052026084636_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157342_13052026204636_iXBRL_WEB.html",
+    "seq": 157342
+   }
+  }
+ },
+ "symbol": "MEIL",
+ "name": "Mangal Electrical Industries Limited"
+}

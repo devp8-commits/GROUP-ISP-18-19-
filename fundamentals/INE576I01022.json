@@ -1,0 +1,61 @@
+{
+ "isin": "INE576I01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 37.8328,
+    "face": 5.0,
+    "revenue": 5693.8915,
+    "oi": 74.8912,
+    "fin": 162.3003,
+    "dep": 194.0008,
+    "pbtx": 537.2874,
+    "exc": -12.3661,
+    "pbt": 524.9213,
+    "pat": 383.5512,
+    "eps": 50.69,
+    "cash": 203.0969,
+    "oeq": 3324.5487,
+    "equity": 3362.3815,
+    "debt_nc": 256.5201,
+    "debt_c": 330.9234,
+    "debt": 587.4435,
+    "shares": 7.5666,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 18:19:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669411_19052026061918_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158920_19052026181918_iXBRL_WEB.html",
+    "seq": 158920
+   },
+   "consolidated": {
+    "cap": 37.8328,
+    "face": 5.0,
+    "revenue": 5723.0283,
+    "oi": 78.0798,
+    "fin": 167.8559,
+    "dep": 195.6662,
+    "pbtx": 537.8047,
+    "exc": -10.8551,
+    "pbt": 526.9496,
+    "pat": 386.8984,
+    "eps": 51.13,
+    "cash": 203.1801,
+    "oeq": 3330.6338,
+    "equity": 3368.2085,
+    "debt_nc": 283.1942,
+    "debt_c": 336.155,
+    "debt": 619.3492,
+    "shares": 7.5666,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 18:19:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669413_19052026061933_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158922_19052026181933_iXBRL_WEB.html",
+    "seq": 158922
+   }
+  }
+ },
+ "symbol": "JKIL",
+ "name": "J.Kumar Infraprojects Limited"
+}

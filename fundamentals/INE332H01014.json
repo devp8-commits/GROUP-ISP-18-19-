@@ -1,0 +1,63 @@
+{
+ "isin": "INE332H01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.62,
+    "face": 10.0,
+    "revenue": 782.08,
+    "oi": 10.43,
+    "fin": 2.22,
+    "dep": 4.81,
+    "pbtx": 123.7,
+    "exc": 0.0,
+    "pbt": 123.7,
+    "pat": 92.77,
+    "eps": 87.26,
+    "cash": 62.63,
+    "oeq": 363.09,
+    "equity": 373.71,
+    "debt_nc": 2.25,
+    "debt_c": 2.95,
+    "debt": 5.2,
+    "shares": 1.062,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 18:23:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670082_20052026062324_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159321_20052026182324_iXBRL_WEB.html",
+    "seq": 159321
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.62,
+    "face": 10.0,
+    "revenue": 611.78,
+    "oi": 16.44,
+    "fin": 2.12,
+    "dep": 4.47,
+    "pbtx": 85.98,
+    "exc": 0.0,
+    "pbt": 85.98,
+    "pat": 63.88,
+    "eps": 60.15,
+    "cash": 64.06,
+    "oeq": 270.13,
+    "equity": 280.75,
+    "debt_nc": 5.21,
+    "debt_c": 2.95,
+    "debt": 8.16,
+    "shares": 1.062,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 20:24:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444881_20052025082416_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92262_20052025202417_iXBRL_WEB.html",
+    "seq": 92262
+   }
+  }
+ },
+ "symbol": "INDOTECH",
+ "name": "Indo Tech Transformers Limited"
+}

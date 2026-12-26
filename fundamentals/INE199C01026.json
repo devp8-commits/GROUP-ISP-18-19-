@@ -1,0 +1,63 @@
+{
+ "isin": "INE199C01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.4877,
+    "face": 2.0,
+    "revenue": 106.7065,
+    "oi": 3.4966,
+    "fin": 0.069,
+    "dep": 3.0722,
+    "pbtx": 32.5144,
+    "exc": -0.9098,
+    "pbt": 31.6046,
+    "pat": 23.8634,
+    "eps": 2.58,
+    "cash": 1.6816,
+    "oeq": 496.6763,
+    "equity": 515.164,
+    "debt_nc": 0.0,
+    "debt_c": 1.2979,
+    "debt": 1.2979,
+    "shares": 9.2439,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2026 22:45:51",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672141_23052026104551_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160666_23052026224551_iXBRL_WEB.html",
+    "seq": 160666
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 18.4877,
+    "face": 2.0,
+    "revenue": 107.4075,
+    "oi": 3.7987,
+    "fin": 0.1133,
+    "dep": 3.0043,
+    "pbtx": 35.2977,
+    "exc": 0.0,
+    "pbt": 35.2977,
+    "pat": 26.4355,
+    "eps": 2.86,
+    "cash": 11.0526,
+    "oeq": 62.9325,
+    "equity": 81.4202,
+    "debt_nc": 0.1916,
+    "debt_c": 0.0,
+    "debt": 0.1916,
+    "shares": 9.2439,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "12-Jun-2025 16:28:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1465946_12062025042820_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_98192_12062025162821_iXBRL_WEB.html",
+    "seq": 98192
+   }
+  }
+ },
+ "symbol": "ADVANIHOTR",
+ "name": "Advani Hotels & Resorts (India) Limited"
+}

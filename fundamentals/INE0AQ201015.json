@@ -1,0 +1,61 @@
+{
+ "isin": "INE0AQ201015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 333.958,
+    "face": 10.0,
+    "revenue": 437.464,
+    "oi": 210.517,
+    "fin": 57.662,
+    "dep": 30.757,
+    "pbtx": 341.364,
+    "exc": -1.64,
+    "pbt": 339.724,
+    "pat": 275.791,
+    "eps": 8.51,
+    "cash": 4.367,
+    "oeq": 8693.097,
+    "equity": 9027.055,
+    "debt_nc": 13.696,
+    "debt_c": 124.809,
+    "debt": 138.505,
+    "shares": 33.3958,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-Apr-2026 21:26:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1660693_28042026092614_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153869_28042026212614_iXBRL_WEB.html",
+    "seq": 153869
+   },
+   "consolidated": {
+    "cap": 333.958,
+    "face": 10.0,
+    "revenue": 1527.29,
+    "oi": 70.489,
+    "fin": 203.408,
+    "dep": 112.619,
+    "pbtx": 497.315,
+    "exc": -6.4,
+    "pbt": 490.915,
+    "pat": 403.033,
+    "eps": 12.43,
+    "cash": 99.673,
+    "oeq": 6069.626,
+    "equity": 6452.615,
+    "debt_nc": 1315.337,
+    "debt_c": 241.481,
+    "debt": 1556.818,
+    "shares": 33.3958,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-Apr-2026 21:20:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1660691_28042026092008_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153867_28042026212008_iXBRL_WEB.html",
+    "seq": 153867
+   }
+  }
+ },
+ "symbol": "THELEELA",
+ "name": "Leela Palaces Hotels & Resorts Limited"
+}

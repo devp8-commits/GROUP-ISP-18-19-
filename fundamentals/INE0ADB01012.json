@@ -1,0 +1,61 @@
+{
+ "isin": "INE0ADB01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 23.813,
+    "face": 10.0,
+    "revenue": 979.398,
+    "oi": 5.833,
+    "fin": 13.131,
+    "dep": 2.117,
+    "pbtx": 46.964,
+    "exc": 0.0,
+    "pbt": 46.964,
+    "pat": 37.561,
+    "eps": 17.3,
+    "cash": 49.83,
+    "oeq": 273.345,
+    "equity": 297.158,
+    "debt_nc": 3.763,
+    "debt_c": 119.825,
+    "debt": 123.588,
+    "shares": 2.3813,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "01-Jul-2026 20:38:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1687385_01072026083841_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_172118_01072026203841_iXBRL_WEB.html",
+    "seq": 172118
+   },
+   "consolidated": {
+    "cap": 23.813,
+    "face": 10.0,
+    "revenue": 980.776,
+    "oi": 5.833,
+    "fin": 13.131,
+    "dep": 2.251,
+    "pbtx": 45.75,
+    "exc": 0.0,
+    "pbt": 45.75,
+    "pat": 36.349,
+    "eps": 16.79,
+    "cash": 50.663,
+    "oeq": 270.386,
+    "equity": 294.199,
+    "debt_nc": 3.819,
+    "debt_c": 119.825,
+    "debt": 123.644,
+    "shares": 2.3813,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "01-Jul-2026 20:39:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1687386_01072026083918_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_172119_01072026203918_iXBRL_WEB.html",
+    "seq": 172119
+   }
+  }
+ },
+ "symbol": "INNOVISION",
+ "name": "Innovision Limited"
+}

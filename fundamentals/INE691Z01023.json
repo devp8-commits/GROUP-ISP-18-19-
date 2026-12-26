@@ -1,0 +1,63 @@
+{
+ "isin": "INE691Z01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.4802,
+    "face": 1.0,
+    "revenue": 35.6164,
+    "oi": 0.1714,
+    "fin": 0.9312,
+    "dep": 1.1859,
+    "pbtx": -4.0543,
+    "exc": 0.3706,
+    "pbt": -3.6837,
+    "pat": -3.6539,
+    "eps": -0.27,
+    "cash": 0.1238,
+    "oeq": 15.0234,
+    "equity": 28.5036,
+    "debt_nc": 8.3872,
+    "debt_c": 11.7191,
+    "debt": 20.1063,
+    "shares": 13.4802,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 17:08:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676073_29052026050832_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163636_29052026170832_iXBRL_WEB.html",
+    "seq": 163636
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.4802,
+    "face": 1.0,
+    "revenue": 43.2194,
+    "oi": 0.2292,
+    "fin": 0.963,
+    "dep": 1.0737,
+    "pbtx": 0.45,
+    "exc": 0.4155,
+    "pbt": 0.8655,
+    "pat": 0.6131,
+    "eps": 0.05,
+    "cash": 0.3239,
+    "oeq": 18.7091,
+    "equity": 32.1893,
+    "debt_nc": 4.8583,
+    "debt_c": 11.7238,
+    "debt": 16.5821,
+    "shares": 13.4802,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 20:01:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460229_30052025080118_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97042_30052025200119_iXBRL_WEB.html",
+    "seq": 97042
+   }
+  }
+ },
+ "symbol": "GANGAFORGE",
+ "name": "Ganga Forging Limited"
+}

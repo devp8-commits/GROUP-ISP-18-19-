@@ -1,0 +1,57 @@
+{
+ "isin": "INE053F01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13068.51,
+    "face": 10.0,
+    "revenue": 27284.69,
+    "oi": 53.37,
+    "fin": 20005.26,
+    "dep": 6.05,
+    "pbtx": 7009.17,
+    "exc": 0.0,
+    "pbt": 7009.17,
+    "pat": 7009.17,
+    "eps": 5.36,
+    "cash": 211.31,
+    "oeq": 43680.25,
+    "equity": 56748.76,
+    "shares": 1306.851,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 17:39:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1667120_14052026053912_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_157549_14052026173912_iXBRL_WEB.html",
+    "seq": 157549
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13068.51,
+    "face": 10.0,
+    "revenue": 27152.14,
+    "oi": 4.27,
+    "fin": 20495.09,
+    "dep": 5.31,
+    "pbtx": 6502.0,
+    "exc": 0.0,
+    "pbt": 6502.0,
+    "pat": 6502.0,
+    "eps": 4.98,
+    "cash": 5680.29,
+    "oeq": 39599.26,
+    "equity": 52667.77,
+    "shares": 1306.851,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-Apr-2025 14:50:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1426188_28042025025043_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_87331_28042025145044_iXBRL_WEB.html",
+    "seq": 87331
+   }
+  }
+ },
+ "symbol": "IRFC",
+ "name": "Indian Railway Finance Corporation Limited"
+}

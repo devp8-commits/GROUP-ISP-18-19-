@@ -1,0 +1,63 @@
+{
+ "isin": "INE0PB301013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 465.8,
+    "face": 10.0,
+    "revenue": 23.3,
+    "oi": 83.47,
+    "fin": 0.01,
+    "dep": 2.4,
+    "pbtx": 39.34,
+    "exc": 0.0,
+    "pbt": 39.34,
+    "pat": 28.82,
+    "eps": 0.62,
+    "cash": 1.61,
+    "oeq": 2538.91,
+    "equity": 3004.71,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 46.58,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2026 19:02:49",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663798_05052026070249_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155644_05052026190249_iXBRL_WEB.html",
+    "seq": 155644
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 465.8,
+    "face": 10.0,
+    "revenue": 18.3,
+    "oi": 85.05,
+    "fin": 0.01,
+    "dep": 2.31,
+    "pbtx": 65.14,
+    "exc": 0.0,
+    "pbt": 65.14,
+    "pat": -189.38,
+    "eps": -4.07,
+    "cash": 2.9,
+    "oeq": 2535.71,
+    "equity": 3001.51,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 46.58,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2025 19:59:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1432629_06052025075945_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89488_06052025195945_iXBRL_WEB.html",
+    "seq": 89488
+   }
+  }
+ },
+ "symbol": "SCILAL",
+ "name": "Shipping Corporation Of India Land And Assets Limited"
+}

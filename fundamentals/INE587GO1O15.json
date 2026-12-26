@@ -1,0 +1,61 @@
+{
+ "isin": "INE587GO1O15",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.0974,
+    "face": 10.0,
+    "revenue": 217.423,
+    "oi": 17.054,
+    "fin": 30.6581,
+    "dep": 37.6409,
+    "pbtx": -26.5106,
+    "exc": 0.0,
+    "pbt": -26.5106,
+    "pat": -26.5106,
+    "eps": -20.26,
+    "cash": 6.478,
+    "oeq": -152.5476,
+    "equity": -139.4502,
+    "debt_nc": 144.0668,
+    "debt_c": 0.0,
+    "debt": 144.0668,
+    "shares": 1.3097,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 22:36:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455868_28052025103616_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95332_28052025223616_iXBRL_WEB.html",
+    "seq": 95332
+   },
+   "consolidated": {
+    "cap": 13.0974,
+    "face": 10.0,
+    "revenue": 217.1683,
+    "oi": 17.054,
+    "fin": 30.6581,
+    "dep": 37.6409,
+    "pbtx": -33.3677,
+    "exc": 0.0,
+    "pbt": -33.3677,
+    "pat": 83.6753,
+    "eps": 63.95,
+    "cash": 7.2363,
+    "oeq": -152.5476,
+    "equity": -139.4502,
+    "debt_nc": 144.0668,
+    "debt_c": 23.725,
+    "debt": 167.7918,
+    "shares": 1.3097,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 12:50:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456377_29052025125030_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95492_29052025125030_iXBRL_WEB.html",
+    "seq": 95492
+   }
+  }
+ },
+ "symbol": "KAYA",
+ "name": "Kaya Limited"
+}

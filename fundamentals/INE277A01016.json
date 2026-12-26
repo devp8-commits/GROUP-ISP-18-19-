@@ -1,0 +1,63 @@
+{
+ "isin": "INE277A01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.15,
+    "face": 10.0,
+    "revenue": 2007.13,
+    "oi": 17.7,
+    "fin": 0.39,
+    "dep": 22.45,
+    "pbtx": 266.98,
+    "exc": -3.4,
+    "pbt": 263.58,
+    "pat": 196.31,
+    "eps": 161.6,
+    "cash": 17.26,
+    "oeq": 476.77,
+    "equity": 488.92,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.215,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-Apr-2026 19:53:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1650219_13042026075306_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_150625_13042026195306_iXBRL_WEB.html",
+    "seq": 150625
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.15,
+    "face": 10.0,
+    "revenue": 1681.89,
+    "oi": 16.41,
+    "fin": 0.33,
+    "dep": 20.34,
+    "pbtx": 223.05,
+    "exc": 0.0,
+    "pbt": 223.05,
+    "pat": 165.98,
+    "eps": 136.64,
+    "cash": 6.56,
+    "oeq": 407.05,
+    "equity": 419.2,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.215,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-Apr-2025 15:53:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1415813_16042025035306_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_85089_16042025155306_iXBRL_WEB.html",
+    "seq": 85089
+   }
+  }
+ },
+ "symbol": "SWARAJENG",
+ "name": "Swaraj Engines Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE910C01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.1303,
+    "face": 10.0,
+    "revenue": 857.2811,
+    "oi": 72.15,
+    "fin": 2.9288,
+    "dep": 8.7595,
+    "pbtx": 86.6375,
+    "exc": -4.0745,
+    "pbt": 82.563,
+    "pat": 65.6805,
+    "eps": 46.48,
+    "cash": 21.8814,
+    "oeq": 1100.7201,
+    "equity": 1114.8504,
+    "debt_nc": 1.9792,
+    "debt_c": 21.9039,
+    "debt": 23.8831,
+    "shares": 1.413,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 14:10:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677303_30052026021020_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164585_30052026141020_iXBRL_WEB.html",
+    "seq": 164585
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.1303,
+    "face": 10.0,
+    "revenue": 801.4934,
+    "oi": 71.2549,
+    "fin": 3.3242,
+    "dep": 8.3337,
+    "pbtx": 94.4252,
+    "exc": 13.9066,
+    "pbt": 108.3318,
+    "pat": 81.6569,
+    "eps": 57.79,
+    "cash": 9.0064,
+    "oeq": 1050.9179,
+    "equity": 1065.0482,
+    "debt_nc": 1.7728,
+    "debt_c": 22.4467,
+    "debt": 24.2195,
+    "shares": 1.413,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 17:23:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448861_23052025052323_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93248_23052025172323_iXBRL_WEB.html",
+    "seq": 93248
+   }
+  }
+ },
+ "symbol": "TTKHLTCARE",
+ "name": "TTK Healthcare Limited"
+}

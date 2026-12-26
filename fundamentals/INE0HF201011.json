@@ -1,0 +1,61 @@
+{
+ "isin": "INE0HF201011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 44.4508,
+    "face": 10.0,
+    "revenue": 268.0455,
+    "oi": 23.0952,
+    "fin": 4.3494,
+    "dep": 4.9344,
+    "pbtx": 31.5294,
+    "exc": 0.9052,
+    "pbt": 32.4346,
+    "pat": 24.253,
+    "eps": 6.33,
+    "cash": 73.0481,
+    "oeq": 345.4281,
+    "equity": 389.8789,
+    "debt_nc": 0.2254,
+    "debt_c": 18.6941,
+    "debt": 18.9195,
+    "shares": 4.4451,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 21:18:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1659803_27042026091829_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153344_27042026211829_iXBRL_WEB.html",
+    "seq": 153344
+   },
+   "consolidated": {
+    "cap": 44.4508,
+    "face": 10.0,
+    "revenue": 410.7718,
+    "oi": 20.5577,
+    "fin": 4.159,
+    "dep": 5.3015,
+    "pbtx": 46.0951,
+    "exc": 1.7749,
+    "pbt": 47.87,
+    "pat": 38.358,
+    "eps": 10.0,
+    "cash": 86.8816,
+    "oeq": 375.3188,
+    "equity": 419.7693,
+    "debt_nc": 0.5302,
+    "debt_c": 42.2024,
+    "debt": 42.7326,
+    "shares": 4.4451,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 21:20:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1659805_27042026092035_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153347_27042026212036_iXBRL_WEB.html",
+    "seq": 153347
+   }
+  }
+ },
+ "symbol": "FABTECH",
+ "name": "Fabtech Technologies Limited"
+}

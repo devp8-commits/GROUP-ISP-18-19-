@@ -1,0 +1,63 @@
+{
+ "isin": "INE170E01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.0,
+    "face": 1.0,
+    "revenue": 1451.9113,
+    "oi": 67.1283,
+    "fin": 22.0413,
+    "dep": 139.2482,
+    "pbtx": 37.6811,
+    "exc": -6.6725,
+    "pbt": 31.0086,
+    "pat": 40.9121,
+    "eps": 4.09,
+    "cash": 4.2966,
+    "oeq": 1078.0192,
+    "equity": 1088.0192,
+    "debt_nc": 195.8119,
+    "debt_c": 102.4038,
+    "debt": 298.2157,
+    "shares": 10.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "06-Jul-2026 16:59:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1688461_06072026045918_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_172711_06072026165919_iXBRL_WEB.html",
+    "seq": 172711
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.0,
+    "face": 1.0,
+    "revenue": 1511.9869,
+    "oi": 19.2166,
+    "fin": 25.606,
+    "dep": 157.354,
+    "pbtx": 106.5088,
+    "exc": 0.0,
+    "pbt": 106.5088,
+    "pat": 118.6239,
+    "eps": 11.86,
+    "cash": 3.5807,
+    "oeq": 1038.721,
+    "equity": 1048.721,
+    "debt_nc": 138.1449,
+    "debt_c": 93.2696,
+    "debt": 231.4145,
+    "shares": 10.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-May-2025 22:56:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1450500_24052025105657_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93657_24052025225658_iXBRL_WEB.html",
+    "seq": 93657
+   }
+  }
+ },
+ "symbol": "SATIA",
+ "name": "Satia Industries Limited"
+}

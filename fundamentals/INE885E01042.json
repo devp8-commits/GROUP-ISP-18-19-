@@ -1,0 +1,63 @@
+{
+ "isin": "INE885E01042",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 4.005,
+    "face": 2.0,
+    "revenue": 212.0547,
+    "oi": 7.0522,
+    "fin": 1.0082,
+    "dep": 4.1776,
+    "pbtx": 36.3599,
+    "exc": 0.0,
+    "pbt": 36.3599,
+    "pat": 27.5087,
+    "eps": 13.74,
+    "cash": 6.7328,
+    "oeq": 245.332,
+    "equity": 249.337,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.0025,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "14-Jul-2026 11:04:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1691903_14072026110454_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_174259_14072026110454_iXBRL_WEB.html",
+    "seq": 174259
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 4.005,
+    "face": 2.0,
+    "revenue": 193.264,
+    "oi": 7.4731,
+    "fin": 0.5359,
+    "dep": 3.8856,
+    "pbtx": 33.0074,
+    "exc": 0.0,
+    "pbt": 33.0074,
+    "pat": 24.8543,
+    "eps": 12.41,
+    "cash": 9.4422,
+    "oeq": 225.9212,
+    "equity": 229.9262,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.0025,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 21:16:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458059_29052025091653_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96137_29052025211653_iXBRL_WEB.html",
+    "seq": 96137
+   }
+  }
+ },
+ "symbol": "MAZDA",
+ "name": "Mazda Limited"
+}

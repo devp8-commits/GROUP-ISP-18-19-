@@ -1,0 +1,61 @@
+{
+ "isin": "INE119201023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 86.386,
+    "face": 2.0,
+    "revenue": 128.965,
+    "oi": 10.335,
+    "fin": 12.755,
+    "dep": 4.509,
+    "pbtx": 45.441,
+    "exc": 0.0,
+    "pbt": 45.441,
+    "pat": 36.616,
+    "eps": 0.92,
+    "cash": 85.483,
+    "oeq": 773.638,
+    "equity": 860.024,
+    "debt_nc": 4.73,
+    "debt_c": 5.006,
+    "debt": 9.736,
+    "shares": 43.193,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 16:29:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665954_12052026042922_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156894_12052026162923_iXBRL_WEB.html",
+    "seq": 156894
+   },
+   "consolidated": {
+    "cap": 86.386,
+    "face": 2.0,
+    "revenue": 1679.356,
+    "oi": 31.609,
+    "fin": 58.885,
+    "dep": 62.462,
+    "pbtx": 354.584,
+    "exc": 0.0,
+    "pbt": 354.584,
+    "pat": 273.557,
+    "eps": 6.87,
+    "cash": 236.85,
+    "oeq": 1935.598,
+    "equity": 2104.296,
+    "debt_nc": 18.963,
+    "debt_c": 208.94,
+    "debt": 227.903,
+    "shares": 43.193,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 16:28:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665953_12052026042814_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156893_12052026162814_iXBRL_WEB.html",
+    "seq": 156893
+   }
+  }
+ },
+ "symbol": "PARKHOSPS",
+ "name": "Park Medi World Limited"
+}

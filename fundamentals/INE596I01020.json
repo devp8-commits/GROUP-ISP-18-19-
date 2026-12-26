@@ -1,0 +1,61 @@
+{
+ "isin": "INE596I01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 49.5969,
+    "face": 2.0,
+    "revenue": 1412.2569,
+    "oi": 42.3805,
+    "fin": 5.9238,
+    "dep": 86.6114,
+    "pbtx": 584.1934,
+    "exc": 0.0,
+    "pbt": 584.1934,
+    "pat": 437.0961,
+    "eps": 17.66,
+    "cash": 6.3107,
+    "oeq": 1158.7786,
+    "equity": 1208.3755,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 24.7984,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "13-Jul-2026 15:41:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1691383_13072026034118_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_174053_13072026154119_iXBRL_WEB.html",
+    "seq": 174053
+   },
+   "consolidated": {
+    "cap": 49.5969,
+    "face": 2.0,
+    "revenue": 1516.249,
+    "oi": 51.1671,
+    "fin": 6.9837,
+    "dep": 98.7737,
+    "pbtx": 629.3153,
+    "exc": 0.0,
+    "pbt": 629.3153,
+    "pat": 472.0183,
+    "eps": 19.23,
+    "cash": 12.1126,
+    "oeq": 1271.3178,
+    "equity": 1320.8689,
+    "debt_nc": 0.0,
+    "debt_c": 0.4789,
+    "debt": 0.4789,
+    "shares": 24.7984,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "04-May-2026 21:30:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663467_04052026093047_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155516_04052026213047_iXBRL_WEB.html",
+    "seq": 155516
+   }
+  }
+ },
+ "symbol": "CAMS",
+ "name": "Computer Age Management Services Limited"
+}

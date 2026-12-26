@@ -1,0 +1,61 @@
+{
+ "isin": "INE0P6P01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.1929,
+    "face": 10.0,
+    "revenue": 50.3328,
+    "oi": 5.1568,
+    "fin": 0.0358,
+    "dep": 0.6043,
+    "pbtx": 30.2539,
+    "exc": 0.0,
+    "pbt": 30.2539,
+    "pat": 22.3939,
+    "eps": 12.31,
+    "cash": 5.086,
+    "oeq": 55.5962,
+    "equity": 73.7891,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.8193,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 20:40:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672728_25052026084014_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161014_25052026204014_iXBRL_WEB.html",
+    "seq": 161014
+   },
+   "consolidated": {
+    "cap": 18.1929,
+    "face": 10.0,
+    "revenue": 51.2288,
+    "oi": 5.79,
+    "fin": 0.0358,
+    "dep": 0.6043,
+    "pbtx": 31.0257,
+    "exc": 0.0,
+    "pbt": 31.0257,
+    "pat": 22.9567,
+    "eps": 12.62,
+    "cash": 5.2318,
+    "oeq": 57.2699,
+    "equity": 75.8045,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.8193,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 20:41:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672730_25052026084116_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161016_25052026204116_iXBRL_WEB.html",
+    "seq": 161016
+   }
+  }
+ },
+ "symbol": "CPEDU",
+ "name": "Career Point Edutech Limited"
+}

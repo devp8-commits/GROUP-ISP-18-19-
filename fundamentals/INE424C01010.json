@@ -1,0 +1,63 @@
+{
+ "isin": "INE424C01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 85.6501,
+    "face": 10.0,
+    "revenue": 368.7005,
+    "oi": 1.8334,
+    "fin": 4.4894,
+    "dep": 9.6716,
+    "pbtx": 54.7857,
+    "exc": -5.4579,
+    "pbt": 49.3278,
+    "pat": 37.0377,
+    "eps": 4.32,
+    "cash": 0.2498,
+    "oeq": 149.9139,
+    "equity": 235.564,
+    "debt_nc": 7.92,
+    "debt_c": 25.1134,
+    "debt": 33.0334,
+    "shares": 8.565,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2026 17:37:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663698_05052026053709_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155603_05052026173709_iXBRL_WEB.html",
+    "seq": 155603
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 85.6501,
+    "face": 10.0,
+    "revenue": 373.7844,
+    "oi": 5.712,
+    "fin": 9.9819,
+    "dep": 15.6915,
+    "pbtx": 4.4227,
+    "exc": 0.0,
+    "pbt": 4.4227,
+    "pat": 4.1953,
+    "eps": 0.49,
+    "cash": 3.1129,
+    "oeq": 113.7158,
+    "equity": 199.3659,
+    "debt_nc": 12.6076,
+    "debt_c": 53.1603,
+    "debt": 65.7679,
+    "shares": 8.565,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2025 18:53:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433260_07052025065341_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89625_07052025185341_iXBRL_WEB.html",
+    "seq": 89625
+   }
+  }
+ },
+ "symbol": "GINNIFILA",
+ "name": "Ginni Filaments Limited"
+}

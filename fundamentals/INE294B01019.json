@@ -1,0 +1,63 @@
+{
+ "isin": "INE294B01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.48,
+    "face": 10.0,
+    "revenue": 2837.92,
+    "oi": 8.32,
+    "fin": 20.74,
+    "dep": 52.03,
+    "pbtx": 213.95,
+    "exc": 0.0,
+    "pbt": 213.95,
+    "pat": 159.75,
+    "eps": 110.39,
+    "cash": 4.51,
+    "oeq": 504.86,
+    "equity": 519.34,
+    "debt_nc": 10.65,
+    "debt_c": 269.5,
+    "debt": 280.15,
+    "shares": 1.448,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-Apr-2026 21:48:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1655638_20042026094806_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_151691_20042026214806_iXBRL_WEB.html",
+    "seq": 151691
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.48,
+    "face": 10.0,
+    "revenue": 2398.99,
+    "oi": 6.06,
+    "fin": 29.88,
+    "dep": 48.35,
+    "pbtx": 162.38,
+    "exc": 0.0,
+    "pbt": 162.38,
+    "pat": 121.67,
+    "eps": 84.08,
+    "cash": 3.1,
+    "oeq": 368.18,
+    "equity": 382.66,
+    "debt_nc": 62.55,
+    "debt_c": 259.23,
+    "debt": 321.78,
+    "shares": 1.448,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 18:59:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459956_30052025065957_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96927_30052025185958_iXBRL_WEB.html",
+    "seq": 96927
+   }
+  }
+ },
+ "symbol": "SMLMAH",
+ "name": "SML Isuzu Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE03YM01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 36.6307,
+    "face": 10.0,
+    "revenue": 239.9789,
+    "oi": 15.4527,
+    "fin": 2.1129,
+    "dep": 11.5532,
+    "pbtx": 31.9587,
+    "exc": 0.0,
+    "pbt": 31.9587,
+    "pat": 23.5982,
+    "eps": 6.44,
+    "cash": 10.3862,
+    "oeq": 446.5095,
+    "equity": 483.1402,
+    "debt_nc": 0.0788,
+    "debt_c": 53.058,
+    "debt": 53.1368,
+    "shares": 3.6631,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 20:07:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670918_21052026080701_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159868_21052026200702_iXBRL_WEB.html",
+    "seq": 159868
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 36.6307,
+    "face": 10.0,
+    "revenue": 207.4018,
+    "oi": 14.2927,
+    "fin": 3.4926,
+    "dep": 10.5116,
+    "pbtx": 33.1464,
+    "exc": 0.0,
+    "pbt": 33.1464,
+    "pat": 24.4521,
+    "eps": 6.68,
+    "cash": 7.1229,
+    "oeq": 464.0279,
+    "equity": 500.6586,
+    "debt_nc": 0.1863,
+    "debt_c": 24.5036,
+    "debt": 24.6899,
+    "shares": 3.6631,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 18:33:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1438810_14052025063337_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90775_14052025183338_iXBRL_WEB.html",
+    "seq": 90775
+   }
+  }
+ },
+ "symbol": "CHEMCON",
+ "name": "Chemcon Speciality Chemicals Limited"
+}

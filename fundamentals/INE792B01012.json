@@ -1,0 +1,63 @@
+{
+ "isin": "INE792B01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.1774,
+    "face": 10.0,
+    "revenue": 141.0825,
+    "oi": 8.4576,
+    "fin": 11.2701,
+    "dep": 2.3281,
+    "pbtx": 5.0292,
+    "exc": 0.0,
+    "pbt": 5.0292,
+    "pat": 3.4473,
+    "eps": 2.01,
+    "cash": 0.2835,
+    "oeq": 95.5497,
+    "equity": 112.7271,
+    "debt_nc": 68.2844,
+    "debt_c": 20.1659,
+    "debt": 88.4503,
+    "shares": 1.7177,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 23:23:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678142_30052026112320_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165233_30052026232320_iXBRL_WEB.html",
+    "seq": 165233
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.1774,
+    "face": 10.0,
+    "revenue": 123.6159,
+    "oi": 5.3059,
+    "fin": 10.8647,
+    "dep": 1.9949,
+    "pbtx": 2.6923,
+    "exc": 0.0,
+    "pbt": 2.6923,
+    "pat": 0.4887,
+    "eps": 4.66,
+    "cash": 1.5502,
+    "oeq": 92.1023,
+    "equity": 109.2797,
+    "debt_nc": 59.7728,
+    "debt_c": 15.262,
+    "debt": 75.0348,
+    "shares": 1.7177,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 21:17:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455603_28052025091705_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95242_28052025211705_iXBRL_WEB.html",
+    "seq": 95242
+   }
+  }
+ },
+ "symbol": "AMBICAAGAR",
+ "name": "Ambica Agarbathies & Aroma industries Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE0DD101019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 320.94,
+    "face": 10.0,
+    "revenue": 4277.48,
+    "oi": 50.15,
+    "fin": 3.78,
+    "dep": 188.89,
+    "pbtx": 493.94,
+    "exc": -24.36,
+    "pbt": 469.58,
+    "pat": 346.32,
+    "eps": 10.79,
+    "cash": 397.46,
+    "oeq": 1940.67,
+    "equity": 2261.61,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 32.094,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2026 18:34:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662402_30042026063426_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_154945_30042026183427_iXBRL_WEB.html",
+    "seq": 154945
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 320.94,
+    "face": 10.0,
+    "revenue": 3477.5,
+    "oi": 73.54,
+    "fin": 3.11,
+    "dep": 180.4,
+    "pbtx": 423.5,
+    "exc": -21.72,
+    "pbt": 401.78,
+    "pat": 299.81,
+    "eps": 9.34,
+    "cash": 308.04,
+    "oeq": 1678.68,
+    "equity": 1999.62,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 32.094,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "01-May-2025 19:50:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1430279_01052025075015_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89066_01052025195015_iXBRL_WEB.html",
+    "seq": 89066
+   }
+  }
+ },
+ "symbol": "RAILTEL",
+ "name": "Railtel Corporation Of India Limited"
+}

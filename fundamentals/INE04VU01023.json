@@ -1,0 +1,61 @@
+{
+ "isin": "INE04VU01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 161.806,
+    "face": 10.0,
+    "revenue": 1440.558,
+    "oi": 14.456,
+    "fin": 20.877,
+    "dep": 44.014,
+    "pbtx": 332.977,
+    "exc": 0.0,
+    "pbt": 332.977,
+    "pat": 243.735,
+    "eps": 15.7,
+    "cash": 185.806,
+    "oeq": 1268.043,
+    "equity": 1429.849,
+    "debt_nc": 46.566,
+    "debt_c": 29.183,
+    "debt": 75.749,
+    "shares": 16.1806,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jul-2026 16:24:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1705156_30072026042424_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_180573_30072026162424_iXBRL_WEB.html",
+    "seq": 180573
+   },
+   "consolidated": {
+    "cap": 161.806,
+    "face": 10.0,
+    "revenue": 1441.135,
+    "oi": 14.578,
+    "fin": 20.879,
+    "dep": 44.215,
+    "pbtx": 328.995,
+    "exc": -0.251,
+    "pbt": 328.744,
+    "pat": 240.01,
+    "eps": 15.45,
+    "cash": 187.601,
+    "oeq": 1264.474,
+    "equity": 1425.975,
+    "debt_nc": 46.566,
+    "debt_c": 30.367,
+    "debt": 76.933,
+    "shares": 16.1806,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jul-2026 16:24:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1705157_30072026042431_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_180574_30072026162432_iXBRL_WEB.html",
+    "seq": 180574
+   }
+  }
+ },
+ "symbol": "STYL",
+ "name": "Seshaasai Technologies Limited"
+}

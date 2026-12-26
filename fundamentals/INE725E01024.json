@@ -1,0 +1,63 @@
+{
+ "isin": "INE725E01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 0.6,
+    "face": 1.0,
+    "revenue": 94.0985,
+    "oi": 5.9035,
+    "fin": 19.4524,
+    "dep": 0.9679,
+    "pbtx": -5.3997,
+    "exc": 0.0,
+    "pbt": -5.3997,
+    "pat": -2.9077,
+    "eps": -4.85,
+    "cash": 6.3402,
+    "oeq": -55.2375,
+    "equity": -54.6375,
+    "debt_nc": 141.1503,
+    "debt_c": 0.0,
+    "debt": 141.1503,
+    "shares": 0.6,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "18-Sep-2026 15:36:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1725313_18092026033610_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_194734_18092026153610_iXBRL_WEB.html",
+    "seq": 194734
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 0.6,
+    "face": 1.0,
+    "revenue": 64.6159,
+    "oi": 6.3858,
+    "fin": 22.4112,
+    "dep": 3.9176,
+    "pbtx": -48.404,
+    "exc": 0.0,
+    "pbt": -48.404,
+    "pat": -40.2239,
+    "eps": -67.04,
+    "cash": 62.4459,
+    "oeq": -52.1781,
+    "equity": -51.5781,
+    "debt_nc": 177.9888,
+    "debt_c": 6.579,
+    "debt": 184.5678,
+    "shares": 0.6,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-Jun-2025 16:09:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1467999_18062025040931_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_98521_18062025160931_iXBRL_WEB.html",
+    "seq": 98521
+   }
+  }
+ },
+ "symbol": "ORISSAMINE",
+ "name": "The Orissa Minerals Development Company Limited"
+}

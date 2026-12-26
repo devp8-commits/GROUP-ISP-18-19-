@@ -1,0 +1,35 @@
+{
+ "isin": "INE124E01020",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.12,
+    "face": 5.0,
+    "revenue": 376.1654,
+    "oi": 4.4483,
+    "fin": 0.65,
+    "dep": 12.5488,
+    "pbtx": 97.3257,
+    "exc": 0.0,
+    "pbt": 97.3257,
+    "pat": 72.198,
+    "eps": 35.67,
+    "cash": 0.0118,
+    "oeq": 315.7541,
+    "equity": 325.8741,
+    "debt_nc": 0.0,
+    "debt_c": 0.0455,
+    "debt": 0.0455,
+    "shares": 2.024,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 18:20:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454975_28052025062044_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95021_28052025182044_iXBRL_WEB.html",
+    "seq": 95021
+   }
+  }
+ },
+ "symbol": "STEELCAS",
+ "name": "Steelcast Limited"
+}

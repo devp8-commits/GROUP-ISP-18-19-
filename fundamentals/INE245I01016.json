@@ -1,0 +1,56 @@
+{
+ "isin": "INE245I01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 6.3077,
+    "face": 5.0,
+    "revenue": 49.6016,
+    "oi": 0.0,
+    "fin": 7.5062,
+    "dep": 0.0434,
+    "pbtx": 9.8107,
+    "exc": 0.0,
+    "pbt": 9.8107,
+    "pat": 7.4179,
+    "eps": 5.88,
+    "cash": 1.0838,
+    "oeq": 22.231,
+    "equity": 28.5387,
+    "shares": 1.2615,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-May-2026 19:48:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1675287_28052026074818_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_163037_28052026194818_iXBRL_WEB.html",
+    "seq": 163037
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 6.3077,
+    "face": 0.0,
+    "revenue": 57.1285,
+    "oi": 8.1222,
+    "fin": 6.2165,
+    "dep": 0.0435,
+    "pbtx": 25.1175,
+    "exc": 0.0,
+    "pbt": 25.1175,
+    "pat": 18.5616,
+    "eps": 14.71,
+    "cash": 0.3066,
+    "oeq": 14.8212,
+    "equity": 21.1289,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "09-Jul-2025 14:07:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1479213_09072025020739_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_102125_09072025140739_iXBRL_WEB.html",
+    "seq": 102125
+   }
+  }
+ },
+ "symbol": "NAGREEKCAP",
+ "name": "Nagreeka Capital & Infrastructure Limited"
+}

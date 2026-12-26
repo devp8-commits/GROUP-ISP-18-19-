@@ -1,0 +1,61 @@
+{
+ "isin": "INE0VDM01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 456.406,
+    "face": 1.0,
+    "revenue": 6380.923,
+    "oi": 1424.82,
+    "fin": 8.723,
+    "dep": 44.461,
+    "pbtx": 1103.031,
+    "exc": 26376.552,
+    "pbt": 27479.583,
+    "pat": 27331.118,
+    "eps": 62.51,
+    "cash": 378.33,
+    "oeq": 32697.792,
+    "equity": 33154.198,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 456.406,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 21:08:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664240_06052026090814_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155902_06052026210814_iXBRL_WEB.html",
+    "seq": 155902
+   },
+   "consolidated": {
+    "cap": 456.406,
+    "face": 1.0,
+    "revenue": 12626.348,
+    "oi": 472.713,
+    "fin": 8.963,
+    "dep": 46.821,
+    "pbtx": -1068.182,
+    "exc": -141.091,
+    "pbt": -1209.273,
+    "pat": -1357.738,
+    "eps": -3.11,
+    "cash": 620.372,
+    "oeq": 3929.966,
+    "equity": 4386.372,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 456.406,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 21:09:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664243_06052026090910_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155903_06052026210910_iXBRL_WEB.html",
+    "seq": 155903
+   }
+  }
+ },
+ "symbol": "MEESHO",
+ "name": "Meesho Limited"
+}

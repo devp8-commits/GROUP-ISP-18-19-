@@ -1,0 +1,63 @@
+{
+ "isin": "INE722J01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.0,
+    "face": 10.0,
+    "revenue": 54.2188,
+    "oi": 2.8013,
+    "fin": 0.069,
+    "dep": 0.421,
+    "pbtx": 1.2587,
+    "exc": -1.0967,
+    "pbt": 0.162,
+    "pat": 0.1367,
+    "eps": 0.06,
+    "cash": 0.2433,
+    "oeq": 18.0382,
+    "equity": 42.0382,
+    "debt_nc": 0.9804,
+    "debt_c": 44.8749,
+    "debt": 45.8553,
+    "shares": 2.4,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 17:57:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672482_25052026055720_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160861_25052026175720_iXBRL_WEB.html",
+    "seq": 160861
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.0,
+    "face": 10.0,
+    "revenue": 74.8373,
+    "oi": 3.0649,
+    "fin": 0.1344,
+    "dep": 0.3447,
+    "pbtx": 0.1322,
+    "exc": 0.0,
+    "pbt": 0.1322,
+    "pat": 0.1322,
+    "eps": 0.07,
+    "cash": 0.089,
+    "oeq": 17.9014,
+    "equity": 41.9014,
+    "debt_nc": 0.0,
+    "debt_c": 40.4795,
+    "debt": 40.4795,
+    "shares": 2.4,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 16:50:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454696_28052025045038_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94882_28052025165038_iXBRL_WEB.html",
+    "seq": 94882
+   }
+  }
+ },
+ "symbol": "RKDL",
+ "name": "Ravi Kumar Distilleries Limited"
+}

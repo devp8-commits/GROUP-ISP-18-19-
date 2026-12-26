@@ -1,0 +1,63 @@
+{
+ "isin": "INE610E01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 1.0,
+    "face": 10.0,
+    "revenue": 587.1843,
+    "oi": 2.2133,
+    "fin": 7.4685,
+    "dep": 0.3189,
+    "pbtx": 3.6205,
+    "exc": 0.0,
+    "pbt": 3.6205,
+    "pat": 2.6718,
+    "eps": 26.72,
+    "cash": 4.6155,
+    "oeq": 21.4651,
+    "equity": 22.4651,
+    "debt_nc": 1.8428,
+    "debt_c": 0.0,
+    "debt": 1.8428,
+    "shares": 0.1,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "04-Jul-2026 18:31:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1688283_04072026063107_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_172608_04072026183107_iXBRL_WEB.html",
+    "seq": 172608
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 1.0,
+    "face": 10.0,
+    "revenue": 387.3046,
+    "oi": 1.5297,
+    "fin": 4.8799,
+    "dep": 0.2829,
+    "pbtx": 3.3602,
+    "exc": 0.0,
+    "pbt": 3.3602,
+    "pat": 2.3325,
+    "eps": 46.66,
+    "cash": 0.2444,
+    "oeq": 18.943,
+    "equity": 19.943,
+    "debt_nc": 0.2853,
+    "debt_c": 51.5757,
+    "debt": 51.861,
+    "shares": 0.1,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jun-2026 18:20:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1686726_30062026062014_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_171761_30062026182014_iXBRL_WEB.html",
+    "seq": 171761
+   }
+  }
+ },
+ "symbol": "KALYANI",
+ "name": "Kalyani Commercials Limited"
+}

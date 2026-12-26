@@ -1,0 +1,35 @@
+{
+ "isin": "INE00XB01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 44.16,
+    "face": 10.0,
+    "revenue": 1058.38,
+    "oi": 5.27,
+    "fin": 8.53,
+    "dep": 63.48,
+    "pbtx": 150.19,
+    "exc": 0.0,
+    "pbt": 150.19,
+    "pat": 103.58,
+    "eps": 23.91,
+    "cash": 7.34,
+    "oeq": 405.04,
+    "equity": 449.2,
+    "debt_nc": 29.88,
+    "debt_c": 20.75,
+    "debt": 50.63,
+    "shares": 4.416,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-May-2026 17:26:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668726_18052026052612_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158568_18052026172612_iXBRL_WEB.html",
+    "seq": 158568
+   }
+  }
+ },
+ "symbol": "SEDEMAC",
+ "name": "SEDEMAC Mechatronics Limited"
+}

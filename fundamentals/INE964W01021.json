@@ -1,0 +1,63 @@
+{
+ "isin": "INE964W01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 37.5372,
+    "face": 1.0,
+    "revenue": 382.8752,
+    "oi": 0.2594,
+    "fin": 1.852,
+    "dep": 0.4363,
+    "pbtx": 9.3886,
+    "exc": 0.0,
+    "pbt": 9.3886,
+    "pat": 6.829,
+    "eps": 0.18,
+    "cash": 0.4382,
+    "oeq": 38.763,
+    "equity": 76.3002,
+    "debt_nc": 1.0451,
+    "debt_c": 35.1435,
+    "debt": 36.1886,
+    "shares": 37.5372,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 17:11:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676087_29052026051125_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163646_29052026171125_iXBRL_WEB.html",
+    "seq": 163646
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 37.5372,
+    "face": 1.0,
+    "revenue": 267.706,
+    "oi": 0.4766,
+    "fin": 1.105,
+    "dep": 0.3517,
+    "pbtx": 11.451,
+    "exc": 0.0,
+    "pbt": 11.451,
+    "pat": 8.3974,
+    "eps": 0.22,
+    "cash": 0.0338,
+    "oeq": 31.9286,
+    "equity": 69.4658,
+    "debt_nc": 0.8304,
+    "debt_c": 36.9212,
+    "debt": 37.7516,
+    "shares": 37.5372,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 18:04:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448981_23052025060425_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93278_23052025180426_iXBRL_WEB.html",
+    "seq": 93278
+   }
+  }
+ },
+ "symbol": "MKPL",
+ "name": "M K Proteins Limited"
+}

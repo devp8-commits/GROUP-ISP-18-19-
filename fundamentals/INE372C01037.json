@@ -1,0 +1,63 @@
+{
+ "isin": "INE372C01037",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.2816,
+    "face": 1.0,
+    "revenue": 5410.1805,
+    "oi": 53.2509,
+    "fin": 72.7233,
+    "dep": 27.3688,
+    "pbtx": 209.09,
+    "exc": 0.0,
+    "pbt": 209.09,
+    "pat": 155.268,
+    "eps": 8.58,
+    "cash": 114.3159,
+    "oeq": 754.0604,
+    "equity": 772.342,
+    "debt_nc": 162.3274,
+    "debt_c": 0.0,
+    "debt": 162.3274,
+    "shares": 18.2816,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-May-2026 17:33:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672014_23052026053322_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160581_23052026173323_iXBRL_WEB.html",
+    "seq": 160581
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.8666,
+    "face": 1.0,
+    "revenue": 4014.8314,
+    "oi": 20.7893,
+    "fin": 46.6584,
+    "dep": 19.6295,
+    "pbtx": 120.3703,
+    "exc": 0.0,
+    "pbt": 120.3703,
+    "pat": 90.0401,
+    "eps": 5.04,
+    "cash": 38.7445,
+    "oeq": 558.3728,
+    "equity": 576.2394,
+    "debt_nc": 38.6658,
+    "debt_c": 22.8394,
+    "debt": 61.5052,
+    "shares": 17.8666,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-May-2025 18:52:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1442347_17052025065239_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91701_17052025185239_iXBRL_WEB.html",
+    "seq": 91701
+   }
+  }
+ },
+ "symbol": "PRECWIRE",
+ "name": "Precision Wires India Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE0TQE01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.4806,
+    "face": 2.0,
+    "revenue": 722.5881,
+    "oi": 6.816,
+    "fin": 3.0758,
+    "dep": 2.5083,
+    "pbtx": 50.783,
+    "exc": 0.0,
+    "pbt": 50.783,
+    "pat": 37.7162,
+    "eps": 4.38,
+    "cash": 9.5084,
+    "oeq": 262.4988,
+    "equity": 280.9794,
+    "debt_nc": 1.9904,
+    "debt_c": 47.7182,
+    "debt": 49.7086,
+    "shares": 9.2403,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 21:14:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672760_25052026091420_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161042_25052026211420_iXBRL_WEB.html",
+    "seq": 161042
+   },
+   "consolidated": {
+    "cap": 18.4806,
+    "face": 2.0,
+    "revenue": 722.5881,
+    "oi": 6.7894,
+    "fin": 3.0758,
+    "dep": 2.5083,
+    "pbtx": 50.7422,
+    "exc": 0.0,
+    "pbt": 50.7422,
+    "pat": 37.6754,
+    "eps": 4.37,
+    "cash": 9.5084,
+    "oeq": 262.458,
+    "equity": 280.9386,
+    "debt_nc": 1.9904,
+    "debt_c": 47.7182,
+    "debt": 49.7086,
+    "shares": 9.2403,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 21:14:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672762_25052026091432_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161044_25052026211432_iXBRL_WEB.html",
+    "seq": 161044
+   }
+  }
+ },
+ "symbol": "GLOTTIS",
+ "name": "Glottis Limited"
+}

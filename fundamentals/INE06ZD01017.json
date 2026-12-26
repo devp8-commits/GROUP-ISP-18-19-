@@ -1,0 +1,35 @@
+{
+ "isin": "INE06ZD01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 72.096,
+    "face": 10.0,
+    "revenue": 2018.709,
+    "oi": 9.788,
+    "fin": 18.334,
+    "dep": 6.076,
+    "pbtx": 184.375,
+    "exc": 0.0,
+    "pbt": 184.375,
+    "pat": 140.154,
+    "eps": 21.22,
+    "cash": 1.609,
+    "oeq": 526.295,
+    "equity": 598.391,
+    "debt_nc": 7.279,
+    "debt_c": 198.326,
+    "debt": 205.605,
+    "shares": 7.2096,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 19:17:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670844_21052026071820_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159810_21052026191820_iXBRL_WEB.html",
+    "seq": 159810
+   }
+  }
+ },
+ "symbol": "SHANTIGOLD",
+ "name": "Shanti Gold International Limited"
+}

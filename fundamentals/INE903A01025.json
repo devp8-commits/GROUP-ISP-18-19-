@@ -1,0 +1,61 @@
+{
+ "isin": "INE903A01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.0287,
+    "face": 1.0,
+    "revenue": 6.0459,
+    "oi": 27.0255,
+    "fin": 0.1792,
+    "dep": 2.2023,
+    "pbtx": 19.2774,
+    "exc": 260.3576,
+    "pbt": 279.635,
+    "pat": 278.3704,
+    "eps": 21.79,
+    "cash": 3.0725,
+    "oeq": 750.6751,
+    "equity": 763.7038,
+    "debt_nc": 0.0,
+    "debt_c": 0.6579,
+    "debt": 0.6579,
+    "shares": 13.0287,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "13-Jul-2026 17:53:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1691633_13072026055323_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_174130_13072026175324_iXBRL_WEB.html",
+    "seq": 174130
+   },
+   "consolidated": {
+    "cap": 13.0275,
+    "face": 1.0,
+    "revenue": 239.649,
+    "oi": 42.6452,
+    "fin": 6.7976,
+    "dep": 15.4939,
+    "pbtx": 44.2464,
+    "exc": 177.3577,
+    "pbt": 221.6041,
+    "pat": 215.6485,
+    "eps": 16.88,
+    "cash": 29.2259,
+    "oeq": 676.542,
+    "equity": 696.7716,
+    "debt_nc": 0.0,
+    "debt_c": 7.9218,
+    "debt": 7.9218,
+    "shares": 13.0275,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 20:48:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674467_27052026084816_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162340_27052026204816_iXBRL_WEB.html",
+    "seq": 162340
+   }
+  }
+ },
+ "symbol": "JAYKAY",
+ "name": "Jaykay Enterprises Limited"
+}

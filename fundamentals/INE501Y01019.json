@@ -1,0 +1,35 @@
+{
+ "isin": "INE501Y01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.5,
+    "face": 10.0,
+    "revenue": 366.0004,
+    "oi": 0.7144,
+    "fin": 7.1027,
+    "dep": 8.853,
+    "pbtx": 25.942,
+    "exc": 0.0,
+    "pbt": 25.942,
+    "pat": 19.1183,
+    "eps": 18.21,
+    "cash": 0.5208,
+    "oeq": 146.414,
+    "equity": 156.914,
+    "debt_nc": 11.5131,
+    "debt_c": 38.3211,
+    "debt": 49.8342,
+    "shares": 1.05,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "12-Oct-2026 15:36:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1736069_12102026033634_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_200532_12102026153634_iXBRL_WEB.html",
+    "seq": 200532
+   }
+  }
+ },
+ "symbol": "SCPL",
+ "name": "Sheetal Cool Products Limited"
+}

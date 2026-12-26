@@ -1,0 +1,63 @@
+{
+ "isin": "INE557B01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.04,
+    "face": 10.0,
+    "revenue": 739.9911,
+    "oi": 0.4996,
+    "fin": 15.9683,
+    "dep": 34.0245,
+    "pbtx": 14.8235,
+    "exc": 0.1491,
+    "pbt": 14.9726,
+    "pat": 11.1894,
+    "eps": 6.59,
+    "cash": 2.9882,
+    "oeq": 216.7449,
+    "equity": 233.7849,
+    "debt_nc": 3.7814,
+    "debt_c": 75.9932,
+    "debt": 79.7746,
+    "shares": 1.704,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 15:13:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673009_26052026031316_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161222_26052026151316_iXBRL_WEB.html",
+    "seq": 161222
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.04,
+    "face": 10.0,
+    "revenue": 675.4805,
+    "oi": 0.2968,
+    "fin": 13.1588,
+    "dep": 32.7828,
+    "pbtx": 23.5675,
+    "exc": -2.6937,
+    "pbt": 20.8738,
+    "pat": 13.5612,
+    "eps": 7.92,
+    "cash": 3.3066,
+    "oeq": 205.5161,
+    "equity": 222.5561,
+    "debt_nc": 3.6546,
+    "debt_c": 70.7121,
+    "debt": 74.3667,
+    "shares": 1.704,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 16:29:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454647_28052025042911_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94864_28052025162912_iXBRL_WEB.html",
+    "seq": 94864
+   }
+  }
+ },
+ "symbol": "LIBERTSHOE",
+ "name": "Liberty Shoes Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE0A0S01010",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.2775,
+    "face": 10.0,
+    "revenue": 31.9356,
+    "oi": 0.7842,
+    "fin": 0.4074,
+    "dep": 0.9202,
+    "pbtx": 7.3903,
+    "exc": 0.0,
+    "pbt": 7.3903,
+    "pat": 5.574,
+    "eps": 5.42,
+    "cash": 0.0868,
+    "oeq": 11.2178,
+    "equity": 21.4953,
+    "debt_nc": 1.8781,
+    "debt_c": 1.7582,
+    "debt": 3.6363,
+    "shares": 1.0277,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 17:19:01",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448854_23052025051901_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93245_23052025171901_iXBRL_WEB.html",
+    "seq": 93245
+   },
+   "consolidated": {
+    "cap": 10.2775,
+    "face": 10.0,
+    "revenue": 76.1723,
+    "oi": 1.4019,
+    "fin": 0.4074,
+    "dep": 1.0482,
+    "pbtx": 25.6856,
+    "exc": 0.0,
+    "pbt": 25.6856,
+    "pat": 19.088,
+    "eps": 18.57,
+    "cash": 2.43,
+    "oeq": 39.1479,
+    "equity": 49.4269,
+    "debt_nc": 1.8813,
+    "debt_c": 1.7725,
+    "debt": 3.6538,
+    "shares": 1.0277,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 21:31:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1449585_23052025093117_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93431_23052025213117_iXBRL_WEB.html",
+    "seq": 93431
+   }
+  }
+ },
+ "symbol": "SIGMA",
+ "name": "Sigma Solve Limited"
+}

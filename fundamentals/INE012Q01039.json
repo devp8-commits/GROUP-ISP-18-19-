@@ -1,0 +1,61 @@
+{
+ "isin": "INE012Q01039",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.9947,
+    "face": 2.0,
+    "revenue": 291.0803,
+    "oi": 9.3334,
+    "fin": 2.819,
+    "dep": 6.0519,
+    "pbtx": 19.5074,
+    "exc": 0.0,
+    "pbt": 19.5074,
+    "pat": 14.4415,
+    "eps": 1.62,
+    "cash": 0.0325,
+    "oeq": 179.5138,
+    "equity": 197.5085,
+    "debt_nc": 3.5608,
+    "debt_c": 33.7684,
+    "debt": 37.3292,
+    "shares": 8.9974,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 19:17:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676462_29052026071925_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163936_29052026191925_iXBRL_WEB.html",
+    "seq": 163936
+   },
+   "consolidated": {
+    "cap": 17.9947,
+    "face": 2.0,
+    "revenue": 465.9214,
+    "oi": 17.341,
+    "fin": 7.2801,
+    "dep": 17.6808,
+    "pbtx": 32.6934,
+    "exc": 0.0,
+    "pbt": 32.6934,
+    "pat": 24.7618,
+    "eps": 2.77,
+    "cash": 1.7916,
+    "oeq": 182.1246,
+    "equity": 252.121,
+    "debt_nc": 18.3928,
+    "debt_c": 55.6008,
+    "debt": 73.9936,
+    "shares": 8.9974,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 20:16:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676640_29052026081848_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164061_29052026201848_iXBRL_WEB.html",
+    "seq": 164061
+   }
+  }
+ },
+ "symbol": "RNBDENIMS",
+ "name": "R&B Denims Limited"
+}

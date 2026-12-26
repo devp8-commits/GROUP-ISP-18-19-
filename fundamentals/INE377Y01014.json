@@ -1,0 +1,57 @@
+{
+ "isin": "INE377Y01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 8328.66,
+    "face": 10.0,
+    "revenue": 11147.2,
+    "oi": 3.09,
+    "fin": 6759.39,
+    "dep": 47.33,
+    "pbtx": 3333.16,
+    "exc": -13.14,
+    "pbt": 3320.02,
+    "pat": 2560.34,
+    "eps": 3.07,
+    "cash": 161.8,
+    "oeq": 14194.13,
+    "equity": 22522.79,
+    "shares": 832.866,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "04-May-2026 18:55:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1663390_04052026065555_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_155459_04052026185556_iXBRL_WEB.html",
+    "seq": 155459
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 8328.15,
+    "face": 10.0,
+    "revenue": 9575.61,
+    "oi": 0.35,
+    "fin": 5979.26,
+    "dep": 41.15,
+    "pbtx": 2770.23,
+    "exc": 0.0,
+    "pbt": 2770.23,
+    "pat": 2162.9,
+    "eps": 2.67,
+    "cash": 61.63,
+    "oeq": 11618.65,
+    "equity": 19946.8,
+    "shares": 832.815,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "08-May-2025 19:23:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1434240_08052025072308_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_89805_08052025192308_iXBRL_WEB.html",
+    "seq": 89805
+   }
+  }
+ },
+ "symbol": "BAJAJHFL",
+ "name": "Bajaj Housing Finance Limited"
+}

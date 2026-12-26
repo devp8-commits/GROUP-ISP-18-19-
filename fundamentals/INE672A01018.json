@@ -1,0 +1,55 @@
+{
+ "isin": "INE672A01018",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 50.6,
+    "face": 10.0,
+    "revenue": 368.35,
+    "oi": 1.13,
+    "fin": 0.1,
+    "dep": 1.61,
+    "pbtx": 330.68,
+    "exc": 0.0,
+    "pbt": 330.68,
+    "pat": 282.52,
+    "eps": 55.84,
+    "cash": 4.86,
+    "oeq": 30739.17,
+    "equity": 30789.77,
+    "shares": 5.06,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-Apr-2025 20:52:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1422046_21042025085240_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_85862_21042025205240_iXBRL_WEB.html",
+    "seq": 85862
+   },
+   "consolidated": {
+    "cap": 50.6,
+    "face": 10.0,
+    "revenue": 305.08,
+    "oi": 1.14,
+    "fin": 0.16,
+    "dep": 1.66,
+    "pbtx": 265.52,
+    "exc": 0.0,
+    "pbt": 265.52,
+    "pat": 312.09,
+    "eps": 61.68,
+    "cash": 8.08,
+    "oeq": 31040.17,
+    "equity": 31090.77,
+    "shares": 5.06,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-Apr-2025 20:56:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1422051_21042025085629_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_85864_21042025205630_iXBRL_WEB.html",
+    "seq": 85864
+   }
+  }
+ },
+ "symbol": "TATAINVEST",
+ "name": "Tata Investment Corporation Limited"
+}

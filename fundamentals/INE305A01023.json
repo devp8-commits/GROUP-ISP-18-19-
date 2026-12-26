@@ -1,0 +1,32 @@
+{
+ "isin": "INE305A01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 92.5954,
+    "face": 2.0,
+    "revenue": 273.6897,
+    "oi": 3.1452,
+    "fin": 93.1106,
+    "dep": 0.5587,
+    "pbtx": 155.7811,
+    "exc": 0.0,
+    "pbt": 155.7811,
+    "pat": 123.4633,
+    "eps": 2.67,
+    "cash": 51.233,
+    "oeq": 1222.5401,
+    "equity": 1315.1355,
+    "shares": 46.2977,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 20:51:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1666721_13052026085119_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_157345_13052026205119_iXBRL_WEB.html",
+    "seq": 157345
+   }
+  }
+ },
+ "symbol": "TFCILTD",
+ "name": "Tourism Finance Corporation of India Limited"
+}

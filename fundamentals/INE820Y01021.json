@@ -1,0 +1,63 @@
+{
+ "isin": "INE820Y01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 34.4487,
+    "face": 2.0,
+    "revenue": 182.3781,
+    "oi": 2.4181,
+    "fin": 0.7294,
+    "dep": 2.2063,
+    "pbtx": 5.7383,
+    "exc": 0.0,
+    "pbt": 5.7383,
+    "pat": 4.3219,
+    "eps": 0.25,
+    "cash": 0.419,
+    "oeq": 56.7428,
+    "equity": 91.1915,
+    "debt_nc": 1.54,
+    "debt_c": 16.2228,
+    "debt": 17.7628,
+    "shares": 17.2244,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 14:36:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674798_28052026023626_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162609_28052026143626_iXBRL_WEB.html",
+    "seq": 162609
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 34.4487,
+    "face": 2.0,
+    "revenue": 114.6919,
+    "oi": 2.069,
+    "fin": 0.3343,
+    "dep": 1.0935,
+    "pbtx": 4.3293,
+    "exc": 0.0,
+    "pbt": 4.3293,
+    "pat": 3.3721,
+    "eps": 0.2,
+    "cash": 6.8302,
+    "oeq": 53.6302,
+    "equity": 88.0789,
+    "debt_nc": 1.9397,
+    "debt_c": 0.0,
+    "debt": 1.9397,
+    "shares": 17.2244,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 18:46:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451348_26052025064657_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93904_26052025184657_iXBRL_WEB.html",
+    "seq": 93904
+   }
+  }
+ },
+ "symbol": "AJOONI",
+ "name": "Ajooni Biotech Limited"
+}

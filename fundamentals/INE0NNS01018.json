@@ -1,0 +1,63 @@
+{
+ "isin": "INE0NNS01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 2930.61,
+    "face": 10.0,
+    "revenue": 13641.81,
+    "oi": 86.0,
+    "fin": 486.64,
+    "dep": 1041.78,
+    "pbtx": 75.78,
+    "exc": 0.0,
+    "pbt": 75.78,
+    "pat": 58.72,
+    "eps": 0.2,
+    "cash": 8.87,
+    "oeq": 10242.59,
+    "equity": 13173.2,
+    "debt_nc": 2841.56,
+    "debt_c": 1760.38,
+    "debt": 4601.94,
+    "shares": 293.061,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:29:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676904_29052026092920_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164264_29052026212921_iXBRL_WEB.html",
+    "seq": 164264
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 2930.61,
+    "face": 10.0,
+    "revenue": 8503.05,
+    "oi": 71.51,
+    "fin": 651.94,
+    "dep": 953.04,
+    "pbtx": -3321.72,
+    "exc": 0.0,
+    "pbt": -3321.72,
+    "pat": -2373.78,
+    "eps": -8.1,
+    "cash": 7.04,
+    "oeq": 10183.87,
+    "equity": 13114.48,
+    "debt_nc": 3289.31,
+    "debt_c": 2608.33,
+    "debt": 5897.64,
+    "shares": 293.061,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 21:09:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453678_27052025090919_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94562_27052025210920_iXBRL_WEB.html",
+    "seq": 94562
+   }
+  }
+ },
+ "symbol": "NSLNISP",
+ "name": "NMDC Steel Limited"
+}

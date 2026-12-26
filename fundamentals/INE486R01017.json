@@ -1,0 +1,63 @@
+{
+ "isin": "INE486R01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 82.0548,
+    "face": 10.0,
+    "revenue": 472.547,
+    "oi": 5.9512,
+    "fin": 8.2404,
+    "dep": 27.0883,
+    "pbtx": 54.8055,
+    "exc": 0.0,
+    "pbt": 54.8055,
+    "pat": 42.2205,
+    "eps": 5.15,
+    "cash": 4.1332,
+    "oeq": 187.3732,
+    "equity": 269.428,
+    "debt_nc": 7.1639,
+    "debt_c": 8.946,
+    "debt": 16.1099,
+    "shares": 8.2055,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-May-2026 19:01:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668880_18052026070255_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158635_18052026190255_iXBRL_WEB.html",
+    "seq": 158635
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 82.0548,
+    "face": 10.0,
+    "revenue": 407.0914,
+    "oi": 8.4943,
+    "fin": 3.4715,
+    "dep": 19.03,
+    "pbtx": 69.3456,
+    "exc": 0.0,
+    "pbt": 69.3456,
+    "pat": 49.9217,
+    "eps": 6.08,
+    "cash": 1.6588,
+    "oeq": 165.7958,
+    "equity": 247.8506,
+    "debt_nc": 5.53,
+    "debt_c": 7.7689,
+    "debt": 13.2989,
+    "shares": 8.2055,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 18:43:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1449105_23052025064307_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93313_23052025184307_iXBRL_WEB.html",
+    "seq": 93313
+   }
+  }
+ },
+ "symbol": "GPTHEALTH",
+ "name": "GPT Healthcare Limited"
+}

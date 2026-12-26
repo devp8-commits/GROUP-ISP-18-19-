@@ -1,0 +1,63 @@
+{
+ "isin": "INE875G01048",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 144.1472,
+    "face": 1.0,
+    "revenue": 2871.8738,
+    "oi": 14.1994,
+    "fin": 17.6614,
+    "dep": 44.2052,
+    "pbtx": 42.2557,
+    "exc": 0.0,
+    "pbt": 42.2557,
+    "pat": 33.1284,
+    "eps": 0.23,
+    "cash": 3.544,
+    "oeq": 507.0361,
+    "equity": 651.1833,
+    "debt_nc": 49.902,
+    "debt_c": 67.4371,
+    "debt": 117.3391,
+    "shares": 144.1472,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 19:56:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675308_28052026075608_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163054_28052026195608_iXBRL_WEB.html",
+    "seq": 163054
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 144.1472,
+    "face": 1.0,
+    "revenue": 3546.6756,
+    "oi": 7.6269,
+    "fin": 36.742,
+    "dep": 53.2092,
+    "pbtx": 45.884,
+    "exc": 0.0,
+    "pbt": 45.884,
+    "pat": 33.4803,
+    "eps": 0.23,
+    "cash": 2.513,
+    "oeq": 474.6738,
+    "equity": 618.821,
+    "debt_nc": 63.3192,
+    "debt_c": 185.2955,
+    "debt": 248.6147,
+    "shares": 144.1472,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 19:06:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1449208_23052025070620_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93339_23052025190620_iXBRL_WEB.html",
+    "seq": 93339
+   }
+  }
+ },
+ "symbol": "NDL",
+ "name": "Nandan Denim Limited"
+}

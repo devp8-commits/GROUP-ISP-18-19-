@@ -1,0 +1,61 @@
+{
+ "isin": "IN9175A01010",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 138.22,
+    "face": 2.0,
+    "revenue": 3259.02,
+    "oi": 17.35,
+    "fin": 291.69,
+    "dep": 159.01,
+    "pbtx": 37.64,
+    "exc": 0.0,
+    "pbt": 37.64,
+    "pat": 24.72,
+    "eps": 0.36,
+    "cash": 26.63,
+    "oeq": 4842.55,
+    "equity": 4980.77,
+    "debt_nc": 687.75,
+    "debt_c": 1692.69,
+    "debt": 2380.44,
+    "shares": 69.11,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 16:57:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448791_23052025045702_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93231_23052025165702_iXBRL_WEB.html",
+    "seq": 93231
+   },
+   "consolidated": {
+    "cap": 138.22,
+    "face": 2.0,
+    "revenue": 5779.34,
+    "oi": 13.9,
+    "fin": 432.93,
+    "dep": 253.15,
+    "pbtx": 42.72,
+    "exc": 0.0,
+    "pbt": 42.72,
+    "pat": 21.93,
+    "eps": 0.98,
+    "cash": 80.36,
+    "oeq": 5481.95,
+    "equity": 5759.71,
+    "debt_nc": 1282.3,
+    "debt_c": 2491.07,
+    "debt": 3773.37,
+    "shares": 69.11,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-Jun-2025 12:30:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1462032_02062025123050_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97578_02062025123050_iXBRL_WEB.html",
+    "seq": 97578
+   }
+  }
+ },
+ "symbol": "JISLDVREQS",
+ "name": "Jain Irrigation Systems Limited"
+}

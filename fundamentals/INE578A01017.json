@@ -1,0 +1,63 @@
+{
+ "isin": "INE578A01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 226.62,
+    "face": 10.0,
+    "revenue": 2329.59,
+    "oi": 31.68,
+    "fin": 17.76,
+    "dep": 109.03,
+    "pbtx": 191.79,
+    "exc": -8.04,
+    "pbt": 183.75,
+    "pat": 133.97,
+    "eps": 5.91,
+    "cash": 67.49,
+    "oeq": 1145.23,
+    "equity": 1371.85,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 22.662,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 17:16:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672425_25052026051802_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160830_25052026171802_iXBRL_WEB.html",
+    "seq": 160830
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 226.62,
+    "face": 10.0,
+    "revenue": 2148.88,
+    "oi": 45.47,
+    "fin": 29.29,
+    "dep": 109.79,
+    "pbtx": 145.81,
+    "exc": 0.0,
+    "pbt": 145.81,
+    "pat": 106.75,
+    "eps": 4.71,
+    "cash": 453.58,
+    "oeq": 1168.56,
+    "equity": 1395.18,
+    "debt_nc": 0.0,
+    "debt_c": 64.87,
+    "debt": 64.87,
+    "shares": 22.662,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 17:19:51",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454797_28052025051951_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94938_28052025171951_iXBRL_WEB.html",
+    "seq": 94938
+   }
+  }
+ },
+ "symbol": "HEIDELBERG",
+ "name": "HeidelbergCement India Limited"
+}

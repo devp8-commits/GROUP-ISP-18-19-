@@ -1,0 +1,56 @@
+{
+ "isin": "INE803H01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 29.845,
+    "face": 10.0,
+    "revenue": 648.8039,
+    "oi": 4.9921,
+    "fin": 8.4852,
+    "dep": 17.7819,
+    "pbtx": 59.5445,
+    "exc": 0.0,
+    "pbt": 59.5445,
+    "pat": 44.143,
+    "eps": 14.79,
+    "cash": 0.6003,
+    "oeq": 465.1891,
+    "equity": 495.0341,
+    "debt_nc": 92.7045,
+    "debt_c": 90.6935,
+    "debt": 183.398,
+    "shares": 2.9845,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 16:05:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674898_28052026040516_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162697_28052026160516_iXBRL_WEB.html",
+    "seq": 162697
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 29.845,
+    "face": 10.0,
+    "revenue": 659.2304,
+    "oi": 4.4828,
+    "fin": 4.1189,
+    "dep": 17.0491,
+    "exc": 0.0,
+    "pbt": 90.4256,
+    "eps": 22.56,
+    "cash": 1.2999,
+    "shares": 2.9845,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-May-2025 17:41:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1450164_24052025054115_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_93585_24052025174115_iXBRL_WEB.html",
+    "seq": 93585
+   }
+  }
+ },
+ "symbol": "RUCHIRA",
+ "name": "Ruchira Papers Limited"
+}

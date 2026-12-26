@@ -1,0 +1,63 @@
+{
+ "isin": "INE276C01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 60.9363,
+    "face": 10.0,
+    "revenue": 383.7275,
+    "oi": 19.4684,
+    "fin": 0.467,
+    "dep": 17.0421,
+    "pbtx": 120.8246,
+    "exc": -3.7538,
+    "pbt": 117.0708,
+    "pat": 87.1741,
+    "eps": 14.31,
+    "cash": 4.5635,
+    "oeq": 541.4739,
+    "equity": 602.4102,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 6.0936,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 20:19:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671693_22052026081914_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160355_22052026201914_iXBRL_WEB.html",
+    "seq": 160355
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 60.9363,
+    "face": 10.0,
+    "revenue": 408.24,
+    "oi": 18.6956,
+    "fin": 0.4187,
+    "dep": 17.1871,
+    "pbtx": 127.4787,
+    "exc": -4.1933,
+    "pbt": 123.2854,
+    "pat": 91.8474,
+    "eps": 15.07,
+    "cash": 6.0136,
+    "oeq": 475.56,
+    "equity": 536.4963,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 6.0936,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2025 20:00:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1441640_16052025080005_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91516_16052025200005_iXBRL_WEB.html",
+    "seq": 91516
+   }
+  }
+ },
+ "symbol": "EIHAHOTELS",
+ "name": "EIH Associated Hotels Limited"
+}

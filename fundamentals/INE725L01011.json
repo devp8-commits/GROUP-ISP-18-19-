@@ -1,0 +1,63 @@
+{
+ "isin": "INE725L01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.5699,
+    "face": 10.0,
+    "revenue": 9.7583,
+    "oi": 3.2953,
+    "fin": 0.1616,
+    "dep": 2.0202,
+    "pbtx": -1.7503,
+    "exc": 0.8143,
+    "pbt": -0.936,
+    "pat": 1.0493,
+    "eps": 0.91,
+    "cash": 0.1057,
+    "oeq": 29.2554,
+    "equity": 40.8253,
+    "debt_nc": 0.5541,
+    "debt_c": 0.2373,
+    "debt": 0.7914,
+    "shares": 1.157,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 15:12:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674832_28052026031218_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162640_28052026151218_iXBRL_WEB.html",
+    "seq": 162640
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.5699,
+    "face": 10.0,
+    "revenue": 8.7027,
+    "oi": 2.7377,
+    "fin": 0.1495,
+    "dep": 1.8937,
+    "pbtx": 1.3069,
+    "exc": 0.2573,
+    "pbt": 1.5642,
+    "pat": 1.5596,
+    "eps": 1.35,
+    "cash": 0.5773,
+    "oeq": 28.4095,
+    "equity": 39.9794,
+    "debt_nc": 0.7917,
+    "debt_c": 0.2469,
+    "debt": 1.0386,
+    "shares": 1.157,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 17:36:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1452949_27052025053604_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94342_27052025173605_iXBRL_WEB.html",
+    "seq": 94342
+   }
+  }
+ },
+ "symbol": "KARMAENG",
+ "name": "Karma Energy Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INE906O01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.5725,
+    "face": 1.0,
+    "revenue": 572.821,
+    "oi": 8.3557,
+    "fin": 4.5889,
+    "dep": 0.9643,
+    "pbtx": 29.1334,
+    "exc": 0.0,
+    "pbt": 29.1334,
+    "pat": 21.5151,
+    "eps": 2.05,
+    "cash": 1.2644,
+    "oeq": 149.4074,
+    "equity": 159.9799,
+    "debt_nc": 0.4907,
+    "debt_c": 49.7912,
+    "debt": 50.2819,
+    "shares": 10.5725,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Sep-2026 15:34:33",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1731069_30092026033431_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_199042_30092026153432_iXBRL_WEB.html",
+    "seq": 199042
+   }
+  }
+ },
+ "symbol": "TIGERLOGS",
+ "name": "Tiger Logistics (India) Limited"
+}

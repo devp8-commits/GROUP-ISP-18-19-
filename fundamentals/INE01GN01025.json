@@ -1,0 +1,63 @@
+{
+ "isin": "INE01GN01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 38.0663,
+    "face": 2.0,
+    "revenue": 190.8694,
+    "oi": 0.3074,
+    "fin": 2.6678,
+    "dep": 4.6608,
+    "pbtx": 22.1102,
+    "exc": 0.0,
+    "pbt": 22.1102,
+    "pat": 16.1924,
+    "eps": 0.85,
+    "cash": 0.1775,
+    "oeq": 103.693,
+    "equity": 141.7593,
+    "debt_nc": 0.0,
+    "debt_c": 20.0614,
+    "debt": 20.0614,
+    "shares": 19.0331,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 16:34:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665515_11052026043400_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156646_11052026163400_iXBRL_WEB.html",
+    "seq": 156646
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.3141,
+    "face": 2.0,
+    "revenue": 146.2733,
+    "oi": 0.306,
+    "fin": 4.2011,
+    "dep": 6.298,
+    "pbtx": 17.8155,
+    "exc": 0.0,
+    "pbt": 17.8155,
+    "pat": 13.1223,
+    "eps": 1.61,
+    "cash": 0.076,
+    "oeq": 65.9699,
+    "equity": 82.284,
+    "debt_nc": 0.0,
+    "debt_c": 37.516,
+    "debt": 37.516,
+    "shares": 8.157,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2025 18:07:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440016_15052025060729_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91087_15052025180729_iXBRL_WEB.html",
+    "seq": 91087
+   }
+  }
+ },
+ "symbol": "IRISDOREME",
+ "name": "Iris Clothings Limited"
+}

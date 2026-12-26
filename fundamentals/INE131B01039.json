@@ -1,0 +1,63 @@
+{
+ "isin": "INE131B01039",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.89,
+    "face": 1.0,
+    "revenue": 2702.16,
+    "oi": 46.2,
+    "fin": 21.52,
+    "dep": 157.2,
+    "pbtx": 241.46,
+    "exc": 0.0,
+    "pbt": 241.46,
+    "pat": 179.27,
+    "eps": 7.2,
+    "cash": 17.69,
+    "oeq": 2181.47,
+    "equity": 2206.36,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 24.89,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 19:32:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675255_28052026073253_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163012_28052026193253_iXBRL_WEB.html",
+    "seq": 163012
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.89,
+    "face": 1.0,
+    "revenue": 2789.61,
+    "oi": 26.96,
+    "fin": 20.66,
+    "dep": 158.43,
+    "pbtx": 229.87,
+    "exc": 0.0,
+    "pbt": 229.87,
+    "pat": 170.33,
+    "eps": 6.84,
+    "cash": 22.37,
+    "oeq": 2073.18,
+    "equity": 2098.07,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 24.89,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 18:08:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436453_12052025060838_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90297_12052025180838_iXBRL_WEB.html",
+    "seq": 90297
+   }
+  }
+ },
+ "symbol": "RELAXO",
+ "name": "Relaxo Footwears Limited"
+}

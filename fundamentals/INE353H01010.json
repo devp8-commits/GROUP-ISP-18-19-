@@ -1,0 +1,63 @@
+{
+ "isin": "INE353H01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 27.2243,
+    "face": 10.0,
+    "revenue": 101.5075,
+    "oi": 0.7471,
+    "fin": 0.7463,
+    "dep": 0.9482,
+    "pbtx": -0.1273,
+    "exc": 0.0,
+    "pbt": -0.1273,
+    "pat": -0.2155,
+    "eps": -0.08,
+    "cash": 0.306,
+    "oeq": -1.2055,
+    "equity": 26.0188,
+    "debt_nc": 12.573,
+    "debt_c": 0.0,
+    "debt": 12.573,
+    "shares": 2.7224,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 14:51:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675808_29052026025117_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163442_29052026145117_iXBRL_WEB.html",
+    "seq": 163442
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 27.2243,
+    "face": 10.0,
+    "revenue": 110.1955,
+    "oi": 0.5296,
+    "fin": 1.0244,
+    "dep": 1.1529,
+    "pbtx": -0.5677,
+    "exc": 0.0,
+    "pbt": -0.5677,
+    "pat": -0.6567,
+    "eps": -0.24,
+    "cash": 0.2152,
+    "oeq": -0.9898,
+    "equity": 26.2345,
+    "debt_nc": 14.823,
+    "debt_c": 0.0,
+    "debt": 14.823,
+    "shares": 2.7224,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 14:41:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456516_29052025024122_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95556_29052025144122_iXBRL_WEB.html",
+    "seq": 95556
+   }
+  }
+ },
+ "symbol": "SGL",
+ "name": "STL Global Limited"
+}

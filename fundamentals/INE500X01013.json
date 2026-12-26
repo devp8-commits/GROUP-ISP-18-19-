@@ -1,0 +1,63 @@
+{
+ "isin": "INE500X01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.7907,
+    "face": 10.0,
+    "revenue": 61.8756,
+    "oi": 12.5097,
+    "fin": 4.0362,
+    "dep": 6.5762,
+    "pbtx": 0.9004,
+    "exc": 0.0,
+    "pbt": 0.9004,
+    "pat": 1.0417,
+    "eps": 0.51,
+    "cash": 0.0152,
+    "oeq": -2.5496,
+    "equity": 18.2411,
+    "debt_nc": 35.3583,
+    "debt_c": 20.2932,
+    "debt": 55.6515,
+    "shares": 2.0791,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 20:31:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677930_30052026083115_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165058_30052026203115_iXBRL_WEB.html",
+    "seq": 165058
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 20.1907,
+    "face": 10.0,
+    "revenue": 75.2503,
+    "oi": 0.2917,
+    "fin": 4.2632,
+    "dep": 8.1085,
+    "pbtx": -5.4708,
+    "exc": 0.0,
+    "pbt": -5.4708,
+    "pat": -5.0314,
+    "eps": -2.49,
+    "cash": 0.1109,
+    "oeq": -15.8278,
+    "equity": 4.3629,
+    "debt_nc": 40.9893,
+    "debt_c": 24.0737,
+    "debt": 65.063,
+    "shares": 2.0191,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 16:47:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459292_30052025044725_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96649_30052025164726_iXBRL_WEB.html",
+    "seq": 96649
+   }
+  }
+ },
+ "symbol": "LEXUS",
+ "name": "Lexus Granito (India) Limited"
+}

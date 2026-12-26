@@ -1,0 +1,61 @@
+{
+ "isin": "INE078V01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 362.33,
+    "face": 10.0,
+    "revenue": 4803.433,
+    "oi": 58.433,
+    "fin": 160.404,
+    "dep": 161.991,
+    "pbtx": 652.106,
+    "exc": -5.615,
+    "pbt": 646.491,
+    "pat": 469.058,
+    "eps": 13.65,
+    "cash": 9.907,
+    "oeq": 2810.599,
+    "equity": 3172.929,
+    "debt_nc": 0.0,
+    "debt_c": 100.073,
+    "debt": 100.073,
+    "shares": 36.233,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-Jul-2026 16:51:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1702088_27072026045105_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178602_27072026165105_iXBRL_WEB.html",
+    "seq": 178602
+   },
+   "consolidated": {
+    "cap": 362.33,
+    "face": 10.0,
+    "revenue": 4802.251,
+    "oi": 58.527,
+    "fin": 160.56,
+    "dep": 162.01,
+    "pbtx": 652.577,
+    "exc": -5.616,
+    "pbt": 646.961,
+    "pat": 470.421,
+    "eps": 13.68,
+    "cash": 35.773,
+    "oeq": 2805.43,
+    "equity": 3167.76,
+    "debt_nc": 0.0,
+    "debt_c": 100.073,
+    "debt": 100.073,
+    "shares": 36.233,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-Jul-2026 16:50:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1702081_27072026045019_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178597_27072026165019_iXBRL_WEB.html",
+    "seq": 178597
+   }
+  }
+ },
+ "symbol": "VIKRAMSOLR",
+ "name": "Vikram Solar Limited"
+}

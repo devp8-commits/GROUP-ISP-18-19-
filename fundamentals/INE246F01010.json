@@ -1,0 +1,61 @@
+{
+ "isin": "INE246F01010",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 564.2114,
+    "face": 10.0,
+    "revenue": 1110.7906,
+    "oi": 404.1085,
+    "fin": 8.4814,
+    "dep": 203.5276,
+    "pbtx": 1003.2792,
+    "exc": 0.0,
+    "pbt": 1003.2792,
+    "pat": 807.6222,
+    "eps": 14.31,
+    "cash": 40.9095,
+    "oeq": 10219.0942,
+    "equity": 10783.3056,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 56.4211,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 18:57:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447533_22052025065703_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92906_22052025185703_iXBRL_WEB.html",
+    "seq": 92906
+   },
+   "consolidated": {
+    "cap": 564.2114,
+    "face": 10.0,
+    "revenue": 18068.1311,
+    "oi": 349.9724,
+    "fin": 37.3685,
+    "dep": 708.8667,
+    "pbtx": 2294.7103,
+    "exc": 0.0,
+    "pbt": 2294.7103,
+    "pat": 1637.4004,
+    "eps": 19.69,
+    "cash": 367.7719,
+    "oeq": 11081.5639,
+    "equity": 15555.1574,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 56.4211,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 18:58:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447544_22052025065824_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92908_22052025185825_iXBRL_WEB.html",
+    "seq": 92908
+   }
+  }
+ },
+ "symbol": "GSPL",
+ "name": "Gujarat State Petronet Limited"
+}

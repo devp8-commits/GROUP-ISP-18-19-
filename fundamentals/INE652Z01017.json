@@ -1,0 +1,35 @@
+{
+ "isin": "INE652Z01017",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.3111,
+    "face": 10.0,
+    "revenue": 78.3248,
+    "oi": 4.6003,
+    "fin": 1.5976,
+    "dep": 3.9203,
+    "pbtx": 4.1808,
+    "exc": -0.1653,
+    "pbt": 4.0155,
+    "pat": 3.0422,
+    "eps": 2.84,
+    "cash": 30.2993,
+    "oeq": 71.7134,
+    "equity": 85.0245,
+    "debt_nc": 5.6225,
+    "debt_c": 14.2804,
+    "debt": 19.9029,
+    "shares": 1.3311,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 21:36:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453726_27052025093650_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94584_27052025213650_iXBRL_WEB.html",
+    "seq": 94584
+   }
+  }
+ },
+ "symbol": "AVROIND",
+ "name": "AVRO INDIA LIMITED"
+}

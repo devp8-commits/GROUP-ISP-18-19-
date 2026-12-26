@@ -1,0 +1,63 @@
+{
+ "isin": "INE319Z01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.995,
+    "face": 10.0,
+    "revenue": 24.7738,
+    "oi": 0.5212,
+    "fin": 1.3433,
+    "dep": 1.6318,
+    "pbtx": -1.2245,
+    "exc": 0.0,
+    "pbt": -1.2245,
+    "pat": -0.6002,
+    "eps": -0.02,
+    "cash": 1.9268,
+    "oeq": -114.4295,
+    "equity": -89.4345,
+    "debt_nc": 14.1392,
+    "debt_c": 76.2458,
+    "debt": 90.385,
+    "shares": 2.4995,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "04-Sep-2026 16:41:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1721396_04092026044108_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_192039_04092026164108_iXBRL_WEB.html",
+    "seq": 192039
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.995,
+    "face": 10.0,
+    "revenue": 16.8188,
+    "oi": 0.6042,
+    "fin": 1.4493,
+    "dep": 1.7724,
+    "pbtx": -8.6106,
+    "exc": -0.8863,
+    "pbt": -9.4969,
+    "pat": -11.8099,
+    "eps": -0.47,
+    "cash": 2.187,
+    "oeq": -113.8945,
+    "equity": -88.8995,
+    "debt_nc": 13.0069,
+    "debt_c": 76.662,
+    "debt": 89.6689,
+    "shares": 2.4995,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-Nov-2025 12:19:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1567654_07112025121957_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_125040_07112025121957_iXBRL_WEB.html",
+    "seq": 125040
+   }
+  }
+ },
+ "symbol": "SUPREMEENG",
+ "name": "Supreme Engineering Limited"
+}

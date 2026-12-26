@@ -1,0 +1,63 @@
+{
+ "isin": "INE628A01036",
+ "years": {
+  "2026-03-31": {
+   "consolidated": {
+    "cap": 169.0,
+    "face": 2.0,
+    "revenue": 51839.0,
+    "oi": 663.0,
+    "fin": 3401.0,
+    "dep": 3244.0,
+    "pbtx": 3290.0,
+    "exc": 61.0,
+    "pbt": 3351.0,
+    "pat": 2220.0,
+    "eps": 22.32,
+    "cash": 5975.0,
+    "oeq": 34527.0,
+    "equity": 41269.0,
+    "debt_nc": 15535.0,
+    "debt_c": 6511.0,
+    "debt": 22046.0,
+    "shares": 84.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "17-Jul-2026 10:13:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1694752_17072026101312_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_175267_17072026101312_iXBRL_WEB.html",
+    "seq": 175267
+   }
+  },
+  "2025-03-31": {
+   "consolidated": {
+    "cap": 159.0,
+    "face": 2.0,
+    "revenue": 46637.0,
+    "oi": 486.0,
+    "fin": 3627.0,
+    "dep": 2750.0,
+    "pbtx": 1709.0,
+    "exc": -408.0,
+    "pbt": 1301.0,
+    "pat": 820.0,
+    "eps": 9.85,
+    "cash": 9478.0,
+    "oeq": 29054.0,
+    "equity": 37826.0,
+    "debt_nc": 18263.0,
+    "debt_c": 5451.0,
+    "debt": 23714.0,
+    "shares": 79.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 19:15:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436589_12052025071522_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90328_12052025191522_iXBRL_WEB.html",
+    "seq": 90328
+   }
+  }
+ },
+ "symbol": "UPL",
+ "name": "UPL Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE0FRK01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 100.176,
+    "face": 1.0,
+    "revenue": 489.5445,
+    "oi": 6.2924,
+    "fin": 6.0392,
+    "dep": 1.8527,
+    "pbtx": 85.3898,
+    "exc": -0.3025,
+    "pbt": 85.0873,
+    "pat": 63.7077,
+    "eps": 0.65,
+    "cash": 15.7119,
+    "oeq": 398.8971,
+    "equity": 499.0731,
+    "debt_nc": 0.216,
+    "debt_c": 37.4376,
+    "debt": 37.6536,
+    "shares": 100.176,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 18:58:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671574_22052026065814_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160289_22052026185814_iXBRL_WEB.html",
+    "seq": 160289
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 98.446,
+    "face": 1.0,
+    "revenue": 462.1115,
+    "oi": 0.7391,
+    "fin": 7.7562,
+    "dep": 1.9952,
+    "pbtx": 59.4028,
+    "exc": 0.0,
+    "pbt": 59.4028,
+    "pat": 43.1711,
+    "eps": 0.44,
+    "cash": 7.0328,
+    "oeq": 315.0715,
+    "equity": 413.5175,
+    "debt_nc": 0.4637,
+    "debt_c": 70.6795,
+    "debt": 71.1432,
+    "shares": 98.446,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 18:20:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1445965_21052025062030_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92515_21052025182030_iXBRL_WEB.html",
+    "seq": 92515
+   }
+  }
+ },
+ "symbol": "MOTISONS",
+ "name": "Motisons Jewellers Limited"
+}

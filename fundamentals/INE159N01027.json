@@ -1,0 +1,57 @@
+{
+ "isin": "INE159N01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.25,
+    "face": 1.0,
+    "revenue": 5.0817,
+    "oi": 0.1582,
+    "fin": 0.5244,
+    "dep": 0.3265,
+    "pbtx": 2.6411,
+    "exc": 0.0,
+    "pbt": 2.6411,
+    "pat": 1.9746,
+    "eps": 0.14,
+    "cash": 0.4367,
+    "oeq": 9.1129,
+    "equity": 23.3629,
+    "shares": 14.25,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 19:25:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1664180_06052026072559_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_155857_06052026192559_iXBRL_WEB.html",
+    "seq": 155857
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.25,
+    "face": 1.0,
+    "revenue": 2.3251,
+    "oi": 0.6041,
+    "fin": 0.465,
+    "dep": 0.3498,
+    "pbtx": 0.2166,
+    "exc": 0.0,
+    "pbt": 0.2166,
+    "pat": 0.1687,
+    "eps": 0.01,
+    "cash": 0.4091,
+    "oeq": 7.1383,
+    "equity": 21.3883,
+    "shares": 14.25,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-Apr-2025 20:01:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1414229_14042025080139_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_84905_14042025200139_iXBRL_WEB.html",
+    "seq": 84905
+   }
+  }
+ },
+ "symbol": "VIJIFIN",
+ "name": "Viji Finance Limited"
+}

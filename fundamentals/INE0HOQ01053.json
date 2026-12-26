@@ -1,0 +1,61 @@
+{
+ "isin": "INE0HOQ01053",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 1247.806,
+    "face": 2.0,
+    "revenue": 3059.025,
+    "oi": 273.725,
+    "fin": 2.658,
+    "dep": 25.556,
+    "pbtx": 2181.17,
+    "exc": 0.0,
+    "pbt": 2181.17,
+    "pat": 1629.737,
+    "eps": 2.72,
+    "cash": 527.921,
+    "oeq": 7111.221,
+    "equity": 8359.027,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 623.903,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-Apr-2026 11:20:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1655790_21042026113156_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_151740_21042026113156_iXBRL_WEB.html",
+    "seq": 151740
+   },
+   "consolidated": {
+    "cap": 1247.806,
+    "face": 2.0,
+    "revenue": 4644.579,
+    "oi": 171.297,
+    "fin": 45.943,
+    "dep": 47.872,
+    "pbtx": 2823.882,
+    "exc": 0.0,
+    "pbt": 2823.882,
+    "pat": 2083.0,
+    "eps": 3.47,
+    "cash": 1165.467,
+    "oeq": 8403.549,
+    "equity": 9651.355,
+    "debt_nc": 14.549,
+    "debt_c": 209.462,
+    "debt": 224.011,
+    "shares": 623.903,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-Apr-2026 11:20:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1655791_21042026113201_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_151741_21042026113201_iXBRL_WEB.html",
+    "seq": 151741
+   }
+  }
+ },
+ "symbol": "GROWW",
+ "name": "Billionbrains Garage Ventures Limited"
+}

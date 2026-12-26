@@ -1,0 +1,63 @@
+{
+ "isin": "INE00IN01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 33.107,
+    "face": 10.0,
+    "revenue": 1607.424,
+    "oi": -8.377,
+    "fin": 27.243,
+    "dep": 79.532,
+    "pbtx": 50.983,
+    "exc": 0.0,
+    "pbt": 50.983,
+    "pat": 41.991,
+    "eps": 12.69,
+    "cash": 21.952,
+    "oeq": 471.135,
+    "equity": 504.242,
+    "debt_nc": 1.581,
+    "debt_c": 0.836,
+    "debt": 2.417,
+    "shares": 3.3107,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 19:05:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666130_12052026070508_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157000_12052026190508_iXBRL_WEB.html",
+    "seq": 157000
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 33.076,
+    "face": 10.0,
+    "revenue": 1449.817,
+    "oi": 0.391,
+    "fin": 31.039,
+    "dep": 71.235,
+    "pbtx": 48.788,
+    "exc": 0.0,
+    "pbt": 48.788,
+    "pat": 38.505,
+    "eps": 11.65,
+    "cash": 2.764,
+    "oeq": 437.759,
+    "equity": 470.835,
+    "debt_nc": 0.0,
+    "debt_c": 179.539,
+    "debt": 179.539,
+    "shares": 3.3076,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 18:45:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1446056_21052025064558_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92546_21052025184558_iXBRL_WEB.html",
+    "seq": 92546
+   }
+  }
+ },
+ "symbol": "STOVEKRAFT",
+ "name": "Stove Kraft Limited"
+}

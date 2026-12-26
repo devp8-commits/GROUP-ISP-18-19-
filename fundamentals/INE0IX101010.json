@@ -1,0 +1,63 @@
+{
+ "isin": "INE0IX101010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.2,
+    "face": 2.0,
+    "revenue": 924.77,
+    "oi": 27.96,
+    "fin": 12.45,
+    "dep": 22.95,
+    "pbtx": 366.55,
+    "exc": -3.01,
+    "pbt": 363.54,
+    "pat": 271.37,
+    "eps": 48.47,
+    "cash": 56.85,
+    "oeq": 1724.77,
+    "equity": 1735.97,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 5.6,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "31-Aug-2026 15:43:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1719344_31082026034318_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_190679_31082026154318_iXBRL_WEB.html",
+    "seq": 190679
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.2,
+    "face": 2.0,
+    "revenue": 708.35,
+    "oi": 46.34,
+    "fin": 12.08,
+    "dep": 13.92,
+    "pbtx": 295.34,
+    "exc": 0.0,
+    "pbt": 295.34,
+    "pat": 221.81,
+    "eps": 39.62,
+    "cash": 37.66,
+    "oeq": 1497.02,
+    "equity": 1508.22,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 5.6,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-May-2025 19:16:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1442382_17052025071620_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91707_17052025191620_iXBRL_WEB.html",
+    "seq": 91707
+   }
+  }
+ },
+ "symbol": "DATAPATTNS",
+ "name": "Data Patterns (India) Limited"
+}

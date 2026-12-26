@@ -1,0 +1,63 @@
+{
+ "isin": "INE085J01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 31.08,
+    "face": 10.0,
+    "revenue": 8499.33,
+    "oi": 14.42,
+    "fin": 67.66,
+    "dep": 40.21,
+    "pbtx": 471.25,
+    "exc": -2.38,
+    "pbt": 468.87,
+    "pat": 351.65,
+    "eps": 113.14,
+    "cash": 124.18,
+    "oeq": 1384.92,
+    "equity": 1416.0,
+    "debt_nc": 51.41,
+    "debt_c": 774.16,
+    "debt": 825.57,
+    "shares": 3.108,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2026 16:07:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667682_15052026040720_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157928_15052026160720_iXBRL_WEB.html",
+    "seq": 157928
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 31.08,
+    "face": 10.0,
+    "revenue": 4910.58,
+    "oi": 5.72,
+    "fin": 41.07,
+    "dep": 23.69,
+    "pbtx": 159.92,
+    "exc": 0.0,
+    "pbt": 159.92,
+    "pat": 118.71,
+    "eps": 42.0,
+    "cash": 88.56,
+    "oeq": 1071.27,
+    "equity": 1102.35,
+    "debt_nc": 71.98,
+    "debt_c": 678.6,
+    "debt": 750.58,
+    "shares": 3.108,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2025 19:34:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440262_15052025073437_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91147_15052025193438_iXBRL_WEB.html",
+    "seq": 91147
+   }
+  }
+ },
+ "symbol": "THANGAMAYL",
+ "name": "Thangamayil Jewellery Limited"
+}

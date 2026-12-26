@@ -1,0 +1,47 @@
+{
+ "isin": "INE219Y01018",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.98,
+    "face": 10.0,
+    "revenue": 130.3421,
+    "oi": 0.6615,
+    "fin": 1.7785,
+    "dep": 2.4498,
+    "exc": 0.0,
+    "pbt": 32.1363,
+    "eps": 9.95,
+    "cash": 0.2564,
+    "shares": 2.498,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 10:04:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1438084_14052025100402_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_90640_14052025100402_iXBRL_WEB.html",
+    "seq": 90640
+   },
+   "consolidated": {
+    "cap": 24.98,
+    "face": 10.0,
+    "revenue": 131.191,
+    "oi": 0.7294,
+    "fin": 1.7788,
+    "dep": 2.5162,
+    "exc": 0.0,
+    "pbt": 32.3436,
+    "eps": 10.01,
+    "cash": 0.3459,
+    "shares": 2.498,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 10:04:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1438085_14052025100421_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_90641_14052025100421_iXBRL_WEB.html",
+    "seq": 90641
+   }
+  }
+ },
+ "symbol": "RMDRIP",
+ "name": "R M Drip and Sprinklers Systems Limited"
+}

@@ -1,0 +1,57 @@
+{
+ "isin": "INE477A01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 26.6331,
+    "face": 2.0,
+    "revenue": 4216.2653,
+    "oi": 1.9765,
+    "fin": 2563.2288,
+    "dep": 16.6875,
+    "pbtx": 1303.5652,
+    "exc": 0.0,
+    "pbt": 1303.5652,
+    "pat": 1085.7523,
+    "eps": 81.54,
+    "cash": 1.3604,
+    "oeq": 5953.7714,
+    "equity": 5980.4045,
+    "shares": 13.3165,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-Apr-2026 21:48:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1658760_24042026094816_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_152815_24042026214816_iXBRL_WEB.html",
+    "seq": 152815
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 26.6331,
+    "face": 2.0,
+    "revenue": 3878.2584,
+    "oi": 1.3595,
+    "fin": 2488.1571,
+    "dep": 12.8681,
+    "pbtx": 1077.4706,
+    "exc": 0.0,
+    "pbt": 1077.4706,
+    "pat": 857.1655,
+    "eps": 64.37,
+    "cash": 1.0589,
+    "oeq": 5040.8606,
+    "equity": 5067.4937,
+    "shares": 13.3165,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-Apr-2025 22:50:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1423534_23042025105025_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_86385_23042025225025_iXBRL_WEB.html",
+    "seq": 86385
+   }
+  }
+ },
+ "symbol": "CANFINHOME",
+ "name": "Can Fin Homes Limited"
+}

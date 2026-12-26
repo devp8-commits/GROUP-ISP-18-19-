@@ -1,0 +1,61 @@
+{
+ "isin": "INE060X01034",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.2727,
+    "face": 2.0,
+    "revenue": 161.9793,
+    "oi": 3.4433,
+    "fin": 2.2213,
+    "dep": 2.3055,
+    "pbtx": 0.8624,
+    "exc": 92.3613,
+    "pbt": 93.2237,
+    "pat": 74.2406,
+    "eps": 13.18,
+    "cash": 4.7554,
+    "oeq": 99.044,
+    "equity": 110.3167,
+    "debt_nc": 10.4705,
+    "debt_c": 14.0547,
+    "debt": 24.5252,
+    "shares": 5.6364,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 20:14:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675339_28052026081414_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163077_28052026201414_iXBRL_WEB.html",
+    "seq": 163077
+   },
+   "consolidated": {
+    "cap": 11.2727,
+    "face": 2.0,
+    "revenue": 189.5006,
+    "oi": 3.9972,
+    "fin": 2.7619,
+    "dep": 3.2661,
+    "pbtx": 1.2005,
+    "exc": 93.5464,
+    "pbt": 94.7469,
+    "pat": 75.5952,
+    "eps": 13.42,
+    "cash": 6.1754,
+    "oeq": 98.0705,
+    "equity": 109.3016,
+    "debt_nc": 10.6969,
+    "debt_c": 18.4243,
+    "debt": 29.1212,
+    "shares": 5.6364,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 20:15:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675341_28052026081604_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163078_28052026201604_iXBRL_WEB.html",
+    "seq": 163078
+   }
+  }
+ },
+ "symbol": "DEVIT",
+ "name": "Dev Information Technology Limited"
+}

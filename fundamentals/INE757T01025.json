@@ -1,0 +1,59 @@
+{
+ "isin": "INE757T01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 25.1037,
+    "face": 0.0,
+    "revenue": 80.5602,
+    "oi": 0.6695,
+    "fin": 0.2054,
+    "dep": 1.0105,
+    "pbtx": 11.9004,
+    "exc": 0.0,
+    "pbt": 11.9004,
+    "pat": 8.8557,
+    "eps": 0.35,
+    "cash": 14.4041,
+    "oeq": 70.5635,
+    "equity": 95.6672,
+    "debt_nc": 0.9412,
+    "debt_c": 0.7653,
+    "debt": 1.7065,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 19:39:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675266_28052026073920_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163023_28052026193920_iXBRL_WEB.html",
+    "seq": 163023
+   },
+   "consolidated": {
+    "cap": 25.1037,
+    "face": 0.0,
+    "revenue": 80.5602,
+    "oi": 0.6695,
+    "fin": 0.2066,
+    "dep": 1.2039,
+    "pbtx": 11.7043,
+    "exc": 0.0,
+    "pbt": 11.7043,
+    "pat": 8.7092,
+    "eps": 0.35,
+    "cash": 14.4113,
+    "oeq": 69.5474,
+    "equity": 94.6511,
+    "debt_nc": 0.9412,
+    "debt_c": 0.7653,
+    "debt": 1.7065,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 19:40:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675270_28052026074039_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163026_28052026194039_iXBRL_WEB.html",
+    "seq": 163026
+   }
+  }
+ },
+ "symbol": "AEPL",
+ "name": "Artemis Electricals and Projects Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE0DNW01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.5959,
+    "face": 10.0,
+    "revenue": 459.6482,
+    "oi": 1.3056,
+    "fin": 3.6966,
+    "dep": 11.0232,
+    "pbtx": 8.2027,
+    "exc": -0.8827,
+    "pbt": 7.32,
+    "pat": 5.5405,
+    "eps": 4.28,
+    "cash": 0.0135,
+    "oeq": 250.4444,
+    "equity": 263.0403,
+    "debt_nc": 0.0,
+    "debt_c": 83.7823,
+    "debt": 83.7823,
+    "shares": 1.2596,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 21:26:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664255_06052026092626_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155911_06052026212626_iXBRL_WEB.html",
+    "seq": 155911
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.0209,
+    "face": 10.0,
+    "revenue": 537.8984,
+    "oi": 1.3387,
+    "fin": 3.6663,
+    "dep": 10.5342,
+    "pbtx": 29.9204,
+    "exc": 0.0,
+    "pbt": 29.9204,
+    "pat": 21.9743,
+    "eps": 16.88,
+    "cash": 0.0082,
+    "oeq": 289.0097,
+    "equity": 302.0306,
+    "debt_nc": 0.0,
+    "debt_c": 63.0319,
+    "debt": 63.0319,
+    "shares": 1.3021,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 17:40:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1452969_27052025054040_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94345_27052025174040_iXBRL_WEB.html",
+    "seq": 94345
+   }
+  }
+ },
+ "symbol": "FAIRCHEMOR",
+ "name": "Fairchem Organics Limited"
+}

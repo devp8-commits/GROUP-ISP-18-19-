@@ -1,0 +1,61 @@
+{
+ "isin": "INE103V01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.168,
+    "face": 1.0,
+    "revenue": 1302.142,
+    "oi": 100.364,
+    "fin": 61.116,
+    "dep": 138.679,
+    "pbtx": 490.425,
+    "exc": 0.0,
+    "pbt": 490.425,
+    "pat": 367.572,
+    "eps": 27.91,
+    "cash": 34.981,
+    "oeq": 1099.624,
+    "equity": 1112.792,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 13.168,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 21:59:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672790_25052026095916_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161064_25052026215916_iXBRL_WEB.html",
+    "seq": 161064
+   },
+   "consolidated": {
+    "cap": 13.168,
+    "face": 1.0,
+    "revenue": 1647.796,
+    "oi": 94.847,
+    "fin": 63.87,
+    "dep": 150.445,
+    "pbtx": 529.06,
+    "exc": 0.0,
+    "pbt": 529.06,
+    "pat": 452.317,
+    "eps": 33.49,
+    "cash": 47.72,
+    "oeq": 1429.543,
+    "equity": 1463.837,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 13.168,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 21:59:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672791_25052026095924_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161065_25052026215924_iXBRL_WEB.html",
+    "seq": 161065
+   }
+  }
+ },
+ "symbol": "TRAVELFOOD",
+ "name": "Travel Food Services Limited"
+}

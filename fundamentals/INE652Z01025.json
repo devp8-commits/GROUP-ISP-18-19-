@@ -1,0 +1,61 @@
+{
+ "isin": "INE652Z01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.3111,
+    "face": 10.0,
+    "revenue": 90.9923,
+    "oi": 8.3053,
+    "fin": 1.6112,
+    "dep": 4.4291,
+    "pbtx": 5.454,
+    "exc": 0.0,
+    "pbt": 5.454,
+    "pat": 4.2071,
+    "eps": 3.16,
+    "cash": 0.2668,
+    "oeq": 75.804,
+    "equity": 89.1151,
+    "debt_nc": 6.2204,
+    "debt_c": 11.4441,
+    "debt": 17.6645,
+    "shares": 1.3311,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 22:15:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678065_30052026101802_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165174_30052026221802_iXBRL_WEB.html",
+    "seq": 165174
+   },
+   "consolidated": {
+    "cap": 13.3111,
+    "face": 10.0,
+    "revenue": 94.6374,
+    "oi": 9.044,
+    "fin": 1.612,
+    "dep": 4.5629,
+    "pbtx": 6.2395,
+    "exc": 0.0,
+    "pbt": 6.2395,
+    "pat": 4.5973,
+    "eps": 3.45,
+    "cash": 2.0874,
+    "oeq": 76.1942,
+    "equity": 89.5053,
+    "debt_nc": 6.2204,
+    "debt_c": 11.4441,
+    "debt": 17.6645,
+    "shares": 1.3311,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 22:15:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678066_30052026101807_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165175_30052026221807_iXBRL_WEB.html",
+    "seq": 165175
+   }
+  }
+ },
+ "symbol": "AVROIND",
+ "name": "AVRO INDIA LIMITED"
+}

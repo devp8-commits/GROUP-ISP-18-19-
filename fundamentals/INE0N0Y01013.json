@@ -1,0 +1,63 @@
+{
+ "isin": "INE0N0Y01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 55.3571,
+    "face": 10.0,
+    "revenue": 211.3256,
+    "oi": 3.0644,
+    "fin": 8.4652,
+    "dep": 8.966,
+    "pbtx": 0.3827,
+    "exc": 0.0,
+    "pbt": 0.3827,
+    "pat": 1.6558,
+    "eps": 0.33,
+    "cash": 14.7651,
+    "oeq": 114.9504,
+    "equity": 170.3075,
+    "debt_nc": 18.7021,
+    "debt_c": 57.9099,
+    "debt": 76.612,
+    "shares": 5.5357,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "25-Jul-2026 13:22:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1701444_25072026012216_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178212_25072026132216_iXBRL_WEB.html",
+    "seq": 178212
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 55.3571,
+    "face": 10.0,
+    "revenue": 289.1273,
+    "oi": 6.3489,
+    "fin": 6.5093,
+    "dep": 9.7999,
+    "pbtx": -7.2275,
+    "exc": 0.0,
+    "pbt": -7.2275,
+    "pat": -7.2068,
+    "eps": -1.18,
+    "cash": 0.5312,
+    "oeq": 113.094,
+    "equity": 168.4511,
+    "debt_nc": 31.5368,
+    "debt_c": 28.4509,
+    "debt": 59.9877,
+    "shares": 5.5357,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-Sep-2026 18:20:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1727028_23092026062011_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_195728_23092026182011_iXBRL_WEB.html",
+    "seq": 195728
+   }
+  }
+ },
+ "symbol": "USK",
+ "name": "Udayshivakumar Infra Limited"
+}

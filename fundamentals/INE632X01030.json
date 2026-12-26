@@ -1,0 +1,63 @@
+{
+ "isin": "INE632X01030",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 61.2,
+    "face": 1.0,
+    "revenue": 36.0688,
+    "oi": 0.1163,
+    "fin": 0.0069,
+    "dep": 0.0,
+    "pbtx": 0.1945,
+    "exc": 0.0,
+    "pbt": 0.1945,
+    "pat": 0.1642,
+    "eps": 0.0,
+    "cash": 0.1006,
+    "oeq": -237.176,
+    "equity": -175.976,
+    "debt_nc": 48.3327,
+    "debt_c": 76.2607,
+    "debt": 124.5934,
+    "shares": 61.2,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 18:27:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666574_13052026062709_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157248_13052026182709_iXBRL_WEB.html",
+    "seq": 157248
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 61.2,
+    "face": 1.0,
+    "revenue": 18.0999,
+    "oi": 0.1605,
+    "fin": 0.0596,
+    "dep": 0.0,
+    "pbtx": -0.0893,
+    "exc": 0.0,
+    "pbt": -0.0893,
+    "pat": -0.0893,
+    "eps": 0.0,
+    "cash": 0.101,
+    "oeq": -237.3402,
+    "equity": -176.1402,
+    "debt_nc": 4.6739,
+    "debt_c": 118.7936,
+    "debt": 123.4675,
+    "shares": 61.2,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-Apr-2025 17:34:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1417568_17042025053425_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_85304_17042025173425_iXBRL_WEB.html",
+    "seq": 85304
+   }
+  }
+ },
+ "symbol": "SHRENIK",
+ "name": "Shrenik Limited"
+}

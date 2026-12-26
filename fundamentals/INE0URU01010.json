@@ -1,0 +1,56 @@
+{
+ "isin": "INE0URU01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.6203,
+    "face": 10.0,
+    "revenue": 14.4424,
+    "oi": 0.7129,
+    "fin": 0.9836,
+    "dep": 0.0,
+    "pbtx": -1.7341,
+    "exc": 0.0,
+    "pbt": -1.7341,
+    "pat": -1.3992,
+    "eps": -1.32,
+    "cash": 5.6058,
+    "oeq": -1.0332,
+    "equity": 9.5871,
+    "debt_nc": 0.0,
+    "debt_c": 10.306,
+    "debt": 10.306,
+    "shares": 1.062,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 22:01:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673615_26052026100246_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161665_26052026220246_iXBRL_WEB.html",
+    "seq": 161665
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.6203,
+    "face": 10.0,
+    "revenue": 49.0772,
+    "oi": 0.5794,
+    "fin": 0.9551,
+    "dep": 0.0,
+    "exc": 0.0,
+    "pbt": -1.0646,
+    "eps": -1.0,
+    "cash": 2.266,
+    "shares": 1.062,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 20:37:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455492_28052025083730_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95207_28052025203730_iXBRL_WEB.html",
+    "seq": 95207
+   }
+  }
+ },
+ "symbol": "GLOBALE",
+ "name": "Globale Tessile Limited"
+}

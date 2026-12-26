@@ -1,0 +1,61 @@
+{
+ "isin": "INE952H01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 25.9567,
+    "face": 0.0,
+    "revenue": 70.0452,
+    "oi": 0.5979,
+    "fin": 2.7518,
+    "dep": 0.798,
+    "pbtx": 1.1603,
+    "exc": 0.0,
+    "pbt": 1.1603,
+    "pat": 0.7912,
+    "eps": 0.15,
+    "cash": 0.0209,
+    "oeq": 98.3618,
+    "equity": 124.3185,
+    "debt_nc": 7.8,
+    "debt_c": 12.7917,
+    "debt": 20.5917,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 18:58:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666124_12052026065807_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156995_12052026185807_iXBRL_WEB.html",
+    "seq": 156995
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 25.9567,
+    "face": 0.0,
+    "revenue": 125.8206,
+    "oi": 0.2431,
+    "fin": 3.783,
+    "dep": 1.5039,
+    "pbtx": -24.7568,
+    "exc": 0.0,
+    "pbt": -24.7568,
+    "pat": -21.0129,
+    "eps": -4.05,
+    "cash": 0.0208,
+    "oeq": 97.5704,
+    "equity": 123.5271,
+    "debt_nc": 12.9908,
+    "debt_c": 13.1108,
+    "debt": 26.1016,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 19:33:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444782_20052025073336_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92224_20052025193336_iXBRL_WEB.html",
+    "seq": 92224
+   }
+  }
+ },
+ "symbol": "RAJTV",
+ "name": "Raj Television Network Limited"
+}

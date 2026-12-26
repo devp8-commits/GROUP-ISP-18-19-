@@ -1,0 +1,35 @@
+{
+ "isin": "INE726L01019",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.128,
+    "face": 10.0,
+    "revenue": 54.721,
+    "oi": 19.235,
+    "fin": 3.027,
+    "dep": 1.151,
+    "pbtx": 14.573,
+    "exc": -12.599,
+    "pbt": 1.974,
+    "pat": 1.955,
+    "eps": 1.76,
+    "cash": 38.366,
+    "oeq": 212.432,
+    "equity": 223.56,
+    "debt_nc": 0.0,
+    "debt_c": 26.23,
+    "debt": 26.23,
+    "shares": 1.1128,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2025 11:04:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1428548_30042025110400_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_88365_30042025110400_iXBRL_WEB.html",
+    "seq": 88365
+   }
+  }
+ },
+ "symbol": "DELPHIFX",
+ "name": "DELPHI WORLD MONEY LIMITED"
+}

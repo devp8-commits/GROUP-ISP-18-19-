@@ -1,0 +1,55 @@
+{
+ "isin": "INE732I01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 91.086,
+    "face": 1.0,
+    "revenue": 5054.072,
+    "oi": 17.702,
+    "fin": 436.246,
+    "dep": 117.257,
+    "pbtx": 1373.007,
+    "exc": 0.0,
+    "pbt": 1373.007,
+    "pat": 1022.711,
+    "eps": 11.28,
+    "cash": 101.525,
+    "oeq": 6110.893,
+    "equity": 6201.979,
+    "shares": 91.086,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "16-Apr-2026 20:38:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1652733_16042026083858_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_151102_16042026203859_iXBRL_WEB.html",
+    "seq": 151102
+   },
+   "consolidated": {
+    "cap": 91.086,
+    "face": 1.0,
+    "revenue": 5136.607,
+    "oi": 15.627,
+    "fin": 436.749,
+    "dep": 124.999,
+    "pbtx": 1271.887,
+    "exc": 0.0,
+    "pbt": 1271.887,
+    "pat": 915.099,
+    "eps": 10.09,
+    "cash": 162.36,
+    "oeq": 6026.705,
+    "equity": 6148.93,
+    "shares": 91.086,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "16-Apr-2026 20:31:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1652727_16042026083140_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_151101_16042026203140_iXBRL_WEB.html",
+    "seq": 151101
+   }
+  }
+ },
+ "symbol": "ANGELONE",
+ "name": "Angel One Limited"
+}

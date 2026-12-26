@@ -1,0 +1,63 @@
+{
+ "isin": "INE573R01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 26.5705,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 16.6475,
+    "fin": 0.0,
+    "dep": 19.0367,
+    "pbtx": -5.1293,
+    "exc": 0.0,
+    "pbt": -5.1293,
+    "pat": -2.8741,
+    "eps": -1.08,
+    "cash": 0.8213,
+    "oeq": 791.8658,
+    "equity": 818.4363,
+    "debt_nc": 696.0218,
+    "debt_c": 76.9665,
+    "debt": 772.9883,
+    "shares": 2.657,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 20:20:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676646_29052026082040_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164065_29052026202040_iXBRL_WEB.html",
+    "seq": 164065
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 26.5705,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 15.072,
+    "fin": 0.0,
+    "dep": 17.9638,
+    "pbtx": -8.2094,
+    "exc": 0.0,
+    "pbt": -8.2094,
+    "pat": -6.3069,
+    "eps": -2.37,
+    "cash": 0.827,
+    "oeq": 794.7399,
+    "equity": 821.3104,
+    "debt_nc": 696.0168,
+    "debt_c": 76.9665,
+    "debt": 772.9833,
+    "shares": 2.657,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-May-2025 20:38:46",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460418_30052025083846_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97112_30052025203846_iXBRL_WEB.html",
+    "seq": 97112
+   }
+  }
+ },
+ "symbol": "SEYAIND",
+ "name": "Seya Industries Limited"
+}

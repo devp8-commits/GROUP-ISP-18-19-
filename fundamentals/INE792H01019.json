@@ -1,0 +1,63 @@
+{
+ "isin": "INE792H01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.0,
+    "face": 10.0,
+    "revenue": 521.409,
+    "oi": 55.3457,
+    "fin": 36.5614,
+    "dep": 87.2445,
+    "pbtx": -47.8972,
+    "exc": 1.5639,
+    "pbt": -46.3333,
+    "pat": -32.2884,
+    "eps": 23.06,
+    "cash": 1.5312,
+    "oeq": -22.1031,
+    "equity": -8.1031,
+    "debt_nc": 17.5043,
+    "debt_c": 82.029,
+    "debt": 99.5333,
+    "shares": 1.4,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 20:02:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674402_27052026080245_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162286_27052026200245_iXBRL_WEB.html",
+    "seq": 162286
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.0,
+    "face": 10.0,
+    "revenue": 542.1967,
+    "oi": 51.4702,
+    "fin": 33.0267,
+    "dep": 69.767,
+    "pbtx": 3.2388,
+    "exc": 0.0,
+    "pbt": 3.2388,
+    "pat": -0.6503,
+    "eps": -0.46,
+    "cash": 4.8769,
+    "oeq": 7.2623,
+    "equity": 21.2623,
+    "debt_nc": 19.167,
+    "debt_c": 82.6843,
+    "debt": 101.8513,
+    "shares": 1.4,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 15:04:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459002_30052025030402_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96513_30052025150402_iXBRL_WEB.html",
+    "seq": 96513
+   }
+  }
+ },
+ "symbol": "GLOBALVECT",
+ "name": "Global Vectra Helicorp Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE630Y01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.5968,
+    "face": 2.0,
+    "revenue": 206.3773,
+    "oi": 5.9335,
+    "fin": 1.8063,
+    "dep": 3.0946,
+    "pbtx": 18.0596,
+    "exc": 0.0,
+    "pbt": 18.0596,
+    "pat": 13.1152,
+    "eps": 1.58,
+    "cash": 1.9069,
+    "oeq": 58.8777,
+    "equity": 75.4745,
+    "debt_nc": 0.2863,
+    "debt_c": 18.549,
+    "debt": 18.8353,
+    "shares": 8.2984,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 17:46:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670697_21052026054744_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159708_21052026174744_iXBRL_WEB.html",
+    "seq": 159708
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.5968,
+    "face": 2.0,
+    "revenue": 150.9406,
+    "oi": 2.6894,
+    "fin": 1.1585,
+    "dep": 3.0301,
+    "pbtx": 13.5037,
+    "exc": 0.0,
+    "pbt": 13.5037,
+    "pat": 10.0932,
+    "eps": 1.22,
+    "cash": 1.0949,
+    "oeq": 45.6962,
+    "equity": 62.293,
+    "debt_nc": 0.3688,
+    "debt_c": 14.3308,
+    "debt": 14.6996,
+    "shares": 8.2984,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2025 17:18:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1434020_08052025051822_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89757_08052025171822_iXBRL_WEB.html",
+    "seq": 89757
+   }
+  }
+ },
+ "symbol": "MEDICO",
+ "name": "Medico Remedies Limited"
+}

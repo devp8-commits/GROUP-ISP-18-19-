@@ -1,0 +1,80 @@
+{
+ "isin": "INE583D01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 152.8156,
+    "face": 10.0,
+    "revenue": 1766.2441,
+    "oi": 74.1521,
+    "fin": 902.5416,
+    "dep": 68.2967,
+    "pbtx": 160.6547,
+    "exc": 0.0,
+    "pbt": 160.6547,
+    "pat": 113.3677,
+    "eps": 9.13,
+    "cash": 1211.1856,
+    "oeq": 2691.8971,
+    "equity": 2844.7127,
+    "shares": 15.2816,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-Apr-2026 20:59:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1655625_20042026085910_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_151685_20042026205910_iXBRL_WEB.html",
+    "seq": 151685
+   },
+   "consolidated": {
+    "cap": 152.8156,
+    "face": 10.0,
+    "revenue": 1937.0614,
+    "oi": 84.0499,
+    "fin": 954.2907,
+    "dep": 70.3277,
+    "pbtx": 243.505,
+    "exc": 0.0,
+    "pbt": 243.505,
+    "pat": 174.8142,
+    "eps": 14.08,
+    "cash": 1377.5272,
+    "oeq": 2753.2035,
+    "equity": 2906.0191,
+    "shares": 15.2816,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-Apr-2026 21:00:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1655626_20042026090152_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_151686_20042026210152_iXBRL_WEB.html",
+    "seq": 151686
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 91.9454,
+    "face": 10.0,
+    "revenue": 1395.8993,
+    "oi": 45.9464,
+    "fin": 627.7696,
+    "dep": 46.3849,
+    "pbtx": 203.1174,
+    "exc": 0.0,
+    "pbt": 203.1174,
+    "pat": 143.9299,
+    "eps": 15.68,
+    "cash": 189.2419,
+    "oeq": 1954.444,
+    "equity": 2046.3894,
+    "shares": 9.1945,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-Apr-2025 21:18:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1425877_26042025091830_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_87221_26042025211830_iXBRL_WEB.html",
+    "seq": 87221
+   }
+  }
+ },
+ "symbol": "UGROCAP",
+ "name": "Ugro Capital Limited"
+}

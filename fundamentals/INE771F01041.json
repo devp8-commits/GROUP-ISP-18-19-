@@ -1,0 +1,61 @@
+{
+ "isin": "INE771F01041",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 65.4515,
+    "face": 1.0,
+    "revenue": 17.3918,
+    "oi": 3.4934,
+    "fin": 4.6523,
+    "dep": 0.6786,
+    "pbtx": -10.5058,
+    "exc": 0.0,
+    "pbt": -10.5058,
+    "pat": -10.4229,
+    "eps": -0.16,
+    "cash": 1.1385,
+    "oeq": 272.6808,
+    "equity": 338.1323,
+    "debt_nc": 12.9696,
+    "debt_c": 0.0,
+    "debt": 12.9696,
+    "shares": 65.4515,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "02-Jun-2026 00:32:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678729_02062026123203_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165497_02062026003203_iXBRL_WEB.html",
+    "seq": 165497
+   },
+   "consolidated": {
+    "cap": 65.4515,
+    "face": 1.0,
+    "revenue": 308.5756,
+    "oi": 12.3127,
+    "fin": 5.833,
+    "dep": 2.9793,
+    "pbtx": 46.5838,
+    "exc": 0.0,
+    "pbt": 46.5838,
+    "pat": 31.0194,
+    "eps": 0.48,
+    "cash": 11.8894,
+    "oeq": 320.34,
+    "equity": 386.5842,
+    "debt_nc": 0.2609,
+    "debt_c": 72.0992,
+    "debt": 72.3601,
+    "shares": 65.4515,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "02-Jun-2026 00:26:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678667_02062026122609_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165463_02062026002609_iXBRL_WEB.html",
+    "seq": 165463
+   }
+  }
+ },
+ "symbol": "FISCHER",
+ "name": "Fischer Medical Ventures Limited"
+}

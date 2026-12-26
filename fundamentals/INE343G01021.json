@@ -1,0 +1,63 @@
+{
+ "isin": "INE343G01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 250.0,
+    "face": 5.0,
+    "revenue": 9353.8,
+    "oi": 223.8,
+    "fin": 601.2,
+    "dep": 2213.2,
+    "pbtx": 2299.8,
+    "exc": -33.7,
+    "pbt": 2266.1,
+    "pat": 1733.2,
+    "eps": 34.66,
+    "cash": 33.0,
+    "oeq": 6915.2,
+    "equity": 7165.2,
+    "debt_nc": 2415.7,
+    "debt_c": 278.6,
+    "debt": 2694.3,
+    "shares": 50.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 20:02:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666677_13052026080211_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157316_13052026200212_iXBRL_WEB.html",
+    "seq": 157316
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 250.0,
+    "face": 5.0,
+    "revenue": 8547.9,
+    "oi": 181.8,
+    "fin": 688.3,
+    "dep": 2094.5,
+    "pbtx": 1596.2,
+    "exc": 212.6,
+    "pbt": 1808.8,
+    "pat": 1493.6,
+    "eps": 29.87,
+    "cash": 17.1,
+    "oeq": 5682.1,
+    "equity": 5932.1,
+    "debt_nc": 2652.2,
+    "debt_c": 1127.7,
+    "debt": 3779.9,
+    "shares": 50.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2025 19:14:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1437679_13052025071359_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90546_13052025191400_iXBRL_WEB.html",
+    "seq": 90546
+   }
+  }
+ },
+ "symbol": "BHARTIHEXA",
+ "name": "Bharti Hexacom Limited"
+}

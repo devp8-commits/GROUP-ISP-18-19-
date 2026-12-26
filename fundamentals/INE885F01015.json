@@ -1,0 +1,63 @@
+{
+ "isin": "INE885F01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 3.0515,
+    "face": 10.0,
+    "revenue": 0.0998,
+    "oi": 0.2226,
+    "fin": 0.0001,
+    "dep": 0.0,
+    "pbtx": 0.083,
+    "exc": 0.0,
+    "pbt": 0.083,
+    "pat": 0.0581,
+    "eps": 0.19,
+    "cash": 0.3525,
+    "oeq": 57.866,
+    "equity": 60.9175,
+    "debt_nc": 0.0,
+    "debt_c": 0.7254,
+    "debt": 0.7254,
+    "shares": 0.3051,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 14:44:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677331_30052026024455_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164607_30052026144455_iXBRL_WEB.html",
+    "seq": 164607
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 3.0515,
+    "face": 10.0,
+    "revenue": 0.41,
+    "oi": 0.0037,
+    "fin": 0.0001,
+    "dep": 0.0,
+    "pbtx": 0.0472,
+    "exc": 0.0,
+    "pbt": 0.0472,
+    "pat": 0.0344,
+    "eps": 0.22,
+    "cash": 0.0944,
+    "oeq": 94.993,
+    "equity": 98.0445,
+    "debt_nc": 0.0,
+    "debt_c": 0.6954,
+    "debt": 0.6954,
+    "shares": 0.3051,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-May-2025 16:47:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1450098_24052025044702_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93573_24052025164702_iXBRL_WEB.html",
+    "seq": 93573
+   }
+  }
+ },
+ "symbol": "MASKINVEST",
+ "name": "Mask Investments Limited"
+}

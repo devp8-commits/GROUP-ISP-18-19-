@@ -1,0 +1,63 @@
+{
+ "isin": "INE369C01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.5441,
+    "face": 10.0,
+    "revenue": 8.0688,
+    "oi": 0.0653,
+    "fin": 0.9483,
+    "dep": 0.6042,
+    "pbtx": -0.1602,
+    "exc": 0.0,
+    "pbt": -0.1602,
+    "pat": -0.2948,
+    "eps": -0.2,
+    "cash": 0.1857,
+    "oeq": 3.2754,
+    "equity": 18.8195,
+    "debt_nc": 5.0232,
+    "debt_c": 3.8062,
+    "debt": 8.8294,
+    "shares": 1.5544,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 19:38:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673441_26052026073820_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161512_26052026193820_iXBRL_WEB.html",
+    "seq": 161512
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.9681,
+    "face": 10.0,
+    "revenue": 7.6522,
+    "oi": 0.0256,
+    "fin": 1.1318,
+    "dep": 0.6029,
+    "pbtx": -0.1732,
+    "exc": 0.0,
+    "pbt": -0.1732,
+    "pat": -0.1767,
+    "eps": -0.15,
+    "cash": 0.4167,
+    "oeq": 3.3529,
+    "equity": 16.321,
+    "debt_nc": 5.6358,
+    "debt_c": 3.7047,
+    "debt": 9.3405,
+    "shares": 1.2968,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 18:29:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455014_28052025062921_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95036_28052025182921_iXBRL_WEB.html",
+    "seq": 95036
+   }
+  }
+ },
+ "symbol": "NORBTEAEXP",
+ "name": "Norben Tea & Exports Limited"
+}

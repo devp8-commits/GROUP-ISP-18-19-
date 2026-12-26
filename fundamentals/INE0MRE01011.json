@@ -1,0 +1,87 @@
+{
+ "isin": "INE0MRE01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.5831,
+    "face": 10.0,
+    "revenue": 156.4464,
+    "oi": 1.4101,
+    "fin": 2.2917,
+    "dep": 2.5728,
+    "exc": 0.0,
+    "pbt": 13.5146,
+    "eps": 6.43,
+    "cash": 0.2103,
+    "shares": 1.5583,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 20:00:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1676571_29052026080049_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_164007_29052026200050_iXBRL_WEB.html",
+    "seq": 164007
+   },
+   "consolidated": {
+    "cap": 15.5831,
+    "face": 10.0,
+    "revenue": 189.6317,
+    "oi": 2.1379,
+    "fin": 2.802,
+    "dep": 3.0608,
+    "exc": 0.0,
+    "pbt": 17.8404,
+    "eps": 7.8,
+    "cash": 2.9984,
+    "shares": 1.5583,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 20:02:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1676577_29052026080259_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_164012_29052026200259_iXBRL_WEB.html",
+    "seq": 164012
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.5831,
+    "face": 10.0,
+    "revenue": 136.9164,
+    "oi": 2.1294,
+    "fin": 2.6957,
+    "dep": 2.9831,
+    "exc": 0.0,
+    "pbt": 11.6057,
+    "eps": 5.82,
+    "cash": 10.4816,
+    "shares": 1.5583,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "31-May-2025 14:41:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1461580_31052025024156_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_97471_31052025144156_iXBRL_WEB.html",
+    "seq": 97471
+   },
+   "consolidated": {
+    "cap": 15.5831,
+    "face": 10.0,
+    "revenue": 155.7092,
+    "oi": 2.1161,
+    "fin": 3.6719,
+    "dep": 3.2945,
+    "exc": 0.0,
+    "pbt": 11.57,
+    "eps": 5.6,
+    "cash": 11.5013,
+    "shares": 1.5583,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 19:13:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1457515_29052025071342_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_95958_29052025191343_iXBRL_WEB.html",
+    "seq": 95958
+   }
+  }
+ },
+ "symbol": "INFINIUM",
+ "name": "Infinium Pharmachem Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE321D01016",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 9.9901,
+    "face": 10.0,
+    "revenue": 22.3406,
+    "oi": 1.791,
+    "fin": 0.0092,
+    "dep": 1.5176,
+    "pbtx": 4.8756,
+    "exc": -374.9457,
+    "pbt": -370.0701,
+    "pat": -366.3401,
+    "eps": -366.7,
+    "cash": 1.4956,
+    "oeq": 243.2866,
+    "equity": 253.2767,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.999,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 21:46:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455713_28052025094631_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95286_28052025214631_iXBRL_WEB.html",
+    "seq": 95286
+   },
+   "consolidated": {
+    "cap": 9.9901,
+    "face": 999.01,
+    "revenue": 108.2761,
+    "oi": 2.4792,
+    "fin": 0.7274,
+    "dep": 3.9048,
+    "pbtx": 10.9693,
+    "exc": 0.0,
+    "pbt": 10.9693,
+    "pat": 13.0774,
+    "eps": 10.48,
+    "cash": 2.8429,
+    "oeq": 256.3507,
+    "equity": 295.5886,
+    "debt_nc": 0.0,
+    "debt_c": 1.0297,
+    "debt": 1.0297,
+    "shares": 0.01,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 21:59:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455746_28052025095937_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95299_28052025215937_iXBRL_WEB.html",
+    "seq": 95299
+   }
+  }
+ },
+ "symbol": "OCCL",
+ "name": "Oriental Carbon & Chemicals Limited"
+}

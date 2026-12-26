@@ -1,0 +1,63 @@
+{
+ "isin": "INE838E01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 8.6,
+    "face": 10.0,
+    "revenue": 414.99,
+    "oi": 14.47,
+    "fin": 0.6,
+    "dep": 11.0,
+    "pbtx": 38.61,
+    "exc": 51.64,
+    "pbt": 90.25,
+    "pat": 48.03,
+    "eps": 55.85,
+    "cash": 1.73,
+    "oeq": 559.53,
+    "equity": 568.13,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.86,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 18:20:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665589_11052026062026_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156678_11052026182027_iXBRL_WEB.html",
+    "seq": 156678
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 8.6,
+    "face": 10.0,
+    "revenue": 359.46,
+    "oi": 11.95,
+    "fin": 0.05,
+    "dep": 10.08,
+    "pbtx": 28.04,
+    "exc": 0.0,
+    "pbt": 28.04,
+    "pat": 19.28,
+    "eps": 22.42,
+    "cash": 5.24,
+    "oeq": 523.53,
+    "equity": 532.13,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.86,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-May-2025 17:19:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1434995_09052025051916_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89990_09052025171916_iXBRL_WEB.html",
+    "seq": 89990
+   }
+  }
+ },
+ "symbol": "PONNIERODE",
+ "name": "Ponni Sugars (Erode) Limited"
+}

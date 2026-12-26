@@ -1,0 +1,61 @@
+{
+ "isin": "INE0L0L01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 19.5912,
+    "face": 10.0,
+    "revenue": 189.3135,
+    "oi": 3.3676,
+    "fin": 1.6537,
+    "dep": 0.4024,
+    "pbtx": 36.4419,
+    "exc": 0.0,
+    "pbt": 36.4419,
+    "pat": 29.219,
+    "eps": 14.91,
+    "cash": 1.4056,
+    "oeq": 137.1102,
+    "equity": 156.7014,
+    "debt_nc": 0.0,
+    "debt_c": 5.6168,
+    "debt": 5.6168,
+    "shares": 1.9591,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2026 12:19:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668233_16052026121926_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158289_16052026121926_iXBRL_WEB.html",
+    "seq": 158289
+   },
+   "consolidated": {
+    "cap": 19.5912,
+    "face": 10.0,
+    "revenue": 189.3135,
+    "oi": 3.3679,
+    "fin": 1.6537,
+    "dep": 0.4024,
+    "pbtx": 36.4014,
+    "exc": 0.0,
+    "pbt": 36.4014,
+    "pat": 29.1785,
+    "eps": 14.89,
+    "cash": 1.4673,
+    "oeq": 137.0697,
+    "equity": 156.6609,
+    "debt_nc": 0.0,
+    "debt_c": 5.6168,
+    "debt": 5.6168,
+    "shares": 1.9591,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2026 12:19:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668232_16052026121918_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158288_16052026121918_iXBRL_WEB.html",
+    "seq": 158288
+   }
+  }
+ },
+ "symbol": "MODIS",
+ "name": "Modis Navnirman Limited"
+}

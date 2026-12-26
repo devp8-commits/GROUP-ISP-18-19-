@@ -1,0 +1,63 @@
+{
+ "isin": "INE974B01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.8454,
+    "face": 10.0,
+    "revenue": 547.4051,
+    "oi": 2.4274,
+    "fin": 0.5008,
+    "dep": 7.9757,
+    "pbtx": 69.4649,
+    "exc": 0.0,
+    "pbt": 69.4649,
+    "pat": 51.6915,
+    "eps": 88.48,
+    "cash": 2.9496,
+    "oeq": 700.0056,
+    "equity": 705.851,
+    "debt_nc": 0.0,
+    "debt_c": 7.251,
+    "debt": 7.251,
+    "shares": 0.5845,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 20:03:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670911_21052026080303_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159864_21052026200303_iXBRL_WEB.html",
+    "seq": 159864
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.8454,
+    "face": 10.0,
+    "revenue": 439.4261,
+    "oi": 29.0194,
+    "fin": 0.3345,
+    "dep": 6.6692,
+    "pbtx": 75.1037,
+    "exc": 0.0,
+    "pbt": 75.1037,
+    "pat": 57.7419,
+    "eps": 98.08,
+    "cash": 9.5029,
+    "oeq": 645.1003,
+    "equity": 650.9457,
+    "debt_nc": 0.0,
+    "debt_c": 5.028,
+    "debt": 5.028,
+    "shares": 0.5845,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 18:54:33",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451366_26052025065433_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93910_26052025185433_iXBRL_WEB.html",
+    "seq": 93910
+   }
+  }
+ },
+ "symbol": "CHEVIOT",
+ "name": "Cheviot Company Limited"
+}

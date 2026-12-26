@@ -1,0 +1,61 @@
+{
+ "isin": "INE18JU01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 22.802,
+    "face": 2.0,
+    "revenue": 917.497,
+    "oi": 4.955,
+    "fin": 26.396,
+    "dep": 7.414,
+    "pbtx": 53.204,
+    "exc": 0.0,
+    "pbt": 53.204,
+    "pat": 39.926,
+    "eps": 3.5,
+    "cash": 39.337,
+    "oeq": 481.864,
+    "equity": 504.666,
+    "debt_nc": 1.937,
+    "debt_c": 125.204,
+    "debt": 127.141,
+    "shares": 11.401,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "25-Jul-2026 12:59:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1701432_25072026125912_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178202_25072026125912_iXBRL_WEB.html",
+    "seq": 178202
+   },
+   "consolidated": {
+    "cap": 22.802,
+    "face": 2.0,
+    "revenue": 1891.075,
+    "oi": 4.332,
+    "fin": 42.41,
+    "dep": 10.352,
+    "pbtx": 147.742,
+    "exc": 0.0,
+    "pbt": 147.742,
+    "pat": 132.016,
+    "eps": 11.58,
+    "cash": 68.903,
+    "oeq": 734.986,
+    "equity": 759.333,
+    "debt_nc": 1.937,
+    "debt_c": 403.809,
+    "debt": 405.746,
+    "shares": 11.401,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "25-Jul-2026 13:03:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1701435_25072026010344_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178204_25072026130344_iXBRL_WEB.html",
+    "seq": 178204
+   }
+  }
+ },
+ "symbol": "EBGNG",
+ "name": "GNG Electronics Limited"
+}

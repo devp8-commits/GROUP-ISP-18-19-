@@ -1,0 +1,63 @@
+{
+ "isin": "INE745B01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 9.6989,
+    "face": 1.0,
+    "revenue": 1001.6294,
+    "oi": 1.5013,
+    "fin": 32.8955,
+    "dep": 9.8761,
+    "pbtx": 71.7275,
+    "exc": 0.0,
+    "pbt": 71.7275,
+    "pat": 64.5979,
+    "eps": 6.66,
+    "cash": 0.0591,
+    "oeq": 280.9499,
+    "equity": 290.6488,
+    "debt_nc": 0.0,
+    "debt_c": 277.7498,
+    "debt": 277.7498,
+    "shares": 9.6989,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-Apr-2026 17:05:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1657814_23042026050527_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_152353_23042026170527_iXBRL_WEB.html",
+    "seq": 152353
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 9.6989,
+    "face": 1.0,
+    "revenue": 720.1677,
+    "oi": 0.8581,
+    "fin": 29.807,
+    "dep": 10.6094,
+    "pbtx": -16.4998,
+    "exc": 0.0,
+    "pbt": -16.4998,
+    "pat": 1.3991,
+    "eps": 0.14,
+    "cash": 0.0797,
+    "oeq": 212.9395,
+    "equity": 222.6384,
+    "debt_nc": 31.0906,
+    "debt_c": 281.7107,
+    "debt": 312.8013,
+    "shares": 9.6989,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-Apr-2025 19:57:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1423457_23042025075719_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_86355_23042025195719_iXBRL_WEB.html",
+    "seq": 86355
+   }
+  }
+ },
+ "symbol": "KHAICHEM",
+ "name": "Khaitan Chemicals & Fertilizers Limited"
+}

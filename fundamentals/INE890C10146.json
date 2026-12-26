@@ -1,0 +1,61 @@
+{
+ "isin": "INE890C10146",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 73.61,
+    "face": 1.0,
+    "revenue": 0.0,
+    "oi": 1.0605,
+    "fin": 0.0001,
+    "dep": 3.7591,
+    "pbtx": -3.6527,
+    "exc": 0.0,
+    "pbt": -3.6527,
+    "pat": -2.923,
+    "eps": -0.08,
+    "cash": 0.0036,
+    "oeq": -664.2891,
+    "equity": -590.6791,
+    "debt_nc": 23.052,
+    "debt_c": 890.5039,
+    "debt": 913.5559,
+    "shares": 73.61,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 16:41:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459273_30052025044140_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96639_30052025164141_iXBRL_WEB.html",
+    "seq": 96639
+   },
+   "consolidated": {
+    "cap": 73.61,
+    "face": 1.0,
+    "revenue": 0.0,
+    "oi": 1.0605,
+    "fin": 0.0001,
+    "dep": 5.1046,
+    "pbtx": -5.037,
+    "exc": 0.0,
+    "pbt": -5.037,
+    "pat": -4.3073,
+    "eps": -0.06,
+    "cash": 0.0672,
+    "oeq": -669.9437,
+    "equity": -596.3337,
+    "debt_nc": 8.5749,
+    "debt_c": 890.5039,
+    "debt": 899.0788,
+    "shares": 73.61,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 17:34:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459518_30052025053424_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96738_30052025173424_iXBRL_WEB.html",
+    "seq": 96738
+   }
+  }
+ },
+ "symbol": "SANWARIA",
+ "name": "Sanwaria Consumer Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE216D01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 213.5875,
+    "face": 1.0,
+    "revenue": 0.0,
+    "oi": 0.0114,
+    "fin": 0.0,
+    "dep": 0.5829,
+    "pbtx": -0.6752,
+    "exc": 0.0,
+    "pbt": -0.6752,
+    "pat": -0.6752,
+    "eps": 0.0,
+    "cash": 0.2224,
+    "oeq": -149.5067,
+    "equity": 64.0808,
+    "debt_nc": 0.0,
+    "debt_c": 8.5686,
+    "debt": 8.5686,
+    "shares": 213.5875,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "01-Jun-2026 13:34:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678360_01062026013416_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165343_01062026133416_iXBRL_WEB.html",
+    "seq": 165343
+   },
+   "consolidated": {
+    "cap": 213.5875,
+    "face": 1.0,
+    "revenue": 1.9955,
+    "oi": 0.0238,
+    "fin": 0.0007,
+    "dep": 1.8003,
+    "pbtx": -1.9519,
+    "exc": 0.0,
+    "pbt": -1.9519,
+    "pat": -1.9519,
+    "eps": 0.0,
+    "cash": 0.3406,
+    "oeq": -213.742,
+    "equity": -0.1545,
+    "debt_nc": 26.9828,
+    "debt_c": 6.9039,
+    "debt": 33.8867,
+    "shares": 213.5875,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "01-Jun-2026 13:34:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678359_01062026013408_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165342_01062026133408_iXBRL_WEB.html",
+    "seq": 165342
+   }
+  }
+ },
+ "symbol": "KSERASERA",
+ "name": "KSS Limited"
+}

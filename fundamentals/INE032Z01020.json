@@ -1,0 +1,63 @@
+{
+ "isin": "INE032Z01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.4937,
+    "face": 1.0,
+    "revenue": 344.0844,
+    "oi": 0.876,
+    "fin": 6.438,
+    "dep": 1.6761,
+    "pbtx": 28.3895,
+    "exc": 0.0,
+    "pbt": 28.3895,
+    "pat": 26.7313,
+    "eps": 2.54,
+    "cash": 0.2122,
+    "oeq": 120.5212,
+    "equity": 131.0149,
+    "debt_nc": 1.6704,
+    "debt_c": 106.5978,
+    "debt": 108.2682,
+    "shares": 10.4937,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 19:04:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673374_26052026070422_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161480_26052026190423_iXBRL_WEB.html",
+    "seq": 161480
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.4937,
+    "face": 1.0,
+    "revenue": 358.7553,
+    "oi": 2.7896,
+    "fin": 6.1467,
+    "dep": 1.3068,
+    "pbtx": 28.0631,
+    "exc": 0.0,
+    "pbt": 28.0631,
+    "pat": 26.405,
+    "eps": 2.52,
+    "cash": 0.1757,
+    "oeq": 94.1898,
+    "equity": 104.6835,
+    "debt_nc": 0.3422,
+    "debt_c": 91.798,
+    "debt": 92.1402,
+    "shares": 10.4937,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-Jul-2025 16:13:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1482130_14072025041323_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_102785_14072025161323_iXBRL_WEB.html",
+    "seq": 102785
+   }
+  }
+ },
+ "symbol": "BSHSL",
+ "name": "Bombay Super Hybrid Seeds Limited"
+}

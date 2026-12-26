@@ -1,0 +1,35 @@
+{
+ "isin": "INE866K01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 41.6037,
+    "face": 10.0,
+    "revenue": 679.8485,
+    "oi": 1.5169,
+    "fin": 1.2694,
+    "dep": 36.7079,
+    "pbtx": 234.2846,
+    "exc": 0.0,
+    "pbt": 234.2846,
+    "pat": 246.5991,
+    "eps": 59.27,
+    "cash": 1.0941,
+    "oeq": 245.4041,
+    "equity": 287.0078,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 4.1604,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-Apr-2026 21:29:33",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1655634_20042026092933_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_151689_20042026212933_iXBRL_WEB.html",
+    "seq": 151689
+   }
+  }
+ },
+ "symbol": "WAAREEINDO",
+ "name": "Indosolar Limited"
+}

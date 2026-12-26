@@ -1,0 +1,63 @@
+{
+ "isin": "INE397H01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 19.9968,
+    "face": 10.0,
+    "revenue": 208.5643,
+    "oi": 1.0529,
+    "fin": 18.3823,
+    "dep": 15.6148,
+    "pbtx": 5.309,
+    "exc": 0.0,
+    "pbt": 5.309,
+    "pat": 3.8615,
+    "eps": 1.95,
+    "cash": 0.2193,
+    "oeq": 208.3054,
+    "equity": 228.3022,
+    "debt_nc": 71.8415,
+    "debt_c": 97.593,
+    "debt": 169.4345,
+    "shares": 1.9997,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 14:31:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673813_27052026023340_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161817_27052026143340_iXBRL_WEB.html",
+    "seq": 161817
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 19.3503,
+    "face": 10.0,
+    "revenue": 228.3216,
+    "oi": 1.4731,
+    "fin": 15.1792,
+    "dep": 13.8707,
+    "pbtx": 0.8901,
+    "exc": 0.0,
+    "pbt": 0.8901,
+    "pat": 0.5368,
+    "eps": 0.28,
+    "cash": 0.175,
+    "oeq": 193.4694,
+    "equity": 212.8197,
+    "debt_nc": 51.1875,
+    "debt_c": 82.547,
+    "debt": 133.7345,
+    "shares": 1.935,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 18:00:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454921_28052025060015_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94996_28052025180015_iXBRL_WEB.html",
+    "seq": 94996
+   }
+  }
+ },
+ "symbol": "LOKESHMACH",
+ "name": "Lokesh Machines Limited"
+}

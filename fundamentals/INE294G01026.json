@@ -1,0 +1,63 @@
+{
+ "isin": "INE294G01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.9887,
+    "face": 10.0,
+    "revenue": 151.3708,
+    "oi": 0.0457,
+    "fin": 0.5881,
+    "dep": 1.4306,
+    "pbtx": 4.9594,
+    "exc": 0.0,
+    "pbt": 4.9594,
+    "pat": 4.668,
+    "eps": 3.11,
+    "cash": 0.3752,
+    "oeq": -12.8353,
+    "equity": 2.1534,
+    "debt_nc": 0.0,
+    "debt_c": 25.5383,
+    "debt": 25.5383,
+    "shares": 1.4989,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 18:06:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666059_12052026060614_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156956_12052026180614_iXBRL_WEB.html",
+    "seq": 156956
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.9887,
+    "face": 10.0,
+    "revenue": 114.4556,
+    "oi": 0.0577,
+    "fin": 0.9751,
+    "dep": 1.9051,
+    "pbtx": 2.8033,
+    "exc": 0.0,
+    "pbt": 2.8033,
+    "pat": 2.6968,
+    "eps": 1.8,
+    "cash": 0.1934,
+    "oeq": -17.4295,
+    "equity": -2.4408,
+    "debt_nc": 0.1035,
+    "debt_c": 30.0739,
+    "debt": 30.1774,
+    "shares": 1.4989,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "16-Oct-2025 11:11:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1549679_16102025111105_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_119954_16102025111105_iXBRL_WEB.html",
+    "seq": 119954
+   }
+  }
+ },
+ "symbol": "RAJCC",
+ "name": "Raj Oil Mills Limited"
+}

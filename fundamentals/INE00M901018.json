@@ -1,0 +1,63 @@
+{
+ "isin": "INE00M901018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.7719,
+    "face": 10.0,
+    "revenue": 1898.001,
+    "oi": 28.6255,
+    "fin": 2.2919,
+    "dep": 14.4433,
+    "pbtx": 188.2366,
+    "exc": -3.2423,
+    "pbt": 184.9943,
+    "pat": 134.5249,
+    "eps": 80.41,
+    "cash": 20.605,
+    "oeq": 864.3459,
+    "equity": 881.1178,
+    "debt_nc": 0.0195,
+    "debt_c": 14.9827,
+    "debt": 15.0022,
+    "shares": 1.6772,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 17:21:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666514_13052026052136_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157213_13052026172136_iXBRL_WEB.html",
+    "seq": 157213
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.6404,
+    "face": 10.0,
+    "revenue": 1453.8254,
+    "oi": 20.6524,
+    "fin": 2.4239,
+    "dep": 11.7706,
+    "pbtx": 142.6992,
+    "exc": 0.0,
+    "pbt": 142.6992,
+    "pat": 107.8289,
+    "eps": 68.51,
+    "cash": 84.7226,
+    "oeq": 734.7789,
+    "equity": 751.4193,
+    "debt_nc": 0.2794,
+    "debt_c": 16.9225,
+    "debt": 17.2019,
+    "shares": 1.664,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "19-Sep-2026 15:19:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1725680_19092026031904_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_194882_19092026151904_iXBRL_WEB.html",
+    "seq": 194882
+   }
+  }
+ },
+ "symbol": "INTERARCH",
+ "name": "Interarch Building Solutions Limited"
+}

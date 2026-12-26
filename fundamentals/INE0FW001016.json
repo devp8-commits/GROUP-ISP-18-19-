@@ -1,0 +1,61 @@
+{
+ "isin": "INE0FW001016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 22.2037,
+    "face": 10.0,
+    "revenue": 323.5787,
+    "oi": 7.9036,
+    "fin": 6.405,
+    "dep": 7.0388,
+    "pbtx": 35.0953,
+    "exc": -0.1623,
+    "pbt": 34.933,
+    "pat": 26.2294,
+    "eps": 11.9,
+    "cash": 1.8211,
+    "oeq": 180.4049,
+    "equity": 202.6086,
+    "debt_nc": 10.0604,
+    "debt_c": 76.0873,
+    "debt": 86.1477,
+    "shares": 2.2204,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-May-2026 15:02:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677352_30052026030253_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164622_30052026150253_iXBRL_WEB.html",
+    "seq": 164622
+   },
+   "consolidated": {
+    "cap": 22.2037,
+    "face": 10.0,
+    "revenue": 348.488,
+    "oi": 7.6369,
+    "fin": 6.405,
+    "dep": 7.0388,
+    "pbtx": 34.3711,
+    "exc": -0.1623,
+    "pbt": 34.2088,
+    "pat": 26.2293,
+    "eps": 11.9,
+    "cash": 1.8278,
+    "oeq": 180.4049,
+    "equity": 202.6086,
+    "debt_nc": 10.0604,
+    "debt_c": 76.0872,
+    "debt": 86.1476,
+    "shares": 2.2204,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "10-Jul-2026 23:43:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1690850_10072026114312_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_173809_10072026234313_iXBRL_WEB.html",
+    "seq": 173809
+   }
+  }
+ },
+ "symbol": "MARKOLINES",
+ "name": "Markolines Pavement Technologies Limited"
+}

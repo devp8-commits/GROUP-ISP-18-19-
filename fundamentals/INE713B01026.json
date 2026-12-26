@@ -1,0 +1,63 @@
+{
+ "isin": "INE713B01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.5783,
+    "face": 10.0,
+    "revenue": 794.718,
+    "oi": 10.2235,
+    "fin": 29.8913,
+    "dep": 19.6675,
+    "pbtx": 4.5628,
+    "exc": 0.2617,
+    "pbt": 4.8245,
+    "pat": 3.1154,
+    "eps": 1.66,
+    "cash": 0.1543,
+    "oeq": 251.9557,
+    "equity": 272.534,
+    "debt_nc": 80.7604,
+    "debt_c": 177.0696,
+    "debt": 257.83,
+    "shares": 2.0578,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 20:34:33",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672722_25052026083432_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161011_25052026203433_iXBRL_WEB.html",
+    "seq": 161011
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 20.5783,
+    "face": 10.0,
+    "revenue": 791.7646,
+    "oi": 4.5828,
+    "fin": 32.0165,
+    "dep": 18.2032,
+    "pbtx": 4.9838,
+    "exc": 0.5386,
+    "pbt": 5.5224,
+    "pat": 3.6332,
+    "eps": 1.93,
+    "cash": 0.8528,
+    "oeq": 249.1091,
+    "equity": 269.6874,
+    "debt_nc": 74.1799,
+    "debt_c": 208.8717,
+    "debt": 283.0516,
+    "shares": 2.0578,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 20:06:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453512_27052025080609_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94513_27052025200610_iXBRL_WEB.html",
+    "seq": 94513
+   }
+  }
+ },
+ "symbol": "SURYALAXMI",
+ "name": "Suryalakshmi Cotton Mills Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE268L01046",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 34.47,
+    "face": 10.0,
+    "revenue": 16.4482,
+    "oi": 1.6946,
+    "fin": 0.097,
+    "dep": 1.1089,
+    "pbtx": 8.8055,
+    "exc": 0.0,
+    "pbt": 8.8055,
+    "pat": 8.8055,
+    "eps": 2.55,
+    "cash": 1.7048,
+    "oeq": -12.4841,
+    "equity": 21.9859,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.447,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 17:05:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1659442_27042026050520_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153148_27042026170520_iXBRL_WEB.html",
+    "seq": 153148
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 34.47,
+    "face": 10.0,
+    "revenue": 60.6371,
+    "oi": 1.7771,
+    "fin": 0.0356,
+    "dep": 0.8149,
+    "pbtx": 6.2821,
+    "exc": 0.0,
+    "pbt": 6.2821,
+    "pat": 6.2821,
+    "eps": 1.82,
+    "cash": 0.4175,
+    "oeq": -21.2841,
+    "equity": 13.1859,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.447,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "22-Apr-2025 12:24:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1422297_22042025122436_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_85960_22042025122436_iXBRL_WEB.html",
+    "seq": 85960
+   }
+  }
+ },
+ "symbol": "SHEKHAWATI",
+ "name": "Shekhawati Industries Limited"
+}

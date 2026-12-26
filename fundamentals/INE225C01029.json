@@ -1,0 +1,35 @@
+{
+ "isin": "INE225C01029",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 224.22,
+    "face": 4.0,
+    "revenue": 1472.48,
+    "oi": 6.54,
+    "fin": 120.81,
+    "dep": 102.15,
+    "pbtx": 18.58,
+    "exc": 0.0,
+    "pbt": 18.58,
+    "pat": 10.09,
+    "eps": 0.18,
+    "cash": 32.45,
+    "oeq": 576.15,
+    "equity": 800.37,
+    "debt_nc": 1482.66,
+    "debt_c": 133.39,
+    "debt": 1616.05,
+    "shares": 56.055,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 17:18:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447148_22052025051834_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92818_22052025171834_iXBRL_WEB.html",
+    "seq": 92818
+   }
+  }
+ },
+ "symbol": "UDAICEMENT",
+ "name": "Udaipur Cement Works Limited"
+}

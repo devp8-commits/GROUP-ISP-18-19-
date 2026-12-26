@@ -1,0 +1,35 @@
+{
+ "isin": "INE0MHO01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 51.362,
+    "face": 5.0,
+    "revenue": 1134.17,
+    "oi": 1.195,
+    "fin": 30.934,
+    "dep": 15.778,
+    "pbtx": 81.048,
+    "exc": -6.657,
+    "pbt": 74.391,
+    "pat": 55.56,
+    "eps": 5.86,
+    "cash": 65.096,
+    "oeq": 438.068,
+    "equity": 489.43,
+    "debt_nc": 393.451,
+    "debt_c": 216.614,
+    "debt": 610.065,
+    "shares": 10.2724,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "25-Jun-2026 18:22:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1684746_25062026062239_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_169694_25062026182239_iXBRL_WEB.html",
+    "seq": 169694
+   }
+  }
+ },
+ "symbol": "REGAAL",
+ "name": "Regaal Resources Limited"
+}

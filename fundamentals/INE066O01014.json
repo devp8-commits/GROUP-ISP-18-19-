@@ -1,0 +1,63 @@
+{
+ "isin": "INE066O01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 63.4228,
+    "face": 10.0,
+    "revenue": 518.7723,
+    "oi": 32.3067,
+    "fin": 0.6313,
+    "dep": 83.4893,
+    "pbtx": 112.7515,
+    "exc": -4.4174,
+    "pbt": 108.3341,
+    "pat": 81.7344,
+    "eps": 12.89,
+    "cash": 16.7951,
+    "oeq": 1733.474,
+    "equity": 1796.8968,
+    "debt_nc": 1.2397,
+    "debt_c": 0.2855,
+    "debt": 1.5252,
+    "shares": 6.3423,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2026 20:59:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664671_07052026085920_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156158_07052026205920_iXBRL_WEB.html",
+    "seq": 156158
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 63.4088,
+    "face": 10.0,
+    "revenue": 458.5708,
+    "oi": 24.2103,
+    "fin": 0.7295,
+    "dep": 57.1215,
+    "pbtx": 113.5502,
+    "exc": 0.0,
+    "pbt": 113.5502,
+    "pat": 109.2744,
+    "eps": 18.61,
+    "cash": 19.242,
+    "oeq": 1660.2761,
+    "equity": 1723.6849,
+    "debt_nc": 0.0,
+    "debt_c": 0.3046,
+    "debt": 0.3046,
+    "shares": 6.3409,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2025 21:58:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433481_07052025095832_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89664_07052025215832_iXBRL_WEB.html",
+    "seq": 89664
+   }
+  }
+ },
+ "symbol": "WONDERLA",
+ "name": "Wonderla Holidays Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE426D01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 9.1511,
+    "face": 10.0,
+    "revenue": 696.4223,
+    "oi": 12.3755,
+    "fin": 23.3873,
+    "dep": 3.1538,
+    "pbtx": -42.1161,
+    "exc": 0.0,
+    "pbt": -42.1161,
+    "pat": -48.2346,
+    "eps": -52.71,
+    "cash": 39.5183,
+    "oeq": 159.4786,
+    "equity": 168.6297,
+    "debt_nc": 0.0,
+    "debt_c": 167.4025,
+    "debt": 167.4025,
+    "shares": 0.9151,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "09-May-2026 15:54:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665253_09052026035410_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156513_09052026155410_iXBRL_WEB.html",
+    "seq": 156513
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 9.1511,
+    "face": 10.0,
+    "revenue": 508.4724,
+    "oi": 11.3633,
+    "fin": 18.0644,
+    "dep": 2.913,
+    "pbtx": -28.4033,
+    "exc": 0.0,
+    "pbt": -28.4033,
+    "pat": -22.0263,
+    "eps": -24.07,
+    "cash": 107.4101,
+    "oeq": 208.4595,
+    "equity": 217.6106,
+    "debt_nc": 0.0,
+    "debt_c": 281.3633,
+    "debt": 281.3633,
+    "shares": 0.9151,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2025 21:32:01",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433467_07052025093201_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89660_07052025213201_iXBRL_WEB.html",
+    "seq": 89660
+   }
+  }
+ },
+ "symbol": "GOACARBON",
+ "name": "Goa Carbon Limited"
+}

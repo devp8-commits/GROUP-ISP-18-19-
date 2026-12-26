@@ -1,0 +1,63 @@
+{
+ "isin": "INE864X01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.5004,
+    "face": 10.0,
+    "revenue": 480.1076,
+    "oi": 11.1157,
+    "fin": 1.0417,
+    "dep": 2.7902,
+    "pbtx": 23.9029,
+    "exc": 0.0,
+    "pbt": 23.9029,
+    "pat": 17.5771,
+    "eps": 11.34,
+    "cash": 29.4768,
+    "oeq": 250.5213,
+    "equity": 266.0217,
+    "debt_nc": 0.2246,
+    "debt_c": 1.949,
+    "debt": 2.1736,
+    "shares": 1.55,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 17:40:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677605_30052026054026_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164825_30052026174026_iXBRL_WEB.html",
+    "seq": 164825
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.5004,
+    "face": 10.0,
+    "revenue": 620.249,
+    "oi": 9.5791,
+    "fin": 1.4384,
+    "dep": 3.7845,
+    "pbtx": 29.9728,
+    "exc": 0.0,
+    "pbt": 29.9728,
+    "pat": 22.2049,
+    "eps": 14.33,
+    "cash": 1.2569,
+    "oeq": 232.9203,
+    "equity": 248.4207,
+    "debt_nc": 0.399,
+    "debt_c": 27.2484,
+    "debt": 27.6474,
+    "shares": 1.55,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2025 17:14:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1461699_31052025051429_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97495_31052025171430_iXBRL_WEB.html",
+    "seq": 97495
+   }
+  }
+ },
+ "symbol": "DPWIRES",
+ "name": "D P Wires Limited"
+}

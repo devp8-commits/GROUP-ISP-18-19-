@@ -1,0 +1,63 @@
+{
+ "isin": "INE449G01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.94,
+    "face": 10.0,
+    "revenue": 0.2781,
+    "oi": 0.174,
+    "fin": 0.0,
+    "dep": 0.063,
+    "pbtx": -0.9408,
+    "exc": 0.0,
+    "pbt": -0.9408,
+    "pat": -0.9408,
+    "eps": -1.45,
+    "cash": 0.0726,
+    "oeq": 93.3358,
+    "equity": 99.2758,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.594,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "10-Apr-2026 17:03:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1648840_10042026050316_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_150388_10042026170316_iXBRL_WEB.html",
+    "seq": 150388
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.94,
+    "face": 10.0,
+    "revenue": 0.1802,
+    "oi": 0.0009,
+    "fin": 0.0,
+    "dep": 0.062,
+    "pbtx": -1.1125,
+    "exc": 0.0,
+    "pbt": -1.1125,
+    "pat": -1.1125,
+    "eps": -1.86,
+    "cash": 0.2208,
+    "oeq": 94.1991,
+    "equity": 100.1391,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.594,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "03-May-2025 17:02:52",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1431174_03052025050252_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89230_03052025170252_iXBRL_WEB.html",
+    "seq": 89230
+   }
+  }
+ },
+ "symbol": "AGRITECH",
+ "name": "Agri-Tech (India) Limited"
+}

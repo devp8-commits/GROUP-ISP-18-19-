@@ -1,0 +1,63 @@
+{
+ "isin": "INE00KV01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 27.65,
+    "face": 1.0,
+    "revenue": 263.33,
+    "oi": 1.41,
+    "fin": 3.14,
+    "dep": 1.18,
+    "pbtx": 0.14,
+    "exc": -0.04,
+    "pbt": 0.1,
+    "pat": -0.32,
+    "eps": 0.0,
+    "cash": 0.17,
+    "oeq": 28.69,
+    "equity": 56.34,
+    "debt_nc": 9.12,
+    "debt_c": 4.21,
+    "debt": 13.33,
+    "shares": 27.65,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 20:46:51",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670248_20052026084651_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159427_20052026204651_iXBRL_WEB.html",
+    "seq": 159427
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 27.65,
+    "face": 1.0,
+    "revenue": 1033.58,
+    "oi": 8.33,
+    "fin": 13.17,
+    "dep": 1.2,
+    "pbtx": -2.72,
+    "exc": 0.0,
+    "pbt": -2.72,
+    "pat": -2.17,
+    "eps": -0.08,
+    "cash": 0.05,
+    "oeq": 28.72,
+    "equity": 56.37,
+    "debt_nc": 10.09,
+    "debt_c": 34.24,
+    "debt": 44.33,
+    "shares": 27.65,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 22:33:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458322_29052025103356_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96236_29052025223356_iXBRL_WEB.html",
+    "seq": 96236
+   }
+  }
+ },
+ "symbol": "RAJMET",
+ "name": "Rajnandini Metal Limited"
+}

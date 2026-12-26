@@ -1,0 +1,63 @@
+{
+ "isin": "INE112F01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.1888,
+    "face": 5.0,
+    "revenue": 237.9562,
+    "oi": 5.2442,
+    "fin": 8.6711,
+    "dep": 10.8874,
+    "pbtx": 11.7972,
+    "exc": 0.0,
+    "pbt": 11.7972,
+    "pat": 11.0048,
+    "eps": 10.6,
+    "cash": 6.769,
+    "oeq": 123.0566,
+    "equity": 128.2454,
+    "debt_nc": 31.4094,
+    "debt_c": 7.4509,
+    "debt": 38.8603,
+    "shares": 1.0378,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 19:15:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677799_30052026071531_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164966_30052026191531_iXBRL_WEB.html",
+    "seq": 164966
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.1888,
+    "face": 5.0,
+    "revenue": 231.6661,
+    "oi": 3.3733,
+    "fin": 4.2585,
+    "dep": 10.628,
+    "pbtx": 11.6442,
+    "exc": 0.0,
+    "pbt": 11.6442,
+    "pat": 6.8249,
+    "eps": 6.58,
+    "cash": 7.2599,
+    "oeq": 112.1524,
+    "equity": 117.3412,
+    "debt_nc": 35.909,
+    "debt_c": 12.0962,
+    "debt": 48.0052,
+    "shares": 1.0378,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 18:40:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459863_30052025064019_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96894_30052025184019_iXBRL_WEB.html",
+    "seq": 96894
+   }
+  }
+ },
+ "symbol": "LAMBODHARA",
+ "name": "Lambodhara Textiles Limited"
+}

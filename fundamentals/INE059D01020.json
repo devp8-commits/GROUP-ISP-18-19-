@@ -1,0 +1,63 @@
+{
+ "isin": "INE059D01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 22.2,
+    "face": 2.0,
+    "revenue": 309.0646,
+    "oi": 32.1956,
+    "fin": 4.8896,
+    "dep": 20.8566,
+    "pbtx": 122.1778,
+    "exc": -1.7919,
+    "pbt": 120.3859,
+    "pat": 92.3025,
+    "eps": 8.32,
+    "cash": 0.1055,
+    "oeq": 798.16,
+    "equity": 820.36,
+    "debt_nc": 0.0,
+    "debt_c": 8.2929,
+    "debt": 8.2929,
+    "shares": 11.1,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 18:12:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677661_30052026061226_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164869_30052026181226_iXBRL_WEB.html",
+    "seq": 164869
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 22.2,
+    "face": 2.0,
+    "revenue": 331.8638,
+    "oi": 47.7339,
+    "fin": 5.2665,
+    "dep": 18.3154,
+    "pbtx": 132.4418,
+    "exc": 0.0,
+    "pbt": 132.4418,
+    "pat": 96.5852,
+    "eps": 8.7,
+    "cash": 0.0969,
+    "oeq": 802.1712,
+    "equity": 824.3712,
+    "debt_nc": 2.7778,
+    "debt_c": 7.5005,
+    "debt": 10.2783,
+    "shares": 11.1,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 20:52:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460493_30052025085258_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97140_30052025205259_iXBRL_WEB.html",
+    "seq": 97140
+   }
+  }
+ },
+ "symbol": "LAOPALA",
+ "name": "La Opala RG Limited"
+}

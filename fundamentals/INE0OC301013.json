@@ -1,0 +1,61 @@
+{
+ "isin": "INE0OC301013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 6.913,
+    "face": 1.0,
+    "revenue": 46.445,
+    "oi": 8.367,
+    "fin": 1.066,
+    "dep": 7.842,
+    "pbtx": -153.402,
+    "exc": -54.932,
+    "pbt": -208.334,
+    "pat": -208.334,
+    "eps": -8.03,
+    "cash": 19.639,
+    "oeq": 300.748,
+    "equity": 307.661,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 6.913,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-Jul-2026 20:52:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1695797_17072026085218_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_175632_17072026205218_iXBRL_WEB.html",
+    "seq": 175632
+   },
+   "consolidated": {
+    "cap": 6.913,
+    "face": 1.0,
+    "revenue": 1098.283,
+    "oi": 11.067,
+    "fin": 2.056,
+    "dep": 16.186,
+    "pbtx": -137.629,
+    "exc": -54.932,
+    "pbt": -192.561,
+    "pat": -184.266,
+    "eps": -7.1,
+    "cash": 68.206,
+    "oeq": 298.241,
+    "equity": 305.154,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 6.913,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-Jul-2026 20:53:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1695799_17072026085322_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_175634_17072026205322_iXBRL_WEB.html",
+    "seq": 175634
+   }
+  }
+ },
+ "symbol": "TURTLEMINT",
+ "name": "Turtlemint Fintech Solutions Limited"
+}

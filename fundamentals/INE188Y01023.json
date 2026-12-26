@@ -1,0 +1,61 @@
+{
+ "isin": "INE188Y01023",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 85.23,
+    "face": 1.0,
+    "revenue": 57.4902,
+    "oi": 3.4577,
+    "fin": 1.6592,
+    "dep": 2.9039,
+    "pbtx": 6.7492,
+    "exc": 0.0,
+    "pbt": 6.7492,
+    "pat": 5.1322,
+    "eps": 0.06,
+    "cash": 0.3403,
+    "oeq": 46.4353,
+    "equity": 131.6653,
+    "debt_nc": 0.0419,
+    "debt_c": 14.884,
+    "debt": 14.9259,
+    "shares": 85.23,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 00:41:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1452180_27052025124147_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94096_27052025004148_iXBRL_WEB.html",
+    "seq": 94096
+   },
+   "consolidated": {
+    "cap": 85.23,
+    "face": 1.0,
+    "revenue": 255.1992,
+    "oi": 6.9794,
+    "fin": 2.1794,
+    "dep": 13.3527,
+    "pbtx": 27.8835,
+    "exc": 0.0,
+    "pbt": 27.8835,
+    "pat": 25.6636,
+    "eps": 0.3,
+    "cash": 12.7951,
+    "oeq": 105.1723,
+    "equity": 190.4023,
+    "debt_nc": 0.0323,
+    "debt_c": 18.3799,
+    "debt": 18.4122,
+    "shares": 85.23,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 00:44:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1452181_27052025124406_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94097_27052025004406_iXBRL_WEB.html",
+    "seq": 94097
+   }
+  }
+ },
+ "symbol": "VERTOZ",
+ "name": "Vertoz Limited"
+}

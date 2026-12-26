@@ -1,0 +1,63 @@
+{
+ "isin": "INE231C01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.8247,
+    "face": 10.0,
+    "revenue": 622.8309,
+    "oi": 11.42,
+    "fin": 4.0888,
+    "dep": 15.5949,
+    "pbtx": 7.7843,
+    "exc": 0.0,
+    "pbt": 7.7843,
+    "pat": 6.4678,
+    "eps": 4.68,
+    "cash": 0.8427,
+    "oeq": 412.9599,
+    "equity": 426.7846,
+    "debt_nc": 13.8018,
+    "debt_c": 45.5017,
+    "debt": 59.3035,
+    "shares": 1.3825,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 16:39:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669926_20052026043918_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159247_20052026163918_iXBRL_WEB.html",
+    "seq": 159247
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.8247,
+    "face": 10.0,
+    "revenue": 616.7663,
+    "oi": 17.8107,
+    "fin": 4.1159,
+    "dep": 15.4678,
+    "pbtx": 67.7483,
+    "exc": 0.0,
+    "pbt": 67.7483,
+    "pat": 50.6015,
+    "eps": 36.6,
+    "cash": 0.1464,
+    "oeq": 412.6082,
+    "equity": 426.4329,
+    "debt_nc": 8.1683,
+    "debt_c": 34.5876,
+    "debt": 42.7559,
+    "shares": 1.3825,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 17:44:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448908_23052025054441_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93261_23052025174441_iXBRL_WEB.html",
+    "seq": 93261
+   }
+  }
+ },
+ "symbol": "SHREYANIND",
+ "name": "Shreyans Industries Limited"
+}

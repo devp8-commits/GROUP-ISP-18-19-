@@ -1,0 +1,61 @@
+{
+ "isin": "INE085001019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 135.378,
+    "face": 10.0,
+    "revenue": 2431.763,
+    "oi": 49.704,
+    "fin": 601.18,
+    "dep": 966.478,
+    "pbtx": 54.338,
+    "exc": -4.294,
+    "pbt": 50.044,
+    "pat": 72.215,
+    "eps": 5.39,
+    "cash": 61.64,
+    "oeq": 169.855,
+    "equity": 305.233,
+    "debt_nc": 235.27,
+    "debt_c": 96.92,
+    "debt": 332.19,
+    "shares": 13.5378,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "26-Jun-2026 17:31:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1685397_26062026053134_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_170444_26062026173134_iXBRL_WEB.html",
+    "seq": 170444
+   },
+   "consolidated": {
+    "cap": 135.378,
+    "face": 10.0,
+    "revenue": 2440.18,
+    "oi": 50.248,
+    "fin": 601.258,
+    "dep": 967.462,
+    "pbtx": 55.085,
+    "exc": -4.326,
+    "pbt": 50.759,
+    "pat": 74.918,
+    "eps": 5.55,
+    "cash": 62.646,
+    "oeq": 162.591,
+    "equity": 299.214,
+    "debt_nc": 235.699,
+    "debt_c": 97.068,
+    "debt": 332.767,
+    "shares": 13.5378,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 17:22:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670660_21052026052232_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159689_21052026172233_iXBRL_WEB.html",
+    "seq": 159689
+   }
+  }
+ },
+ "symbol": "WEWORK",
+ "name": "WeWork India Management Limited"
+}

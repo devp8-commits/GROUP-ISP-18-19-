@@ -1,0 +1,63 @@
+{
+ "isin": "INE314G01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 3.639,
+    "face": 10.0,
+    "revenue": 234.6447,
+    "oi": 3.5782,
+    "fin": 7.661,
+    "dep": 9.5465,
+    "pbtx": 14.3714,
+    "exc": 0.0,
+    "pbt": 14.3714,
+    "pat": 9.3173,
+    "eps": 25.6,
+    "cash": 0.2325,
+    "oeq": 91.9048,
+    "equity": 95.5438,
+    "debt_nc": 34.8977,
+    "debt_c": 70.7231,
+    "debt": 105.6208,
+    "shares": 0.3639,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 17:45:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675061_28052026054742_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162839_28052026174743_iXBRL_WEB.html",
+    "seq": 162839
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 3.639,
+    "face": 10.0,
+    "revenue": 236.6433,
+    "oi": 2.5111,
+    "fin": 7.0379,
+    "dep": 7.87,
+    "pbtx": 11.6041,
+    "exc": 0.0,
+    "pbt": 11.6041,
+    "pat": 8.3148,
+    "eps": 22.86,
+    "cash": 0.9938,
+    "oeq": 86.0482,
+    "equity": 89.6872,
+    "debt_nc": 12.2475,
+    "debt_c": 59.321,
+    "debt": 71.5685,
+    "shares": 0.3639,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jun-2025 15:55:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1474649_30062025035535_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_101140_30062025155535_iXBRL_WEB.html",
+    "seq": 101140
+   }
+  }
+ },
+ "symbol": "KALYANIFRG",
+ "name": "Kalyani Forge Limited"
+}

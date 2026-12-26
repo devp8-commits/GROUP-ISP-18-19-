@@ -1,0 +1,61 @@
+{
+ "isin": "INE0VOV01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.615,
+    "face": 2.0,
+    "revenue": 170.9111,
+    "oi": 9.468,
+    "fin": 44.0037,
+    "dep": 58.7798,
+    "pbtx": 10.1485,
+    "exc": 0.1809,
+    "pbt": 10.3294,
+    "pat": 2.6378,
+    "eps": 0.34,
+    "cash": 20.7947,
+    "oeq": 157.5587,
+    "equity": 179.1737,
+    "debt_nc": 81.0945,
+    "debt_c": 55.9725,
+    "debt": 137.067,
+    "shares": 10.8075,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 19:59:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669558_19052026075917_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159010_19052026195917_iXBRL_WEB.html",
+    "seq": 159010
+   },
+   "consolidated": {
+    "cap": 21.615,
+    "face": 2.0,
+    "revenue": 225.9226,
+    "oi": 9.5682,
+    "fin": 44.4354,
+    "dep": 58.8824,
+    "pbtx": 15.5454,
+    "exc": 0.1809,
+    "pbt": 15.7263,
+    "pat": 8.8421,
+    "eps": 1.11,
+    "cash": 21.0758,
+    "oeq": 163.9768,
+    "equity": 185.6632,
+    "debt_nc": 81.0945,
+    "debt_c": 63.622,
+    "debt": 144.7165,
+    "shares": 10.8075,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 20:00:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669560_19052026080247_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159011_19052026200248_iXBRL_WEB.html",
+    "seq": 159011
+   }
+  }
+ },
+ "symbol": "DEVX",
+ "name": "Dev Accelerator Limited"
+}

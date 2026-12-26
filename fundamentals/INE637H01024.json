@@ -1,0 +1,63 @@
+{
+ "isin": "INE637H01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 26.299,
+    "face": 2.0,
+    "revenue": 409.5797,
+    "oi": 2.4455,
+    "fin": 67.9205,
+    "dep": 35.9666,
+    "pbtx": -69.6417,
+    "exc": -2.8842,
+    "pbt": -72.5259,
+    "pat": -81.3316,
+    "eps": -6.19,
+    "cash": 0.139,
+    "oeq": -66.9811,
+    "equity": -40.6821,
+    "debt_nc": 285.6655,
+    "debt_c": 113.1218,
+    "debt": 398.7873,
+    "shares": 13.1495,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "07-Jul-2026 17:26:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1688916_07072026052616_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_172943_07072026172616_iXBRL_WEB.html",
+    "seq": 172943
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 26.299,
+    "face": 2.0,
+    "revenue": 453.9828,
+    "oi": 2.5042,
+    "fin": 59.4062,
+    "dep": 33.179,
+    "pbtx": -45.6718,
+    "exc": 0.0,
+    "pbt": -45.6718,
+    "pat": -48.0419,
+    "eps": -3.89,
+    "cash": 0.2192,
+    "oeq": 5.1825,
+    "equity": 31.4815,
+    "debt_nc": 118.7219,
+    "debt_c": 214.6232,
+    "debt": 333.3451,
+    "shares": 13.1495,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 17:28:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436347_12052025052853_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90274_12052025172853_iXBRL_WEB.html",
+    "seq": 90274
+   }
+  }
+ },
+ "symbol": "SHIVAMAUTO",
+ "name": "Shivam Autotech Limited"
+}

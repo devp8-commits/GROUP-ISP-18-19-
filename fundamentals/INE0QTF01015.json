@@ -1,0 +1,63 @@
+{
+ "isin": "INE0QTF01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.9624,
+    "face": 10.0,
+    "revenue": 1149.351,
+    "oi": 2.9099,
+    "fin": 15.9388,
+    "dep": 16.7614,
+    "pbtx": 13.7028,
+    "exc": -1.32,
+    "pbt": 12.3828,
+    "pat": 8.7934,
+    "eps": 4.64,
+    "cash": 4.3993,
+    "oeq": 178.0385,
+    "equity": 197.0009,
+    "debt_nc": 50.7336,
+    "debt_c": 141.7643,
+    "debt": 192.4979,
+    "shares": 1.8962,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 16:34:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669919_20052026043416_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159243_20052026163417_iXBRL_WEB.html",
+    "seq": 159243
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 18.9624,
+    "face": 10.0,
+    "revenue": 996.3792,
+    "oi": 1.883,
+    "fin": 11.2046,
+    "dep": 10.413,
+    "pbtx": 16.8638,
+    "exc": 0.0,
+    "pbt": 16.8638,
+    "pat": 11.7704,
+    "eps": 6.21,
+    "cash": 2.9268,
+    "oeq": 169.1597,
+    "equity": 188.1221,
+    "debt_nc": 45.8373,
+    "debt_c": 124.7203,
+    "debt": 170.5576,
+    "shares": 1.8962,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 19:16:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455205_28052025071617_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95109_28052025191617_iXBRL_WEB.html",
+    "seq": 95109
+   }
+  }
+ },
+ "symbol": "VSTL",
+ "name": "Vibhor Steel Tubes Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE037A01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.9092,
+    "face": 2.0,
+    "revenue": 32.0027,
+    "oi": 25.2294,
+    "fin": 0.0,
+    "dep": 0.6843,
+    "pbtx": 20.8253,
+    "exc": 0.0,
+    "pbt": 20.8253,
+    "pat": 20.7109,
+    "eps": 2.98,
+    "cash": 15.0955,
+    "oeq": 2432.8631,
+    "equity": 2446.7723,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 6.9546,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 21:40:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674533_27052026094016_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162391_27052026214016_iXBRL_WEB.html",
+    "seq": 162391
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.9092,
+    "face": 2.0,
+    "revenue": 111.5113,
+    "oi": 6.1183,
+    "fin": 1.3172,
+    "dep": 0.7547,
+    "pbtx": 0.2268,
+    "exc": 0.0,
+    "pbt": 0.2268,
+    "pat": 0.2783,
+    "eps": 0.04,
+    "cash": 12.0803,
+    "oeq": 2727.7398,
+    "equity": 2741.649,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 6.9546,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 11:29:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456253_29052025112928_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95447_29052025112929_iXBRL_WEB.html",
+    "seq": 95447
+   }
+  }
+ },
+ "symbol": "UNIENTER",
+ "name": "Uniphos Enterprises Limited"
+}

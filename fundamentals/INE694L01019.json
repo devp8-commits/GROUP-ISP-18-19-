@@ -1,0 +1,35 @@
+{
+ "isin": "INE694L01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 3206.61,
+    "face": 10.0,
+    "revenue": 5453.18,
+    "oi": 44.04,
+    "fin": 606.66,
+    "dep": 444.85,
+    "pbtx": 32.78,
+    "exc": -2322.28,
+    "pbt": -2289.5,
+    "pat": -1713.26,
+    "eps": -5.34,
+    "cash": 46.14,
+    "oeq": -1269.45,
+    "equity": 1937.16,
+    "debt_nc": 3848.19,
+    "debt_c": 1983.26,
+    "debt": 5831.45,
+    "shares": 320.661,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-Jun-2026 17:01:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1682059_16062026050530_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167345_16062026170531_iXBRL_WEB.html",
+    "seq": 167345
+   }
+  }
+ },
+ "symbol": "VEDPOWER",
+ "name": "Vedanta Power Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE383H01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.0593,
+    "face": 10.0,
+    "revenue": 333.2887,
+    "oi": 0.7658,
+    "fin": 11.3838,
+    "dep": 5.4993,
+    "pbtx": -23.192,
+    "exc": 0.0,
+    "pbt": -23.192,
+    "pat": -19.5308,
+    "eps": -11.43,
+    "cash": 0.1273,
+    "oeq": -42.5486,
+    "equity": -25.4893,
+    "debt_nc": 4.4485,
+    "debt_c": 148.1761,
+    "debt": 152.6246,
+    "shares": 1.7059,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 18:40:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675156_28052026064008_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162922_28052026184008_iXBRL_WEB.html",
+    "seq": 162922
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.0593,
+    "face": 10.0,
+    "revenue": 277.8882,
+    "oi": 0.5453,
+    "fin": 11.4209,
+    "dep": 5.3283,
+    "pbtx": -17.1311,
+    "exc": 0.0,
+    "pbt": -17.1311,
+    "pat": -12.1316,
+    "eps": -7.11,
+    "cash": 0.1482,
+    "oeq": -22.7809,
+    "equity": -5.7216,
+    "debt_nc": 8.4911,
+    "debt_c": 133.2773,
+    "debt": 141.7684,
+    "shares": 1.7059,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 22:13:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1449626_23052025101344_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93455_23052025221344_iXBRL_WEB.html",
+    "seq": 93455
+   }
+  }
+ },
+ "symbol": "MALUPAPER",
+ "name": "Malu Paper Mills Limited"
+}

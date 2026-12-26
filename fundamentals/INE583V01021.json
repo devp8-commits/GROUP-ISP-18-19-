@@ -1,0 +1,63 @@
+{
+ "isin": "INE583V01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 23.6,
+    "face": 2.0,
+    "revenue": 639.1397,
+    "oi": 0.9432,
+    "fin": 2.4266,
+    "dep": 1.8435,
+    "pbtx": 100.5564,
+    "exc": 0.0,
+    "pbt": 100.5564,
+    "pat": 74.79,
+    "eps": 6.4,
+    "cash": 5.6496,
+    "oeq": 374.3295,
+    "equity": 397.9295,
+    "debt_nc": 8.1534,
+    "debt_c": 49.9911,
+    "debt": 58.1445,
+    "shares": 11.8,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 14:50:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670504_21052026025020_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159594_21052026145020_iXBRL_WEB.html",
+    "seq": 159594
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 23.6,
+    "face": 2.0,
+    "revenue": 587.7871,
+    "oi": 0.5043,
+    "fin": 3.4835,
+    "dep": 1.9311,
+    "pbtx": 84.3141,
+    "exc": 0.0,
+    "pbt": 84.3141,
+    "pat": 60.1181,
+    "eps": 10.18,
+    "cash": 5.489,
+    "oeq": 299.0529,
+    "equity": 322.6529,
+    "debt_nc": 9.2457,
+    "debt_c": 33.5943,
+    "debt": 42.84,
+    "shares": 11.8,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-May-2025 20:02:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1450347_24052025080232_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93622_24052025200232_iXBRL_WEB.html",
+    "seq": 93622
+   }
+  }
+ },
+ "symbol": "RADHIKAJWE",
+ "name": "Radhika Jeweltech Limited"
+}

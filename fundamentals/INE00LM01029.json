@@ -1,0 +1,63 @@
+{
+ "isin": "INE00LM01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.016,
+    "face": 5.0,
+    "revenue": 170.9936,
+    "oi": 0.7159,
+    "fin": 2.0842,
+    "dep": 2.7798,
+    "pbtx": 10.2301,
+    "exc": 0.0,
+    "pbt": 10.2301,
+    "pat": 7.3224,
+    "eps": 1.83,
+    "cash": 0.1048,
+    "oeq": 51.4614,
+    "equity": 71.4774,
+    "debt_nc": 3.6,
+    "debt_c": 17.6265,
+    "debt": 21.2265,
+    "shares": 4.0032,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 19:51:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676550_29052026075154_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163992_29052026195154_iXBRL_WEB.html",
+    "seq": 163992
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 20.016,
+    "face": 5.0,
+    "revenue": 104.1389,
+    "oi": 1.363,
+    "fin": 2.0745,
+    "dep": 2.6827,
+    "pbtx": 8.6822,
+    "exc": 0.0,
+    "pbt": 8.6822,
+    "pat": 6.3328,
+    "eps": 1.58,
+    "cash": 0.2213,
+    "oeq": 42.9792,
+    "equity": 62.9952,
+    "debt_nc": 1.174,
+    "debt_c": 17.217,
+    "debt": 18.391,
+    "shares": 4.0032,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "10-May-2025 10:45:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1435537_10052025104541_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90133_10052025104542_iXBRL_WEB.html",
+    "seq": 90133
+   }
+  }
+ },
+ "symbol": "SONAMLTD",
+ "name": "SONAM LIMITED"
+}

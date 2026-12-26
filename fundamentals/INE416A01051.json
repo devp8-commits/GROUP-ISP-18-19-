@@ -1,0 +1,35 @@
+{
+ "isin": "INE416A01051",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 25.3731,
+    "face": 1.0,
+    "revenue": 13.2044,
+    "oi": 0.4002,
+    "fin": 2.7979,
+    "dep": 0.3339,
+    "pbtx": -2.1972,
+    "exc": 9.6201,
+    "pbt": 7.4229,
+    "pat": 5.758,
+    "eps": 0.23,
+    "cash": 0.0328,
+    "oeq": -31.0509,
+    "equity": -5.6778,
+    "debt_nc": 4.2399,
+    "debt_c": 13.8091,
+    "debt": 18.049,
+    "shares": 25.3731,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "11-Apr-2026 17:27:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1649412_11042026052716_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_150477_11042026172716_iXBRL_WEB.html",
+    "seq": 150477
+   }
+  }
+ },
+ "symbol": "AQYLON",
+ "name": "Aqylon Nexus Limited"
+}

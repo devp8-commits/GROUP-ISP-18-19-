@@ -1,0 +1,63 @@
+{
+ "isin": "INE825V01034",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.297,
+    "face": 1.0,
+    "revenue": 1435.479,
+    "oi": 93.518,
+    "fin": 56.348,
+    "dep": 169.556,
+    "pbtx": 495.929,
+    "exc": 0.0,
+    "pbt": 495.929,
+    "pat": 375.543,
+    "eps": 15.46,
+    "cash": 11.063,
+    "oeq": 1940.039,
+    "equity": 1964.336,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 24.297,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 17:59:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664957_08052026055914_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156341_08052026175914_iXBRL_WEB.html",
+    "seq": 156341
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.294,
+    "face": 1.0,
+    "revenue": 1386.483,
+    "oi": 85.157,
+    "fin": 55.208,
+    "dep": 153.061,
+    "pbtx": 519.496,
+    "exc": 0.0,
+    "pbt": 519.496,
+    "pat": 388.472,
+    "eps": 15.99,
+    "cash": 17.211,
+    "oeq": 1762.016,
+    "equity": 1786.31,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 24.294,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2025 11:07:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1432838_07052025110701_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89547_07052025110702_iXBRL_WEB.html",
+    "seq": 89547
+   }
+  }
+ },
+ "symbol": "MANYAVAR",
+ "name": "Vedant Fashions Limited"
+}

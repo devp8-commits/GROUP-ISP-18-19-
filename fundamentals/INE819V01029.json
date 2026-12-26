@@ -1,0 +1,61 @@
+{
+ "isin": "INE819V01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.78,
+    "face": 1.0,
+    "revenue": 4178.848,
+    "oi": 13.627,
+    "fin": 28.401,
+    "dep": 32.902,
+    "pbtx": 454.558,
+    "exc": 0.0,
+    "pbt": 454.558,
+    "pat": 340.63,
+    "eps": 29.67,
+    "cash": 159.505,
+    "oeq": 1629.124,
+    "equity": 1640.904,
+    "debt_nc": 25.626,
+    "debt_c": 52.903,
+    "debt": 78.529,
+    "shares": 11.78,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-Jul-2026 16:04:01",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1703960_29072026040401_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_179778_29072026160401_iXBRL_WEB.html",
+    "seq": 179778
+   },
+   "consolidated": {
+    "cap": 11.78,
+    "face": 1.0,
+    "revenue": 4220.812,
+    "oi": 12.84,
+    "fin": 30.204,
+    "dep": 56.022,
+    "pbtx": 492.747,
+    "exc": 0.0,
+    "pbt": 492.747,
+    "pat": 367.961,
+    "eps": 32.05,
+    "cash": 165.27,
+    "oeq": 1865.077,
+    "equity": 1876.857,
+    "debt_nc": 49.101,
+    "debt_c": 63.825,
+    "debt": 112.926,
+    "shares": 11.78,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-Jul-2026 15:49:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1703921_29072026034910_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_179755_29072026154910_iXBRL_WEB.html",
+    "seq": 179755
+   }
+  }
+ },
+ "symbol": "CPPLUS",
+ "name": "Aditya Infotech Limited"
+}

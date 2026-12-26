@@ -1,0 +1,63 @@
+{
+ "isin": "INE414A01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 162.14,
+    "face": 10.0,
+    "revenue": 2300.35,
+    "oi": 73.2,
+    "fin": 58.85,
+    "dep": 13.54,
+    "pbtx": 110.69,
+    "exc": -8.38,
+    "pbt": 102.31,
+    "pat": 80.42,
+    "eps": 4.99,
+    "cash": 141.91,
+    "oeq": -70.17,
+    "equity": 91.97,
+    "debt_nc": 0.0,
+    "debt_c": 634.24,
+    "debt": 634.24,
+    "shares": 16.214,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 16:34:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665956_12052026043404_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156896_12052026163405_iXBRL_WEB.html",
+    "seq": 156896
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 162.14,
+    "face": 10.0,
+    "revenue": 2541.85,
+    "oi": 43.96,
+    "fin": 63.14,
+    "dep": 11.63,
+    "pbtx": 91.6,
+    "exc": 0.0,
+    "pbt": 91.6,
+    "pat": 64.25,
+    "eps": 3.99,
+    "cash": 652.14,
+    "oeq": -194.44,
+    "equity": -32.3,
+    "debt_nc": 0.0,
+    "debt_c": 1594.31,
+    "debt": 1594.31,
+    "shares": 16.214,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 13:44:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456451_29052025014457_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95532_29052025134457_iXBRL_WEB.html",
+    "seq": 95532
+   }
+  }
+ },
+ "symbol": "MADRASFERT",
+ "name": "Madras Fertilizers Limited"
+}

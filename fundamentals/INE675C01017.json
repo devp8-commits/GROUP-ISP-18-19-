@@ -1,0 +1,61 @@
+{
+ "isin": "INE675C01017",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 27.397,
+    "face": 10.0,
+    "revenue": 1006.8502,
+    "oi": 25.3456,
+    "fin": 22.3859,
+    "dep": 26.3682,
+    "pbtx": 193.4555,
+    "exc": -30.0483,
+    "pbt": 163.4072,
+    "pat": 122.258,
+    "eps": 44.44,
+    "cash": 61.7335,
+    "oeq": 624.4052,
+    "equity": 651.8022,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.7397,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2025 22:42:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1431987_05052025104250_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89355_05052025224250_iXBRL_WEB.html",
+    "seq": 89355
+   },
+   "consolidated": {
+    "cap": 27.397,
+    "face": 10.0,
+    "revenue": 2014.3409,
+    "oi": 50.2206,
+    "fin": 303.6733,
+    "dep": 34.1817,
+    "pbtx": 272.036,
+    "exc": 0.0,
+    "pbt": 272.036,
+    "pat": 200.1742,
+    "eps": 72.77,
+    "cash": 199.3473,
+    "oeq": 935.8448,
+    "equity": 963.2418,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.7397,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2025 22:45:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1431989_05052025104527_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89357_05052025224528_iXBRL_WEB.html",
+    "seq": 89357
+   }
+  }
+ },
+ "symbol": "CIGNITITEC",
+ "name": "Cigniti Technologies Limited"
+}

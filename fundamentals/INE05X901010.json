@@ -1,0 +1,63 @@
+{
+ "isin": "INE05X901010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.4241,
+    "face": 10.0,
+    "revenue": 115.0593,
+    "oi": 6.6166,
+    "fin": 3.9884,
+    "dep": 0.4153,
+    "pbtx": 3.1906,
+    "exc": 0.0,
+    "pbt": 3.1906,
+    "pat": 2.7464,
+    "eps": 2.4,
+    "cash": 3.0027,
+    "oeq": 43.0067,
+    "equity": 54.4308,
+    "debt_nc": 12.7482,
+    "debt_c": 20.01,
+    "debt": 32.7582,
+    "shares": 1.1424,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 17:07:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674992_28052026050708_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162778_28052026170708_iXBRL_WEB.html",
+    "seq": 162778
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.4241,
+    "face": 10.0,
+    "revenue": 101.816,
+    "oi": 2.6742,
+    "fin": 2.6629,
+    "dep": 0.4057,
+    "pbtx": 2.2398,
+    "exc": 0.0,
+    "pbt": 2.2398,
+    "pat": 1.6443,
+    "eps": 1.44,
+    "cash": 3.0435,
+    "oeq": 40.2612,
+    "equity": 51.6853,
+    "debt_nc": 15.2285,
+    "debt_c": 14.9276,
+    "debt": 30.1561,
+    "shares": 1.1424,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 16:59:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456900_29052025045940_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95710_29052025165941_iXBRL_WEB.html",
+    "seq": 95710
+   }
+  }
+ },
+ "symbol": "HPIL",
+ "name": "Hindprakash Industries Limited"
+}

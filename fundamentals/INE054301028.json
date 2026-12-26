@@ -1,0 +1,63 @@
+{
+ "isin": "INE054301028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 3.1258,
+    "face": 1.0,
+    "revenue": 42.4462,
+    "oi": 1.4342,
+    "fin": 0.0,
+    "dep": 0.6421,
+    "pbtx": -1.2449,
+    "exc": -0.1876,
+    "pbt": -1.4325,
+    "pat": -1.0831,
+    "eps": -0.35,
+    "cash": 0.8167,
+    "oeq": 50.2986,
+    "equity": 53.4244,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.1258,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2026 13:29:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664354_07052026012923_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155969_07052026132923_iXBRL_WEB.html",
+    "seq": 155969
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 3.1258,
+    "face": 1.0,
+    "revenue": 47.3389,
+    "oi": 0.1713,
+    "fin": 0.0,
+    "dep": 2.1212,
+    "pbtx": 0.6071,
+    "exc": 0.0,
+    "pbt": 0.6071,
+    "pat": 0.3899,
+    "eps": 0.12,
+    "cash": 27.2429,
+    "oeq": 56.0635,
+    "equity": 59.1893,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.1258,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 13:31:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456438_29052025013113_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95521_29052025133114_iXBRL_WEB.html",
+    "seq": 95521
+   }
+  }
+ },
+ "symbol": "ODIGMA",
+ "name": "Odigma Consultancy Solutions Limited"
+}

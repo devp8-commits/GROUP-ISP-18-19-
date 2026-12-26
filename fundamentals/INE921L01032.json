@@ -1,0 +1,61 @@
+{
+ "isin": "INE921L01032",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 63.28,
+    "face": 5.0,
+    "revenue": 2594.09,
+    "oi": 47.84,
+    "fin": 24.94,
+    "dep": 115.58,
+    "pbtx": 197.4,
+    "exc": 0.0,
+    "pbt": 197.4,
+    "pat": 201.63,
+    "eps": 18.37,
+    "cash": 57.06,
+    "oeq": 1819.61,
+    "equity": 1882.89,
+    "debt_nc": 485.76,
+    "debt_c": 67.45,
+    "debt": 553.21,
+    "shares": 12.656,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "24-Jul-2026 23:08:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1701349_24072026110816_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178145_24072026230816_iXBRL_WEB.html",
+    "seq": 178145
+   },
+   "consolidated": {
+    "cap": 63.28,
+    "face": 5.0,
+    "revenue": 3011.52,
+    "oi": 43.03,
+    "fin": 25.45,
+    "dep": 116.78,
+    "pbtx": 276.6,
+    "exc": 0.0,
+    "pbt": 276.6,
+    "pat": 277.31,
+    "eps": 24.4,
+    "cash": 80.92,
+    "oeq": 1927.82,
+    "equity": 2006.86,
+    "debt_nc": 488.17,
+    "debt_c": 70.11,
+    "debt": 558.28,
+    "shares": 12.656,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "24-Jul-2026 23:10:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1701350_24072026111014_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178146_24072026231014_iXBRL_WEB.html",
+    "seq": 178146
+   }
+  }
+ },
+ "symbol": "POWERICA",
+ "name": "Powerica Limited"
+}

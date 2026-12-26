@@ -1,0 +1,63 @@
+{
+ "isin": "INE259A01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 27.2,
+    "face": 1.0,
+    "revenue": 6035.04,
+    "oi": 89.12,
+    "fin": 3.79,
+    "dep": 146.06,
+    "pbtx": 1808.93,
+    "exc": -24.97,
+    "pbt": 1783.96,
+    "pat": 1325.31,
+    "eps": 48.73,
+    "cash": 1426.04,
+    "oeq": 1556.91,
+    "equity": 1584.11,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 27.2,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 18:51:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671556_22052026065116_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160279_22052026185116_iXBRL_WEB.html",
+    "seq": 160279
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 27.2,
+    "face": 1.0,
+    "revenue": 6040.17,
+    "oi": 138.84,
+    "fin": 4.32,
+    "dep": 162.74,
+    "pbtx": 1929.84,
+    "exc": 0.0,
+    "pbt": 1929.84,
+    "pat": 1436.81,
+    "eps": 52.83,
+    "cash": 668.1,
+    "oeq": 1637.27,
+    "equity": 1664.47,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 27.2,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 20:10:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1446247_21052025081014_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92593_21052025201014_iXBRL_WEB.html",
+    "seq": 92593
+   }
+  }
+ },
+ "symbol": "COLPAL",
+ "name": "Colgate Palmolive (India) Limited"
+}

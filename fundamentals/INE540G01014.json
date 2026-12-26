@@ -1,0 +1,63 @@
+{
+ "isin": "INE540G01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.72,
+    "face": 10.0,
+    "revenue": 780.95,
+    "oi": 15.24,
+    "fin": 12.68,
+    "dep": 20.56,
+    "pbtx": 96.19,
+    "exc": 0.0,
+    "pbt": 96.19,
+    "pat": 71.56,
+    "eps": 125.0,
+    "cash": 168.41,
+    "oeq": 948.59,
+    "equity": 954.31,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.572,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 13:26:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672949_26052026012623_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161180_26052026132623_iXBRL_WEB.html",
+    "seq": 161180
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.72,
+    "face": 10.0,
+    "revenue": 702.07,
+    "oi": 26.51,
+    "fin": 16.2,
+    "dep": 22.44,
+    "pbtx": 91.19,
+    "exc": 0.0,
+    "pbt": 91.19,
+    "pat": 65.74,
+    "eps": 114.83,
+    "cash": 87.19,
+    "oeq": 898.33,
+    "equity": 904.05,
+    "debt_nc": 0.0,
+    "debt_c": 50.72,
+    "debt": 50.72,
+    "shares": 0.572,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jun-2025 09:51:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1474197_30062025095116_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_100958_30062025095116_iXBRL_WEB.html",
+    "seq": 100958
+   }
+  }
+ },
+ "symbol": "AMBIKCO",
+ "name": "Ambika Cotton Mills Limited"
+}

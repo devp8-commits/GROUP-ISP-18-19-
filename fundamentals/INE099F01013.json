@@ -1,0 +1,63 @@
+{
+ "isin": "INE099F01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 23.155,
+    "face": 10.0,
+    "revenue": 248.4043,
+    "oi": 6.2088,
+    "fin": 0.3327,
+    "dep": 1.3226,
+    "pbtx": 38.2662,
+    "exc": -0.0594,
+    "pbt": 38.2068,
+    "pat": 28.7427,
+    "eps": 12.41,
+    "cash": 7.1209,
+    "oeq": 474.5719,
+    "equity": 497.7269,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.3155,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 22:20:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676985_29052026102024_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164329_29052026222024_iXBRL_WEB.html",
+    "seq": 164329
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 23.155,
+    "face": 10.0,
+    "revenue": 219.9271,
+    "oi": 1.5193,
+    "fin": 0.4243,
+    "dep": 1.2147,
+    "pbtx": 31.901,
+    "exc": 0.0,
+    "pbt": 31.901,
+    "pat": 22.5713,
+    "eps": 9.75,
+    "cash": 5.2626,
+    "oeq": 438.9441,
+    "equity": 462.0991,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.3155,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 20:47:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457912_29052025084729_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96102_29052025204729_iXBRL_WEB.html",
+    "seq": 96102
+   }
+  }
+ },
+ "symbol": "SREEL",
+ "name": "Sreeleathers Limited"
+}

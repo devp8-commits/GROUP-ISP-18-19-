@@ -1,0 +1,35 @@
+{
+ "isin": "INE715N01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 27.1101,
+    "face": 2.0,
+    "revenue": 1437.3219,
+    "oi": 25.407,
+    "fin": 2.1142,
+    "dep": 77.8437,
+    "pbtx": 137.9693,
+    "exc": -25.5978,
+    "pbt": 112.3715,
+    "pat": 83.6747,
+    "eps": 6.18,
+    "cash": 16.6991,
+    "oeq": 1384.3447,
+    "equity": 1411.4548,
+    "debt_nc": 0.0,
+    "debt_c": 0.5603,
+    "debt": 0.5603,
+    "shares": 13.555,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 17:49:52",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677615_30052026054952_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164833_30052026174952_iXBRL_WEB.html",
+    "seq": 164833
+   }
+  }
+ },
+ "symbol": "ANDHRSUGAR",
+ "name": "The Andhra Sugars Limited"
+}

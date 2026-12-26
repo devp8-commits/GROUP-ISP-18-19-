@@ -1,0 +1,63 @@
+{
+ "isin": "INE670A01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 62.2967,
+    "face": 10.0,
+    "revenue": 3757.4237,
+    "oi": 183.9769,
+    "fin": 16.2289,
+    "dep": 93.7997,
+    "pbtx": 920.7979,
+    "exc": -95.6888,
+    "pbt": 825.1091,
+    "pat": 628.4303,
+    "eps": 100.89,
+    "cash": 194.5212,
+    "oeq": 2979.045,
+    "equity": 3041.3417,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 6.2297,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-Apr-2026 22:31:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1656898_21042026103147_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_151994_21042026223148_iXBRL_WEB.html",
+    "seq": 151994
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 62.2841,
+    "face": 10.0,
+    "revenue": 3729.0483,
+    "oi": 179.3115,
+    "fin": 18.9814,
+    "dep": 104.8708,
+    "pbtx": 1028.404,
+    "exc": 0.0,
+    "pbt": 1028.404,
+    "pat": 784.9368,
+    "eps": 126.03,
+    "cash": 135.2766,
+    "oeq": 2797.6848,
+    "equity": 2859.9689,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 6.2284,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-Apr-2025 15:58:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1421235_21042025035839_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_85757_21042025155840_iXBRL_WEB.html",
+    "seq": 85757
+   }
+  }
+ },
+ "symbol": "TATAELXSI",
+ "name": "Tata Elxsi Limited"
+}

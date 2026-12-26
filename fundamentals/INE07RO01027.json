@@ -1,0 +1,63 @@
+{
+ "isin": "INE07RO01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.097,
+    "face": 2.0,
+    "revenue": 827.875,
+    "oi": 11.487,
+    "fin": 1.889,
+    "dep": 28.409,
+    "pbtx": 275.237,
+    "exc": -0.458,
+    "pbt": 274.779,
+    "pat": 209.12,
+    "eps": 25.98,
+    "cash": 37.546,
+    "oeq": 1181.636,
+    "equity": 1197.733,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 8.0485,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 19:14:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674318_27052026071410_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162212_27052026191410_iXBRL_WEB.html",
+    "seq": 162212
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.097,
+    "face": 2.0,
+    "revenue": 696.485,
+    "oi": 9.815,
+    "fin": 1.686,
+    "dep": 20.444,
+    "pbtx": 248.481,
+    "exc": 0.0,
+    "pbt": 248.481,
+    "pat": 187.958,
+    "eps": 23.35,
+    "cash": 76.057,
+    "oeq": 980.663,
+    "equity": 996.76,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 8.0485,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 18:35:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453204_27052025063527_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94412_27052025183527_iXBRL_WEB.html",
+    "seq": 94412
+   }
+  }
+ },
+ "symbol": "SUPRIYA",
+ "name": "Supriya Lifescience Limited"
+}

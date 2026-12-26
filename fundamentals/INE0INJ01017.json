@@ -1,0 +1,63 @@
+{
+ "isin": "INE0INJ01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 43.752,
+    "face": 10.0,
+    "revenue": 318.058,
+    "oi": 0.346,
+    "fin": 3.085,
+    "dep": 2.978,
+    "pbtx": 9.962,
+    "exc": 0.0,
+    "pbt": 9.962,
+    "pat": 7.303,
+    "eps": 1.67,
+    "cash": 0.035,
+    "oeq": 85.82,
+    "equity": 129.572,
+    "debt_nc": 0.764,
+    "debt_c": 31.323,
+    "debt": 32.087,
+    "shares": 4.3752,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 20:51:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676756_29052026085136_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164137_29052026205136_iXBRL_WEB.html",
+    "seq": 164137
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 43.752,
+    "face": 10.0,
+    "revenue": 218.175,
+    "oi": 0.832,
+    "fin": 2.919,
+    "dep": 1.888,
+    "pbtx": 3.914,
+    "exc": 0.0,
+    "pbt": 3.914,
+    "pat": 2.884,
+    "eps": 0.66,
+    "cash": 0.028,
+    "oeq": 78.454,
+    "equity": 122.206,
+    "debt_nc": 2.216,
+    "debt_c": 22.991,
+    "debt": 25.207,
+    "shares": 4.3752,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 22:05:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460767_30052025100506_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97245_30052025220506_iXBRL_WEB.html",
+    "seq": 97245
+   }
+  }
+ },
+ "symbol": "PLAZACABLE",
+ "name": "Plaza Wires Limited"
+}

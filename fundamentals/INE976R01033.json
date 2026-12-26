@@ -1,0 +1,61 @@
+{
+ "isin": "INE976R01033",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.4997,
+    "face": 1.0,
+    "revenue": 352.5397,
+    "oi": 9.6797,
+    "fin": 14.9136,
+    "dep": 21.8122,
+    "pbtx": 95.9635,
+    "exc": 0.0,
+    "pbt": 95.9635,
+    "pat": 94.8547,
+    "eps": 7.75,
+    "cash": 80.5314,
+    "oeq": 452.3602,
+    "equity": 464.8599,
+    "debt_nc": 106.6308,
+    "debt_c": 60.1006,
+    "debt": 166.7314,
+    "shares": 12.4997,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 19:05:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670145_20052026070515_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159361_20052026190515_iXBRL_WEB.html",
+    "seq": 159361
+   },
+   "consolidated": {
+    "cap": 12.4997,
+    "face": 1.0,
+    "revenue": 352.5397,
+    "oi": 9.7001,
+    "fin": 14.9136,
+    "dep": 21.8122,
+    "pbtx": 95.9691,
+    "exc": 0.0,
+    "pbt": 95.9691,
+    "pat": 94.8603,
+    "eps": 7.76,
+    "cash": 89.4162,
+    "oeq": 452.3047,
+    "equity": 484.7757,
+    "debt_nc": 125.5146,
+    "debt_c": 60.1006,
+    "debt": 185.6152,
+    "shares": 12.4997,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 19:05:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670149_20052026070544_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159364_20052026190545_iXBRL_WEB.html",
+    "seq": 159364
+   }
+  }
+ },
+ "symbol": "AGIIL",
+ "name": "Agi Infra Limited"
+}

@@ -1,0 +1,57 @@
+{
+ "isin": "INE718F01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 22.4874,
+    "face": 10.0,
+    "revenue": 256.0623,
+    "oi": 0.9582,
+    "fin": 83.5716,
+    "dep": 2.097,
+    "pbtx": 112.2778,
+    "exc": -0.1732,
+    "pbt": 112.1046,
+    "pat": 86.1102,
+    "eps": 37.8,
+    "cash": 76.3318,
+    "oeq": 599.0882,
+    "equity": 621.5756,
+    "shares": 2.2487,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 17:15:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1673154_26052026051505_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_161333_26052026171505_iXBRL_WEB.html",
+    "seq": 161333
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 22.4555,
+    "face": 10.0,
+    "revenue": 215.0608,
+    "oi": 0.9823,
+    "fin": 64.9149,
+    "dep": 1.72,
+    "pbtx": 96.8812,
+    "exc": 0.0,
+    "pbt": 96.8812,
+    "pat": 72.0927,
+    "eps": 31.64,
+    "cash": 63.8011,
+    "oeq": 519.1912,
+    "equity": 541.6467,
+    "shares": 2.2456,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-May-2025 11:33:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1449841_24052025113354_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_93513_24052025113354_iXBRL_WEB.html",
+    "seq": 93513
+   }
+  }
+ },
+ "symbol": "CSLFINANCE",
+ "name": "CSL Finance Limited"
+}

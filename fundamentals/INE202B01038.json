@@ -1,0 +1,55 @@
+{
+ "isin": "INE202B01038",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 45.34,
+    "face": 2.0,
+    "revenue": 13157.07,
+    "oi": 172.21,
+    "fin": 6294.94,
+    "dep": 897.84,
+    "pbtx": 1428.22,
+    "exc": -81.0,
+    "pbt": 1347.22,
+    "pat": 1540.02,
+    "eps": 67.98,
+    "cash": 3962.45,
+    "oeq": 28389.78,
+    "equity": 28435.12,
+    "shares": 22.67,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 20:40:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1659776_27042026084024_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_153324_27042026204024_iXBRL_WEB.html",
+    "seq": 153324
+   },
+   "consolidated": {
+    "cap": 45.22,
+    "face": 2.0,
+    "revenue": 11852.49,
+    "oi": 179.11,
+    "fin": 6378.62,
+    "dep": 902.8,
+    "pbtx": -51.21,
+    "exc": 1245.36,
+    "pbt": 1194.15,
+    "pat": 1506.14,
+    "eps": 66.49,
+    "cash": 4123.12,
+    "oeq": 28103.44,
+    "equity": 28191.47,
+    "shares": 22.61,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 19:39:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1659724_27042026073908_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_153301_27042026193908_iXBRL_WEB.html",
+    "seq": 153301
+   }
+  }
+ },
+ "symbol": "PIRAMALFIN",
+ "name": "Piramal Finance Limited"
+}

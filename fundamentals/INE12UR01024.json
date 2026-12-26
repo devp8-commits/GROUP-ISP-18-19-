@@ -1,0 +1,35 @@
+{
+ "isin": "INE12UR01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 30.642,
+    "face": 1.0,
+    "revenue": 2654.506,
+    "oi": 5.521,
+    "fin": 43.598,
+    "dep": 44.194,
+    "pbtx": 408.029,
+    "exc": 0.0,
+    "pbt": 408.029,
+    "pat": 304.125,
+    "eps": 10.24,
+    "cash": 139.46,
+    "oeq": 1242.714,
+    "equity": 1273.356,
+    "debt_nc": 136.072,
+    "debt_c": 325.413,
+    "debt": 461.485,
+    "shares": 30.642,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 21:15:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667400_14052026091741_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157751_14052026211742_iXBRL_WEB.html",
+    "seq": 157751
+   }
+  }
+ },
+ "symbol": "UTLSOLAR",
+ "name": "Fujiyama Power Systems Limited"
+}

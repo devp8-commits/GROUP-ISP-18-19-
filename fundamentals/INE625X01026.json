@@ -1,0 +1,61 @@
+{
+ "isin": "INE625X01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 25.362,
+    "face": 2.0,
+    "revenue": 315.1313,
+    "oi": 3.0721,
+    "fin": 6.6216,
+    "dep": 6.7416,
+    "pbtx": 49.9448,
+    "exc": 0.0,
+    "pbt": 49.9448,
+    "pat": 37.7689,
+    "eps": 2.98,
+    "cash": 2.8427,
+    "oeq": 142.7396,
+    "equity": 168.1016,
+    "debt_nc": 1.2481,
+    "debt_c": 31.2962,
+    "debt": 32.5443,
+    "shares": 12.681,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2026 21:39:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662648_30042026093924_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155096_30042026213924_iXBRL_WEB.html",
+    "seq": 155096
+   },
+   "consolidated": {
+    "cap": 25.362,
+    "face": 2.0,
+    "revenue": 341.9935,
+    "oi": 3.6118,
+    "fin": 7.0154,
+    "dep": 8.5576,
+    "pbtx": 47.9378,
+    "exc": 0.0,
+    "pbt": 47.9378,
+    "pat": 35.7317,
+    "eps": 2.82,
+    "cash": 3.9835,
+    "oeq": 144.2725,
+    "equity": 169.6869,
+    "debt_nc": 3.4659,
+    "debt_c": 29.5393,
+    "debt": 33.0052,
+    "shares": 12.681,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2026 21:40:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662649_30042026094018_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155097_30042026214018_iXBRL_WEB.html",
+    "seq": 155097
+   }
+  }
+ },
+ "symbol": "SILVERTUC",
+ "name": "Silver Touch Technologies Limited"
+}

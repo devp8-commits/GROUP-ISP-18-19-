@@ -1,0 +1,61 @@
+{
+ "isin": "INE15B701018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 114.83,
+    "face": 1.0,
+    "revenue": 1926.09,
+    "oi": 172.29,
+    "fin": 70.39,
+    "dep": 192.21,
+    "pbtx": 181.07,
+    "exc": -2.3,
+    "pbt": 178.77,
+    "pat": 149.88,
+    "eps": 1.39,
+    "cash": 1252.3,
+    "oeq": 6242.94,
+    "equity": 6357.77,
+    "debt_nc": 0.58,
+    "debt_c": 250.56,
+    "debt": 251.14,
+    "shares": 114.83,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 21:54:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672788_25052026095434_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161062_25052026215434_iXBRL_WEB.html",
+    "seq": 161062
+   },
+   "consolidated": {
+    "cap": 114.83,
+    "face": 1.0,
+    "revenue": 2710.59,
+    "oi": 136.56,
+    "fin": 84.13,
+    "dep": 270.13,
+    "pbtx": 140.78,
+    "exc": -3.29,
+    "pbt": 137.49,
+    "pat": 112.51,
+    "eps": 1.05,
+    "cash": 1393.08,
+    "oeq": 5780.58,
+    "equity": 5895.41,
+    "debt_nc": 0.58,
+    "debt_c": 282.29,
+    "debt": 282.87,
+    "shares": 114.83,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 21:54:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672787_25052026095413_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161061_25052026215413_iXBRL_WEB.html",
+    "seq": 161061
+   }
+  }
+ },
+ "symbol": "PINELABS",
+ "name": "Pine Labs Limited"
+}

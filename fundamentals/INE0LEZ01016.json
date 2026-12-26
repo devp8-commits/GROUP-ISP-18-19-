@@ -1,0 +1,63 @@
+{
+ "isin": "INE0LEZ01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 38.27,
+    "face": 1.0,
+    "revenue": 3671.76,
+    "oi": 151.32,
+    "fin": 82.2,
+    "dep": 172.89,
+    "pbtx": -512.13,
+    "exc": -5.04,
+    "pbt": -517.17,
+    "pat": -517.17,
+    "eps": -13.99,
+    "cash": 111.94,
+    "oeq": 2534.36,
+    "equity": 2572.63,
+    "debt_nc": 367.42,
+    "debt_c": 145.65,
+    "debt": 513.07,
+    "shares": 38.27,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "04-May-2026 14:55:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663210_04052026025522_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155397_04052026145522_iXBRL_WEB.html",
+    "seq": 155397
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 29.1,
+    "face": 1.0,
+    "revenue": 2255.0,
+    "oi": 50.2,
+    "fin": 110.6,
+    "dep": 171.0,
+    "pbtx": -812.3,
+    "exc": 0.0,
+    "pbt": -812.3,
+    "pat": -812.3,
+    "eps": -32.0,
+    "cash": 69.8,
+    "oeq": 463.9,
+    "equity": 493.0,
+    "debt_nc": 116.9,
+    "debt_c": 333.0,
+    "debt": 449.9,
+    "shares": 29.1,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 17:45:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436374_12052025054517_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90277_12052025174517_iXBRL_WEB.html",
+    "seq": 90277
+   }
+  }
+ },
+ "symbol": "ATHERENERG",
+ "name": "Ather Energy Limited"
+}

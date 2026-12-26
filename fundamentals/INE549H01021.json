@@ -1,0 +1,61 @@
+{
+ "isin": "INE549H01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 31.363,
+    "face": 5.0,
+    "revenue": 931.491,
+    "oi": 2.217,
+    "fin": 184.051,
+    "dep": 25.842,
+    "pbtx": 174.118,
+    "exc": 0.0,
+    "pbt": 174.118,
+    "pat": 131.817,
+    "eps": 24.58,
+    "cash": 77.717,
+    "oeq": 1321.601,
+    "equity": 1352.964,
+    "debt_nc": 105.053,
+    "debt_c": 725.952,
+    "debt": 831.005,
+    "shares": 6.2726,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-Apr-2026 17:45:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1650796_14042026054622_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_150734_14042026174622_iXBRL_WEB.html",
+    "seq": 150734
+   },
+   "consolidated": {
+    "cap": 31.363,
+    "face": 5.0,
+    "revenue": 932.157,
+    "oi": 2.217,
+    "fin": 184.091,
+    "dep": 26.138,
+    "pbtx": 171.573,
+    "exc": 0.0,
+    "pbt": 171.573,
+    "pat": 129.272,
+    "eps": 24.1,
+    "cash": 79.029,
+    "oeq": 1316.766,
+    "equity": 1348.129,
+    "debt_nc": 105.053,
+    "debt_c": 725.952,
+    "debt": 831.005,
+    "shares": 6.2726,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-Apr-2026 17:46:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1650797_14042026054627_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_150735_14042026174627_iXBRL_WEB.html",
+    "seq": 150735
+   }
+  }
+ },
+ "symbol": "ARSSBL",
+ "name": "Anand Rathi Share and Stock Brokers Limited"
+}
