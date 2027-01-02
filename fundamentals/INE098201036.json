@@ -1,0 +1,63 @@
+{
+ "isin": "INE098201036",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.3752,
+    "face": 1.0,
+    "revenue": 11.1664,
+    "oi": 3.259,
+    "fin": 0.0731,
+    "dep": 0.0226,
+    "pbtx": 5.0615,
+    "exc": 0.0,
+    "pbt": 5.0615,
+    "pat": 5.5255,
+    "eps": 0.3,
+    "cash": 0.051,
+    "oeq": 4.0652,
+    "equity": 22.4404,
+    "debt_nc": 1.8495,
+    "debt_c": 3.4115,
+    "debt": 5.261,
+    "shares": 18.3752,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 19:06:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672590_25052026070625_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160921_25052026190625_iXBRL_WEB.html",
+    "seq": 160921
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 18.3752,
+    "face": 1.0,
+    "revenue": 5.2533,
+    "oi": 1.129,
+    "fin": 0.1125,
+    "dep": 0.1042,
+    "pbtx": 0.4116,
+    "exc": 0.0,
+    "pbt": 0.4116,
+    "pat": 0.8836,
+    "eps": 0.05,
+    "cash": 0.0048,
+    "oeq": -0.0349,
+    "equity": 18.3403,
+    "debt_nc": 7.3535,
+    "debt_c": 3.7759,
+    "debt": 11.1294,
+    "shares": 18.3752,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 22:59:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1449678_23052025105957_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93470_23052025225957_iXBRL_WEB.html",
+    "seq": 93470
+   }
+  }
+ },
+ "symbol": "VCL",
+ "name": "Vaxtex Cotfab Limited"
+}

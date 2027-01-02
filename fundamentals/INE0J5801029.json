@@ -1,0 +1,61 @@
+{
+ "isin": "INE0J5801029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.8601,
+    "face": 2.0,
+    "revenue": 801.3464,
+    "oi": 8.6589,
+    "fin": 12.8335,
+    "dep": 47.5782,
+    "pbtx": 297.8747,
+    "exc": 0.0,
+    "pbt": 297.8747,
+    "pat": 222.1757,
+    "eps": 17.87,
+    "cash": 15.1562,
+    "oeq": 442.5404,
+    "equity": 467.4005,
+    "debt_nc": 0.265,
+    "debt_c": 0.1642,
+    "debt": 0.4292,
+    "shares": 12.43,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 21:30:52",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678002_30052026093052_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165117_30052026213052_iXBRL_WEB.html",
+    "seq": 165117
+   },
+   "consolidated": {
+    "cap": 24.8601,
+    "face": 2.0,
+    "revenue": 801.3639,
+    "oi": 8.4961,
+    "fin": 12.8335,
+    "dep": 47.692,
+    "pbtx": 297.3935,
+    "exc": 0.0,
+    "pbt": 297.3935,
+    "pat": 221.6981,
+    "eps": 17.84,
+    "cash": 16.373,
+    "oeq": 442.2187,
+    "equity": 466.9506,
+    "debt_nc": 0.265,
+    "debt_c": 0.1892,
+    "debt": 0.4542,
+    "shares": 12.43,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 21:31:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678004_30052026093139_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165119_30052026213139_iXBRL_WEB.html",
+    "seq": 165119
+   }
+  }
+ },
+ "symbol": "JSLL",
+ "name": "Jeena Sikho Lifecare Limited"
+}

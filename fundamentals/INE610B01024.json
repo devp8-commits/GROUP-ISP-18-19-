@@ -1,0 +1,63 @@
+{
+ "isin": "INE610B01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.4045,
+    "face": 10.0,
+    "revenue": 88.5599,
+    "oi": 0.4419,
+    "fin": 0.2467,
+    "dep": 1.951,
+    "pbtx": 1.271,
+    "exc": 0.0,
+    "pbt": 1.271,
+    "pat": 1.0468,
+    "eps": 1.94,
+    "cash": 4.0341,
+    "oeq": 16.821,
+    "equity": 22.2255,
+    "debt_nc": 0.0,
+    "debt_c": 0.6553,
+    "debt": 0.6553,
+    "shares": 0.5404,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 16:29:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670594_21052026042912_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159646_21052026162912_iXBRL_WEB.html",
+    "seq": 159646
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.4045,
+    "face": 10.0,
+    "revenue": 30.0414,
+    "oi": 0.5329,
+    "fin": 0.3287,
+    "dep": 1.382,
+    "pbtx": 0.6201,
+    "exc": 0.0,
+    "pbt": 0.6201,
+    "pat": 0.5222,
+    "eps": 0.97,
+    "cash": 2.2027,
+    "oeq": 15.7742,
+    "equity": 21.1787,
+    "debt_nc": 1.8609,
+    "debt_c": 0.6396,
+    "debt": 2.5005,
+    "shares": 0.5404,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 19:38:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457636_29052025073817_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96009_29052025193817_iXBRL_WEB.html",
+    "seq": 96009
+   }
+  }
+ },
+ "symbol": "GUJRAFFIA",
+ "name": "Gujarat Raffia Industries Limited"
+}

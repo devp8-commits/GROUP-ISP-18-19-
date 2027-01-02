@@ -1,0 +1,63 @@
+{
+ "isin": "INE323J01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.7797,
+    "face": 10.0,
+    "revenue": 100.7443,
+    "oi": 0.6735,
+    "fin": 1.7861,
+    "dep": 1.4894,
+    "pbtx": 7.3362,
+    "exc": 0.0,
+    "pbt": 7.3362,
+    "pat": 5.0306,
+    "eps": 4.27,
+    "cash": 1.8959,
+    "oeq": 69.7676,
+    "equity": 81.5473,
+    "debt_nc": 1.7165,
+    "debt_c": 11.7929,
+    "debt": 13.5094,
+    "shares": 1.178,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 18:35:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670100_20052026063518_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159330_20052026183518_iXBRL_WEB.html",
+    "seq": 159330
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.7797,
+    "face": 10.0,
+    "revenue": 101.2377,
+    "oi": 0.446,
+    "fin": 1.896,
+    "dep": 1.3282,
+    "pbtx": 7.6323,
+    "exc": 0.0,
+    "pbt": 7.6323,
+    "pat": 5.4862,
+    "eps": 4.66,
+    "cash": 0.1463,
+    "oeq": 64.7584,
+    "equity": 76.5381,
+    "debt_nc": 1.1879,
+    "debt_c": 20.2271,
+    "debt": 21.415,
+    "shares": 1.178,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 17:12:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459416_30052025051234_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96702_30052025171234_iXBRL_WEB.html",
+    "seq": 96702
+   }
+  }
+ },
+ "symbol": "SOMICONVEY",
+ "name": "Somi Conveyor Beltings Limited"
+}

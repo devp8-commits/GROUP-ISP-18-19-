@@ -1,0 +1,63 @@
+{
+ "isin": "INE446A01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 3.2519,
+    "face": 10.0,
+    "revenue": 6.9044,
+    "oi": 0.2486,
+    "fin": 0.0131,
+    "dep": 1.5282,
+    "pbtx": -8.0362,
+    "exc": 0.0,
+    "pbt": -8.0362,
+    "pat": -8.0362,
+    "eps": -12.36,
+    "cash": 2.7752,
+    "oeq": 376.2608,
+    "equity": 379.5127,
+    "debt_nc": 9.0,
+    "debt_c": 0.0,
+    "debt": 9.0,
+    "shares": 0.3252,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 15:07:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666970_14052026030714_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157482_14052026150714_iXBRL_WEB.html",
+    "seq": 157482
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 3.2519,
+    "face": 5.0,
+    "revenue": 17.1396,
+    "oi": 11.6583,
+    "fin": 0.1181,
+    "dep": 1.7593,
+    "pbtx": 9.5126,
+    "exc": 0.0,
+    "pbt": 9.5126,
+    "pat": 9.5126,
+    "eps": 14.63,
+    "cash": 0.8194,
+    "oeq": 384.2971,
+    "equity": 387.549,
+    "debt_nc": 0.0,
+    "debt_c": 9.0,
+    "debt": 9.0,
+    "shares": 0.6504,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-May-2025 17:08:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1450120_24052025050845_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93578_24052025170845_iXBRL_WEB.html",
+    "seq": 93578
+   }
+  }
+ },
+ "symbol": "ATLASCYCLE",
+ "name": "Atlas Cycles (Haryana) Limited"
+}

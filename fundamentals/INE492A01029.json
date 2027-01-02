@@ -1,0 +1,63 @@
+{
+ "isin": "INE492A01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 23.08,
+    "face": 10.0,
+    "revenue": 780.63,
+    "oi": 26.84,
+    "fin": 2.52,
+    "dep": 19.66,
+    "pbtx": 62.61,
+    "exc": -4.99,
+    "pbt": 57.62,
+    "pat": 44.53,
+    "eps": 19.29,
+    "cash": 133.36,
+    "oeq": 547.0,
+    "equity": 570.08,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.308,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 23:01:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665773_11052026110235_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156791_11052026230235_iXBRL_WEB.html",
+    "seq": 156791
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 23.0818,
+    "face": 10.0,
+    "revenue": 825.0575,
+    "oi": 18.7679,
+    "fin": 2.6161,
+    "dep": 21.0232,
+    "pbtx": 76.9231,
+    "exc": -8.8174,
+    "pbt": 68.1057,
+    "pat": 51.4444,
+    "eps": 22.29,
+    "cash": 177.0831,
+    "oeq": 500.2547,
+    "equity": 523.3365,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.3082,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-Jul-2025 15:01:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1488670_21072025030106_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_104355_21072025150106_iXBRL_WEB.html",
+    "seq": 104355
+   }
+  }
+ },
+ "symbol": "SUDARCOLOR",
+ "name": "Heubach Colorants India Limited"
+}

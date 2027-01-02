@@ -1,0 +1,63 @@
+{
+ "isin": "INE423A01024",
+ "years": {
+  "2026-03-31": {
+   "consolidated": {
+    "cap": 129.24,
+    "face": 1.0,
+    "revenue": 100468.61,
+    "oi": 2474.63,
+    "fin": 6019.12,
+    "dep": 6135.34,
+    "pbtx": 4309.29,
+    "exc": 9215.37,
+    "pbt": 13524.66,
+    "pat": 9950.69,
+    "eps": 75.66,
+    "cash": 6266.67,
+    "oeq": 80796.71,
+    "equity": 89178.25,
+    "debt_nc": 94177.94,
+    "debt_c": 19523.91,
+    "debt": 113701.85,
+    "shares": 129.24,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "01-May-2026 12:17:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662776_01052026121719_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155174_01052026121719_iXBRL_WEB.html",
+    "seq": 155174
+   }
+  },
+  "2025-03-31": {
+   "consolidated": {
+    "cap": 115.42,
+    "face": 1.0,
+    "revenue": 97894.75,
+    "oi": 2470.33,
+    "fin": 5978.02,
+    "dep": 4211.33,
+    "pbtx": 6533.01,
+    "exc": 3945.73,
+    "pbt": 10478.74,
+    "pat": 8004.99,
+    "eps": 60.55,
+    "cash": 3105.78,
+    "oeq": 50198.55,
+    "equity": 56470.45,
+    "debt_nc": 64601.26,
+    "debt_c": 11635.15,
+    "debt": 76236.41,
+    "shares": 115.42,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "01-May-2025 23:47:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1430309_01052025114723_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89077_01052025234723_iXBRL_WEB.html",
+    "seq": 89077
+   }
+  }
+ },
+ "symbol": "ADANIENT",
+ "name": "Adani Enterprises Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE665J01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 79.46,
+    "face": 10.0,
+    "revenue": 3789.36,
+    "oi": 15.04,
+    "fin": 75.48,
+    "dep": 297.05,
+    "pbtx": 155.97,
+    "exc": -1.19,
+    "pbt": 154.78,
+    "pat": 124.0,
+    "eps": 11.79,
+    "cash": 19.53,
+    "oeq": 871.64,
+    "equity": 951.1,
+    "debt_nc": 0.0,
+    "debt_c": 100.01,
+    "debt": 100.01,
+    "shares": 7.946,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2026 21:19:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664682_07052026091920_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156166_07052026211920_iXBRL_WEB.html",
+    "seq": 156166
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 19.8,
+    "face": 10.0,
+    "revenue": 3253.86,
+    "oi": 12.12,
+    "fin": 136.46,
+    "dep": 232.99,
+    "pbtx": 19.78,
+    "exc": 24.18,
+    "pbt": 43.96,
+    "pat": 45.77,
+    "eps": 23.12,
+    "cash": 39.42,
+    "oeq": 790.38,
+    "equity": 810.18,
+    "debt_nc": 0.0,
+    "debt_c": 148.96,
+    "debt": 148.96,
+    "shares": 1.98,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-May-2025 18:04:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1430685_02052025060431_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89133_02052025180431_iXBRL_WEB.html",
+    "seq": 89133
+   }
+  }
+ },
+ "symbol": "VMART",
+ "name": "V-Mart Retail Limited"
+}

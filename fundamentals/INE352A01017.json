@@ -1,0 +1,35 @@
+{
+ "isin": "INE352A01017",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 39.186,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.219,
+    "fin": 269.076,
+    "dep": 14.747,
+    "pbtx": -285.922,
+    "exc": 0.0,
+    "pbt": -285.922,
+    "pat": -285.922,
+    "eps": -72.97,
+    "cash": 0.61,
+    "oeq": -2007.58,
+    "equity": -1968.394,
+    "debt_nc": 0.0,
+    "debt_c": 2711.066,
+    "debt": 2711.066,
+    "shares": 3.9186,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-Feb-2026 16:06:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1626499_16022026040628_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_143705_16022026160628_iXBRL_WEB.html",
+    "seq": 143705
+   }
+  }
+ },
+ "symbol": "VALUEIND",
+ "name": "Value Industries Limited"
+}

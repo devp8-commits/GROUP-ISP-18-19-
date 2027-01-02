@@ -1,0 +1,63 @@
+{
+ "isin": "INE182A01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 45.75,
+    "face": 10.0,
+    "revenue": 2519.65,
+    "oi": 187.95,
+    "fin": 9.48,
+    "dep": 57.73,
+    "pbtx": 1024.83,
+    "exc": -49.16,
+    "pbt": 975.67,
+    "pat": 722.43,
+    "eps": 157.92,
+    "cash": 102.66,
+    "oeq": 4157.15,
+    "equity": 4202.9,
+    "debt_nc": 0.0,
+    "debt_c": 2.5,
+    "debt": 2.5,
+    "shares": 4.575,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 21:10:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666225_12052026091027_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157072_12052026211027_iXBRL_WEB.html",
+    "seq": 157072
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 45.75,
+    "face": 10.0,
+    "revenue": 2281.35,
+    "oi": 172.25,
+    "fin": 8.41,
+    "dep": 60.79,
+    "pbtx": 843.28,
+    "exc": 172.81,
+    "pbt": 1016.09,
+    "pat": 767.6,
+    "eps": 167.79,
+    "cash": 495.07,
+    "oeq": 4171.66,
+    "equity": 4217.41,
+    "debt_nc": 0.0,
+    "debt_c": 2.5,
+    "debt": 2.5,
+    "shares": 4.575,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 17:13:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444314_20052025051324_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92146_20052025171324_iXBRL_WEB.html",
+    "seq": 92146
+   }
+  }
+ },
+ "symbol": "PFIZER",
+ "name": "Pfizer Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE1AG301022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 40.563,
+    "face": 2.0,
+    "revenue": 1532.541,
+    "oi": 9.485,
+    "fin": 39.528,
+    "dep": 3.731,
+    "pbtx": 269.926,
+    "exc": 0.0,
+    "pbt": 269.926,
+    "pat": 201.273,
+    "eps": 10.74,
+    "cash": 335.477,
+    "oeq": 844.072,
+    "equity": 884.635,
+    "debt_nc": 15.288,
+    "debt_c": 187.374,
+    "debt": 202.662,
+    "shares": 20.2815,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 19:07:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666622_13052026070722_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157272_13052026190722_iXBRL_WEB.html",
+    "seq": 157272
+   },
+   "consolidated": {
+    "cap": 40.563,
+    "face": 2.0,
+    "revenue": 1715.28,
+    "oi": 9.29,
+    "fin": 40.548,
+    "dep": 3.731,
+    "pbtx": 274.157,
+    "exc": 0.0,
+    "pbt": 274.157,
+    "pat": 204.297,
+    "eps": 10.9,
+    "cash": 335.484,
+    "oeq": 847.082,
+    "equity": 887.645,
+    "debt_nc": 15.288,
+    "debt_c": 190.207,
+    "debt": 205.495,
+    "shares": 20.2815,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 19:09:52",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666624_13052026070951_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157275_13052026190952_iXBRL_WEB.html",
+    "seq": 157275
+   }
+  }
+ },
+ "symbol": "GKENERGY",
+ "name": "GK Energy Limited"
+}

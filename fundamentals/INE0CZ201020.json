@@ -1,0 +1,61 @@
+{
+ "isin": "INE0CZ201020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 112.343,
+    "face": 2.0,
+    "revenue": 2089.312,
+    "oi": 182.075,
+    "fin": 6.547,
+    "dep": 99.565,
+    "pbtx": 927.081,
+    "exc": -24.013,
+    "pbt": 903.068,
+    "pat": 670.562,
+    "eps": 11.95,
+    "cash": 267.882,
+    "oeq": 3072.358,
+    "equity": 3184.701,
+    "debt_nc": 28.198,
+    "debt_c": 18.974,
+    "debt": 47.172,
+    "shares": 56.1715,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 00:12:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669712_20052026121220_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159131_20052026001220_iXBRL_WEB.html",
+    "seq": 159131
+   },
+   "consolidated": {
+    "cap": 112.343,
+    "face": 2.0,
+    "revenue": 2124.333,
+    "oi": 155.783,
+    "fin": 6.894,
+    "dep": 134.07,
+    "pbtx": 848.63,
+    "exc": -24.391,
+    "pbt": 824.239,
+    "pat": 591.792,
+    "eps": 10.55,
+    "cash": 272.909,
+    "oeq": 2930.173,
+    "equity": 3042.516,
+    "debt_nc": 27.734,
+    "debt_c": 23.334,
+    "debt": 51.068,
+    "shares": 56.1715,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-Sep-2026 18:49:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1726102_21092026064909_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_195105_21092026184909_iXBRL_WEB.html",
+    "seq": 195105
+   }
+  }
+ },
+ "symbol": "ANTHEM",
+ "name": "Anthem Biosciences Limited"
+}

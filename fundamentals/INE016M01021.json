@@ -1,0 +1,63 @@
+{
+ "isin": "INE016M01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.7708,
+    "face": 1.0,
+    "revenue": 6.5088,
+    "oi": 0.555,
+    "fin": 0.1566,
+    "dep": 0.0435,
+    "pbtx": -2.361,
+    "exc": 0.0,
+    "pbt": -2.361,
+    "pat": -8.8754,
+    "eps": -0.75,
+    "cash": 0.359,
+    "oeq": -264.3658,
+    "equity": -252.595,
+    "debt_nc": 436.2656,
+    "debt_c": 0.0,
+    "debt": 436.2656,
+    "shares": 11.7708,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "12-Oct-2026 13:03:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1735918_12102026010336_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_200488_12102026130336_iXBRL_WEB.html",
+    "seq": 200488
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.7708,
+    "face": 1.0,
+    "revenue": 13.1919,
+    "oi": 13.7292,
+    "fin": 0.8797,
+    "dep": 0.1328,
+    "pbtx": 13.8716,
+    "exc": 0.0,
+    "pbt": 13.8716,
+    "pat": 13.6185,
+    "eps": 1.16,
+    "cash": 1.6477,
+    "oeq": -255.5312,
+    "equity": -243.7604,
+    "debt_nc": 436.2656,
+    "debt_c": 0.0,
+    "debt": 436.2656,
+    "shares": 11.7708,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 21:00:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453657_27052025090056_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94559_27052025210057_iXBRL_WEB.html",
+    "seq": 94559
+   }
+  }
+ },
+ "symbol": "DNAMEDIA",
+ "name": "Diligent Media Corporation Limited"
+}

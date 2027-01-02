@@ -1,0 +1,61 @@
+{
+ "isin": "INE788B01028",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.8329,
+    "face": 2.0,
+    "revenue": 515.2339,
+    "oi": 47.6166,
+    "fin": 39.1578,
+    "dep": 23.5018,
+    "pbtx": 7.9418,
+    "exc": 279.9651,
+    "pbt": 287.9069,
+    "pat": 283.4512,
+    "eps": 52.33,
+    "cash": 69.5102,
+    "oeq": -413.1609,
+    "equity": -402.328,
+    "debt_nc": 832.1038,
+    "debt_c": 41.6436,
+    "debt": 873.7474,
+    "shares": 5.4165,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Jun-2025 18:58:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1471273_25062025065823_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_99534_25062025185823_iXBRL_WEB.html",
+    "seq": 99534
+   },
+   "consolidated": {
+    "cap": 10.8329,
+    "face": 2.0,
+    "revenue": 515.2339,
+    "oi": 47.6166,
+    "fin": 39.1578,
+    "dep": 23.5018,
+    "pbtx": 7.9418,
+    "exc": 279.9651,
+    "pbt": 287.9069,
+    "pat": 283.4512,
+    "eps": 52.33,
+    "cash": 69.5102,
+    "oeq": -413.1609,
+    "equity": -402.328,
+    "debt_nc": 832.1038,
+    "debt_c": 41.6436,
+    "debt": 873.7474,
+    "shares": 5.4165,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Jun-2025 18:59:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1471274_25062025065944_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_99535_25062025185945_iXBRL_WEB.html",
+    "seq": 99535
+   }
+  }
+ },
+ "symbol": "INDSWFTLTD",
+ "name": "Ind-Swift Limited"
+}

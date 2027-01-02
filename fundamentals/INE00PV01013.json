@@ -1,0 +1,63 @@
+{
+ "isin": "INE00PV01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.921,
+    "face": 10.0,
+    "revenue": 100.8453,
+    "oi": 0.282,
+    "fin": 4.3527,
+    "dep": 9.7003,
+    "pbtx": 0.3551,
+    "exc": 0.0,
+    "pbt": 0.3551,
+    "pat": 0.1783,
+    "eps": 0.14,
+    "cash": 1.1096,
+    "oeq": 124.3339,
+    "equity": 137.2549,
+    "debt_nc": 1.0074,
+    "debt_c": 37.3501,
+    "debt": 38.3575,
+    "shares": 1.2921,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2026 02:25:43",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678221_31052026022543_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165287_31052026022543_iXBRL_WEB.html",
+    "seq": 165287
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.921,
+    "face": 10.0,
+    "revenue": 131.9951,
+    "oi": 0.3159,
+    "fin": 4.922,
+    "dep": 10.5037,
+    "pbtx": 5.7971,
+    "exc": 0.0,
+    "pbt": 5.7971,
+    "pat": 3.7056,
+    "eps": 2.87,
+    "cash": 2.5147,
+    "oeq": 126.2229,
+    "equity": 139.1439,
+    "debt_nc": 1.3631,
+    "debt_c": 34.3947,
+    "debt": 35.7578,
+    "shares": 1.2921,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2025 17:04:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1461695_31052025050458_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97493_31052025170458_iXBRL_WEB.html",
+    "seq": 97493
+   }
+  }
+ },
+ "symbol": "AHLADA",
+ "name": "Ahlada Engineers Limited"
+}

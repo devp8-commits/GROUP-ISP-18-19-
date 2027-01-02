@@ -1,0 +1,57 @@
+{
+ "isin": "INE545L01039",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.114,
+    "face": 10.0,
+    "revenue": 69.9008,
+    "oi": 0.065,
+    "fin": 31.9176,
+    "dep": 1.6814,
+    "pbtx": 20.8547,
+    "exc": 0.0,
+    "pbt": 20.8547,
+    "pat": 15.3065,
+    "eps": 7.46,
+    "cash": 27.1476,
+    "oeq": 151.5821,
+    "equity": 172.6961,
+    "shares": 2.1114,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "13-Jul-2026 17:19:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1691567_13072026051917_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_174110_13072026171917_iXBRL_WEB.html",
+    "seq": 174110
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 19.564,
+    "face": 10.0,
+    "revenue": 49.5762,
+    "oi": 0.0,
+    "fin": 18.3924,
+    "dep": 1.2355,
+    "pbtx": 18.5385,
+    "exc": -0.3331,
+    "pbt": 18.2054,
+    "pat": 13.0676,
+    "eps": 6.68,
+    "cash": 11.8354,
+    "oeq": 121.1473,
+    "equity": 140.7113,
+    "shares": 1.9564,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "22-Jul-2025 16:19:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1490353_22072025041939_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_104662_22072025161939_iXBRL_WEB.html",
+    "seq": 104662
+   }
+  }
+ },
+ "symbol": "MANCREDIT",
+ "name": "Mangal Credit and Fincorp Limited"
+}

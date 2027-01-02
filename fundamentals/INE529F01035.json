@@ -1,0 +1,63 @@
+{
+ "isin": "INE529F01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 29.437,
+    "face": 10.0,
+    "revenue": 1346.7888,
+    "oi": 2.241,
+    "fin": 62.4057,
+    "dep": 8.9444,
+    "pbtx": 28.6514,
+    "exc": -4.9937,
+    "pbt": 23.6577,
+    "pat": 16.1554,
+    "eps": 5.36,
+    "cash": 0.2782,
+    "oeq": 218.0045,
+    "equity": 247.4415,
+    "debt_nc": 32.9722,
+    "debt_c": 426.3657,
+    "debt": 459.3379,
+    "shares": 2.9437,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 23:03:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678118_30052026110305_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165215_30052026230306_iXBRL_WEB.html",
+    "seq": 165215
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 29.437,
+    "face": 10.0,
+    "revenue": 1179.0948,
+    "oi": 2.2227,
+    "fin": 58.5535,
+    "dep": 9.3511,
+    "pbtx": 22.2571,
+    "exc": 0.0,
+    "pbt": 22.2571,
+    "pat": 15.6415,
+    "eps": 5.19,
+    "cash": 1.106,
+    "oeq": 204.5386,
+    "equity": 233.9756,
+    "debt_nc": 35.4788,
+    "debt_c": 352.3111,
+    "debt": 387.7899,
+    "shares": 2.9437,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 21:36:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460658_30052025093609_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97199_30052025213609_iXBRL_WEB.html",
+    "seq": 97199
+   }
+  }
+ },
+ "symbol": "SIGIND",
+ "name": "Signet Industries Limited"
+}

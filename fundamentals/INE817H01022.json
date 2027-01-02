@@ -1,0 +1,35 @@
+{
+ "isin": "INE817H01022",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.2249,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 1.6509,
+    "fin": 66.12,
+    "dep": 0.0358,
+    "pbtx": -66.6072,
+    "exc": 0.0,
+    "pbt": -66.6072,
+    "pat": -42.457,
+    "eps": -24.63,
+    "cash": 0.8699,
+    "oeq": -511.6334,
+    "equity": -494.4085,
+    "debt_nc": 0.0,
+    "debt_c": 483.8201,
+    "debt": 483.8201,
+    "shares": 1.7225,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "10-Jul-2025 13:42:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1479947_10072025014224_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_102298_10072025134224_iXBRL_WEB.html",
+    "seq": 102298
+   }
+  }
+ },
+ "symbol": "BURNPUR",
+ "name": "Burnpur Cement Limited"
+}

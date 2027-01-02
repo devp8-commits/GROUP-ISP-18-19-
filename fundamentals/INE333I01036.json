@@ -1,0 +1,61 @@
+{
+ "isin": "INE333I01036",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.6545,
+    "face": 1.0,
+    "revenue": 5.3953,
+    "oi": 0.1707,
+    "fin": 0.1211,
+    "dep": 88.7189,
+    "pbtx": -90.7368,
+    "exc": 0.0,
+    "pbt": -90.7368,
+    "pat": -90.7368,
+    "eps": -16.05,
+    "cash": 2.4534,
+    "oeq": 907.6971,
+    "equity": 913.3516,
+    "debt_nc": 0.0,
+    "debt_c": 53.0925,
+    "debt": 53.0925,
+    "shares": 5.6545,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-May-2025 17:13:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1442243_17052025051347_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91676_17052025171348_iXBRL_WEB.html",
+    "seq": 91676
+   },
+   "consolidated": {
+    "cap": 5.6545,
+    "face": 1.0,
+    "revenue": 5.3953,
+    "oi": 0.1707,
+    "fin": 0.1211,
+    "dep": 88.7189,
+    "pbtx": -90.7368,
+    "exc": 0.0,
+    "pbt": -90.7368,
+    "pat": -90.7368,
+    "eps": -16.05,
+    "cash": 2.5387,
+    "oeq": 941.317,
+    "equity": 946.9715,
+    "debt_nc": 0.0,
+    "debt_c": 53.0925,
+    "debt": 53.0925,
+    "shares": 5.6545,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-May-2025 17:28:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1442260_17052025052824_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91680_17052025172824_iXBRL_WEB.html",
+    "seq": 91680
+   }
+  }
+ },
+ "symbol": "NEUEON",
+ "name": "Neueon Towers Limited"
+}

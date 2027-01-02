@@ -1,0 +1,35 @@
+{
+ "isin": "INE324D01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 678.772,
+    "face": 10.0,
+    "revenue": 24604.912,
+    "oi": 327.897,
+    "fin": 40.584,
+    "dep": 396.107,
+    "pbtx": 2299.511,
+    "exc": 0.0,
+    "pbt": 2299.511,
+    "pat": 1685.093,
+    "eps": 24.83,
+    "cash": 4476.265,
+    "oeq": 6986.784,
+    "equity": 7665.556,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 67.8772,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 20:21:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670935_21052026082108_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159882_21052026202108_iXBRL_WEB.html",
+    "seq": 159882
+   }
+  }
+ },
+ "symbol": "LGEINDIA",
+ "name": "LG Electronics India Limited"
+}

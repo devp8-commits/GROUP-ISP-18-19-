@@ -1,0 +1,28 @@
+{
+ "isin": "INE0J5801011",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.8601,
+    "face": 10.0,
+    "revenue": 469.0719,
+    "oi": 6.4089,
+    "fin": 0.506,
+    "dep": 8.708,
+    "exc": 0.0,
+    "pbt": 122.0671,
+    "eps": 36.5,
+    "cash": 25.96,
+    "shares": 2.486,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "16-May-2025 23:00:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1441844_16052025110026_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_91587_16052025230026_iXBRL_WEB.html",
+    "seq": 91587
+   }
+  }
+ },
+ "symbol": "JSLL",
+ "name": "Jeena Sikho Lifecare Limited"
+}

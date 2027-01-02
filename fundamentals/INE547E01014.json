@@ -1,0 +1,63 @@
+{
+ "isin": "INE547E01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.48,
+    "face": 10.0,
+    "revenue": 837.11,
+    "oi": 52.43,
+    "fin": 0.0,
+    "dep": 1.53,
+    "pbtx": 114.45,
+    "exc": 0.0,
+    "pbt": 114.45,
+    "pat": 96.55,
+    "eps": 77.36,
+    "cash": 24.52,
+    "oeq": 2295.69,
+    "equity": 2308.17,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.248,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 23:02:43",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665174_08052026110243_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156465_08052026230243_iXBRL_WEB.html",
+    "seq": 156465
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.48,
+    "face": 10.0,
+    "revenue": 788.81,
+    "oi": 47.17,
+    "fin": 0.0,
+    "dep": 1.22,
+    "pbtx": 107.53,
+    "exc": -2.67,
+    "pbt": 104.86,
+    "pat": 83.67,
+    "eps": 67.05,
+    "cash": 22.6,
+    "oeq": 2233.5,
+    "equity": 2245.98,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.248,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2025 19:54:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1441620_16052025075436_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91513_16052025195437_iXBRL_WEB.html",
+    "seq": 91513
+   }
+  }
+ },
+ "symbol": "IMPAL",
+ "name": "India Motor Parts and Accessories Limited"
+}

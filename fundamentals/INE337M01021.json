@@ -1,0 +1,80 @@
+{
+ "isin": "INE337M01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.8618,
+    "face": 1.0,
+    "revenue": 103.4734,
+    "oi": 0.0739,
+    "fin": 2.2566,
+    "dep": 0.5068,
+    "pbtx": 84.7938,
+    "exc": 0.0,
+    "pbt": 84.7938,
+    "pat": 66.8597,
+    "eps": 5.44,
+    "cash": 1.8697,
+    "oeq": 269.8308,
+    "equity": 282.6926,
+    "shares": 12.8618,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-Sep-2026 17:31:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1730479_29092026053156_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_198729_29092026173157_iXBRL_WEB.html",
+    "seq": 198729
+   },
+   "consolidated": {
+    "cap": 12.8618,
+    "face": 1.0,
+    "revenue": 103.8111,
+    "oi": 0.4482,
+    "fin": 2.6073,
+    "dep": 0.6532,
+    "pbtx": 83.2221,
+    "exc": 0.0,
+    "pbt": 83.2221,
+    "pat": 66.1607,
+    "eps": 5.39,
+    "cash": 3.2886,
+    "oeq": 270.9976,
+    "equity": 286.7946,
+    "shares": 12.8618,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "07-May-2026 21:57:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1664712_07052026095710_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_156188_07052026215710_iXBRL_WEB.html",
+    "seq": 156188
+   }
+  },
+  "2025-03-31": {
+   "consolidated": {
+    "cap": 11.692,
+    "face": 10.0,
+    "revenue": 26.3346,
+    "oi": 0.8529,
+    "fin": 1.1718,
+    "dep": 0.612,
+    "pbtx": 10.363,
+    "exc": 0.0,
+    "pbt": 10.363,
+    "pat": 7.8886,
+    "eps": 7.67,
+    "cash": 0.891,
+    "oeq": 167.5985,
+    "equity": 180.9963,
+    "shares": 1.1692,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-Jul-2026 15:19:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1701933_27072026031903_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_178504_27072026151904_iXBRL_WEB.html",
+    "seq": 178504
+   }
+  }
+ },
+ "symbol": "INDOTHAI",
+ "name": "Indo Thai Securities Limited"
+}

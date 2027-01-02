@@ -1,0 +1,63 @@
+{
+ "isin": "INE553C01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 100.0,
+    "face": 10.0,
+    "revenue": 308.0438,
+    "oi": 6.2999,
+    "fin": 9.3075,
+    "dep": 3.2496,
+    "pbtx": 10.6675,
+    "exc": 0.0,
+    "pbt": 10.6675,
+    "pat": 7.7507,
+    "eps": 0.78,
+    "cash": 9.5788,
+    "oeq": 126.9926,
+    "equity": 226.9926,
+    "debt_nc": 14.0893,
+    "debt_c": 110.2816,
+    "debt": 124.3709,
+    "shares": 10.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 20:09:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676609_29052026080928_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164035_29052026200928_iXBRL_WEB.html",
+    "seq": 164035
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 100.0,
+    "face": 10.0,
+    "revenue": 328.7247,
+    "oi": 0.7107,
+    "fin": 7.0782,
+    "dep": 2.5618,
+    "pbtx": 13.0365,
+    "exc": 0.0,
+    "pbt": 13.0365,
+    "pat": 10.2525,
+    "eps": 1.03,
+    "cash": 15.5044,
+    "oeq": 119.0613,
+    "equity": 219.0613,
+    "debt_nc": 3.813,
+    "debt_c": 101.6983,
+    "debt": 105.5113,
+    "shares": 10.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 18:50:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455080_28052025065005_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95067_28052025185005_iXBRL_WEB.html",
+    "seq": 95067
+   }
+  }
+ },
+ "symbol": "NECCLTD",
+ "name": "North Eastern Carrying Corporation Limited"
+}

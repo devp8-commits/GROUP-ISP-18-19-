@@ -1,0 +1,61 @@
+{
+ "isin": "INE878E01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 26.75,
+    "face": 2.0,
+    "revenue": 1.15,
+    "oi": 2.3321,
+    "fin": 0.0308,
+    "dep": 0.0,
+    "pbtx": 2.1803,
+    "exc": 82.8997,
+    "pbt": 85.08,
+    "pat": 85.08,
+    "eps": 6.36,
+    "cash": 0.42,
+    "oeq": 132.19,
+    "equity": 158.94,
+    "debt_nc": 69.94,
+    "debt_c": 0.0,
+    "debt": 69.94,
+    "shares": 13.375,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-Oct-2026 22:48:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1745165_23102026104856_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_203812_23102026224856_iXBRL_WEB.html",
+    "seq": 203812
+   },
+   "consolidated": {
+    "cap": 26.75,
+    "face": 2.0,
+    "revenue": 804.93,
+    "oi": 11.81,
+    "fin": 55.79,
+    "dep": 29.15,
+    "pbtx": 24.53,
+    "exc": -11.36,
+    "pbt": 13.17,
+    "pat": -4.27,
+    "eps": -0.01,
+    "cash": 40.28,
+    "oeq": -734.92,
+    "equity": -708.17,
+    "debt_nc": 82.65,
+    "debt_c": 987.76,
+    "debt": 1070.41,
+    "shares": 13.375,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-Oct-2026 22:48:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1745166_23102026104902_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_203813_23102026224902_iXBRL_WEB.html",
+    "seq": 203813
+   }
+  }
+ },
+ "symbol": "SETCO",
+ "name": "Setco Automotive Limited"
+}

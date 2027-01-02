@@ -1,0 +1,35 @@
+{
+ "isin": "INE253A01025",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 104.4144,
+    "face": 5.0,
+    "revenue": 2.25,
+    "oi": 22.13,
+    "fin": 0.08,
+    "dep": 0.24,
+    "pbtx": 18.68,
+    "exc": 0.0,
+    "pbt": 18.68,
+    "pat": 15.57,
+    "eps": 0.75,
+    "cash": 17.4004,
+    "oeq": -72.5105,
+    "equity": 31.9039,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 20.8829,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 17:10:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447110_22052025051053_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92810_22052025171053_iXBRL_WEB.html",
+    "seq": 92810
+   }
+  }
+ },
+ "symbol": "HINDMOTORS",
+ "name": "Hindustan Motors Limited"
+}

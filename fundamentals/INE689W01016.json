@@ -1,0 +1,63 @@
+{
+ "isin": "INE689W01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 110.561,
+    "face": 10.0,
+    "revenue": 2598.332,
+    "oi": 10.885,
+    "fin": 9.623,
+    "dep": 131.081,
+    "pbtx": 101.784,
+    "exc": -2.709,
+    "pbt": 99.075,
+    "pat": 73.182,
+    "eps": 6.62,
+    "cash": 128.298,
+    "oeq": 1533.947,
+    "equity": 1644.508,
+    "debt_nc": 62.512,
+    "debt_c": 77.481,
+    "debt": 139.993,
+    "shares": 11.0561,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 18:41:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669453_19052026064108_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158939_19052026184108_iXBRL_WEB.html",
+    "seq": 158939
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 110.561,
+    "face": 10.0,
+    "revenue": 2523.916,
+    "oi": 13.744,
+    "fin": 9.673,
+    "dep": 107.019,
+    "pbtx": 58.847,
+    "exc": 0.0,
+    "pbt": 58.847,
+    "pat": 43.136,
+    "eps": 3.9,
+    "cash": 80.224,
+    "oeq": 1465.879,
+    "equity": 1576.44,
+    "debt_nc": 88.413,
+    "debt_c": 175.736,
+    "debt": 264.149,
+    "shares": 11.0561,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 19:23:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1446177_21052025072326_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92575_21052025192326_iXBRL_WEB.html",
+    "seq": 92575
+   }
+  }
+ },
+ "symbol": "PRINCEPIPE",
+ "name": "Prince Pipes And Fittings Limited"
+}

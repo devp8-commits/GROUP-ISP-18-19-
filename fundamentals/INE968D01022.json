@@ -1,0 +1,35 @@
+{
+ "isin": "INE968D01022",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 52.6952,
+    "face": 2.0,
+    "revenue": 14.9485,
+    "oi": 8.3768,
+    "fin": 18.555,
+    "dep": 6.7615,
+    "pbtx": -26.2537,
+    "exc": -1068.2066,
+    "pbt": -1094.4603,
+    "pat": -1094.4603,
+    "eps": -41.54,
+    "cash": 0.1375,
+    "oeq": -1492.9964,
+    "equity": -1440.3012,
+    "debt_nc": 0.0,
+    "debt_c": 836.4863,
+    "debt": 836.4863,
+    "shares": 26.3476,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-Jun-2026 16:49:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1682290_17062026044910_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167490_17062026164911_iXBRL_WEB.html",
+    "seq": 167490
+   }
+  }
+ },
+ "symbol": "ARSHIYA",
+ "name": "Arshiya Limited"
+}

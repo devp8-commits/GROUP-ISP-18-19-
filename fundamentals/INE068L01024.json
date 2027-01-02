@@ -1,0 +1,63 @@
+{
+ "isin": "INE068L01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.7276,
+    "face": 2.0,
+    "revenue": 852.5536,
+    "oi": 9.5311,
+    "fin": 47.9715,
+    "dep": 99.721,
+    "pbtx": 126.1671,
+    "exc": 0.0,
+    "pbt": 126.1671,
+    "pat": 95.753,
+    "eps": 11.45,
+    "cash": 25.0729,
+    "oeq": 461.2881,
+    "equity": 478.0157,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 8.3638,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-May-2026 18:54:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668868_18052026065414_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158627_18052026185414_iXBRL_WEB.html",
+    "seq": 158627
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.7276,
+    "face": 2.0,
+    "revenue": 721.0673,
+    "oi": 8.4472,
+    "fin": 35.0324,
+    "dep": 80.2408,
+    "pbtx": 98.2106,
+    "exc": 0.0,
+    "pbt": 98.2106,
+    "pat": 74.8631,
+    "eps": 8.95,
+    "cash": 27.9206,
+    "oeq": 376.3678,
+    "equity": 393.0954,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 8.3638,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "15-May-2025 17:55:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1439988_15052025055552_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91075_15052025175552_iXBRL_WEB.html",
+    "seq": 91075
+   }
+  }
+ },
+ "symbol": "CANTABIL",
+ "name": "Cantabil Retail India Limited"
+}

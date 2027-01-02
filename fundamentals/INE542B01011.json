@@ -1,0 +1,63 @@
+{
+ "isin": "INE542B01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 8.0331,
+    "face": 10.0,
+    "revenue": 372.43,
+    "oi": 0.1978,
+    "fin": 6.8162,
+    "dep": 16.5281,
+    "pbtx": -6.1392,
+    "exc": 1.6961,
+    "pbt": -4.4431,
+    "pat": -0.4386,
+    "eps": -0.55,
+    "cash": 0.1533,
+    "oeq": 253.496,
+    "equity": 261.5291,
+    "debt_nc": 17.8837,
+    "debt_c": 90.5811,
+    "debt": 108.4648,
+    "shares": 0.8033,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 18:42:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670783_21052026064210_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159766_21052026184210_iXBRL_WEB.html",
+    "seq": 159766
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 8.0331,
+    "face": 10.0,
+    "revenue": 346.2652,
+    "oi": 0.2546,
+    "fin": 5.2604,
+    "dep": 14.002,
+    "pbtx": 5.8264,
+    "exc": 0.0,
+    "pbt": 5.8264,
+    "pat": 4.7704,
+    "eps": 5.94,
+    "cash": 0.1444,
+    "oeq": 255.6781,
+    "equity": 263.7112,
+    "debt_nc": 13.3159,
+    "debt_c": 53.4508,
+    "debt": 66.7667,
+    "shares": 0.8033,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 18:23:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1445975_21052025062334_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92521_21052025182335_iXBRL_WEB.html",
+    "seq": 92521
+   }
+  }
+ },
+ "symbol": "AKSHARCHEM",
+ "name": "AksharChem India Limited"
+}

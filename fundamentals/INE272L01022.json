@@ -1,0 +1,63 @@
+{
+ "isin": "INE272L01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.6033,
+    "face": 5.0,
+    "revenue": 20.8343,
+    "oi": 6.9276,
+    "fin": 0.226,
+    "dep": 2.0009,
+    "pbtx": 1.5602,
+    "exc": 0.0,
+    "pbt": 1.5602,
+    "pat": 1.2397,
+    "eps": 0.25,
+    "cash": 0.8603,
+    "oeq": 32.8625,
+    "equity": 57.4658,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 4.9207,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Apr-2026 18:25:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1661362_29042026062520_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_154286_29042026182520_iXBRL_WEB.html",
+    "seq": 154286
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.6033,
+    "face": 5.0,
+    "revenue": 38.8004,
+    "oi": 1.1806,
+    "fin": 0.1654,
+    "dep": 1.5262,
+    "pbtx": 0.0426,
+    "exc": 0.0,
+    "pbt": 0.0426,
+    "pat": 0.0585,
+    "eps": 0.01,
+    "cash": 0.7815,
+    "oeq": 31.6228,
+    "equity": 56.2261,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 4.9207,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "05-May-2025 17:38:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1431618_05052025053811_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89301_05052025173811_iXBRL_WEB.html",
+    "seq": 89301
+   }
+  }
+ },
+ "symbol": "SURANASOL",
+ "name": "Surana Solar Limited"
+}

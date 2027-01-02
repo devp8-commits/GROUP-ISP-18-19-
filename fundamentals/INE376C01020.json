@@ -1,0 +1,35 @@
+{
+ "isin": "INE376C01020",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.3947,
+    "face": 10.0,
+    "revenue": 61.623,
+    "oi": 10.4555,
+    "fin": 3.292,
+    "dep": 3.5053,
+    "pbtx": 0.8186,
+    "exc": -47.0667,
+    "pbt": -46.2481,
+    "pat": -46.2481,
+    "eps": -44.49,
+    "cash": 5.4756,
+    "oeq": -0.3852,
+    "equity": 10.0095,
+    "debt_nc": 42.4435,
+    "debt_c": 12.1618,
+    "debt": 54.6053,
+    "shares": 1.0395,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 15:20:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459019_30052025032006_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96527_30052025152007_iXBRL_WEB.html",
+    "seq": 96527
+   }
+  }
+ },
+ "symbol": "CLCIND",
+ "name": "Spentex Industries Limited"
+}

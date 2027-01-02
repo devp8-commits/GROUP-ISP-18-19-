@@ -1,0 +1,63 @@
+{
+ "isin": "INE01KI01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 46.5247,
+    "face": 1.0,
+    "revenue": 124.6155,
+    "oi": 2.8848,
+    "fin": 0.8997,
+    "dep": 6.0043,
+    "pbtx": 1.3688,
+    "exc": 0.0,
+    "pbt": 1.3688,
+    "pat": 0.9227,
+    "eps": 0.02,
+    "cash": 1.1048,
+    "oeq": 36.4782,
+    "equity": 83.0029,
+    "debt_nc": 5.1781,
+    "debt_c": 8.9848,
+    "debt": 14.1629,
+    "shares": 46.5247,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 19:13:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670163_20052026071318_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159377_20052026191318_iXBRL_WEB.html",
+    "seq": 159377
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 46.5247,
+    "face": 1.0,
+    "revenue": 121.5721,
+    "oi": 7.1417,
+    "fin": 0.902,
+    "dep": 5.054,
+    "pbtx": 7.1878,
+    "exc": 0.0,
+    "pbt": 7.1878,
+    "pat": 5.1542,
+    "eps": 0.14,
+    "cash": 6.1315,
+    "oeq": 35.6597,
+    "equity": 82.1844,
+    "debt_nc": 0.6759,
+    "debt_c": 2.196,
+    "debt": 2.8719,
+    "shares": 46.5247,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-Jun-2025 17:28:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1469403_21062025052810_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_98807_21062025172811_iXBRL_WEB.html",
+    "seq": 98807
+   }
+  }
+ },
+ "symbol": "VINNY",
+ "name": "Vinny Overseas Limited"
+}

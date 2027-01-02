@@ -1,0 +1,35 @@
+{
+ "isin": "INE199A01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.6,
+    "face": 10.0,
+    "revenue": 1407.97,
+    "oi": 17.34,
+    "fin": 0.55,
+    "dep": 23.59,
+    "pbtx": 449.86,
+    "exc": 0.0,
+    "pbt": 449.86,
+    "pat": 326.91,
+    "eps": 196.94,
+    "cash": 177.24,
+    "oeq": 507.95,
+    "equity": 524.55,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.66,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-May-2026 15:22:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673865_27052026032236_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161860_27052026152236_iXBRL_WEB.html",
+    "seq": 161860
+   }
+  }
+ },
+ "symbol": "PGHL",
+ "name": "Procter & Gamble Health Limited"
+}

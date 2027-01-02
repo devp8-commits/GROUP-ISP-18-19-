@@ -1,0 +1,61 @@
+{
+ "isin": "INE0MLS01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.0904,
+    "face": 2.0,
+    "revenue": 1525.3168,
+    "oi": 17.1811,
+    "fin": 31.4154,
+    "dep": 22.935,
+    "pbtx": 122.3528,
+    "exc": 0.0,
+    "pbt": 122.3528,
+    "pat": 92.5684,
+    "eps": 9.94,
+    "cash": 66.6565,
+    "oeq": 715.0857,
+    "equity": 735.1761,
+    "debt_nc": 32.4017,
+    "debt_c": 75.6662,
+    "debt": 108.0679,
+    "shares": 10.0452,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "11-Dec-2026 16:26:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1764925_11122026042620_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_218594_11122026162620_iXBRL_WEB.html",
+    "seq": 218594
+   },
+   "consolidated": {
+    "cap": 20.0904,
+    "face": 2.0,
+    "revenue": 1525.3168,
+    "oi": 17.1811,
+    "fin": 31.4502,
+    "dep": 22.9607,
+    "pbtx": 122.4634,
+    "exc": 0.0,
+    "pbt": 122.4634,
+    "pat": 92.6379,
+    "eps": 9.95,
+    "cash": 66.7448,
+    "oeq": 714.4359,
+    "equity": 734.5263,
+    "debt_nc": 32.4017,
+    "debt_c": 75.6662,
+    "debt": 108.0679,
+    "shares": 10.0452,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "11-Dec-2026 16:33:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1764935_11122026043314_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_218600_11122026163314_iXBRL_WEB.html",
+    "seq": 218600
+   }
+  }
+ },
+ "symbol": "EPACKPEB",
+ "name": "EPack Prefab Technologies Limited"
+}

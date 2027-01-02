@@ -1,0 +1,62 @@
+{
+ "isin": "INE296C01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 28.7917,
+    "face": 0.0,
+    "revenue": 84.5617,
+    "oi": 1.5678,
+    "fin": 1.0528,
+    "dep": 4.2962,
+    "pbtx": 13.4672,
+    "exc": 0.0,
+    "pbt": 13.4672,
+    "pat": 10.0148,
+    "eps": 3.48,
+    "cash": 0.3644,
+    "oeq": 157.5724,
+    "equity": 186.3641,
+    "debt_nc": 12.0198,
+    "debt_c": 0.0,
+    "debt": 12.0198,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 19:34:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667292_14052026073412_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157668_14052026193412_iXBRL_WEB.html",
+    "seq": 157668
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 28.7917,
+    "face": 10.0,
+    "revenue": 101.2944,
+    "oi": 1.6961,
+    "fin": 0.7145,
+    "dep": 4.8099,
+    "pbtx": 16.9375,
+    "exc": 0.0,
+    "pbt": 16.9375,
+    "pat": 15.0041,
+    "eps": 5.21,
+    "cash": 0.0563,
+    "oeq": 147.5576,
+    "equity": 176.3493,
+    "debt_nc": 0.0,
+    "debt_c": 8.4334,
+    "debt": 8.4334,
+    "shares": 2.8792,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 18:29:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457252_29052025062929_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95870_29052025182929_iXBRL_WEB.html",
+    "seq": 95870
+   }
+  }
+ },
+ "symbol": "FIBERWEB",
+ "name": "Fiberweb (India) Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE347W01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.0916,
+    "face": 10.0,
+    "revenue": 1244.5371,
+    "oi": 4.2463,
+    "fin": 35.5198,
+    "dep": 29.7538,
+    "pbtx": 86.0658,
+    "exc": -0.8332,
+    "pbt": 85.2326,
+    "pat": 63.5076,
+    "eps": 45.07,
+    "cash": 0.3042,
+    "oeq": 866.1,
+    "equity": 880.1916,
+    "debt_nc": 191.0889,
+    "debt_c": 500.1417,
+    "debt": 691.2306,
+    "shares": 1.4092,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 18:20:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665587_11052026062018_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156676_11052026182019_iXBRL_WEB.html",
+    "seq": 156676
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.0916,
+    "face": 10.0,
+    "revenue": 1322.285,
+    "oi": 2.8216,
+    "fin": 38.4639,
+    "dep": 27.4209,
+    "pbtx": 147.7801,
+    "exc": 0.0,
+    "pbt": 147.7801,
+    "pat": 109.4461,
+    "eps": 77.67,
+    "cash": 0.1137,
+    "oeq": 819.8582,
+    "equity": 833.9498,
+    "debt_nc": 174.7734,
+    "debt_c": 532.4217,
+    "debt": 707.1951,
+    "shares": 1.4092,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2025 19:43:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1437715_13052025074345_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90555_13052025194345_iXBRL_WEB.html",
+    "seq": 90555
+   }
+  }
+ },
+ "symbol": "MAGADSUGAR",
+ "name": "Magadh Sugar & Energy Limited"
+}

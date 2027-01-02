@@ -1,0 +1,55 @@
+{
+ "isin": "INE296A01024",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 124.17,
+    "face": 2.0,
+    "revenue": 59379.74,
+    "oi": 40.1,
+    "fin": 18437.35,
+    "dep": 821.98,
+    "pbtx": 19131.98,
+    "exc": 2544.11,
+    "pbt": 21676.09,
+    "pat": 16661.5,
+    "eps": 269.33,
+    "cash": 3374.41,
+    "oeq": 87871.54,
+    "equity": 87995.71,
+    "shares": 62.085,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Apr-2025 20:57:01",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1428433_29042025085701_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_88305_29042025205701_iXBRL_WEB.html",
+    "seq": 88305
+   },
+   "consolidated": {
+    "cap": 124.17,
+    "face": 2.0,
+    "revenue": 69683.51,
+    "oi": 41.27,
+    "fin": 24770.79,
+    "dep": 880.99,
+    "pbtx": 22061.82,
+    "exc": 0.0,
+    "pbt": 22061.82,
+    "pat": 16779.48,
+    "eps": 268.94,
+    "cash": 3642.46,
+    "oeq": 96568.7,
+    "equity": 98936.89,
+    "shares": 62.085,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2025 12:33:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1428677_30042025123348_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_88426_30042025123348_iXBRL_WEB.html",
+    "seq": 88426
+   }
+  }
+ },
+ "symbol": "BAJFINANCE",
+ "name": "Bajaj Finance Limited"
+}

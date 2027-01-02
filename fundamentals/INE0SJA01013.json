@@ -1,0 +1,35 @@
+{
+ "isin": "INE0SJA01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 49.6312,
+    "face": 10.0,
+    "revenue": 838.5574,
+    "oi": 1.6421,
+    "fin": 25.1625,
+    "dep": 9.9815,
+    "pbtx": 27.1745,
+    "exc": 0.0,
+    "pbt": 27.1745,
+    "pat": 21.0336,
+    "eps": 4.95,
+    "cash": 1.0468,
+    "oeq": 178.5016,
+    "equity": 228.1328,
+    "debt_nc": 52.1095,
+    "debt_c": 176.5786,
+    "debt": 228.6881,
+    "shares": 4.9631,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 17:55:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676246_29052026055515_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163752_29052026175516_iXBRL_WEB.html",
+    "seq": 163752
+   }
+  }
+ },
+ "symbol": "VMSTMT",
+ "name": "VMS TMT Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INEON7W01012",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 41.6445,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 0.7654,
+    "dep": 0.0755,
+    "pbtx": -3.7473,
+    "exc": 0.0,
+    "pbt": -3.7473,
+    "pat": -3.7473,
+    "eps": -0.9,
+    "cash": 0.0075,
+    "oeq": -40.5329,
+    "equity": 1.1116,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 4.1645,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2025 16:07:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1429074_30042025040710_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_88621_30042025160710_iXBRL_WEB.html",
+    "seq": 88621
+   }
+  }
+ },
+ "symbol": "BLAL",
+ "name": "Beml Land Assets Limited"
+}

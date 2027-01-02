@@ -1,0 +1,63 @@
+{
+ "isin": "INE195Y01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 41.0628,
+    "face": 10.0,
+    "revenue": 0.5695,
+    "oi": 0.0,
+    "fin": 0.4278,
+    "dep": 2.3511,
+    "pbtx": -2.4915,
+    "exc": 0.0,
+    "pbt": -2.4915,
+    "pat": -2.4915,
+    "eps": 1.96,
+    "cash": 0.0078,
+    "oeq": -8.9425,
+    "equity": 32.1203,
+    "debt_nc": 6.7825,
+    "debt_c": 9.9374,
+    "debt": 16.7199,
+    "shares": 4.1063,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-Oct-2026 14:53:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1742774_21102026025404_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_202641_21102026145404_iXBRL_WEB.html",
+    "seq": 202641
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 41.0628,
+    "face": 10.0,
+    "revenue": 0.5524,
+    "oi": 0.2602,
+    "fin": 1.5597,
+    "dep": 2.3442,
+    "pbtx": -8.0413,
+    "exc": 0.0,
+    "pbt": -8.0413,
+    "pat": -8.0413,
+    "eps": -1.96,
+    "cash": 0.0179,
+    "oeq": -6.451,
+    "equity": 34.6118,
+    "debt_nc": 6.7976,
+    "debt_c": 11.2274,
+    "debt": 18.025,
+    "shares": 4.1063,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-Aug-2026 20:50:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1708688_05082026085018_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_182924_05082026205018_iXBRL_WEB.html",
+    "seq": 182924
+   }
+  }
+ },
+ "symbol": "SECURCRED",
+ "name": "SecUR Credentials Limited"
+}

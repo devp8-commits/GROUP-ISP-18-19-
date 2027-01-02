@@ -1,0 +1,57 @@
+{
+ "isin": "INE025A01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 32.33,
+    "face": 10.0,
+    "revenue": 60.68,
+    "oi": 1.67,
+    "fin": 0.0,
+    "dep": 0.02,
+    "pbtx": 61.75,
+    "exc": 0.0,
+    "pbt": 61.75,
+    "pat": 54.1,
+    "eps": 16.73,
+    "cash": 0.04,
+    "oeq": 1127.05,
+    "equity": 1159.38,
+    "shares": 3.233,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 19:57:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1677878_30052026075759_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_165015_30052026195759_iXBRL_WEB.html",
+    "seq": 165015
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 32.33,
+    "face": 10.0,
+    "revenue": 65.53,
+    "oi": 5.9,
+    "fin": 0.0,
+    "dep": 0.02,
+    "pbtx": 70.88,
+    "exc": 0.0,
+    "pbt": 70.88,
+    "pat": 108.27,
+    "eps": 33.49,
+    "cash": 0.04,
+    "oeq": 995.11,
+    "equity": 1027.44,
+    "shares": 3.233,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 15:41:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1456647_29052025034130_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_95612_29052025154131_iXBRL_WEB.html",
+    "seq": 95612
+   }
+  }
+ },
+ "symbol": "CONSOFINVT",
+ "name": "Consolidated Finvest & Holdings Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE947I01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.7963,
+    "face": 10.0,
+    "revenue": 53.7141,
+    "oi": 1.1762,
+    "fin": 0.8592,
+    "dep": 3.7494,
+    "pbtx": -0.0495,
+    "exc": -0.0041,
+    "pbt": -0.0536,
+    "pat": 0.0804,
+    "eps": 0.04,
+    "cash": 1.8083,
+    "oeq": 39.3413,
+    "equity": 60.1376,
+    "debt_nc": 10.174,
+    "debt_c": 1.2557,
+    "debt": 11.4297,
+    "shares": 2.0796,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 20:54:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673536_26052026085418_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161591_26052026205418_iXBRL_WEB.html",
+    "seq": 161591
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 20.7963,
+    "face": 10.0,
+    "revenue": 49.5625,
+    "oi": 1.3013,
+    "fin": 0.355,
+    "dep": 3.0068,
+    "pbtx": 1.3728,
+    "exc": 0.0098,
+    "pbt": 1.3826,
+    "pat": 0.7393,
+    "eps": 0.36,
+    "cash": 2.0111,
+    "oeq": 39.204,
+    "equity": 60.0003,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.0796,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 18:35:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457283_29052025063522_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95880_29052025183523_iXBRL_WEB.html",
+    "seq": 95880
+   }
+  }
+ },
+ "symbol": "LOTUSEYE",
+ "name": "Lotus Eye Hospital and Institute Limited"
+}

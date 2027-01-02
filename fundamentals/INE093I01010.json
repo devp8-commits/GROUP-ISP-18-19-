@@ -1,0 +1,61 @@
+{
+ "isin": "INE093I01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 363.6,
+    "face": 10.0,
+    "revenue": 4915.55,
+    "oi": 287.03,
+    "fin": 232.11,
+    "dep": 99.07,
+    "pbtx": 2605.71,
+    "exc": -19.01,
+    "pbt": 2586.7,
+    "pat": 1968.37,
+    "eps": 54.14,
+    "cash": 151.3,
+    "oeq": 15729.46,
+    "equity": 16093.06,
+    "debt_nc": 2364.2,
+    "debt_c": 452.03,
+    "debt": 2816.23,
+    "shares": 36.36,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 22:00:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665153_08052026100100_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156451_08052026220100_iXBRL_WEB.html",
+    "seq": 156451
+   },
+   "consolidated": {
+    "cap": 363.6,
+    "face": 10.0,
+    "revenue": 6009.06,
+    "oi": 295.21,
+    "fin": 240.63,
+    "dep": 130.83,
+    "pbtx": 3281.9,
+    "exc": -23.06,
+    "pbt": 3258.84,
+    "pat": 2507.43,
+    "eps": 68.96,
+    "cash": 175.68,
+    "oeq": 17558.03,
+    "equity": 17921.63,
+    "debt_nc": 2364.2,
+    "debt_c": 452.03,
+    "debt": 2816.23,
+    "shares": 36.36,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 22:00:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665152_08052026100054_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156450_08052026220054_iXBRL_WEB.html",
+    "seq": 156450
+   }
+  }
+ },
+ "symbol": "OBEROIRLTY",
+ "name": "Oberoi Realty Limited"
+}

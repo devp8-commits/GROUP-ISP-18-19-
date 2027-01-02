@@ -1,0 +1,63 @@
+{
+ "isin": "INE277C01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 26.4416,
+    "face": 10.0,
+    "revenue": 38.2678,
+    "oi": 2.593,
+    "fin": 0.6119,
+    "dep": 3.9245,
+    "pbtx": -25.3307,
+    "exc": 0.0,
+    "pbt": -25.3307,
+    "pat": -23.8448,
+    "eps": -9.02,
+    "cash": 1.2317,
+    "oeq": -110.3804,
+    "equity": -83.9388,
+    "debt_nc": 103.934,
+    "debt_c": 5.2416,
+    "debt": 109.1756,
+    "shares": 2.6442,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 16:09:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677443_30052026040902_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164691_30052026160903_iXBRL_WEB.html",
+    "seq": 164691
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 26.4416,
+    "face": 10.0,
+    "revenue": 13.147,
+    "oi": 12.621,
+    "fin": 0.3295,
+    "dep": 4.0534,
+    "pbtx": -4.8781,
+    "exc": 0.0,
+    "pbt": -4.8781,
+    "pat": 2.2501,
+    "eps": 0.85,
+    "cash": 0.6912,
+    "oeq": -86.5358,
+    "equity": -60.0942,
+    "debt_nc": 70.5257,
+    "debt_c": 6.7927,
+    "debt": 77.3184,
+    "shares": 2.6442,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 23:19:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458447_29052025111941_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96274_29052025231941_iXBRL_WEB.html",
+    "seq": 96274
+   }
+  }
+ },
+ "symbol": "REGENCERAM",
+ "name": "Regency Ceramics Limited"
+}

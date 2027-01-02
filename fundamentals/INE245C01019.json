@@ -1,0 +1,62 @@
+{
+ "isin": "INE245C01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.803,
+    "face": 10.0,
+    "revenue": 28.9193,
+    "oi": 0.1835,
+    "fin": 0.3067,
+    "dep": 1.4067,
+    "pbtx": 2.1506,
+    "exc": 0.0,
+    "pbt": 2.1506,
+    "pat": 2.1385,
+    "eps": 1.98,
+    "cash": 0.0962,
+    "oeq": 93.6215,
+    "equity": 104.4245,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.0803,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 19:02:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667239_14052026070205_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157627_14052026190205_iXBRL_WEB.html",
+    "seq": 157627
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 0.0,
+    "face": 0.0,
+    "revenue": 0.0125,
+    "oi": 0.0161,
+    "fin": 0.309,
+    "dep": 0.0,
+    "pbtx": -0.8687,
+    "exc": 0.0,
+    "pbt": -0.8687,
+    "pat": -0.8687,
+    "eps": 0.0,
+    "cash": 0.0412,
+    "oeq": -0.8686,
+    "equity": -0.8686,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 14:36:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436121_12052025023608_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90229_12052025143608_iXBRL_WEB.html",
+    "seq": 90229
+   }
+  }
+ },
+ "symbol": "LEEL",
+ "name": "LEEL Electricals Limited"
+}

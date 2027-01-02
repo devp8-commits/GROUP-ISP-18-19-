@@ -1,0 +1,35 @@
+{
+ "isin": "INE855C01015",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 42.21,
+    "face": 10.0,
+    "revenue": 575.46,
+    "oi": 1.97,
+    "fin": 19.27,
+    "dep": 40.9,
+    "pbtx": 194.47,
+    "exc": 0.0,
+    "pbt": 194.47,
+    "pat": 154.74,
+    "eps": 36.66,
+    "cash": 47.73,
+    "oeq": 235.84,
+    "equity": 278.05,
+    "debt_nc": 123.04,
+    "debt_c": 29.17,
+    "debt": 152.21,
+    "shares": 4.221,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2025 20:05:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440359_15052025080553_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91164_15052025200553_iXBRL_WEB.html",
+    "seq": 91164
+   }
+  }
+ },
+ "symbol": "WEBELSOLAR",
+ "name": "Websol Energy System Limited"
+}

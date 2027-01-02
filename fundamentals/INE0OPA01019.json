@@ -1,0 +1,63 @@
+{
+ "isin": "INE0OPA01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 46.5809,
+    "face": 10.0,
+    "revenue": 554.2811,
+    "oi": 5.6437,
+    "fin": 25.6843,
+    "dep": 7.1642,
+    "pbtx": 53.7804,
+    "exc": 0.0,
+    "pbt": 53.7804,
+    "pat": 39.6521,
+    "eps": 8.51,
+    "cash": 2.867,
+    "oeq": 400.3494,
+    "equity": 446.9303,
+    "debt_nc": 44.4517,
+    "debt_c": 129.9511,
+    "debt": 174.4028,
+    "shares": 4.6581,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-May-2026 16:26:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677469_30052026042614_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164717_30052026162614_iXBRL_WEB.html",
+    "seq": 164717
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 46.5809,
+    "face": 10.0,
+    "revenue": 581.7938,
+    "oi": 4.8583,
+    "fin": 27.7212,
+    "dep": 6.7953,
+    "pbtx": 81.0379,
+    "exc": 0.0,
+    "pbt": 81.0379,
+    "pat": 56.7498,
+    "eps": 28.08,
+    "cash": 9.4772,
+    "oeq": 366.2722,
+    "equity": 412.8531,
+    "debt_nc": 51.0524,
+    "debt_c": 80.5637,
+    "debt": 131.6161,
+    "shares": 4.6581,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 22:24:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460833_30052025102412_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97265_30052025222412_iXBRL_WEB.html",
+    "seq": 97265
+   }
+  }
+ },
+ "symbol": "DBEIL",
+ "name": "Deepak Builders & Engineers India Limited"
+}

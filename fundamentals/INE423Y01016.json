@@ -1,0 +1,80 @@
+{
+ "isin": "INE423Y01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 1105.704,
+    "face": 10.0,
+    "revenue": 1678.821,
+    "oi": 0.681,
+    "fin": 537.374,
+    "dep": 20.109,
+    "pbtx": 603.593,
+    "exc": 0.0,
+    "pbt": 603.593,
+    "pat": 450.833,
+    "eps": 4.13,
+    "cash": 481.042,
+    "oeq": 2619.448,
+    "equity": 3725.152,
+    "shares": 110.5704,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Apr-2026 18:28:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1659008_25042026062811_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_152935_25042026182811_iXBRL_WEB.html",
+    "seq": 152935
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 1085.184,
+    "face": 10.0,
+    "revenue": 1305.116,
+    "oi": 0.993,
+    "fin": 419.244,
+    "dep": 16.808,
+    "pbtx": 458.516,
+    "exc": 0.0,
+    "pbt": 458.516,
+    "pat": 345.168,
+    "eps": 3.2,
+    "cash": 265.398,
+    "oeq": 2104.947,
+    "equity": 3190.131,
+    "shares": 108.5184,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-May-2025 15:09:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1430469_02052025030929_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_89097_02052025150929_iXBRL_WEB.html",
+    "seq": 89097
+   },
+   "consolidated": {
+    "cap": 1085.184,
+    "face": 10.0,
+    "revenue": 1306.157,
+    "oi": 0.589,
+    "fin": 419.244,
+    "dep": 16.808,
+    "pbtx": 458.733,
+    "exc": 0.0,
+    "pbt": 458.733,
+    "pat": 345.299,
+    "eps": 3.21,
+    "cash": 265.398,
+    "oeq": 2104.889,
+    "equity": 3190.073,
+    "shares": 108.5184,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-May-2025 15:10:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1430471_02052025031009_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_89098_02052025151010_iXBRL_WEB.html",
+    "seq": 89098
+   }
+  }
+ },
+ "symbol": "SBFC",
+ "name": "Sbfc Finance Limited"
+}

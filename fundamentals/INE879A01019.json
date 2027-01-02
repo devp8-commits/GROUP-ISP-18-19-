@@ -1,0 +1,63 @@
+{
+ "isin": "INE879A01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 66.734,
+    "face": 5.0,
+    "revenue": 239.6774,
+    "oi": 3.7904,
+    "fin": 1.0501,
+    "dep": 9.6038,
+    "pbtx": 33.5971,
+    "exc": 0.0,
+    "pbt": 33.5971,
+    "pat": 24.7623,
+    "eps": 1.77,
+    "cash": 8.5935,
+    "oeq": 110.7973,
+    "equity": 177.5313,
+    "debt_nc": 13.3737,
+    "debt_c": 8.5509,
+    "debt": 21.9246,
+    "shares": 13.3468,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-May-2026 19:46:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665329_09052026074729_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156564_09052026194729_iXBRL_WEB.html",
+    "seq": 156564
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 66.734,
+    "face": 5.0,
+    "revenue": 205.9746,
+    "oi": 2.5332,
+    "fin": 1.3666,
+    "dep": 8.7728,
+    "pbtx": 21.838,
+    "exc": 0.0,
+    "pbt": 21.838,
+    "pat": 51.3457,
+    "eps": 3.76,
+    "cash": 0.6332,
+    "oeq": 86.4444,
+    "equity": 153.1784,
+    "debt_nc": 20.4467,
+    "debt_c": 18.3972,
+    "debt": 38.8439,
+    "shares": 13.3468,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 19:45:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1438968_14052025074523_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90822_14052025194524_iXBRL_WEB.html",
+    "seq": 90822
+   }
+  }
+ },
+ "symbol": "SHREERAMA",
+ "name": "Shree Rama Multi-Tech Limited"
+}

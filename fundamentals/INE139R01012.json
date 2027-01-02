@@ -1,0 +1,57 @@
+{
+ "isin": "INE139R01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 161.52,
+    "face": 10.0,
+    "revenue": 1698.53,
+    "oi": 33.97,
+    "fin": 538.72,
+    "dep": 9.6,
+    "pbtx": -62.93,
+    "exc": 0.0,
+    "pbt": -62.93,
+    "pat": 13.85,
+    "eps": 1.01,
+    "cash": 1874.84,
+    "oeq": 2294.41,
+    "equity": 2455.93,
+    "shares": 16.152,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2026 21:53:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1668135_15052026095312_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_158216_15052026215312_iXBRL_WEB.html",
+    "seq": 158216
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 100.65,
+    "face": 10.0,
+    "revenue": 2319.76,
+    "oi": 49.13,
+    "fin": 843.85,
+    "dep": 11.67,
+    "pbtx": -1133.01,
+    "exc": 0.0,
+    "pbt": -1133.01,
+    "pat": -1224.54,
+    "eps": -111.41,
+    "cash": 783.05,
+    "oeq": 1542.68,
+    "equity": 1643.33,
+    "shares": 10.065,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-May-2025 00:49:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1449774_24052025124910_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_93494_24052025004910_iXBRL_WEB.html",
+    "seq": 93494
+   }
+  }
+ },
+ "symbol": "FUSION",
+ "name": "Fusion Finance Limited"
+}

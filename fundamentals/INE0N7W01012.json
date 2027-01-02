@@ -1,0 +1,35 @@
+{
+ "isin": "INE0N7W01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 41.64,
+    "face": 10.0,
+    "revenue": 0.9825,
+    "oi": 0.0,
+    "fin": 1.093,
+    "dep": 0.0853,
+    "pbtx": -3.2329,
+    "exc": 0.0,
+    "pbt": -3.2329,
+    "pat": 0.0107,
+    "eps": 0.0,
+    "cash": 0.02,
+    "oeq": -40.52,
+    "equity": 1.12,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 4.164,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "17-Jun-2026 14:42:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1682245_17062026024209_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167463_17062026144210_iXBRL_WEB.html",
+    "seq": 167463
+   }
+  }
+ },
+ "symbol": "BLAL",
+ "name": "Beml Land Assets Limited"
+}

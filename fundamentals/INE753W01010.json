@@ -1,0 +1,63 @@
+{
+ "isin": "INE753W01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 25.9016,
+    "face": 10.0,
+    "revenue": 176.4581,
+    "oi": 0.3847,
+    "fin": 1.9209,
+    "dep": 2.1915,
+    "pbtx": -9.7252,
+    "exc": 0.0,
+    "pbt": -9.7252,
+    "pat": -9.6873,
+    "eps": -3.74,
+    "cash": 0.0436,
+    "oeq": 20.5558,
+    "equity": 46.4574,
+    "debt_nc": 3.1327,
+    "debt_c": 9.1383,
+    "debt": 12.271,
+    "shares": 2.5902,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Apr-2026 18:47:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1659015_25042026064735_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_152938_25042026184736_iXBRL_WEB.html",
+    "seq": 152938
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 25.9016,
+    "face": 10.0,
+    "revenue": 229.675,
+    "oi": 0.2617,
+    "fin": 2.436,
+    "dep": 1.6775,
+    "pbtx": 0.8288,
+    "exc": 0.0,
+    "pbt": 0.8288,
+    "pat": 0.6185,
+    "eps": 0.24,
+    "cash": 0.0129,
+    "oeq": 30.2431,
+    "equity": 56.1447,
+    "debt_nc": 1.0065,
+    "debt_c": 25.3696,
+    "debt": 26.3761,
+    "shares": 2.5902,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "22-Apr-2025 19:06:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1422709_22042025070633_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_86090_22042025190633_iXBRL_WEB.html",
+    "seq": 86090
+   }
+  }
+ },
+ "symbol": "AGASTYAEN",
+ "name": "Sanginita Chemicals Limited"
+}

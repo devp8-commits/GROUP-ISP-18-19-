@@ -1,0 +1,61 @@
+{
+ "isin": "INE591G01017",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 66.9,
+    "face": 10.0,
+    "revenue": 5557.0,
+    "oi": 485.6,
+    "fin": 53.7,
+    "dep": 150.9,
+    "pbtx": 662.0,
+    "exc": 0.0,
+    "pbt": 662.0,
+    "pat": 527.5,
+    "eps": 79.9,
+    "cash": 135.2,
+    "oeq": 5667.9,
+    "equity": 5734.8,
+    "debt_nc": 6.4,
+    "debt_c": 440.5,
+    "debt": 446.9,
+    "shares": 6.69,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2025 20:16:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1431868_05052025081652_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89339_05052025201653_iXBRL_WEB.html",
+    "seq": 89339
+   },
+   "consolidated": {
+    "cap": 66.9,
+    "face": 10.0,
+    "revenue": 12050.7,
+    "oi": 164.7,
+    "fin": 134.7,
+    "dep": 427.6,
+    "pbtx": 1296.1,
+    "exc": 0.0,
+    "pbt": 1296.1,
+    "pat": 936.1,
+    "eps": 123.01,
+    "cash": 795.6,
+    "oeq": 6312.3,
+    "equity": 8329.0,
+    "debt_nc": 6.7,
+    "debt_c": 693.8,
+    "debt": 700.5,
+    "shares": 6.69,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2025 19:37:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1431832_05052025073742_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89330_05052025193742_iXBRL_WEB.html",
+    "seq": 89330
+   }
+  }
+ },
+ "symbol": "COFORGE",
+ "name": "Coforge Limited"
+}

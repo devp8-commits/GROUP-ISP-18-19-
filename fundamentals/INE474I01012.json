@@ -1,0 +1,35 @@
+{
+ "isin": "INE474I01012",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 20.9495,
+    "face": 10.0,
+    "revenue": 37.8086,
+    "oi": 0.1859,
+    "fin": 1.1725,
+    "dep": 8.0474,
+    "pbtx": -7.8084,
+    "exc": 0.0,
+    "pbt": -7.8084,
+    "pat": -7.8084,
+    "eps": 2.38,
+    "cash": 0.3126,
+    "oeq": 27.3366,
+    "equity": 48.2861,
+    "debt_nc": 15.8711,
+    "debt_c": 13.023,
+    "debt": 28.8941,
+    "shares": 2.0949,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "24-Feb-2026 15:01:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1629386_24022026030116_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_144258_24022026150116_iXBRL_WEB.html",
+    "seq": 144258
+   }
+  }
+ },
+ "symbol": "TULSI",
+ "name": "Tulsi Extrusions Limited"
+}

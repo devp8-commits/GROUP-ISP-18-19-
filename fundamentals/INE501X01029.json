@@ -1,0 +1,32 @@
+{
+ "isin": "INE501X01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 48.9,
+    "face": 2.0,
+    "revenue": 1814.73,
+    "oi": 48.51,
+    "fin": 534.07,
+    "dep": 26.31,
+    "pbtx": 247.3,
+    "exc": 0.0,
+    "pbt": 247.3,
+    "pat": 193.63,
+    "eps": 9.73,
+    "cash": 620.38,
+    "oeq": 2483.81,
+    "equity": 2532.71,
+    "shares": 24.45,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 19:22:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1659706_27042026072218_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_153290_27042026192218_iXBRL_WEB.html",
+    "seq": 153290
+   }
+  }
+ },
+ "symbol": "AYE",
+ "name": "Aye Finance Limited"
+}

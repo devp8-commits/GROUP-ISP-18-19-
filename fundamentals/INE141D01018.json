@@ -1,0 +1,35 @@
+{
+ "isin": "INE141D01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 45.6762,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0038,
+    "fin": 11.3207,
+    "dep": 0.2178,
+    "pbtx": -14.8898,
+    "exc": 0.0,
+    "pbt": -14.8898,
+    "pat": -14.8898,
+    "eps": -3.36,
+    "cash": 0.0057,
+    "oeq": -239.2549,
+    "equity": -193.5787,
+    "debt_nc": 11.6573,
+    "debt_c": 26.4756,
+    "debt": 38.1329,
+    "shares": 4.5676,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 21:21:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677994_30052026092122_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165113_30052026212122_iXBRL_WEB.html",
+    "seq": 165113
+   }
+  }
+ },
+ "symbol": "TNTELE",
+ "name": "Tamilnadu Telecommunication Limited"
+}

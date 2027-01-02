@@ -1,0 +1,61 @@
+{
+ "isin": "INE016Q01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.94,
+    "face": 10.0,
+    "revenue": 635.17,
+    "oi": 24.92,
+    "fin": 5.76,
+    "dep": 7.47,
+    "pbtx": 183.76,
+    "exc": -1.16,
+    "pbt": 182.6,
+    "pat": 154.21,
+    "eps": 86.41,
+    "cash": 0.68,
+    "oeq": 664.74,
+    "equity": 685.68,
+    "debt_nc": 0.47,
+    "debt_c": 29.37,
+    "debt": 29.84,
+    "shares": 2.094,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 19:16:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667261_14052026071751_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157644_14052026191751_iXBRL_WEB.html",
+    "seq": 157644
+   },
+   "consolidated": {
+    "cap": 20.94,
+    "face": 10.0,
+    "revenue": 660.7,
+    "oi": 17.01,
+    "fin": 6.31,
+    "dep": 11.38,
+    "pbtx": 145.35,
+    "exc": -1.16,
+    "pbt": 144.19,
+    "pat": 133.42,
+    "eps": 74.76,
+    "cash": 6.99,
+    "oeq": 652.12,
+    "equity": 673.06,
+    "debt_nc": 3.04,
+    "debt_c": 43.56,
+    "debt": 46.6,
+    "shares": 2.094,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 19:16:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667262_14052026071757_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157645_14052026191757_iXBRL_WEB.html",
+    "seq": 157645
+   }
+  }
+ },
+ "symbol": "CEINSYS",
+ "name": "Ceinsys Tech Limited"
+}

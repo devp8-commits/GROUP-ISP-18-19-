@@ -1,0 +1,63 @@
+{
+ "isin": "INE142Z01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.34,
+    "face": 1.0,
+    "revenue": 3326.39,
+    "oi": 10.01,
+    "fin": 22.56,
+    "dep": 77.06,
+    "pbtx": 139.45,
+    "exc": -10.16,
+    "pbt": 129.29,
+    "pat": 95.84,
+    "eps": 4.49,
+    "cash": 31.91,
+    "oeq": 738.76,
+    "equity": 760.1,
+    "debt_nc": 0.0,
+    "debt_c": 26.41,
+    "debt": 26.41,
+    "shares": 21.34,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 17:52:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664948_08052026055212_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156335_08052026175212_iXBRL_WEB.html",
+    "seq": 156335
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 21.34,
+    "face": 1.0,
+    "revenue": 3093.68,
+    "oi": 11.84,
+    "fin": 24.23,
+    "dep": 79.06,
+    "pbtx": 112.25,
+    "exc": 0.0,
+    "pbt": 112.25,
+    "pat": 83.21,
+    "eps": 3.9,
+    "cash": 52.28,
+    "oeq": 672.96,
+    "equity": 694.3,
+    "debt_nc": 0.0,
+    "debt_c": 17.05,
+    "debt": 17.05,
+    "shares": 21.34,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Apr-2025 21:06:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1425388_25042025090650_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_87040_25042025210650_iXBRL_WEB.html",
+    "seq": 87040
+   }
+  }
+ },
+ "symbol": "ORIENTELEC",
+ "name": "Orient Electric Limited"
+}

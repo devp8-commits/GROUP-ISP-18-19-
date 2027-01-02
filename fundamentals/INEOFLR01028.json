@@ -1,0 +1,58 @@
+{
+ "isin": "INEOFLR01028",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.05,
+    "face": 10.0,
+    "revenue": 16.37,
+    "oi": 878.29,
+    "fin": 3.72,
+    "dep": 2.78,
+    "pbtx": 873.63,
+    "exc": 0.0,
+    "pbt": 873.63,
+    "pat": 861.83,
+    "eps": 715.36,
+    "cash": 0.14,
+    "oeq": 2894.86,
+    "equity": 2906.91,
+    "shares": 1.205,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 22:51:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1460901_30052025105104_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_97286_30052025225104_iXBRL_WEB.html",
+    "seq": 97286
+   },
+   "consolidated": {
+    "cap": 12.05,
+    "face": 10.0,
+    "revenue": 3557.15,
+    "oi": 144.4,
+    "fin": 168.98,
+    "dep": 182.31,
+    "pbtx": 550.27,
+    "exc": -13.46,
+    "pbt": 536.81,
+    "pat": 425.11,
+    "eps": 115.84,
+    "cash": 21.01,
+    "oeq": 3031.8,
+    "equity": 5605.98,
+    "debt_nc": 1.9,
+    "debt_c": 1464.45,
+    "debt": 1466.35,
+    "shares": 1.205,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 22:56:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460928_30052025105644_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97292_30052025225644_iXBRL_WEB.html",
+    "seq": 97292
+   }
+  }
+ },
+ "symbol": "IWEL",
+ "name": "Inox Wind Energy Limited"
+}

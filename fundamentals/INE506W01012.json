@@ -1,0 +1,63 @@
+{
+ "isin": "INE506W01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 61.8276,
+    "face": 10.0,
+    "revenue": 2418.0011,
+    "oi": 15.8317,
+    "fin": 38.7412,
+    "dep": 34.4032,
+    "pbtx": 241.0223,
+    "exc": 0.0,
+    "pbt": 241.0223,
+    "pat": 180.1469,
+    "eps": 29.14,
+    "cash": 21.2977,
+    "oeq": 498.8954,
+    "equity": 560.723,
+    "debt_nc": 154.3675,
+    "debt_c": 578.1749,
+    "debt": 732.5424,
+    "shares": 6.1828,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-Apr-2026 09:35:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1647695_09042026093505_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_150201_09042026093506_iXBRL_WEB.html",
+    "seq": 150201
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 61.8276,
+    "face": 10.0,
+    "revenue": 1358.2389,
+    "oi": 9.927,
+    "fin": 39.452,
+    "dep": 31.1784,
+    "pbtx": 123.2658,
+    "exc": 0.0,
+    "pbt": 123.2658,
+    "pat": 86.5395,
+    "eps": 14.0,
+    "cash": 12.034,
+    "oeq": 321.9762,
+    "equity": 383.8038,
+    "debt_nc": 133.4352,
+    "debt_c": 241.8423,
+    "debt": 375.2775,
+    "shares": 6.1828,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2025 20:52:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1432693_06052025085226_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89502_06052025205227_iXBRL_WEB.html",
+    "seq": 89502
+   }
+  }
+ },
+ "symbol": "KRISHANA",
+ "name": "Krishana Phoschem Limited"
+}

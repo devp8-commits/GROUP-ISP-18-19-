@@ -1,0 +1,35 @@
+{
+ "isin": "INE1B0W01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 64.286,
+    "face": 10.0,
+    "revenue": 637.775,
+    "oi": 3.976,
+    "fin": 8.667,
+    "dep": 10.884,
+    "pbtx": 48.11,
+    "exc": 0.0,
+    "pbt": 48.11,
+    "pat": 35.284,
+    "eps": 6.5,
+    "cash": 5.454,
+    "oeq": 245.629,
+    "equity": 309.915,
+    "debt_nc": 17.358,
+    "debt_c": 78.699,
+    "debt": 96.057,
+    "shares": 6.4286,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 23:13:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665176_08052026111308_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156466_08052026231308_iXBRL_WEB.html",
+    "seq": 156466
+   }
+  }
+ },
+ "symbol": "ADVANCE",
+ "name": "Advance Agrolife Limited"
+}

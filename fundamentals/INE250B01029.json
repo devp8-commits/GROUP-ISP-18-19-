@@ -1,0 +1,63 @@
+{
+ "isin": "INE250B01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 1.8344,
+    "face": 1.0,
+    "revenue": 652.4374,
+    "oi": 11.1918,
+    "fin": 0.0807,
+    "dep": 0.1161,
+    "pbtx": 22.1827,
+    "exc": 0.0,
+    "pbt": 22.1827,
+    "pat": 16.4942,
+    "eps": 8.99,
+    "cash": 2.2863,
+    "oeq": 128.4246,
+    "equity": 130.259,
+    "debt_nc": 0.4947,
+    "debt_c": 0.0,
+    "debt": 0.4947,
+    "shares": 1.8344,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "01-May-2026 15:36:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662810_01052026033620_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155190_01052026153620_iXBRL_WEB.html",
+    "seq": 155190
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 1.8344,
+    "face": 1.0,
+    "revenue": 625.25,
+    "oi": 5.0059,
+    "fin": 0.04,
+    "dep": 0.0999,
+    "pbtx": 30.4013,
+    "exc": 0.0,
+    "pbt": 30.4013,
+    "pat": 22.3334,
+    "eps": 12.18,
+    "cash": 9.9681,
+    "oeq": 124.8325,
+    "equity": 126.6669,
+    "debt_nc": 0.4947,
+    "debt_c": 0.0,
+    "debt": 0.4947,
+    "shares": 1.8344,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2025 17:02:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1431580_05052025050215_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89299_05052025170216_iXBRL_WEB.html",
+    "seq": 89299
+   }
+  }
+ },
+ "symbol": "VINYLINDIA",
+ "name": "Vinyl Chemicals (India) Limited"
+}

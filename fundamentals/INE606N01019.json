@@ -1,0 +1,61 @@
+{
+ "isin": "INE606N01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 115.084,
+    "face": 10.0,
+    "revenue": 273.096,
+    "oi": 18.544,
+    "fin": 3.526,
+    "dep": 24.117,
+    "pbtx": 62.677,
+    "exc": -4.744,
+    "pbt": 57.933,
+    "pat": 42.251,
+    "eps": 4.01,
+    "cash": 57.165,
+    "oeq": 456.477,
+    "equity": 571.561,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 11.5084,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-Jul-2026 19:06:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1702396_27072026070622_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178794_27072026190622_iXBRL_WEB.html",
+    "seq": 178794
+   },
+   "consolidated": {
+    "cap": 115.084,
+    "face": 10.0,
+    "revenue": 272.521,
+    "oi": 18.613,
+    "fin": 3.526,
+    "dep": 24.128,
+    "pbtx": 64.087,
+    "exc": -4.744,
+    "pbt": 59.343,
+    "pat": 43.381,
+    "eps": 4.12,
+    "cash": 64.871,
+    "oeq": 463.242,
+    "equity": 578.326,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 11.5084,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-Jul-2026 19:07:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1702398_27072026070716_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178795_27072026190716_iXBRL_WEB.html",
+    "seq": 178795
+   }
+  }
+ },
+ "symbol": "EXCELSOFT",
+ "name": "Excelsoft Technologies Limited"
+}

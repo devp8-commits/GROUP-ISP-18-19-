@@ -1,0 +1,63 @@
+{
+ "isin": "INE04LG01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.3046,
+    "face": 10.0,
+    "revenue": 103.6556,
+    "oi": 4.0007,
+    "fin": 0.1273,
+    "dep": 3.7033,
+    "pbtx": 17.3016,
+    "exc": 0.0,
+    "pbt": 17.3016,
+    "pat": 13.1086,
+    "eps": 10.65,
+    "cash": 41.8429,
+    "oeq": 99.68,
+    "equity": 111.9846,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.2305,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 19:01:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667238_14052026070133_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157625_14052026190134_iXBRL_WEB.html",
+    "seq": 157625
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.3046,
+    "face": 10.0,
+    "revenue": 100.9735,
+    "oi": 2.1503,
+    "fin": 0.0821,
+    "dep": 3.6466,
+    "pbtx": 17.9229,
+    "exc": 0.0,
+    "pbt": 17.9229,
+    "pat": 13.3579,
+    "eps": 10.86,
+    "cash": 27.5772,
+    "oeq": 86.6703,
+    "equity": 98.9749,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.2305,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2025 20:32:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1434358_08052025083244_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89839_08052025203244_iXBRL_WEB.html",
+    "seq": 89839
+   }
+  }
+ },
+ "symbol": "PAR",
+ "name": "Par Drugs And Chemicals Limited"
+}

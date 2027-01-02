@@ -1,0 +1,63 @@
+{
+ "isin": "INE319Y01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 25.326,
+    "face": 2.0,
+    "revenue": 162.4785,
+    "oi": 3.4618,
+    "fin": 3.0466,
+    "dep": 7.7228,
+    "pbtx": 8.5545,
+    "exc": 0.0,
+    "pbt": 8.5545,
+    "pat": 6.2953,
+    "eps": 1.02,
+    "cash": 6.5551,
+    "oeq": 108.07,
+    "equity": 133.396,
+    "debt_nc": 23.2986,
+    "debt_c": 11.0862,
+    "debt": 34.3848,
+    "shares": 12.663,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-May-2026 18:20:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668821_18052026062016_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158600_18052026182016_iXBRL_WEB.html",
+    "seq": 158600
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 23.656,
+    "face": 2.0,
+    "revenue": 114.983,
+    "oi": 1.3133,
+    "fin": 1.6453,
+    "dep": 4.3701,
+    "pbtx": 10.5178,
+    "exc": 0.0,
+    "pbt": 10.5178,
+    "pat": 7.8553,
+    "eps": 0.74,
+    "cash": 33.1288,
+    "oeq": 83.4048,
+    "equity": 107.0608,
+    "debt_nc": 9.3093,
+    "debt_c": 8.3708,
+    "debt": 17.6801,
+    "shares": 11.828,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 17:40:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1438646_14052025054039_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90739_14052025174039_iXBRL_WEB.html",
+    "seq": 90739
+   }
+  }
+ },
+ "symbol": "TIRUPATIFL",
+ "name": "Tirupati Forge Limited"
+}

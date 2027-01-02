@@ -1,0 +1,35 @@
+{
+ "isin": "INE273D01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 25.7643,
+    "face": 5.0,
+    "revenue": 62.7995,
+    "oi": 19.7729,
+    "fin": 1.4282,
+    "dep": 5.3071,
+    "pbtx": 18.4033,
+    "exc": 0.0,
+    "pbt": 18.4033,
+    "pat": 12.4492,
+    "eps": -16.64,
+    "cash": 3.3645,
+    "oeq": 51.2471,
+    "equity": 77.0114,
+    "debt_nc": 0.0967,
+    "debt_c": 2.78,
+    "debt": 2.8767,
+    "shares": 5.1529,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 20:39:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674457_27052026083912_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162332_27052026203912_iXBRL_WEB.html",
+    "seq": 162332
+   }
+  }
+ },
+ "symbol": "VGL",
+ "name": "VARVEE GLOBAL LIMITED"
+}

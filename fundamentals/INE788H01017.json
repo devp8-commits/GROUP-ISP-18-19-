@@ -1,0 +1,63 @@
+{
+ "isin": "INE788H01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 34.6966,
+    "face": 10.0,
+    "revenue": 230.3741,
+    "oi": 1.6369,
+    "fin": 7.0055,
+    "dep": 2.2306,
+    "pbtx": 3.6927,
+    "exc": 0.0,
+    "pbt": 3.6927,
+    "pat": 3.4461,
+    "eps": 1.34,
+    "cash": 6.9532,
+    "oeq": 116.3377,
+    "equity": 151.0343,
+    "debt_nc": 13.9653,
+    "debt_c": 35.9536,
+    "debt": 49.9189,
+    "shares": 3.4697,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 20:34:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676690_29052026083411_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164097_29052026203411_iXBRL_WEB.html",
+    "seq": 164097
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 23.4,
+    "face": 10.0,
+    "revenue": 163.0473,
+    "oi": 5.1763,
+    "fin": 7.0466,
+    "dep": 2.2297,
+    "pbtx": 6.0978,
+    "exc": 0.0,
+    "pbt": 6.0978,
+    "pat": 6.1765,
+    "eps": 2.78,
+    "cash": 6.4638,
+    "oeq": 92.1963,
+    "equity": 115.5963,
+    "debt_nc": 12.5096,
+    "debt_c": 48.4968,
+    "debt": 61.0064,
+    "shares": 2.34,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 20:37:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460412_30052025083726_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97108_30052025203726_iXBRL_WEB.html",
+    "seq": 97108
+   }
+  }
+ },
+ "symbol": "HILTON",
+ "name": "Hilton Metal Forging Limited"
+}

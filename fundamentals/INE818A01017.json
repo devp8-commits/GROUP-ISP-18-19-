@@ -1,0 +1,63 @@
+{
+ "isin": "INE818A01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 35.16,
+    "face": 10.0,
+    "revenue": 278.88,
+    "oi": 8.89,
+    "fin": 0.73,
+    "dep": 47.32,
+    "pbtx": 119.44,
+    "exc": 0.0,
+    "pbt": 119.44,
+    "pat": 89.61,
+    "eps": 8.11,
+    "cash": 6.23,
+    "oeq": 620.29,
+    "equity": 655.45,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.516,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "04-May-2026 22:01:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663472_04052026100123_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155521_04052026220124_iXBRL_WEB.html",
+    "seq": 155521
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.2,
+    "face": 10.0,
+    "revenue": 258.08,
+    "oi": 14.8,
+    "fin": 1.2,
+    "dep": 4.48,
+    "pbtx": 97.73,
+    "exc": 0.0,
+    "pbt": 97.73,
+    "pat": 73.98,
+    "eps": 48.67,
+    "cash": 2.57,
+    "oeq": 454.54,
+    "equity": 469.74,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.52,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-May-2025 21:49:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1435438_09052025094936_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90104_09052025214936_iXBRL_WEB.html",
+    "seq": 90104
+   }
+  }
+ },
+ "symbol": "ANTELOPUS",
+ "name": "Selan Exploration Technology Limited"
+}

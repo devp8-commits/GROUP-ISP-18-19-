@@ -1,0 +1,63 @@
+{
+ "isin": "INE203A01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.0,
+    "face": 2.0,
+    "revenue": 2275.58,
+    "oi": 28.49,
+    "fin": 4.49,
+    "dep": 28.58,
+    "pbtx": 257.45,
+    "exc": -5.25,
+    "pbt": 252.2,
+    "pat": 187.52,
+    "eps": 75.01,
+    "cash": 447.72,
+    "oeq": 867.79,
+    "equity": 872.79,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 19:53:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673466_26052026075308_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161531_26052026195308_iXBRL_WEB.html",
+    "seq": 161531
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.0,
+    "face": 2.0,
+    "revenue": 1716.29,
+    "oi": 40.63,
+    "fin": 1.46,
+    "dep": 39.99,
+    "pbtx": 253.15,
+    "exc": -96.79,
+    "pbt": 156.36,
+    "pat": 115.74,
+    "eps": 46.3,
+    "cash": 536.14,
+    "oeq": 765.35,
+    "equity": 770.35,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 20:17:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460313_30052025081716_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97074_30052025201716_iXBRL_WEB.html",
+    "seq": 97074
+   }
+  }
+ },
+ "symbol": "ASTRAZEN",
+ "name": "AstraZeneca Pharma India Limited"
+}

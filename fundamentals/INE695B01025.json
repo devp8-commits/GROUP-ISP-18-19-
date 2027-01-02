@@ -1,0 +1,63 @@
+{
+ "isin": "INE695B01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 7.7597,
+    "face": 1.0,
+    "revenue": 17.4835,
+    "oi": 0.0106,
+    "fin": 0.0014,
+    "dep": 0.146,
+    "pbtx": 0.8744,
+    "exc": 0.0,
+    "pbt": 0.8744,
+    "pat": 0.5941,
+    "eps": 0.08,
+    "cash": 0.7929,
+    "oeq": 17.934,
+    "equity": 25.6937,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 7.7597,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 18:16:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677674_30052026061756_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164876_30052026181756_iXBRL_WEB.html",
+    "seq": 164876
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 7.7597,
+    "face": 1.0,
+    "revenue": 16.7069,
+    "oi": 0.1027,
+    "fin": 0.0727,
+    "dep": 0.1604,
+    "pbtx": 0.8347,
+    "exc": 0.0,
+    "pbt": 0.8347,
+    "pat": 0.5975,
+    "eps": 0.08,
+    "cash": 0.3724,
+    "oeq": 17.3399,
+    "equity": 25.0996,
+    "debt_nc": 0.0,
+    "debt_c": 0.0459,
+    "debt": 0.0459,
+    "shares": 7.7597,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 17:50:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459593_30052025055009_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96765_30052025175010_iXBRL_WEB.html",
+    "seq": 96765
+   }
+  }
+ },
+ "symbol": "COUNCODOS",
+ "name": "Country Condo's Limited"
+}

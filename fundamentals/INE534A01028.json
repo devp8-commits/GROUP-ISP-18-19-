@@ -1,0 +1,63 @@
+{
+ "isin": "INE534A01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.172,
+    "face": 4.0,
+    "revenue": 10.5256,
+    "oi": 0.0,
+    "fin": 0.5624,
+    "dep": 0.0,
+    "pbtx": 0.1813,
+    "exc": 0.0,
+    "pbt": 0.1813,
+    "pat": 0.1813,
+    "eps": 0.06,
+    "cash": 0.1014,
+    "oeq": -17.6254,
+    "equity": -5.4534,
+    "debt_nc": 6.7922,
+    "debt_c": 0.0,
+    "debt": 6.7922,
+    "shares": 3.043,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "12-Oct-2026 13:18:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1735942_12102026011827_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_200495_12102026131827_iXBRL_WEB.html",
+    "seq": 200495
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.172,
+    "face": 4.0,
+    "revenue": 0.0,
+    "oi": 0.0205,
+    "fin": 0.3875,
+    "dep": 0.0,
+    "pbtx": -0.6806,
+    "exc": 0.0,
+    "pbt": -0.6806,
+    "pat": -0.6806,
+    "eps": -0.22,
+    "cash": 0.0036,
+    "oeq": -17.8067,
+    "equity": -5.6347,
+    "debt_nc": 0.0,
+    "debt_c": 5.583,
+    "debt": 5.583,
+    "shares": 3.043,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 19:01:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455129_28052025070103_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95084_28052025190103_iXBRL_WEB.html",
+    "seq": 95084
+   }
+  }
+ },
+ "symbol": "TIKONA",
+ "name": "Grand Foundry Limited"
+}

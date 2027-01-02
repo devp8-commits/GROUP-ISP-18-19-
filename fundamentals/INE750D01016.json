@@ -1,0 +1,63 @@
+{
+ "isin": "INE750D01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 7.5597,
+    "face": 10.0,
+    "revenue": 362.0058,
+    "oi": 3.8294,
+    "fin": 24.9048,
+    "dep": 14.7924,
+    "pbtx": 4.8405,
+    "exc": 0.0,
+    "pbt": 4.8405,
+    "pat": 5.2615,
+    "eps": 6.97,
+    "cash": 0.4051,
+    "oeq": 135.1888,
+    "equity": 142.7485,
+    "debt_nc": 146.444,
+    "debt_c": 120.43,
+    "debt": 266.874,
+    "shares": 0.756,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 14:31:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675791_29052026023259_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163424_29052026143259_iXBRL_WEB.html",
+    "seq": 163424
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 7.5597,
+    "face": 10.0,
+    "revenue": 358.5978,
+    "oi": 10.1693,
+    "fin": 24.1103,
+    "dep": 14.6673,
+    "pbtx": 3.6569,
+    "exc": 0.0,
+    "pbt": 3.6569,
+    "pat": 4.0452,
+    "eps": 5.36,
+    "cash": 0.5799,
+    "oeq": 129.7234,
+    "equity": 137.2831,
+    "debt_nc": 139.641,
+    "debt_c": 121.5003,
+    "debt": 261.1413,
+    "shares": 0.756,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 14:00:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458886_30052025020016_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96457_30052025140017_iXBRL_WEB.html",
+    "seq": 96457
+   }
+  }
+ },
+ "symbol": "RELCHEMQ",
+ "name": "Reliance Chemotex Industries Limited"
+}

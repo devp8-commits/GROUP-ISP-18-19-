@@ -1,0 +1,63 @@
+{
+ "isin": "INE435A01051",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 39.77,
+    "face": 2.0,
+    "revenue": 1701.2338,
+    "oi": 83.5931,
+    "fin": 18.2205,
+    "dep": 107.3105,
+    "pbtx": 25.362,
+    "exc": 0.0,
+    "pbt": 25.362,
+    "pat": 18.6167,
+    "eps": 0.94,
+    "cash": 16.1693,
+    "oeq": 1899.581,
+    "equity": 1939.351,
+    "debt_nc": 163.2542,
+    "debt_c": 68.8987,
+    "debt": 232.1529,
+    "shares": 19.885,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 19:55:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667319_14052026075518_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157693_14052026195518_iXBRL_WEB.html",
+    "seq": 157693
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 39.77,
+    "face": 2.0,
+    "revenue": 1541.241,
+    "oi": 88.7301,
+    "fin": 17.8947,
+    "dep": 88.3204,
+    "pbtx": 117.0748,
+    "exc": 0.0,
+    "pbt": 117.0748,
+    "pat": 88.9107,
+    "eps": 4.47,
+    "cash": 3.7701,
+    "oeq": 1901.0636,
+    "equity": 1940.8336,
+    "debt_nc": 139.493,
+    "debt_c": 143.0356,
+    "debt": 282.5286,
+    "shares": 19.885,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2025 19:37:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1434259_08052025073735_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89810_08052025193736_iXBRL_WEB.html",
+    "seq": 89810
+   }
+  }
+ },
+ "symbol": "ANDHRAPAP",
+ "name": "ANDHRA PAPER LIMITED"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE671A01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 8.8,
+    "face": 10.0,
+    "revenue": 4681.9,
+    "oi": 179.0,
+    "fin": 9.7,
+    "dep": 53.7,
+    "pbtx": 721.1,
+    "exc": -12.3,
+    "pbt": 708.8,
+    "pat": 525.0,
+    "eps": 593.81,
+    "cash": 564.7,
+    "oeq": 4453.9,
+    "equity": 4462.7,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.88,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "24-Oct-2026 13:12:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1745241_24102026011226_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_203857_24102026131227_iXBRL_WEB.html",
+    "seq": 203857
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 8.8,
+    "face": 10.0,
+    "revenue": 4189.6,
+    "oi": 182.1,
+    "fin": 6.7,
+    "dep": 54.4,
+    "pbtx": 705.6,
+    "exc": 0.0,
+    "pbt": 705.6,
+    "pat": 523.6,
+    "eps": 592.15,
+    "cash": 3130.4,
+    "oeq": 4029.4,
+    "equity": 4038.2,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.88,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2025 22:58:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1438011_13052025105855_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90616_13052025225855_iXBRL_WEB.html",
+    "seq": 90616
+   }
+  }
+ },
+ "symbol": "HONAUT",
+ "name": "Honeywell Automation India Limited"
+}

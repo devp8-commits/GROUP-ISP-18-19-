@@ -1,0 +1,60 @@
+{
+ "isin": "INE164B01022",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 48.757,
+    "face": 0.0,
+    "revenue": 188.9322,
+    "oi": 1.7961,
+    "fin": 8.8822,
+    "dep": 7.7411,
+    "pbtx": 18.1389,
+    "exc": -0.0046,
+    "pbt": 18.1343,
+    "pat": 13.5223,
+    "eps": 1.39,
+    "cash": 8.0532,
+    "oeq": 128.6462,
+    "equity": 177.4032,
+    "debt_nc": 37.0969,
+    "debt_c": 40.1693,
+    "debt": 77.2662,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jul-2025 11:58:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1497397_30072025115830_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_107053_30072025115830_iXBRL_WEB.html",
+    "seq": 107053
+   },
+   "consolidated": {
+    "cap": 48.757,
+    "face": 5.0,
+    "revenue": 1097.8212,
+    "oi": 2.0698,
+    "fin": 20.268,
+    "dep": 16.9399,
+    "pbtx": 92.5035,
+    "exc": -0.0046,
+    "pbt": 92.4989,
+    "pat": 79.7238,
+    "eps": 8.18,
+    "cash": 0.0,
+    "oeq": 486.5413,
+    "equity": 535.2983,
+    "debt_nc": 51.9071,
+    "debt_c": 105.0351,
+    "debt": 156.9422,
+    "shares": 9.7514,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jul-2025 11:59:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1497400_30072025115926_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_107055_30072025115927_iXBRL_WEB.html",
+    "seq": 107055
+   }
+  }
+ },
+ "symbol": "KELLTONTEC",
+ "name": "Kellton Tech Solutions Limited"
+}

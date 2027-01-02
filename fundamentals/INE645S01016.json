@@ -1,0 +1,35 @@
+{
+ "isin": "INE645S01016",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 27.233,
+    "face": 10.0,
+    "revenue": 1154.802,
+    "oi": 28.464,
+    "fin": 2.379,
+    "dep": 40.42,
+    "pbtx": 226.29,
+    "exc": -18.6,
+    "pbt": 207.69,
+    "pat": 173.997,
+    "eps": 63.89,
+    "cash": 48.881,
+    "oeq": 1044.874,
+    "equity": 1072.107,
+    "debt_nc": 0.0,
+    "debt_c": 14.109,
+    "debt": 14.109,
+    "shares": 2.7233,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-May-2025 18:30:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459817_30052025063026_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96871_30052025183026_iXBRL_WEB.html",
+    "seq": 96871
+   }
+  }
+ },
+ "symbol": "ROLEXRINGS",
+ "name": "Rolex Rings Limited"
+}

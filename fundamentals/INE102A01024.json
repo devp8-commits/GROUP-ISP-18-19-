@@ -1,0 +1,63 @@
+{
+ "isin": "INE102A01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 131.85,
+    "face": 2.0,
+    "revenue": 200.92,
+    "oi": 13.35,
+    "fin": 3.13,
+    "dep": 19.4,
+    "pbtx": 5.11,
+    "exc": -3.03,
+    "pbt": 2.08,
+    "pat": 2.08,
+    "eps": 0.03,
+    "cash": 20.28,
+    "oeq": 339.18,
+    "equity": 471.03,
+    "debt_nc": 3.48,
+    "debt_c": 7.52,
+    "debt": 11.0,
+    "shares": 65.925,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 17:12:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665987_12052026051242_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156920_12052026171242_iXBRL_WEB.html",
+    "seq": 156920
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 131.85,
+    "face": 2.0,
+    "revenue": 203.31,
+    "oi": 15.09,
+    "fin": 2.23,
+    "dep": 15.64,
+    "pbtx": 25.31,
+    "exc": 0.82,
+    "pbt": 26.13,
+    "pat": 26.13,
+    "eps": 0.4,
+    "cash": 59.59,
+    "oeq": 336.01,
+    "equity": 467.86,
+    "debt_nc": 5.0,
+    "debt_c": 13.19,
+    "debt": 18.19,
+    "shares": 65.925,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-Jun-2025 15:05:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1464544_09062025030557_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97963_09062025150557_iXBRL_WEB.html",
+    "seq": 97963
+   }
+  }
+ },
+ "symbol": "HLVLTD",
+ "name": "HLV LIMITED"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE497S01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 51.176,
+    "face": 10.0,
+    "revenue": 1964.9202,
+    "oi": 11.4648,
+    "fin": 48.4457,
+    "dep": 54.318,
+    "pbtx": 32.6703,
+    "exc": -31.1381,
+    "pbt": 1.5322,
+    "pat": 1.2362,
+    "eps": 0.24,
+    "cash": 2.1519,
+    "oeq": 721.8342,
+    "equity": 773.0102,
+    "debt_nc": 330.9275,
+    "debt_c": 193.378,
+    "debt": 524.3055,
+    "shares": 5.1176,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 23:25:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671837_22052026112527_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160459_22052026232528_iXBRL_WEB.html",
+    "seq": 160459
+   },
+   "consolidated": {
+    "cap": 51.176,
+    "face": 10.0,
+    "revenue": 1987.9426,
+    "oi": 12.2108,
+    "fin": 49.1313,
+    "dep": 54.4918,
+    "pbtx": 35.705,
+    "exc": -31.1382,
+    "pbt": 4.5668,
+    "pat": 3.528,
+    "eps": 0.69,
+    "cash": 15.2534,
+    "oeq": 737.1131,
+    "equity": 788.2891,
+    "debt_nc": 333.3234,
+    "debt_c": 196.7597,
+    "debt": 530.0831,
+    "shares": 5.1176,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 23:25:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671838_22052026112556_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160460_22052026232556_iXBRL_WEB.html",
+    "seq": 160460
+   }
+  }
+ },
+ "symbol": "GODAVARIB",
+ "name": "Godavari Biorefineries Limited"
+}

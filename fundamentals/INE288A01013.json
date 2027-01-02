@@ -1,0 +1,57 @@
+{
+ "isin": "INE288A01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.43,
+    "face": 10.0,
+    "revenue": 312.76,
+    "oi": 0.48,
+    "fin": 0.0,
+    "dep": 0.02,
+    "pbtx": 308.99,
+    "exc": 0.0,
+    "pbt": 308.99,
+    "pat": 310.56,
+    "eps": 271.7,
+    "cash": 0.06,
+    "oeq": 27623.36,
+    "equity": 27634.79,
+    "shares": 1.143,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "22-Apr-2026 19:01:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1657367_22042026070147_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_152173_22042026190147_iXBRL_WEB.html",
+    "seq": 152173
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.43,
+    "face": 10.0,
+    "revenue": 183.33,
+    "oi": 1.87,
+    "fin": 0.0,
+    "dep": 1.96,
+    "pbtx": 171.68,
+    "exc": 43.6,
+    "pbt": 215.28,
+    "pat": 214.35,
+    "eps": 187.6,
+    "cash": 1.97,
+    "oeq": 30851.43,
+    "equity": 30862.86,
+    "shares": 1.143,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-Apr-2025 18:59:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1423396_23042025065945_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_86334_23042025185945_iXBRL_WEB.html",
+    "seq": 86334
+   }
+  }
+ },
+ "symbol": "BAJAJNIV",
+ "name": "Maharashtra Scooters Limited"
+}

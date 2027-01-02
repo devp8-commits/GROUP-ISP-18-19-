@@ -1,0 +1,63 @@
+{
+ "isin": "INE449A01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.112,
+    "face": 10.0,
+    "revenue": 2177.729,
+    "oi": 32.18,
+    "fin": 1.568,
+    "dep": 35.893,
+    "pbtx": 231.782,
+    "exc": -11.987,
+    "pbt": 219.795,
+    "pat": 164.375,
+    "eps": 108.77,
+    "cash": 38.186,
+    "oeq": 1083.658,
+    "equity": 1098.77,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.5112,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 20:24:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669585_19052026082412_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159028_19052026202413_iXBRL_WEB.html",
+    "seq": 159028
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.112,
+    "face": 10.0,
+    "revenue": 2077.538,
+    "oi": 27.214,
+    "fin": 2.972,
+    "dep": 33.645,
+    "pbtx": 210.613,
+    "exc": 0.0,
+    "pbt": 210.613,
+    "pat": 193.969,
+    "eps": 102.92,
+    "cash": 8.574,
+    "oeq": 966.81,
+    "equity": 981.922,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.5112,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 20:56:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444922_20052025085619_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92276_20052025205619_iXBRL_WEB.html",
+    "seq": 92276
+   }
+  }
+ },
+ "symbol": "AUTOAXLES",
+ "name": "Automotive Axles Limited"
+}

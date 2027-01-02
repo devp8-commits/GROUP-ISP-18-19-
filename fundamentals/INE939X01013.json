@@ -1,0 +1,57 @@
+{
+ "isin": "INE939X01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 50.2394,
+    "face": 10.0,
+    "revenue": 328.1862,
+    "oi": 2.0082,
+    "fin": 151.9322,
+    "dep": 4.7191,
+    "pbtx": 61.4995,
+    "exc": 0.0,
+    "pbt": 61.4995,
+    "pat": 45.3564,
+    "eps": 9.03,
+    "cash": 177.8448,
+    "oeq": 359.5211,
+    "equity": 409.7605,
+    "shares": 5.0239,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-May-2026 19:50:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1668932_18052026075005_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_158663_18052026195006_iXBRL_WEB.html",
+    "seq": 158663
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 50.2394,
+    "face": 10.0,
+    "revenue": 250.411,
+    "oi": 0.0376,
+    "fin": 107.8373,
+    "dep": 4.5928,
+    "pbtx": 50.1015,
+    "exc": 0.0,
+    "pbt": 50.1015,
+    "pat": 37.8025,
+    "eps": 7.52,
+    "cash": 128.4683,
+    "oeq": 318.6598,
+    "equity": 368.8992,
+    "shares": 5.0239,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 15:32:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1448576_23052025033250_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_93176_23052025153250_iXBRL_WEB.html",
+    "seq": 93176
+   }
+  }
+ },
+ "symbol": "MANBA",
+ "name": "Manba Finance Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE055C01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.5712,
+    "face": 1.0,
+    "revenue": 7.89,
+    "oi": 0.1103,
+    "fin": 0.2796,
+    "dep": 0.3014,
+    "pbtx": -1.2354,
+    "exc": 0.0,
+    "pbt": -1.2354,
+    "pat": -0.967,
+    "eps": -0.06,
+    "cash": 0.0039,
+    "oeq": -9.3912,
+    "equity": 6.18,
+    "debt_nc": 0.09,
+    "debt_c": 1.3141,
+    "debt": 1.4041,
+    "shares": 15.5712,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 21:19:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677991_30052026091923_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165109_30052026211923_iXBRL_WEB.html",
+    "seq": 165109
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.5712,
+    "face": 1.0,
+    "revenue": 9.976,
+    "oi": 0.2346,
+    "fin": 0.1366,
+    "dep": 0.3027,
+    "pbtx": 0.4888,
+    "exc": 0.0,
+    "pbt": 0.4888,
+    "pat": 0.3288,
+    "eps": 0.03,
+    "cash": 0.007,
+    "oeq": -8.4341,
+    "equity": 7.1371,
+    "debt_nc": 0.09,
+    "debt_c": 1.7795,
+    "debt": 1.8695,
+    "shares": 15.5712,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 23:09:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460993_30052025110942_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97305_30052025230942_iXBRL_WEB.html",
+    "seq": 97305
+   }
+  }
+ },
+ "symbol": "KEEPLEARN",
+ "name": "DSJ Keep Learning Limited"
+}

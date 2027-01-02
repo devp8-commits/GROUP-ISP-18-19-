@@ -1,0 +1,63 @@
+{
+ "isin": "INE490G01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 203.4852,
+    "face": 10.0,
+    "revenue": 1472.8382,
+    "oi": 93.0444,
+    "fin": 0.0,
+    "dep": 169.8106,
+    "pbtx": 337.8401,
+    "exc": 0.0,
+    "pbt": 337.8401,
+    "pat": 267.4797,
+    "eps": 13.14,
+    "cash": 5.1243,
+    "oeq": 2505.7629,
+    "equity": 2709.2481,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 20.3485,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Apr-2026 19:26:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1661469_29042026072618_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_154357_29042026192618_iXBRL_WEB.html",
+    "seq": 154357
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 203.4852,
+    "face": 10.0,
+    "revenue": 1584.9409,
+    "oi": 111.3758,
+    "fin": 0.0,
+    "dep": 152.1304,
+    "pbtx": 486.7821,
+    "exc": 0.0,
+    "pbt": 486.7821,
+    "pat": 381.6371,
+    "eps": 18.76,
+    "cash": 2.8104,
+    "oeq": 2434.4132,
+    "equity": 2637.8984,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 20.3485,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2025 19:16:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1429632_30042025071616_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_88865_30042025191617_iXBRL_WEB.html",
+    "seq": 88865
+   }
+  }
+ },
+ "symbol": "MOIL",
+ "name": "MOIL Limited"
+}

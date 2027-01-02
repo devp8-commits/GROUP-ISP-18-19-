@@ -1,0 +1,87 @@
+{
+ "isin": "INE0OPS01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 6.7117,
+    "face": 10.0,
+    "revenue": 49.8169,
+    "oi": 0.3105,
+    "fin": 0.4695,
+    "dep": 0.2846,
+    "exc": 0.0,
+    "pbt": 2.2937,
+    "eps": 3.29,
+    "cash": 30.3084,
+    "shares": 0.6712,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 23:04:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1678122_30052026110412_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_165218_30052026230412_iXBRL_WEB.html",
+    "seq": 165218
+   },
+   "consolidated": {
+    "cap": 6.7117,
+    "face": 10.0,
+    "revenue": 115.2191,
+    "oi": 0.3611,
+    "fin": 2.3005,
+    "dep": 0.6574,
+    "exc": 0.0,
+    "pbt": 3.3137,
+    "eps": 5.54,
+    "cash": 30.4408,
+    "shares": 0.6712,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 23:04:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1678123_30052026110435_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_165219_30052026230436_iXBRL_WEB.html",
+    "seq": 165219
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 3.6038,
+    "face": 10.0,
+    "revenue": 44.1747,
+    "oi": 0.0836,
+    "fin": 0.2077,
+    "dep": 0.2638,
+    "exc": 0.0,
+    "pbt": 2.8468,
+    "eps": 5.93,
+    "cash": 2.4497,
+    "shares": 0.3604,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "01-Jul-2025 18:52:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1476012_01072025065252_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_101443_01072025185252_iXBRL_WEB.html",
+    "seq": 101443
+   },
+   "consolidated": {
+    "cap": 3.6038,
+    "face": 10.0,
+    "revenue": 44.9,
+    "oi": 0.0741,
+    "fin": 0.2077,
+    "dep": 0.2645,
+    "exc": 0.0,
+    "pbt": 2.8307,
+    "eps": 5.89,
+    "cash": 2.4916,
+    "shares": 0.3604,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 20:42:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1457885_29052025084208_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_96095_29052025204208_iXBRL_WEB.html",
+    "seq": 96095
+   }
+  }
+ },
+ "symbol": "OLIL",
+ "name": "Oneclick Logistics India Limited"
+}

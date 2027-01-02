@@ -1,0 +1,61 @@
+{
+ "isin": "INE0CAZ01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 146.22,
+    "face": 1.0,
+    "revenue": 1081.22,
+    "oi": 154.24,
+    "fin": 11.78,
+    "dep": 42.91,
+    "pbtx": -135.16,
+    "exc": 0.0,
+    "pbt": -135.16,
+    "pat": -195.37,
+    "eps": -1.31,
+    "cash": 46.91,
+    "oeq": 2489.91,
+    "equity": 2636.13,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 146.22,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 16:07:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664888_08052026040710_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156310_08052026160710_iXBRL_WEB.html",
+    "seq": 156310
+   },
+   "consolidated": {
+    "cap": 146.22,
+    "face": 1.0,
+    "revenue": 1555.54,
+    "oi": 136.69,
+    "fin": 12.0,
+    "dep": 45.21,
+    "pbtx": -143.43,
+    "exc": 0.0,
+    "pbt": -143.43,
+    "pat": -234.81,
+    "eps": -1.57,
+    "cash": 119.69,
+    "oeq": 1997.37,
+    "equity": 2143.59,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 146.22,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 16:07:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664889_08052026040717_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156311_08052026160717_iXBRL_WEB.html",
+    "seq": 156311
+   }
+  }
+ },
+ "symbol": "URBANCO",
+ "name": "Urban Company Limited"
+}

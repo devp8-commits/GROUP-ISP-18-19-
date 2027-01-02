@@ -1,0 +1,63 @@
+{
+ "isin": "INE0PK601023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 9.9901,
+    "face": 2.0,
+    "revenue": 505.9036,
+    "oi": 2.3609,
+    "fin": 5.0325,
+    "dep": 28.9617,
+    "pbtx": 57.5353,
+    "exc": -2.0556,
+    "pbt": 55.4797,
+    "pat": 47.7081,
+    "eps": 9.55,
+    "cash": 3.8108,
+    "oeq": 421.2799,
+    "equity": 431.27,
+    "debt_nc": 5.4917,
+    "debt_c": 78.6352,
+    "debt": 84.1269,
+    "shares": 4.995,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 18:09:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670736_21052026060916_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159738_21052026180916_iXBRL_WEB.html",
+    "seq": 159738
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 9.9901,
+    "face": 2.0,
+    "revenue": 306.7335,
+    "oi": 2.0734,
+    "fin": 5.4774,
+    "dep": 20.9349,
+    "pbtx": 28.5993,
+    "exc": 0.0,
+    "pbt": 28.5993,
+    "pat": 21.4167,
+    "eps": 4.29,
+    "cash": 0.2136,
+    "oeq": 386.323,
+    "equity": 396.3131,
+    "debt_nc": 18.9963,
+    "debt_c": 37.4496,
+    "debt": 56.4459,
+    "shares": 4.995,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 11:12:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454155_28052025111219_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94688_28052025111220_iXBRL_WEB.html",
+    "seq": 94688
+   }
+  }
+ },
+ "symbol": "OCCLLTD",
+ "name": "OCCL Limited"
+}

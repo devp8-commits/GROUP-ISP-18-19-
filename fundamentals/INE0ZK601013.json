@@ -1,0 +1,61 @@
+{
+ "isin": "INE0ZK601013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 38.7025,
+    "face": 10.0,
+    "revenue": 212.7503,
+    "oi": 3.6666,
+    "fin": 7.0196,
+    "dep": 5.9823,
+    "pbtx": 29.6138,
+    "exc": -2.7324,
+    "pbt": 26.8814,
+    "pat": 20.2535,
+    "eps": 5.23,
+    "cash": 2.4169,
+    "oeq": 73.7647,
+    "equity": 112.4672,
+    "debt_nc": 22.2955,
+    "debt_c": 47.8572,
+    "debt": 70.1527,
+    "shares": 3.8702,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-Jul-2026 00:19:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1697686_21072026121932_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_176268_21072026001932_iXBRL_WEB.html",
+    "seq": 176268
+   },
+   "consolidated": {
+    "cap": 38.7025,
+    "face": 10.0,
+    "revenue": 225.9558,
+    "oi": 2.7625,
+    "fin": 7.1308,
+    "dep": 6.0919,
+    "pbtx": 34.777,
+    "exc": -2.7324,
+    "pbt": 32.0446,
+    "pat": 24.007,
+    "eps": 6.1,
+    "cash": 5.4319,
+    "oeq": 63.9675,
+    "equity": 103.1428,
+    "debt_nc": 22.563,
+    "debt_c": 47.9478,
+    "debt": 70.5108,
+    "shares": 3.8702,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-Jul-2026 00:20:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1697688_21072026122010_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_176270_21072026002010_iXBRL_WEB.html",
+    "seq": 176270
+   }
+  }
+ },
+ "symbol": "CSM",
+ "name": "CSM Technologies Limited"
+}

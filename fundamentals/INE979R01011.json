@@ -1,0 +1,63 @@
+{
+ "isin": "INE979R01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.2173,
+    "face": 1.0,
+    "revenue": 22.4021,
+    "oi": 8.3758,
+    "fin": 0.1085,
+    "dep": 4.302,
+    "pbtx": -12.5565,
+    "exc": 0.0,
+    "pbt": -12.5565,
+    "pat": -9.1659,
+    "eps": -0.43,
+    "cash": 0.1239,
+    "oeq": 142.5304,
+    "equity": 163.7477,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 21.2173,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "04-Aug-2026 12:05:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1707348_04082026120501_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_181995_04082026120501_iXBRL_WEB.html",
+    "seq": 181995
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 21.2173,
+    "face": 1.0,
+    "revenue": 113.1461,
+    "oi": 7.9295,
+    "fin": 0.2815,
+    "dep": 4.8285,
+    "pbtx": -9.7003,
+    "exc": 0.0,
+    "pbt": -9.7003,
+    "pat": -9.3084,
+    "eps": -0.44,
+    "cash": 1.0114,
+    "oeq": 145.8732,
+    "equity": 167.0905,
+    "debt_nc": 0.0,
+    "debt_c": 3.5134,
+    "debt": 3.5134,
+    "shares": 21.2173,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 22:33:46",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1446421_21052025103346_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92638_21052025223346_iXBRL_WEB.html",
+    "seq": 92638
+   }
+  }
+ },
+ "symbol": "SHYAMCENT",
+ "name": "Shyam Century Ferrous Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INE179A01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 32.46,
+    "face": 10.0,
+    "revenue": 4290.42,
+    "oi": 42.47,
+    "fin": 9.45,
+    "dep": 37.43,
+    "pbtx": 1166.63,
+    "exc": 0.0,
+    "pbt": 1166.63,
+    "pat": 856.5,
+    "eps": 263.86,
+    "cash": 557.02,
+    "oeq": 721.01,
+    "equity": 753.47,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.246,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 17:08:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674996_28052026050828_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162782_28052026170828_iXBRL_WEB.html",
+    "seq": 162782
+   }
+  }
+ },
+ "symbol": "PGHH",
+ "name": "Procter & Gamble Hygiene and Health Care Limited"
+}

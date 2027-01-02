@@ -1,0 +1,63 @@
+{
+ "isin": "INE210C01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.3,
+    "face": 10.0,
+    "revenue": 73.5159,
+    "oi": 11.8188,
+    "fin": 15.1125,
+    "dep": 9.8272,
+    "pbtx": -11.6205,
+    "exc": 0.0,
+    "pbt": -11.6205,
+    "pat": -11.8175,
+    "eps": -7.79,
+    "cash": 3.194,
+    "oeq": 158.641,
+    "equity": 173.941,
+    "debt_nc": 26.4305,
+    "debt_c": 125.1599,
+    "debt": 151.5904,
+    "shares": 1.53,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2026 14:26:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667616_15052026022630_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157879_15052026142630_iXBRL_WEB.html",
+    "seq": 157879
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.3,
+    "face": 10.0,
+    "revenue": 123.0905,
+    "oi": 9.6582,
+    "fin": 12.8732,
+    "dep": 9.9412,
+    "pbtx": -6.8517,
+    "exc": 0.0,
+    "pbt": -6.8517,
+    "pat": -6.4228,
+    "eps": -4.07,
+    "cash": 0.5684,
+    "oeq": 170.5594,
+    "equity": 185.8594,
+    "debt_nc": 28.3697,
+    "debt_c": 131.2766,
+    "debt": 159.6463,
+    "shares": 1.53,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2025 16:14:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1441113_16052025041413_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91390_16052025161413_iXBRL_WEB.html",
+    "seq": 91390
+   }
+  }
+ },
+ "symbol": "AROGRANITE",
+ "name": "Aro Granite Industries Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE188B01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 31.475,
+    "face": 10.0,
+    "revenue": 865.9189,
+    "oi": 1.78,
+    "fin": 10.9971,
+    "dep": 57.001,
+    "pbtx": 16.5137,
+    "exc": 0.0,
+    "pbt": 16.5137,
+    "pat": 12.1466,
+    "eps": 3.86,
+    "cash": 3.1103,
+    "oeq": 435.1544,
+    "equity": 466.6294,
+    "debt_nc": 17.2448,
+    "debt_c": 111.7637,
+    "debt": 129.0085,
+    "shares": 3.1475,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 18:22:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670751_21052026062222_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159746_21052026182222_iXBRL_WEB.html",
+    "seq": 159746
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 31.475,
+    "face": 10.0,
+    "revenue": 838.4211,
+    "oi": 2.3856,
+    "fin": 13.3867,
+    "dep": 51.5396,
+    "pbtx": 32.5059,
+    "exc": 0.0,
+    "pbt": 32.5059,
+    "pat": 24.1683,
+    "eps": 7.68,
+    "cash": 2.8977,
+    "oeq": 434.0762,
+    "equity": 465.5512,
+    "debt_nc": 10.0,
+    "debt_c": 119.2877,
+    "debt": 129.2877,
+    "shares": 3.1475,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 18:01:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447306_22052025060154_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92848_22052025180154_iXBRL_WEB.html",
+    "seq": 92848
+   }
+  }
+ },
+ "symbol": "IGARASHI",
+ "name": "Igarashi Motors India Limited"
+}

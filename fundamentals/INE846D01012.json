@@ -1,0 +1,63 @@
+{
+ "isin": "INE846D01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 28.6539,
+    "face": 10.0,
+    "revenue": 390.137,
+    "oi": 2.9664,
+    "fin": 11.2654,
+    "dep": 16.5242,
+    "pbtx": 38.5875,
+    "exc": 0.0,
+    "pbt": 38.5875,
+    "pat": 28.4867,
+    "eps": 9.94,
+    "cash": 21.7439,
+    "oeq": 213.8652,
+    "equity": 242.5191,
+    "debt_nc": 96.3704,
+    "debt_c": 65.5835,
+    "debt": 161.9539,
+    "shares": 2.8654,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 18:00:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675086_28052026060255_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162862_28052026180255_iXBRL_WEB.html",
+    "seq": 162862
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 25.1539,
+    "face": 10.0,
+    "revenue": 270.2223,
+    "oi": 1.5924,
+    "fin": 5.716,
+    "dep": 11.736,
+    "pbtx": 8.1529,
+    "exc": 0.0,
+    "pbt": 8.1529,
+    "pat": 6.1806,
+    "eps": 2.46,
+    "cash": 3.0262,
+    "oeq": 156.5202,
+    "equity": 181.6741,
+    "debt_nc": 113.4517,
+    "debt_c": 12.7972,
+    "debt": 126.2489,
+    "shares": 2.5154,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 19:41:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457652_29052025074116_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96015_29052025194116_iXBRL_WEB.html",
+    "seq": 96015
+   }
+  }
+ },
+ "symbol": "LORDSCHLO",
+ "name": "Lords Chloro Alkali Limited"
+}

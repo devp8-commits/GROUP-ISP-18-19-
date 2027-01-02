@@ -1,0 +1,63 @@
+{
+ "isin": "INE942C01045",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.8965,
+    "face": 1.0,
+    "revenue": 165.8228,
+    "oi": 2.4281,
+    "fin": 2.9489,
+    "dep": 12.9193,
+    "pbtx": 62.09,
+    "exc": 0.0,
+    "pbt": 62.09,
+    "pat": 46.6814,
+    "eps": 4.28,
+    "cash": 3.1215,
+    "oeq": 276.8613,
+    "equity": 287.7578,
+    "debt_nc": 128.0637,
+    "debt_c": 31.8017,
+    "debt": 159.8654,
+    "shares": 10.8965,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "20-Jun-2026 14:40:51",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1683014_20062026024050_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167940_20062026144050_iXBRL_WEB.html",
+    "seq": 167940
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.8965,
+    "face": 1.0,
+    "revenue": 150.7999,
+    "oi": 2.4324,
+    "fin": 0.364,
+    "dep": 5.3749,
+    "pbtx": 65.5379,
+    "exc": 0.0,
+    "pbt": 65.5379,
+    "pat": 48.7717,
+    "eps": 4.48,
+    "cash": 11.6939,
+    "oeq": 237.4854,
+    "equity": 248.3819,
+    "debt_nc": 29.636,
+    "debt_c": 0.2539,
+    "debt": 29.8899,
+    "shares": 10.8965,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 22:44:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1445095_20052025104454_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92323_20052025224454_iXBRL_WEB.html",
+    "seq": 92323
+   }
+  }
+ },
+ "symbol": "GUJTHEM",
+ "name": "Gujarat Themis Biosyn Limited"
+}

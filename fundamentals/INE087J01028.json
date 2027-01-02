@@ -1,0 +1,61 @@
+{
+ "isin": "INE087J01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 50.0331,
+    "face": 10.0,
+    "revenue": 86.3727,
+    "oi": 62.4744,
+    "fin": 0.7017,
+    "dep": 13.877,
+    "pbtx": 19.1801,
+    "exc": 0.0,
+    "pbt": 19.1801,
+    "pat": 29.0433,
+    "eps": 5.8,
+    "cash": 62.7329,
+    "oeq": 355.5529,
+    "equity": 405.586,
+    "debt_nc": 0.0,
+    "debt_c": 0.3002,
+    "debt": 0.3002,
+    "shares": 5.0033,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-Jul-2026 18:23:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1700261_23072026062321_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_177469_23072026182321_iXBRL_WEB.html",
+    "seq": 177469
+   },
+   "consolidated": {
+    "cap": 50.0331,
+    "face": 10.0,
+    "revenue": 142.0307,
+    "oi": 67.9382,
+    "fin": 0.7447,
+    "dep": 13.877,
+    "pbtx": 45.2176,
+    "exc": 0.0,
+    "pbt": 45.2176,
+    "pat": 78.2735,
+    "eps": 15.64,
+    "cash": 105.5997,
+    "oeq": 396.2176,
+    "equity": 446.2507,
+    "debt_nc": 63.8932,
+    "debt_c": 5.2829,
+    "debt": 69.1761,
+    "shares": 5.0033,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-Jul-2026 18:24:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1700263_23072026062414_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_177471_23072026182414_iXBRL_WEB.html",
+    "seq": 177471
+   }
+  }
+ },
+ "symbol": "GBGLOBAL",
+ "name": "GB Global Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE0I9K01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 9.0,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": -0.2264,
+    "exc": 0.0,
+    "pbt": -0.2264,
+    "pat": -0.2264,
+    "eps": -0.25,
+    "cash": 0.0358,
+    "oeq": -5.7989,
+    "equity": 3.2011,
+    "debt_nc": 10.1316,
+    "debt_c": 0.0,
+    "debt": 10.1316,
+    "shares": 0.9,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 20:46:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669594_19052026084733_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159035_19052026204733_iXBRL_WEB.html",
+    "seq": 159035
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 9.0,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": -0.3003,
+    "exc": 0.0,
+    "pbt": -0.3003,
+    "pat": -0.3003,
+    "eps": -0.33,
+    "cash": 0.0363,
+    "oeq": -10.3835,
+    "equity": -1.3835,
+    "debt_nc": 9.8675,
+    "debt_c": 0.0,
+    "debt": 9.8675,
+    "shares": 0.9,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 19:12:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460034_30052025071258_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96957_30052025191258_iXBRL_WEB.html",
+    "seq": 96957
+   }
+  }
+ },
+ "symbol": "RUSHABEAR",
+ "name": "Rushabh Precision Bearings Limited"
+}

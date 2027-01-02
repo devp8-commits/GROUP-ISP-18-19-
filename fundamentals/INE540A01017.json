@@ -1,0 +1,63 @@
+{
+ "isin": "INE540A01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 27.1605,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.4253,
+    "fin": 0.0,
+    "dep": 0.0015,
+    "pbtx": 0.0471,
+    "exc": 0.0,
+    "pbt": 0.0471,
+    "pat": 0.0471,
+    "eps": 0.02,
+    "cash": 5.976,
+    "oeq": -31.1951,
+    "equity": -4.0346,
+    "debt_nc": 10.0,
+    "debt_c": 0.0,
+    "debt": 10.0,
+    "shares": 2.7161,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2026 14:18:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1661899_30042026021818_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_154658_30042026141818_iXBRL_WEB.html",
+    "seq": 154658
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 27.1605,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.4232,
+    "fin": 0.0004,
+    "dep": 0.0013,
+    "pbtx": 0.0586,
+    "exc": 0.0,
+    "pbt": 0.0586,
+    "pat": 0.0586,
+    "eps": 0.02,
+    "cash": 0.2946,
+    "oeq": -31.2219,
+    "equity": -4.0614,
+    "debt_nc": 10.0,
+    "debt_c": 0.0,
+    "debt": 10.0,
+    "shares": 2.7161,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2025 13:47:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1432146_06052025014714_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89395_06052025134715_iXBRL_WEB.html",
+    "seq": 89395
+   }
+  }
+ },
+ "symbol": "GLFL",
+ "name": "Gujarat Lease Financing Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE02ZQ01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 61.16,
+    "face": 10.0,
+    "revenue": 1403.18,
+    "oi": 10.65,
+    "fin": 6.97,
+    "dep": 37.87,
+    "pbtx": 259.25,
+    "exc": -19.1,
+    "pbt": 240.15,
+    "pat": 184.85,
+    "eps": 30.22,
+    "cash": 1.83,
+    "oeq": 684.81,
+    "equity": 745.97,
+    "debt_nc": 0.0,
+    "debt_c": 142.86,
+    "debt": 142.86,
+    "shares": 6.116,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 19:32:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665663_11052026073243_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156718_11052026193243_iXBRL_WEB.html",
+    "seq": 156718
+   },
+   "consolidated": {
+    "cap": 61.16,
+    "face": 10.0,
+    "revenue": 1403.18,
+    "oi": 10.65,
+    "fin": 6.97,
+    "dep": 37.87,
+    "pbtx": 259.25,
+    "exc": -18.83,
+    "pbt": 240.42,
+    "pat": 185.12,
+    "eps": 30.27,
+    "cash": 1.83,
+    "oeq": 685.7,
+    "equity": 746.86,
+    "debt_nc": 0.0,
+    "debt_c": 142.86,
+    "debt": 142.86,
+    "shares": 6.116,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 19:32:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665661_11052026073230_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156717_11052026193230_iXBRL_WEB.html",
+    "seq": 156717
+   }
+  }
+ },
+ "symbol": "CORONA",
+ "name": "CORONA Remedies Limited"
+}

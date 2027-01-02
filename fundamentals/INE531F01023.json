@@ -1,0 +1,55 @@
+{
+ "isin": "INE531F01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 36.41,
+    "face": 2.0,
+    "revenue": 1185.95,
+    "oi": 18.36,
+    "fin": 94.26,
+    "dep": 16.8,
+    "pbtx": 604.72,
+    "exc": 0.0,
+    "pbt": 604.72,
+    "pat": 567.23,
+    "eps": 31.38,
+    "cash": 13.31,
+    "oeq": 2050.52,
+    "equity": 2086.93,
+    "shares": 18.205,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 22:02:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1665757_11052026100242_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_156782_11052026220243_iXBRL_WEB.html",
+    "seq": 156782
+   },
+   "consolidated": {
+    "cap": 36.41,
+    "face": 2.0,
+    "revenue": 4630.69,
+    "oi": 18.96,
+    "fin": 976.67,
+    "dep": 112.51,
+    "pbtx": 1371.15,
+    "exc": 0.0,
+    "pbt": 1371.15,
+    "pat": 1040.26,
+    "eps": 57.59,
+    "cash": 580.98,
+    "oeq": 4084.53,
+    "equity": 4123.15,
+    "shares": 18.205,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 22:04:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1665758_11052026100416_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_156783_11052026220416_iXBRL_WEB.html",
+    "seq": 156783
+   }
+  }
+ },
+ "symbol": "NUVAMA",
+ "name": "Nuvama Wealth Management Limited"
+}

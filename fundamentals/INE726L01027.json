@@ -1,0 +1,61 @@
+{
+ "isin": "INE726L01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 49.054,
+    "face": 2.0,
+    "revenue": 44.747,
+    "oi": 8.378,
+    "fin": 1.122,
+    "dep": 0.874,
+    "pbtx": 11.038,
+    "exc": -0.29,
+    "pbt": 10.748,
+    "pat": 5.617,
+    "eps": 0.31,
+    "cash": 20.78,
+    "oeq": 278.965,
+    "equity": 328.019,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 24.527,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 20:09:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676612_29052026080958_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164038_29052026200958_iXBRL_WEB.html",
+    "seq": 164038
+   },
+   "consolidated": {
+    "cap": 49.054,
+    "face": 2.0,
+    "revenue": 194.046,
+    "oi": 24.194,
+    "fin": 12.959,
+    "dep": 3.936,
+    "pbtx": 11.859,
+    "exc": -0.857,
+    "pbt": 11.002,
+    "pat": 2.884,
+    "eps": 0.16,
+    "cash": 71.129,
+    "oeq": 277.494,
+    "equity": 129.271,
+    "debt_nc": 20.539,
+    "debt_c": 135.041,
+    "debt": 155.58,
+    "shares": 24.527,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 20:26:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676669_29052026082602_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164081_29052026202602_iXBRL_WEB.html",
+    "seq": 164081
+   }
+  }
+ },
+ "symbol": "DELPHIFX",
+ "name": "DELPHI WORLD MONEY LIMITED"
+}

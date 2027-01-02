@@ -1,0 +1,61 @@
+{
+ "isin": "INE855C01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 43.42,
+    "face": 1.0,
+    "revenue": 1049.44,
+    "oi": 9.87,
+    "fin": 15.99,
+    "dep": 61.57,
+    "pbtx": 360.85,
+    "exc": -1.35,
+    "pbt": 359.5,
+    "pat": 303.01,
+    "eps": 6.98,
+    "cash": 66.2,
+    "oeq": 587.29,
+    "equity": 630.71,
+    "debt_nc": 85.35,
+    "debt_c": 32.62,
+    "debt": 117.97,
+    "shares": 43.42,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 22:13:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1659823_27042026101320_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153360_27042026221320_iXBRL_WEB.html",
+    "seq": 153360
+   },
+   "consolidated": {
+    "cap": 43.42,
+    "face": 1.0,
+    "revenue": 1049.44,
+    "oi": 9.87,
+    "fin": 15.99,
+    "dep": 61.57,
+    "pbtx": 360.84,
+    "exc": -1.35,
+    "pbt": 359.49,
+    "pat": 303.0,
+    "eps": 6.98,
+    "cash": 66.32,
+    "oeq": 587.28,
+    "equity": 630.7,
+    "debt_nc": 85.35,
+    "debt_c": 32.62,
+    "debt": 117.97,
+    "shares": 43.42,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 22:21:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1659827_27042026102122_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153361_27042026222122_iXBRL_WEB.html",
+    "seq": 153361
+   }
+  }
+ },
+ "symbol": "WEBELSOLAR",
+ "name": "Websol Energy System Limited"
+}

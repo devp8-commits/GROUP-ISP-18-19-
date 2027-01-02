@@ -1,0 +1,61 @@
+{
+ "isin": "INE0GV601021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.1015,
+    "face": 2.0,
+    "revenue": 610.4247,
+    "oi": 6.7821,
+    "fin": 15.2312,
+    "dep": 29.041,
+    "pbtx": 52.5804,
+    "exc": -4.3728,
+    "pbt": 48.2076,
+    "pat": 35.5978,
+    "eps": 5.83,
+    "cash": 86.4623,
+    "oeq": 600.4246,
+    "equity": 613.5261,
+    "debt_nc": 55.859,
+    "debt_c": 24.4499,
+    "debt": 80.3089,
+    "shares": 6.5507,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 21:50:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671780_22052026095022_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160418_22052026215022_iXBRL_WEB.html",
+    "seq": 160418
+   },
+   "consolidated": {
+    "cap": 13.1015,
+    "face": 2.0,
+    "revenue": 610.5288,
+    "oi": 6.7715,
+    "fin": 15.2941,
+    "dep": 29.041,
+    "pbtx": 52.3776,
+    "exc": -4.3728,
+    "pbt": 48.0048,
+    "pat": 35.395,
+    "eps": 5.79,
+    "cash": 89.4489,
+    "oeq": 600.2433,
+    "equity": 613.6871,
+    "debt_nc": 55.859,
+    "debt_c": 24.4499,
+    "debt": 80.3089,
+    "shares": 6.5507,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 21:51:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671782_22052026095114_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160420_22052026215114_iXBRL_WEB.html",
+    "seq": 160420
+   }
+  }
+ },
+ "symbol": "ALLTIME",
+ "name": "All Time Plastics Limited"
+}

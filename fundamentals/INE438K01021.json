@@ -1,0 +1,63 @@
+{
+ "isin": "INE438K01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 29.47,
+    "face": 2.0,
+    "revenue": 1653.67,
+    "oi": 18.85,
+    "fin": 30.9,
+    "dep": 59.0,
+    "pbtx": 189.55,
+    "exc": 0.0,
+    "pbt": 189.55,
+    "pat": 140.92,
+    "eps": 9.56,
+    "cash": 19.37,
+    "oeq": 1231.0,
+    "equity": 1260.47,
+    "debt_nc": 12.96,
+    "debt_c": 7.26,
+    "debt": 20.22,
+    "shares": 14.735,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 19:24:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666145_12052026072414_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157009_12052026192414_iXBRL_WEB.html",
+    "seq": 157009
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 29.47,
+    "face": 2.0,
+    "revenue": 1462.01,
+    "oi": 24.07,
+    "fin": 40.28,
+    "dep": 52.71,
+    "pbtx": 142.72,
+    "exc": 0.0,
+    "pbt": 142.72,
+    "pat": 85.39,
+    "eps": 5.8,
+    "cash": 85.32,
+    "oeq": 1102.3,
+    "equity": 1131.77,
+    "debt_nc": 17.64,
+    "debt_c": 148.9,
+    "debt": 166.54,
+    "shares": 14.735,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2025 15:08:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1442842_19052025030829_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91798_19052025150829_iXBRL_WEB.html",
+    "seq": 91798
+   }
+  }
+ },
+ "symbol": "KALAMANDIR",
+ "name": "Sai Silks (Kalamandir) Limited"
+}

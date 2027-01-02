@@ -1,0 +1,61 @@
+{
+ "isin": "INE0JUI01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.063,
+    "face": 1.0,
+    "revenue": 319.12,
+    "oi": 15.214,
+    "fin": 1.882,
+    "dep": 5.744,
+    "pbtx": 50.887,
+    "exc": 0.356,
+    "pbt": 51.243,
+    "pat": 38.148,
+    "eps": 3.45,
+    "cash": 9.765,
+    "oeq": 220.273,
+    "equity": 231.336,
+    "debt_nc": 2.994,
+    "debt_c": 21.147,
+    "debt": 24.141,
+    "shares": 11.063,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jul-2026 16:19:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1705142_30072026041909_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_180564_30072026161909_iXBRL_WEB.html",
+    "seq": 180564
+   },
+   "consolidated": {
+    "cap": 11.063,
+    "face": 1.0,
+    "revenue": 382.628,
+    "oi": 11.938,
+    "fin": 4.022,
+    "dep": 9.64,
+    "pbtx": 50.874,
+    "exc": 0.306,
+    "pbt": 51.18,
+    "pat": 37.937,
+    "eps": 3.43,
+    "cash": 15.774,
+    "oeq": 222.23,
+    "equity": 233.293,
+    "debt_nc": 5.818,
+    "debt_c": 24.496,
+    "debt": 30.314,
+    "shares": 11.063,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jul-2026 16:20:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1705148_30072026042030_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_180569_30072026162031_iXBRL_WEB.html",
+    "seq": 180569
+   }
+  }
+ },
+ "symbol": "HEXAGON",
+ "name": "Hexagon Nutrition Limited"
+}

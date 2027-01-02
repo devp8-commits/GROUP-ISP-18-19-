@@ -1,0 +1,87 @@
+{
+ "isin": "INE00U801010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.118,
+    "face": 10.0,
+    "revenue": 75.0684,
+    "oi": 0.7627,
+    "fin": 3.2641,
+    "dep": 2.6099,
+    "exc": 0.0,
+    "pbt": 5.7881,
+    "eps": 3.83,
+    "cash": 1.5282,
+    "shares": 1.1118,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "13-Jul-2026 12:25:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1691204_13072026122538_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_173997_13072026122539_iXBRL_WEB.html",
+    "seq": 173997
+   },
+   "consolidated": {
+    "cap": 11.118,
+    "face": 10.0,
+    "revenue": 247.6571,
+    "oi": 1.0817,
+    "fin": 7.1602,
+    "dep": 4.8492,
+    "exc": 0.0,
+    "pbt": 10.1833,
+    "eps": 5.66,
+    "cash": 1.5299,
+    "shares": 1.1118,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-Apr-2026 23:01:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1650266_13042026110130_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_150635_13042026230132_iXBRL_WEB.html",
+    "seq": 150635
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.118,
+    "face": 10.0,
+    "revenue": 97.9566,
+    "oi": 0.1612,
+    "fin": 3.3151,
+    "dep": 2.5779,
+    "exc": -0.7327,
+    "pbt": 7.1049,
+    "eps": 4.52,
+    "cash": 1.704,
+    "shares": 1.1118,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "09-Jun-2025 14:54:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1464531_09062025025457_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_97959_09062025145457_iXBRL_WEB.html",
+    "seq": 97959
+   },
+   "consolidated": {
+    "cap": 11.118,
+    "face": 10.0,
+    "revenue": 167.6554,
+    "oi": 0.2933,
+    "fin": 5.5573,
+    "dep": 4.1708,
+    "exc": -0.7327,
+    "pbt": 8.8501,
+    "eps": 5.66,
+    "cash": 8.7579,
+    "shares": 1.1118,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "09-Jun-2025 14:52:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1464529_09062025025244_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_97957_09062025145245_iXBRL_WEB.html",
+    "seq": 97957
+   }
+  }
+ },
+ "symbol": "PARIN",
+ "name": "Parin Enterprises Limited"
+}

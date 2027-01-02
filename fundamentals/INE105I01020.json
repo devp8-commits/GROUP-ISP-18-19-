@@ -1,0 +1,63 @@
+{
+ "isin": "INE105I01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 33.1347,
+    "face": 10.0,
+    "revenue": 15.431,
+    "oi": 0.2155,
+    "fin": 80.4587,
+    "dep": 87.8668,
+    "pbtx": -173.4313,
+    "exc": 5.559,
+    "pbt": -167.8723,
+    "pat": -167.8723,
+    "eps": -50.66,
+    "cash": 2.1897,
+    "oeq": -432.7145,
+    "equity": -399.5798,
+    "debt_nc": 466.7422,
+    "debt_c": 517.7776,
+    "debt": 984.5198,
+    "shares": 3.3135,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 15:52:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674875_28052026035212_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162679_28052026155212_iXBRL_WEB.html",
+    "seq": 162679
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 33.1347,
+    "face": 10.0,
+    "revenue": 32.8691,
+    "oi": 0.2784,
+    "fin": 69.7412,
+    "dep": 93.7434,
+    "pbtx": -172.9726,
+    "exc": 42.2527,
+    "pbt": -130.7199,
+    "pat": -130.7199,
+    "eps": -39.45,
+    "cash": 2.5636,
+    "oeq": -242.2409,
+    "equity": -209.1062,
+    "debt_nc": 652.7145,
+    "debt_c": 308.8306,
+    "debt": 961.5451,
+    "shares": 3.3135,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 20:08:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460277_30052025080814_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97056_30052025200814_iXBRL_WEB.html",
+    "seq": 97056
+   }
+  }
+ },
+ "symbol": "SELMC",
+ "name": "SEL Manufacturing Company Limited"
+}

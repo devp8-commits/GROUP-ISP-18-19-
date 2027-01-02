@@ -1,0 +1,63 @@
+{
+ "isin": "INE0PQ101010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 39.6,
+    "face": 10.0,
+    "revenue": 631.162,
+    "oi": 4.812,
+    "fin": 1.003,
+    "dep": 5.609,
+    "pbtx": 30.223,
+    "exc": 0.973,
+    "pbt": 31.196,
+    "pat": 23.406,
+    "eps": 5.89,
+    "cash": 69.928,
+    "oeq": 155.061,
+    "equity": 194.661,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.96,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 21:04:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676806_29052026090444_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164182_29052026210444_iXBRL_WEB.html",
+    "seq": 164182
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 39.6,
+    "face": 10.0,
+    "revenue": 613.613,
+    "oi": 3.563,
+    "fin": 1.045,
+    "dep": 4.688,
+    "pbtx": 39.98,
+    "exc": 0.841,
+    "pbt": 40.821,
+    "pat": 30.577,
+    "eps": 7.72,
+    "cash": 46.516,
+    "oeq": 138.256,
+    "equity": 177.856,
+    "debt_nc": 0.0,
+    "debt_c": 4.27,
+    "debt": 4.27,
+    "shares": 3.96,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 22:32:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460850_30052025103254_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97270_30052025223254_iXBRL_WEB.html",
+    "seq": 97270
+   }
+  }
+ },
+ "symbol": "SSDL",
+ "name": "Saraswati Saree Depot Limited"
+}

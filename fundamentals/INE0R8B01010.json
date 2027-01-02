@@ -1,0 +1,35 @@
+{
+ "isin": "INE0R8B01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 33.4005,
+    "face": 10.0,
+    "revenue": 1048.3292,
+    "oi": 10.965,
+    "fin": 12.3002,
+    "dep": 18.3591,
+    "pbtx": 52.4204,
+    "exc": 0.0,
+    "pbt": 52.4204,
+    "pat": 39.0488,
+    "eps": 13.03,
+    "cash": 4.725,
+    "oeq": 330.4919,
+    "equity": 363.8924,
+    "debt_nc": 14.2156,
+    "debt_c": 109.0324,
+    "debt": 123.248,
+    "shares": 3.3401,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 19:43:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672641_25052026074337_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160957_25052026194337_iXBRL_WEB.html",
+    "seq": 160957
+   }
+  }
+ },
+ "symbol": "PATELRMART",
+ "name": "Patel Retail Limited"
+}

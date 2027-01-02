@@ -1,0 +1,61 @@
+{
+ "isin": "INE418L01047",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 74.1,
+    "face": 2.0,
+    "revenue": 73.84,
+    "oi": 108.41,
+    "fin": 3.63,
+    "dep": 21.32,
+    "pbtx": 46.58,
+    "exc": -989.79,
+    "pbt": -943.21,
+    "pat": -934.97,
+    "eps": -25.52,
+    "cash": 24.12,
+    "oeq": 2167.91,
+    "equity": 2242.01,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 37.05,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 23:36:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666282_12052026113616_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157108_12052026233616_iXBRL_WEB.html",
+    "seq": 157108
+   },
+   "consolidated": {
+    "cap": 74.1,
+    "face": 2.0,
+    "revenue": 1828.98,
+    "oi": 1243.58,
+    "fin": 22.49,
+    "dep": 230.56,
+    "pbtx": 1239.54,
+    "exc": -915.79,
+    "pbt": 323.75,
+    "pat": -23.24,
+    "eps": 2.62,
+    "cash": 174.64,
+    "oeq": 3399.39,
+    "equity": 3551.7,
+    "debt_nc": 48.77,
+    "debt_c": 62.74,
+    "debt": 111.51,
+    "shares": 37.05,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "16-Oct-2026 20:06:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1740461_16102026080647_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_201975_16102026200648_iXBRL_WEB.html",
+    "seq": 201975
+   }
+  }
+ },
+ "symbol": "NAZARA",
+ "name": "Nazara Technologies Limited"
+}

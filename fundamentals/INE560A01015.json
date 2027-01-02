@@ -1,0 +1,61 @@
+{
+ "isin": "INE560A01015",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 30.96,
+    "face": 10.0,
+    "revenue": 9037.82,
+    "oi": 14.55,
+    "fin": 164.37,
+    "dep": 115.19,
+    "pbtx": 241.78,
+    "exc": 0.0,
+    "pbt": 241.78,
+    "pat": 180.38,
+    "eps": 58.26,
+    "cash": 6.51,
+    "oeq": 1840.08,
+    "equity": 1871.04,
+    "debt_nc": 1040.09,
+    "debt_c": 764.18,
+    "debt": 1804.27,
+    "shares": 3.096,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2025 20:02:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1441647_16052025080240_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91519_16052025200240_iXBRL_WEB.html",
+    "seq": 91519
+   },
+   "consolidated": {
+    "cap": 30.96,
+    "face": 10.0,
+    "revenue": 9038.95,
+    "oi": 14.55,
+    "fin": 164.37,
+    "dep": 115.2,
+    "pbtx": 245.92,
+    "exc": 0.0,
+    "pbt": 245.92,
+    "pat": 230.92,
+    "eps": 74.58,
+    "cash": 6.84,
+    "oeq": 2224.92,
+    "equity": 2255.88,
+    "debt_nc": 1040.09,
+    "debt_c": 764.18,
+    "debt": 1804.27,
+    "shares": 3.096,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2025 20:03:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1441648_16052025080311_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91520_16052025200311_iXBRL_WEB.html",
+    "seq": 91520
+   }
+  }
+ },
+ "symbol": "INDIAGLYCO",
+ "name": "India Glycols Limited"
+}

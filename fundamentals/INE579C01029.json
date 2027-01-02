@@ -1,0 +1,63 @@
+{
+ "isin": "INE579C01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 8.934,
+    "face": 2.0,
+    "revenue": 407.29,
+    "oi": 8.989,
+    "fin": 1.167,
+    "dep": 43.772,
+    "pbtx": 105.569,
+    "exc": -1.616,
+    "pbt": 103.953,
+    "pat": 77.512,
+    "eps": 17.4,
+    "cash": 22.969,
+    "oeq": 447.939,
+    "equity": 456.873,
+    "debt_nc": 1.562,
+    "debt_c": 1.77,
+    "debt": 3.332,
+    "shares": 4.467,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 20:48:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664235_06052026084806_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155898_06052026204806_iXBRL_WEB.html",
+    "seq": 155898
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 4.447,
+    "face": 2.0,
+    "revenue": 343.982,
+    "oi": 4.24,
+    "fin": 1.9,
+    "dep": 35.289,
+    "pbtx": 89.0,
+    "exc": 0.0,
+    "pbt": 89.0,
+    "pat": 67.342,
+    "eps": 30.28,
+    "cash": 15.836,
+    "oeq": 374.401,
+    "equity": 378.848,
+    "debt_nc": 3.224,
+    "debt_c": 5.291,
+    "debt": 8.515,
+    "shares": 2.2235,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "07-May-2025 20:05:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433372_07052025080534_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89650_07052025200534_iXBRL_WEB.html",
+    "seq": 89650
+   }
+  }
+ },
+ "symbol": "VIMTALABS",
+ "name": "Vimta Labs Limited"
+}

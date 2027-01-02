@@ -1,0 +1,61 @@
+{
+ "isin": "INE834101025",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 18.378,
+    "face": 10.0,
+    "revenue": 418.033,
+    "oi": 10.389,
+    "fin": 24.876,
+    "dep": 28.775,
+    "pbtx": 22.012,
+    "exc": 0.0,
+    "pbt": 22.012,
+    "pat": 5.195,
+    "eps": 2.83,
+    "cash": 8.045,
+    "oeq": 233.275,
+    "equity": 251.653,
+    "debt_nc": 11.008,
+    "debt_c": 103.052,
+    "debt": 114.06,
+    "shares": 1.8378,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 20:06:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444858_20052025080638_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92256_20052025200638_iXBRL_WEB.html",
+    "seq": 92256
+   },
+   "consolidated": {
+    "cap": 18.378,
+    "face": 10.0,
+    "revenue": 418.033,
+    "oi": 10.385,
+    "fin": 24.876,
+    "dep": 28.775,
+    "pbtx": 21.877,
+    "exc": 0.0,
+    "pbt": 21.877,
+    "pat": 5.06,
+    "eps": 2.76,
+    "cash": 8.126,
+    "oeq": 232.971,
+    "equity": 251.349,
+    "debt_nc": 11.008,
+    "debt_c": 103.202,
+    "debt": 114.21,
+    "shares": 1.8378,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 20:07:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444859_20052025080717_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92257_20052025200718_iXBRL_WEB.html",
+    "seq": 92257
+   }
+  }
+ },
+ "symbol": "KHADIM",
+ "name": "Khadim India Limited"
+}

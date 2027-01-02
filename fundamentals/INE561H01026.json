@@ -1,0 +1,61 @@
+{
+ "isin": "INE561H01026",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 217.5906,
+    "face": 5.0,
+    "revenue": 86.7807,
+    "oi": 38.4636,
+    "fin": 192.9808,
+    "dep": 3.0678,
+    "pbtx": -239.4655,
+    "exc": 100.5455,
+    "pbt": -138.92,
+    "pat": -139.1273,
+    "eps": -3.2,
+    "cash": 2.3779,
+    "oeq": -207.8892,
+    "equity": 9.7014,
+    "debt_nc": 573.7481,
+    "debt_c": 527.6363,
+    "debt": 1101.3844,
+    "shares": 43.5181,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "03-Sep-2025 18:59:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1522413_03092025065936_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_113861_03092025185937_iXBRL_WEB.html",
+    "seq": 113861
+   },
+   "consolidated": {
+    "cap": 217.5906,
+    "face": 5.0,
+    "revenue": 253.9254,
+    "oi": 49.5335,
+    "fin": 444.1695,
+    "dep": 52.2683,
+    "pbtx": -459.0806,
+    "exc": 120.6533,
+    "pbt": -338.4273,
+    "pat": -347.2725,
+    "eps": -7.94,
+    "cash": 31.2187,
+    "oeq": -2259.0696,
+    "equity": -1923.666,
+    "debt_nc": 1712.5613,
+    "debt_c": 1207.3405,
+    "debt": 2919.9018,
+    "shares": 43.5181,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-Sep-2025 12:52:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1523419_05092025125204_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_114182_05092025125205_iXBRL_WEB.html",
+    "seq": 114182
+   }
+  }
+ },
+ "symbol": "PARSVNATH",
+ "name": "Parsvnath Developers Limited"
+}

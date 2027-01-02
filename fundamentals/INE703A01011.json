@@ -1,0 +1,35 @@
+{
+ "isin": "INE703A01011",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 334.459,
+    "face": 10.0,
+    "revenue": 647.788,
+    "oi": 18.879,
+    "fin": 9322.021,
+    "dep": 527.586,
+    "pbtx": -9760.871,
+    "exc": 0.0,
+    "pbt": -9760.871,
+    "pat": -9760.871,
+    "eps": -291.84,
+    "cash": 56.264,
+    "oeq": -44216.372,
+    "equity": -43881.913,
+    "debt_nc": 0.0,
+    "debt_c": 70586.911,
+    "debt": 70586.911,
+    "shares": 33.4459,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-Oct-2026 15:38:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1745305_24102026033832_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_203892_24102026153832_iXBRL_WEB.html",
+    "seq": 203892
+   }
+  }
+ },
+ "symbol": "VIDEOIND",
+ "name": "Videocon Industries Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE221H01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12809.11,
+    "face": 10.0,
+    "revenue": 1371.97,
+    "oi": 47.1,
+    "fin": 563.21,
+    "dep": 236.86,
+    "pbtx": -418.97,
+    "exc": 1198.23,
+    "pbt": 779.26,
+    "pat": 779.26,
+    "eps": 0.6,
+    "cash": 116.29,
+    "oeq": -18024.14,
+    "equity": -5215.03,
+    "debt_nc": 4391.61,
+    "debt_c": 1024.34,
+    "debt": 5415.95,
+    "shares": 1280.911,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 11:03:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666320_13052026110314_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157130_13052026110314_iXBRL_WEB.html",
+    "seq": 157130
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12809.11,
+    "face": 10.0,
+    "revenue": 1344.07,
+    "oi": 21.62,
+    "fin": 928.51,
+    "dep": 244.05,
+    "pbtx": -875.15,
+    "exc": 0.0,
+    "pbt": -875.15,
+    "pat": -875.15,
+    "eps": -0.67,
+    "cash": 828.98,
+    "oeq": -18770.41,
+    "equity": -5961.3,
+    "debt_nc": 0.0,
+    "debt_c": 3193.47,
+    "debt": 3193.47,
+    "shares": 1280.911,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2025 16:57:43",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433989_08052025045743_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89752_08052025165743_iXBRL_WEB.html",
+    "seq": 89752
+   }
+  }
+ },
+ "symbol": "GTLINFRA",
+ "name": "GTL Infrastructure Limited"
+}

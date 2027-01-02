@@ -1,0 +1,63 @@
+{
+ "isin": "INE398A01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.09,
+    "face": 10.0,
+    "revenue": 3727.32,
+    "oi": 47.61,
+    "fin": 17.04,
+    "dep": 37.1,
+    "pbtx": 185.55,
+    "exc": 0.0,
+    "pbt": 185.55,
+    "pat": 134.6,
+    "eps": 98.85,
+    "cash": 62.16,
+    "oeq": 1582.0,
+    "equity": 1596.09,
+    "debt_nc": 9.5,
+    "debt_c": 153.27,
+    "debt": 162.77,
+    "shares": 1.409,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 18:01:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667148_14052026060234_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157573_14052026180234_iXBRL_WEB.html",
+    "seq": 157573
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.09,
+    "face": 10.0,
+    "revenue": 3306.99,
+    "oi": 44.18,
+    "fin": 16.34,
+    "dep": 36.73,
+    "pbtx": 162.71,
+    "exc": 0.0,
+    "pbt": 162.71,
+    "pat": 115.2,
+    "eps": 82.78,
+    "cash": 16.75,
+    "oeq": 1461.49,
+    "equity": 1475.58,
+    "debt_nc": 0.0,
+    "debt_c": 165.14,
+    "debt": 165.14,
+    "shares": 1.409,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 17:56:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436411_12052025055646_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90283_12052025175647_iXBRL_WEB.html",
+    "seq": 90283
+   }
+  }
+ },
+ "symbol": "VENKEYS",
+ "name": "Venky's (India) Limited"
+}

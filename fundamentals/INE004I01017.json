@@ -1,0 +1,63 @@
+{
+ "isin": "INE004I01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 3.3696,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0803,
+    "fin": 0.0,
+    "dep": 0.5123,
+    "pbtx": -1.3555,
+    "exc": 0.0,
+    "pbt": -1.3555,
+    "pat": -1.3555,
+    "eps": -4.02,
+    "cash": 0.4847,
+    "oeq": -5.0937,
+    "equity": -1.7241,
+    "debt_nc": 0.0,
+    "debt_c": 6.7284,
+    "debt": 6.7284,
+    "shares": 0.337,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 16:50:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676031_29052026045032_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163609_29052026165032_iXBRL_WEB.html",
+    "seq": 163609
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 3.3696,
+    "face": 10.0,
+    "revenue": 4.6221,
+    "oi": 3.3149,
+    "fin": 0.0,
+    "dep": 2.4369,
+    "pbtx": -5.2035,
+    "exc": -20.0816,
+    "pbt": -25.2851,
+    "pat": -25.2851,
+    "eps": 75.04,
+    "cash": 0.492,
+    "oeq": -3.7383,
+    "equity": -0.3687,
+    "debt_nc": 0.0,
+    "debt_c": 7.0283,
+    "debt": 7.0283,
+    "shares": 0.337,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 22:42:01",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460873_30052025104201_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97274_30052025224201_iXBRL_WEB.html",
+    "seq": 97274
+   }
+  }
+ },
+ "symbol": "ABHISHEK",
+ "name": "Abhishek Corporation Limited"
+}

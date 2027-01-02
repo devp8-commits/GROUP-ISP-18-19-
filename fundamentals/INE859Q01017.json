@@ -1,0 +1,63 @@
+{
+ "isin": "INE859Q01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 6.5534,
+    "face": 1.0,
+    "revenue": 563.9067,
+    "oi": 0.8253,
+    "fin": 28.0383,
+    "dep": 9.72,
+    "pbtx": 10.4154,
+    "exc": 0.0,
+    "pbt": 10.4154,
+    "pat": 7.5561,
+    "eps": 1.15,
+    "cash": 2.3618,
+    "oeq": 135.7958,
+    "equity": 142.3492,
+    "debt_nc": 71.3491,
+    "debt_c": 169.7324,
+    "debt": 241.0815,
+    "shares": 6.5534,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2026 19:35:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664616_07052026073514_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156110_07052026193514_iXBRL_WEB.html",
+    "seq": 156110
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 6.5534,
+    "face": 1.0,
+    "revenue": 509.1475,
+    "oi": 1.0166,
+    "fin": 27.5268,
+    "dep": 8.328,
+    "pbtx": 8.0673,
+    "exc": 0.0,
+    "pbt": 8.0673,
+    "pat": 6.0458,
+    "eps": 0.92,
+    "cash": 6.9496,
+    "oeq": 128.777,
+    "equity": 135.3304,
+    "debt_nc": 48.6339,
+    "debt_c": 190.3884,
+    "debt": 239.0223,
+    "shares": 6.5534,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-May-2025 16:53:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448778_23052025045312_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93227_23052025165312_iXBRL_WEB.html",
+    "seq": 93227
+   }
+  }
+ },
+ "symbol": "MANAKALUCO",
+ "name": "Manaksia Aluminium Company Limited"
+}

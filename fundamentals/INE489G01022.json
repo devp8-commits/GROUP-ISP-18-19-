@@ -1,0 +1,63 @@
+{
+ "isin": "INE489G01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 50.112,
+    "face": 5.0,
+    "revenue": 771.6574,
+    "oi": 4.3556,
+    "fin": 0.4723,
+    "dep": 11.3822,
+    "pbtx": 54.2214,
+    "exc": 0.0,
+    "pbt": 54.2214,
+    "pat": 41.0461,
+    "eps": 4.1,
+    "cash": 8.0597,
+    "oeq": 302.1104,
+    "equity": 352.2224,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 10.0224,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 22:35:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670346_20052026103520_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159498_20052026223520_iXBRL_WEB.html",
+    "seq": 159498
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 25.056,
+    "face": 5.0,
+    "revenue": 661.5149,
+    "oi": 9.4553,
+    "fin": 0.6193,
+    "dep": 8.7394,
+    "pbtx": 61.0053,
+    "exc": 0.0,
+    "pbt": 61.0053,
+    "pat": 47.3519,
+    "eps": 9.45,
+    "cash": 19.5574,
+    "oeq": 300.9688,
+    "equity": 326.0248,
+    "debt_nc": 0.0,
+    "debt_c": 10.4981,
+    "debt": 10.4981,
+    "shares": 5.0112,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-May-2025 01:27:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1449779_24052025012742_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93497_24052025012742_iXBRL_WEB.html",
+    "seq": 93497
+   }
+  }
+ },
+ "symbol": "ANUHPHR",
+ "name": "Anuh Pharma Limited"
+}

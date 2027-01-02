@@ -1,0 +1,63 @@
+{
+ "isin": "INE087Z01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.125,
+    "face": 1.0,
+    "revenue": 112.46,
+    "oi": 1.2892,
+    "fin": 1.9077,
+    "dep": 9.6158,
+    "pbtx": 4.837,
+    "exc": 0.0,
+    "pbt": 4.837,
+    "pat": 3.4999,
+    "eps": 0.35,
+    "cash": 0.1144,
+    "oeq": 53.751,
+    "equity": 63.876,
+    "debt_nc": 3.4257,
+    "debt_c": 18.7606,
+    "debt": 22.1863,
+    "shares": 10.125,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 16:53:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665968_12052026045328_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156906_12052026165328_iXBRL_WEB.html",
+    "seq": 156906
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.125,
+    "face": 10.0,
+    "revenue": 98.1889,
+    "oi": 1.594,
+    "fin": 1.9725,
+    "dep": 7.1746,
+    "pbtx": 2.5562,
+    "exc": 0.0,
+    "pbt": 2.5562,
+    "pat": 1.8408,
+    "eps": 0.18,
+    "cash": 0.415,
+    "oeq": 50.2365,
+    "equity": 60.3615,
+    "debt_nc": 0.0771,
+    "debt_c": 17.4,
+    "debt": 17.4771,
+    "shares": 1.0125,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 17:39:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1438639_14052025053911_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90738_14052025173911_iXBRL_WEB.html",
+    "seq": 90738
+   }
+  }
+ },
+ "symbol": "AAKASH",
+ "name": "Aakash Exploration Services Limited"
+}

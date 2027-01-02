@@ -1,0 +1,63 @@
+{
+ "isin": "INE0HMF01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.6736,
+    "face": 1.0,
+    "revenue": 83.9743,
+    "oi": 6.1664,
+    "fin": 0.0,
+    "dep": 0.1897,
+    "pbtx": -0.5736,
+    "exc": -1.3033,
+    "pbt": -1.8769,
+    "pat": -7.8902,
+    "eps": -0.73,
+    "cash": 0.0012,
+    "oeq": 41.8778,
+    "equity": 52.5514,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 10.6736,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 22:13:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672806_25052026101322_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161078_25052026221322_iXBRL_WEB.html",
+    "seq": 161078
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.6466,
+    "face": 1.0,
+    "revenue": 84.4673,
+    "oi": 5.902,
+    "fin": 0.0,
+    "dep": 0.1136,
+    "pbtx": 6.6219,
+    "exc": 0.0,
+    "pbt": 6.6219,
+    "pat": -9.5441,
+    "eps": -0.89,
+    "cash": 3.64,
+    "oeq": 55.1489,
+    "equity": 65.7955,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 10.6466,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 19:06:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451417_26052025070636_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93921_26052025190636_iXBRL_WEB.html",
+    "seq": 93921
+   }
+  }
+ },
+ "symbol": "TRACXN",
+ "name": "Tracxn Technologies Limited"
+}

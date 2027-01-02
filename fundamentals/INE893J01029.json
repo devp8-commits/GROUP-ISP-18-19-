@@ -1,0 +1,63 @@
+{
+ "isin": "INE893J01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.6159,
+    "face": 5.0,
+    "revenue": 886.6095,
+    "oi": 1.2534,
+    "fin": 17.5254,
+    "dep": 59.2224,
+    "pbtx": 96.9109,
+    "exc": 0.821,
+    "pbt": 97.7319,
+    "pat": 72.8742,
+    "eps": 21.93,
+    "cash": 0.1652,
+    "oeq": 673.3655,
+    "equity": 689.9814,
+    "debt_nc": 74.1219,
+    "debt_c": 140.5434,
+    "debt": 214.6653,
+    "shares": 3.3232,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 19:19:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665641_11052026071910_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156701_11052026191910_iXBRL_WEB.html",
+    "seq": 156701
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.6159,
+    "face": 5.0,
+    "revenue": 781.3196,
+    "oi": 2.2453,
+    "fin": 13.902,
+    "dep": 48.685,
+    "pbtx": 81.2715,
+    "exc": 0.0,
+    "pbt": 81.2715,
+    "pat": 60.5523,
+    "eps": 18.22,
+    "cash": 0.4926,
+    "oeq": 621.2793,
+    "equity": 637.8952,
+    "debt_nc": 69.378,
+    "debt_c": 106.3095,
+    "debt": 175.6875,
+    "shares": 3.3232,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2025 19:35:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1443391_19052025073540_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91925_19052025193540_iXBRL_WEB.html",
+    "seq": 91925
+   }
+  }
+ },
+ "symbol": "MOLDTKPAC",
+ "name": "Mold-Tek Packaging Limited"
+}

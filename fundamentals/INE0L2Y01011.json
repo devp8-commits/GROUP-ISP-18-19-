@@ -1,0 +1,87 @@
+{
+ "isin": "INE0L2Y01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.812,
+    "face": 10.0,
+    "revenue": 102.2496,
+    "oi": 0.0275,
+    "fin": 2.3373,
+    "dep": 0.9393,
+    "exc": 0.0,
+    "pbt": 9.9509,
+    "eps": 4.19,
+    "cash": 0.1046,
+    "shares": 2.1812,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 19:52:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1673464_26052026075234_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_161529_26052026195234_iXBRL_WEB.html",
+    "seq": 161529
+   },
+   "consolidated": {
+    "cap": 21.812,
+    "face": 10.0,
+    "revenue": 118.5661,
+    "oi": 0.0275,
+    "fin": 2.3373,
+    "dep": 0.9467,
+    "exc": 0.0,
+    "pbt": 15.7757,
+    "eps": 6.94,
+    "cash": 0.2573,
+    "shares": 2.1812,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 19:53:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1673469_26052026075320_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_161534_26052026195320_iXBRL_WEB.html",
+    "seq": 161534
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.92,
+    "face": 10.0,
+    "revenue": 69.8935,
+    "oi": 0.1971,
+    "fin": 2.2738,
+    "dep": 1.1018,
+    "exc": 0.0,
+    "pbt": 9.5106,
+    "eps": 4.3,
+    "cash": 0.0615,
+    "shares": 1.692,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-May-2025 13:00:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1448390_23052025010057_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_93137_23052025130057_iXBRL_WEB.html",
+    "seq": 93137
+   },
+   "consolidated": {
+    "cap": 16.92,
+    "face": 10.0,
+    "revenue": 69.8935,
+    "oi": 0.1971,
+    "fin": 2.2738,
+    "dep": 1.1018,
+    "exc": 0.0,
+    "pbt": 9.5106,
+    "eps": 4.3,
+    "cash": 0.0615,
+    "shares": 1.692,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-Jun-2025 19:15:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1470576_24062025071512_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_99189_24062025191512_iXBRL_WEB.html",
+    "seq": 99189
+   }
+  }
+ },
+ "symbol": "ARHAM",
+ "name": "Arham Technologies Limited"
+}

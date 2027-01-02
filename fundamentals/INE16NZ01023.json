@@ -1,0 +1,61 @@
+{
+ "isin": "INE16NZ01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.696,
+    "face": 1.0,
+    "revenue": 2463.886,
+    "oi": 41.262,
+    "fin": 6.527,
+    "dep": 53.829,
+    "pbtx": 394.823,
+    "exc": -16.658,
+    "pbt": 378.165,
+    "pat": 281.764,
+    "eps": 20.57,
+    "cash": 16.218,
+    "oeq": 2728.073,
+    "equity": 2741.769,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 13.696,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 17:57:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669373_19052026055716_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158894_19052026175716_iXBRL_WEB.html",
+    "seq": 158894
+   },
+   "consolidated": {
+    "cap": 13.699,
+    "face": 1.0,
+    "revenue": 2509.137,
+    "oi": 41.427,
+    "fin": 6.707,
+    "dep": 54.14,
+    "pbtx": 399.496,
+    "exc": -16.658,
+    "pbt": 382.838,
+    "pat": 285.66,
+    "eps": 20.85,
+    "cash": 22.891,
+    "oeq": 2736.33,
+    "equity": 2750.029,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 13.699,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 17:58:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669375_19052026055819_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158896_19052026175819_iXBRL_WEB.html",
+    "seq": 158896
+   }
+  }
+ },
+ "symbol": "ORKLAINDIA",
+ "name": "Orkla India Limited"
+}

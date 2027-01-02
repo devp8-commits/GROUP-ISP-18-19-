@@ -1,0 +1,61 @@
+{
+ "isin": "INE416A01044",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 25.3731,
+    "face": 10.0,
+    "revenue": 6.0134,
+    "oi": 0.1327,
+    "fin": 0.0631,
+    "dep": 0.1484,
+    "pbtx": 0.4746,
+    "exc": -22.8428,
+    "pbt": -22.3682,
+    "pat": -22.3682,
+    "eps": -8.82,
+    "cash": 28.2781,
+    "oeq": -36.8089,
+    "equity": -11.4358,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.5373,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 10:30:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454104_28052025103044_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94671_28052025103044_iXBRL_WEB.html",
+    "seq": 94671
+   },
+   "consolidated": {
+    "cap": 25.3731,
+    "face": 10.0,
+    "revenue": 6.1052,
+    "oi": 0.289,
+    "fin": 0.0636,
+    "dep": 0.1484,
+    "pbtx": 0.4472,
+    "exc": -22.8428,
+    "pbt": -22.3956,
+    "pat": -22.3899,
+    "eps": -8.82,
+    "cash": 28.311,
+    "oeq": -36.4194,
+    "equity": -10.5237,
+    "debt_nc": 0.0,
+    "debt_c": 0.004,
+    "debt": 0.004,
+    "shares": 2.5373,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-Aug-2025 12:14:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1515577_21082025121435_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_112198_21082025121435_iXBRL_WEB.html",
+    "seq": 112198
+   }
+  }
+ },
+ "symbol": "AQYLON",
+ "name": "Sri Adhikari Brothers Television Network Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INE864B01027",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.0016,
+    "face": 5.0,
+    "revenue": 228.1239,
+    "oi": 2.3513,
+    "fin": 4.6995,
+    "dep": 4.3962,
+    "pbtx": -0.1724,
+    "exc": 0.0,
+    "pbt": -0.1724,
+    "pat": 0.6118,
+    "eps": 0.28,
+    "cash": 0.1831,
+    "oeq": 34.5612,
+    "equity": 45.5628,
+    "debt_nc": 0.0,
+    "debt_c": 62.9963,
+    "debt": 62.9963,
+    "shares": 2.2003,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 18:35:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451303_26052025063502_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93899_26052025183503_iXBRL_WEB.html",
+    "seq": 93899
+   }
+  }
+ },
+ "symbol": "UMANGDAIRY",
+ "name": "Umang Dairies Limited"
+}

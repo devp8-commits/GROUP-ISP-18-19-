@@ -1,0 +1,61 @@
+{
+ "isin": "INE1VXE01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 97.6,
+    "face": 2.0,
+    "revenue": 851.17,
+    "oi": 53.15,
+    "fin": 110.41,
+    "dep": 7.26,
+    "pbtx": -24.7,
+    "exc": -5.12,
+    "pbt": -29.82,
+    "pat": -25.64,
+    "eps": -0.53,
+    "cash": 81.81,
+    "oeq": 1042.57,
+    "equity": 1140.17,
+    "debt_nc": 315.56,
+    "debt_c": 532.13,
+    "debt": 847.69,
+    "shares": 48.8,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "12-May-2026 17:59:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666052_12052026055914_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156951_12052026175914_iXBRL_WEB.html",
+    "seq": 156951
+   },
+   "consolidated": {
+    "cap": 97.6,
+    "face": 2.0,
+    "revenue": 958.96,
+    "oi": 9.35,
+    "fin": 116.73,
+    "dep": 37.27,
+    "pbtx": -106.15,
+    "exc": -5.12,
+    "pbt": -111.27,
+    "pat": -99.11,
+    "eps": -2.03,
+    "cash": 84.74,
+    "oeq": 702.77,
+    "equity": 800.37,
+    "debt_nc": 349.15,
+    "debt_c": 578.32,
+    "debt": 927.47,
+    "shares": 48.8,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-May-2026 12:46:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670452_21052026124639_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159558_21052026124639_iXBRL_WEB.html",
+    "seq": 159558
+   }
+  }
+ },
+ "symbol": "STLNETWORK",
+ "name": "STL Networks Limited"
+}

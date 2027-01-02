@@ -1,0 +1,61 @@
+{
+ "isin": "INE0CJD01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.2221,
+    "face": 5.0,
+    "revenue": 225.3781,
+    "oi": 18.6605,
+    "fin": 13.7318,
+    "dep": 16.695,
+    "pbtx": 76.9903,
+    "exc": 0.0,
+    "pbt": 76.9903,
+    "pat": 77.9451,
+    "eps": 34.1,
+    "cash": 40.3965,
+    "oeq": 532.9972,
+    "equity": 545.2193,
+    "debt_nc": 108.2866,
+    "debt_c": 113.7709,
+    "debt": 222.0575,
+    "shares": 2.4444,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-May-2026 17:03:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677534_30052026050331_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164767_30052026170332_iXBRL_WEB.html",
+    "seq": 164767
+   },
+   "consolidated": {
+    "cap": 12.2221,
+    "face": 5.0,
+    "revenue": 256.2801,
+    "oi": 15.5754,
+    "fin": 14.9054,
+    "dep": 18.6663,
+    "pbtx": 78.7518,
+    "exc": 0.0,
+    "pbt": 78.7518,
+    "pat": 79.105,
+    "eps": 34.57,
+    "cash": 73.6191,
+    "oeq": 557.8699,
+    "equity": 572.8371,
+    "debt_nc": 108.2864,
+    "debt_c": 113.7709,
+    "debt": 222.0573,
+    "shares": 2.4444,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-May-2026 17:03:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677532_30052026050316_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164765_30052026170316_iXBRL_WEB.html",
+    "seq": 164765
+   }
+  }
+ },
+ "symbol": "KMEW",
+ "name": "Knowledge Marine & Engineering Works Limited"
+}

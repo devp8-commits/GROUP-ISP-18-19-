@@ -1,0 +1,61 @@
+{
+ "isin": "INE0ILV01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.881,
+    "face": 2.0,
+    "revenue": 211.89,
+    "oi": 10.578,
+    "fin": 3.648,
+    "dep": 43.456,
+    "pbtx": 2.89,
+    "exc": 0.0,
+    "pbt": 2.89,
+    "pat": 2.89,
+    "eps": 0.38,
+    "cash": 10.414,
+    "oeq": 807.323,
+    "equity": 823.204,
+    "debt_nc": 0.0,
+    "debt_c": 44.721,
+    "debt": 44.721,
+    "shares": 7.9405,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 15:18:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664016_06052026031828_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155771_06052026151828_iXBRL_WEB.html",
+    "seq": 155771
+   },
+   "consolidated": {
+    "cap": 15.881,
+    "face": 2.0,
+    "revenue": 734.599,
+    "oi": 13.734,
+    "fin": 5.464,
+    "dep": 74.971,
+    "pbtx": 26.15,
+    "exc": 24.96,
+    "pbt": 51.11,
+    "pat": 52.388,
+    "eps": 6.94,
+    "cash": 35.811,
+    "oeq": 1007.612,
+    "equity": 1023.493,
+    "debt_nc": 0.0,
+    "debt_c": 44.721,
+    "debt": 44.721,
+    "shares": 7.9405,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 15:19:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664017_06052026031912_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155772_06052026151913_iXBRL_WEB.html",
+    "seq": 155772
+   }
+  }
+ },
+ "symbol": "CAPILLARY",
+ "name": "Capillary Technologies India Limited"
+}

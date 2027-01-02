@@ -1,0 +1,63 @@
+{
+ "isin": "INE0NT901020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.388,
+    "face": 2.0,
+    "revenue": 2183.563,
+    "oi": 18.842,
+    "fin": 12.953,
+    "dep": 14.211,
+    "pbtx": 276.52,
+    "exc": 0.0,
+    "pbt": 276.52,
+    "pat": 205.816,
+    "eps": 36.3,
+    "cash": 365.522,
+    "oeq": 711.91,
+    "equity": 723.298,
+    "debt_nc": 0.9,
+    "debt_c": 270.771,
+    "debt": 271.671,
+    "shares": 5.694,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "16-May-2026 10:38:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668217_16052026103806_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158278_16052026103806_iXBRL_WEB.html",
+    "seq": 158278
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.331,
+    "face": 2.0,
+    "revenue": 1149.021,
+    "oi": 9.39,
+    "fin": 4.09,
+    "dep": 11.343,
+    "pbtx": 153.968,
+    "exc": 0.0,
+    "pbt": 153.968,
+    "pat": 114.475,
+    "eps": 20.25,
+    "cash": 170.083,
+    "oeq": 519.001,
+    "equity": 530.332,
+    "debt_nc": 1.025,
+    "debt_c": 0.247,
+    "debt": 1.272,
+    "shares": 5.6655,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "09-May-2025 18:49:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1435152_09052025064947_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90026_09052025184948_iXBRL_WEB.html",
+    "seq": 90026
+   }
+  }
+ },
+ "symbol": "NETWEB",
+ "name": "Netweb Technologies India Limited"
+}

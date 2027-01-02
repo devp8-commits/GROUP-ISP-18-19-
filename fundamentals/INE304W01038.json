@@ -1,0 +1,61 @@
+{
+ "isin": "INE304W01038",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.223,
+    "face": 1.0,
+    "revenue": 2441.23,
+    "oi": 49.181,
+    "fin": 209.518,
+    "dep": 208.118,
+    "pbtx": 26.0,
+    "exc": 0.0,
+    "pbt": 26.0,
+    "pat": 26.0,
+    "eps": 2.18,
+    "cash": 96.081,
+    "oeq": 1803.187,
+    "equity": 1818.41,
+    "debt_nc": 201.058,
+    "debt_c": 543.265,
+    "debt": 744.323,
+    "shares": 15.223,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jul-2026 11:34:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1704756_30072026113359_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_180317_30072026113359_iXBRL_WEB.html",
+    "seq": 180317
+   },
+   "consolidated": {
+    "cap": 15.223,
+    "face": 1.0,
+    "revenue": 2436.424,
+    "oi": 49.576,
+    "fin": 210.411,
+    "dep": 209.927,
+    "pbtx": 18.731,
+    "exc": 0.0,
+    "pbt": 18.731,
+    "pat": 13.179,
+    "eps": 1.1,
+    "cash": 107.524,
+    "oeq": 1785.472,
+    "equity": 1803.003,
+    "debt_nc": 201.058,
+    "debt_c": 543.265,
+    "debt": 744.323,
+    "shares": 15.223,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jul-2026 11:34:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1704759_30072026113416_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_180320_30072026113416_iXBRL_WEB.html",
+    "seq": 180320
+   }
+  }
+ },
+ "symbol": "BLUESTONE",
+ "name": "BlueStone Jewellery and Lifestyle Limited"
+}

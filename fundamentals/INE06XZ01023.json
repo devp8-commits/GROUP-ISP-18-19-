@@ -1,0 +1,61 @@
+{
+ "isin": "INE06XZ01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.447,
+    "face": 2.0,
+    "revenue": 370.941,
+    "oi": 12.258,
+    "fin": 9.461,
+    "dep": 6.311,
+    "pbtx": 35.849,
+    "exc": 0.0,
+    "pbt": 35.849,
+    "pat": 26.709,
+    "eps": 5.33,
+    "cash": 6.706,
+    "oeq": 465.261,
+    "equity": 475.708,
+    "debt_nc": 0.009,
+    "debt_c": 87.882,
+    "debt": 87.891,
+    "shares": 5.2235,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-Jul-2026 17:59:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1703231_28072026055923_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_179329_28072026175923_iXBRL_WEB.html",
+    "seq": 179329
+   },
+   "consolidated": {
+    "cap": 10.447,
+    "face": 2.0,
+    "revenue": 366.473,
+    "oi": 0.896,
+    "fin": 12.695,
+    "dep": 22.589,
+    "pbtx": 6.364,
+    "exc": 0.0,
+    "pbt": 6.364,
+    "pat": 1.425,
+    "eps": 0.28,
+    "cash": 8.149,
+    "oeq": 439.487,
+    "equity": 449.934,
+    "debt_nc": 21.715,
+    "debt_c": 128.062,
+    "debt": 149.777,
+    "shares": 5.2235,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-Jul-2026 18:06:43",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1703253_28072026060642_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_179343_28072026180643_iXBRL_WEB.html",
+    "seq": 179343
+   }
+  }
+ },
+ "symbol": "GEMAROMA",
+ "name": "Gem Aromatics Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE155C01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.7072,
+    "face": 10.0,
+    "revenue": 333.5981,
+    "oi": 7.4533,
+    "fin": 2.6322,
+    "dep": 9.7628,
+    "pbtx": 0.5249,
+    "exc": 0.0,
+    "pbt": 0.5249,
+    "pat": -1.4947,
+    "eps": -2.62,
+    "cash": 0.2991,
+    "oeq": 385.8291,
+    "equity": 391.5363,
+    "debt_nc": 0.0,
+    "debt_c": 28.4776,
+    "debt": 28.4776,
+    "shares": 0.5707,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "13-May-2026 15:18:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666432_13052026031820_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157176_13052026151820_iXBRL_WEB.html",
+    "seq": 157176
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.7072,
+    "face": 10.0,
+    "revenue": 345.768,
+    "oi": 29.5807,
+    "fin": 0.4104,
+    "dep": 6.9689,
+    "pbtx": 25.2277,
+    "exc": 0.0,
+    "pbt": 25.2277,
+    "pat": 17.2008,
+    "eps": 30.14,
+    "cash": 0.4173,
+    "oeq": 386.7762,
+    "equity": 392.4834,
+    "debt_nc": 0.0,
+    "debt_c": 10.0492,
+    "debt": 10.0492,
+    "shares": 0.5707,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2025 14:09:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440954_16052025020918_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91347_16052025140918_iXBRL_WEB.html",
+    "seq": 91347
+   }
+  }
+ },
+ "symbol": "ALBERTDAVD",
+ "name": "Albert David Limited"
+}

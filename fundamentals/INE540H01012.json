@@ -1,0 +1,63 @@
+{
+ "isin": "INE540H01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.1171,
+    "face": 10.0,
+    "revenue": 2153.6882,
+    "oi": 66.5356,
+    "fin": 1.4494,
+    "dep": 14.6045,
+    "pbtx": 405.7979,
+    "exc": 0.0,
+    "pbt": 405.7979,
+    "pat": 305.3842,
+    "eps": 301.85,
+    "cash": 73.1008,
+    "oeq": 1781.687,
+    "equity": 1791.8041,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.0117,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "12-May-2026 11:32:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665815_12052026113211_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156824_12052026113211_iXBRL_WEB.html",
+    "seq": 156824
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.1171,
+    "face": 10.0,
+    "revenue": 1934.2303,
+    "oi": 84.6961,
+    "fin": 1.446,
+    "dep": 13.1681,
+    "pbtx": 436.3031,
+    "exc": 0.0,
+    "pbt": 436.3031,
+    "pat": 325.4132,
+    "eps": 321.65,
+    "cash": 38.6015,
+    "oeq": 1577.503,
+    "equity": 1587.6201,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.0117,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "03-May-2025 15:37:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1431121_03052025033737_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89221_03052025153737_iXBRL_WEB.html",
+    "seq": 89221
+   }
+  }
+ },
+ "symbol": "VOLTAMP",
+ "name": "Voltamp Transformers Limited"
+}

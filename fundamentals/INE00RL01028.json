@@ -1,0 +1,61 @@
+{
+ "isin": "INE00RL01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 35.86,
+    "face": 5.0,
+    "revenue": 600.3904,
+    "oi": 27.1379,
+    "fin": 6.3173,
+    "dep": 2.4369,
+    "pbtx": 43.0906,
+    "exc": 0.0,
+    "pbt": 43.0906,
+    "pat": 32.1035,
+    "eps": 4.81,
+    "cash": 5.652,
+    "oeq": 192.396,
+    "equity": 228.256,
+    "debt_nc": 3.7,
+    "debt_c": 88.034,
+    "debt": 91.734,
+    "shares": 7.172,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "18-Jun-2026 14:08:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1682434_18062026020808_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167596_18062026140808_iXBRL_WEB.html",
+    "seq": 167596
+   },
+   "consolidated": {
+    "cap": 35.8603,
+    "face": 10.0,
+    "revenue": 608.002,
+    "oi": 25.4181,
+    "fin": 6.3474,
+    "dep": 2.5092,
+    "pbtx": 42.6237,
+    "exc": 0.0,
+    "pbt": 42.6237,
+    "pat": 31.806,
+    "eps": 4.8,
+    "cash": 6.202,
+    "oeq": 192.3891,
+    "equity": 228.5281,
+    "debt_nc": 15.64,
+    "debt_c": 88.034,
+    "debt": 103.674,
+    "shares": 3.586,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 22:11:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673622_26052026101120_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161671_26052026221120_iXBRL_WEB.html",
+    "seq": 161671
+   }
+  }
+ },
+ "symbol": "HILINFRA",
+ "name": "Highway Infrastructure Limited"
+}

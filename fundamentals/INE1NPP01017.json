@@ -1,0 +1,35 @@
+{
+ "isin": "INE1NPP01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "revenue": 2394.1,
+    "oi": 45.9,
+    "fin": 7.3,
+    "dep": 34.7,
+    "pbtx": 502.2,
+    "exc": 0.0,
+    "pbt": 502.2,
+    "pat": 374.6,
+    "cap": 71.2,
+    "face": 2.0,
+    "eps": 10.52,
+    "cash": 271.8,
+    "oeq": 4740.6,
+    "equity": 4811.8,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 35.6,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 20:05:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667325_14052026080500_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157699_14052026200500_iXBRL_WEB.html",
+    "seq": 157699
+   }
+  }
+ },
+ "symbol": "ENRIN",
+ "name": "Siemens Energy India Limited"
+}

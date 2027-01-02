@@ -1,0 +1,61 @@
+{
+ "isin": "INE0TY101024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 43.336,
+    "face": 5.0,
+    "revenue": 1202.005,
+    "oi": 50.711,
+    "fin": 13.599,
+    "dep": 0.367,
+    "pbtx": 178.005,
+    "exc": 0.0,
+    "pbt": 178.005,
+    "pat": 132.672,
+    "eps": 16.47,
+    "cash": 22.648,
+    "oeq": 820.65,
+    "equity": 863.986,
+    "debt_nc": 0.403,
+    "debt_c": 119.3,
+    "debt": 119.703,
+    "shares": 8.6672,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 20:14:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673495_26052026081415_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161552_26052026201415_iXBRL_WEB.html",
+    "seq": 161552
+   },
+   "consolidated": {
+    "cap": 43.336,
+    "face": 5.0,
+    "revenue": 1376.156,
+    "oi": 39.91,
+    "fin": 20.653,
+    "dep": 5.241,
+    "pbtx": 162.032,
+    "exc": 0.0,
+    "pbt": 162.032,
+    "pat": 120.474,
+    "eps": 14.95,
+    "cash": 22.912,
+    "oeq": 804.461,
+    "equity": 847.797,
+    "debt_nc": 64.78,
+    "debt_c": 190.679,
+    "debt": 255.459,
+    "shares": 8.6672,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 20:33:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673509_26052026083314_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161565_26052026203314_iXBRL_WEB.html",
+    "seq": 161565
+   }
+  }
+ },
+ "symbol": "SOLARWORLD",
+ "name": "Solarworld Energy Solutions Limited"
+}

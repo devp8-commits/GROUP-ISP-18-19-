@@ -1,0 +1,63 @@
+{
+ "isin": "INE200A01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 51.21,
+    "face": 2.0,
+    "revenue": 6206.31,
+    "oi": 90.84,
+    "fin": 14.75,
+    "dep": 46.43,
+    "pbtx": 1713.29,
+    "exc": -63.57,
+    "pbt": 1649.72,
+    "pat": 1233.25,
+    "eps": 48.16,
+    "cash": 1525.26,
+    "oeq": 2639.08,
+    "equity": 2690.29,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 25.605,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-May-2026 20:50:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668973_18052026085022_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158692_18052026205023_iXBRL_WEB.html",
+    "seq": 158692
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 51.21,
+    "face": 2.0,
+    "revenue": 4292.3,
+    "oi": 62.59,
+    "fin": 14.31,
+    "dep": 47.31,
+    "pbtx": 819.67,
+    "exc": 0.0,
+    "pbt": 819.67,
+    "pat": 608.33,
+    "eps": 23.76,
+    "cash": 471.19,
+    "oeq": 1721.9,
+    "equity": 1773.11,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 25.605,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 21:05:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1449524_23052025090528_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93410_23052025210529_iXBRL_WEB.html",
+    "seq": 93410
+   }
+  }
+ },
+ "symbol": "GVT&D",
+ "name": "GE Vernova T&D India Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE548Z01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.669,
+    "face": 10.0,
+    "revenue": 604.9805,
+    "oi": 0.2514,
+    "fin": 30.6523,
+    "dep": 16.6181,
+    "pbtx": 19.8179,
+    "exc": 0.0,
+    "pbt": 19.8179,
+    "pat": 14.3898,
+    "eps": 8.14,
+    "cash": 0.1754,
+    "oeq": 117.6769,
+    "equity": 135.3459,
+    "debt_nc": 170.1834,
+    "debt_c": 187.714,
+    "debt": 357.8974,
+    "shares": 1.7669,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 20:20:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665105_08052026082007_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156414_08052026202007_iXBRL_WEB.html",
+    "seq": 156414
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.669,
+    "face": 10.0,
+    "revenue": 605.5646,
+    "oi": 0.3718,
+    "fin": 30.9825,
+    "dep": 16.7924,
+    "pbtx": 17.9013,
+    "exc": 0.0,
+    "pbt": 17.9013,
+    "pat": 12.8547,
+    "eps": 7.28,
+    "cash": 0.0474,
+    "oeq": 103.1999,
+    "equity": 120.8689,
+    "debt_nc": 201.6442,
+    "debt_c": 186.8507,
+    "debt": 388.4949,
+    "shares": 1.7669,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-Apr-2025 17:17:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1421469_21042025051759_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_85791_21042025171759_iXBRL_WEB.html",
+    "seq": 85791
+   }
+  }
+ },
+ "symbol": "LAGNAM",
+ "name": "Lagnam Spintex Limited"
+}

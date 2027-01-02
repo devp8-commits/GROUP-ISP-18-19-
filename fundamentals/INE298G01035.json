@@ -1,0 +1,61 @@
+{
+ "isin": "INE298G01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 39.36,
+    "face": 2.0,
+    "revenue": 699.41,
+    "oi": 4.35,
+    "fin": 52.63,
+    "dep": 2.26,
+    "pbtx": 185.3,
+    "exc": 0.0,
+    "pbt": 185.3,
+    "pat": 127.1,
+    "eps": 6.46,
+    "cash": 18.22,
+    "oeq": 1167.41,
+    "equity": 1206.77,
+    "debt_nc": 528.47,
+    "debt_c": 21.8,
+    "debt": 550.27,
+    "shares": 19.68,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-Jun-2026 15:07:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1683537_23062026030740_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_168341_23062026150740_iXBRL_WEB.html",
+    "seq": 168341
+   },
+   "consolidated": {
+    "cap": 39.36,
+    "face": 2.0,
+    "revenue": 1090.35,
+    "oi": 7.65,
+    "fin": 73.13,
+    "dep": 4.35,
+    "pbtx": 228.57,
+    "exc": 0.0,
+    "pbt": 228.57,
+    "pat": 149.79,
+    "eps": 7.61,
+    "cash": 33.03,
+    "oeq": 1359.11,
+    "equity": 1518.67,
+    "debt_nc": 671.34,
+    "debt_c": 39.89,
+    "debt": 711.23,
+    "shares": 19.68,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-Jun-2026 18:48:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1686186_29062026064845_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_171252_29062026184845_iXBRL_WEB.html",
+    "seq": 171252
+   }
+  }
+ },
+ "symbol": "AJMERA",
+ "name": "Ajmera Realty & Infra India Limited"
+}

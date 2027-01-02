@@ -1,0 +1,63 @@
+{
+ "isin": "INE0BJS01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 52.596,
+    "face": 10.0,
+    "revenue": 838.0094,
+    "oi": 25.9597,
+    "fin": 49.3669,
+    "dep": 134.6673,
+    "pbtx": 79.0353,
+    "exc": 0.0,
+    "pbt": 79.0353,
+    "pat": 59.1762,
+    "eps": 10.97,
+    "cash": 13.0933,
+    "oeq": 637.6986,
+    "equity": 690.2946,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 5.2596,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2026 17:35:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662252_30042026053510_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_154866_30042026173511_iXBRL_WEB.html",
+    "seq": 154866
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 54.009,
+    "face": 10.0,
+    "revenue": 848.1673,
+    "oi": 25.3915,
+    "fin": 46.3513,
+    "dep": 123.6942,
+    "pbtx": 123.3044,
+    "exc": 0.0,
+    "pbt": 123.3044,
+    "pat": 93.4987,
+    "eps": 17.31,
+    "cash": 16.1402,
+    "oeq": 643.3652,
+    "equity": 697.3742,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 5.4009,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2025 22:34:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1429961_30042025103403_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89004_30042025223403_iXBRL_WEB.html",
+    "seq": 89004
+   }
+  }
+ },
+ "symbol": "GOCOLORS",
+ "name": "Go Fashion (India) Limited"
+}

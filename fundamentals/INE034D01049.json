@@ -1,0 +1,63 @@
+{
+ "isin": "INE034D01049",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.2377,
+    "face": 1.0,
+    "revenue": 64.3411,
+    "oi": 9.622,
+    "fin": 4.5534,
+    "dep": 2.1472,
+    "pbtx": 61.5404,
+    "exc": 0.0,
+    "pbt": 61.5404,
+    "pat": 46.1693,
+    "eps": 3.49,
+    "cash": 2.8706,
+    "oeq": 829.3316,
+    "equity": 842.5693,
+    "debt_nc": 0.0,
+    "debt_c": 4.7069,
+    "debt": 4.7069,
+    "shares": 13.2377,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 13:45:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666941_14052026014741_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157466_14052026134741_iXBRL_WEB.html",
+    "seq": 157466
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.2377,
+    "face": 1.0,
+    "revenue": 64.3411,
+    "oi": 6.7566,
+    "fin": 5.151,
+    "dep": 2.0823,
+    "pbtx": 57.8358,
+    "exc": 0.0,
+    "pbt": 57.8358,
+    "pat": 36.2951,
+    "eps": 2.74,
+    "cash": 0.6215,
+    "oeq": 837.5844,
+    "equity": 850.8221,
+    "debt_nc": 4.7038,
+    "debt_c": 8.6665,
+    "debt": 13.3703,
+    "shares": 13.2377,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 19:35:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1438956_14052025073504_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90818_14052025193504_iXBRL_WEB.html",
+    "seq": 90818
+   }
+  }
+ },
+ "symbol": "PTL",
+ "name": "PTL Enterprises Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE215I01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 29.99,
+    "face": 5.0,
+    "revenue": 808.71,
+    "oi": 10.51,
+    "fin": 5.38,
+    "dep": 7.48,
+    "pbtx": 17.74,
+    "exc": 0.0,
+    "pbt": 17.74,
+    "pat": 13.03,
+    "eps": 2.35,
+    "cash": 0.09,
+    "oeq": 244.76,
+    "equity": 274.75,
+    "debt_nc": 9.27,
+    "debt_c": 44.67,
+    "debt": 53.94,
+    "shares": 5.998,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 14:28:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677316_30052026022816_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164595_30052026142816_iXBRL_WEB.html",
+    "seq": 164595
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 27.04,
+    "face": 5.0,
+    "revenue": 810.17,
+    "oi": 5.33,
+    "fin": 3.25,
+    "dep": 5.52,
+    "pbtx": 21.65,
+    "exc": 0.0,
+    "pbt": 21.65,
+    "pat": 15.51,
+    "eps": 2.87,
+    "cash": 0.04,
+    "oeq": 151.4,
+    "equity": 178.44,
+    "debt_nc": 12.36,
+    "debt_c": 77.21,
+    "debt": 89.57,
+    "shares": 5.408,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "25-Jun-2025 17:31:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1471130_25062025053101_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_99467_25062025173101_iXBRL_WEB.html",
+    "seq": 99467
+   }
+  }
+ },
+ "symbol": "MAANALU",
+ "name": "Maan Aluminium Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE117Z01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 37.9364,
+    "face": 10.0,
+    "revenue": 78.3936,
+    "oi": 1.2739,
+    "fin": 0.8186,
+    "dep": 0.2248,
+    "pbtx": 5.206,
+    "exc": 0.0,
+    "pbt": 5.206,
+    "pat": 3.8573,
+    "eps": 1.02,
+    "cash": 0.178,
+    "oeq": 21.4006,
+    "equity": 59.337,
+    "debt_nc": 1.0168,
+    "debt_c": 9.0825,
+    "debt": 10.0993,
+    "shares": 3.7936,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "25-Jul-2026 14:01:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1701464_25072026020126_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178225_25072026140126_iXBRL_WEB.html",
+    "seq": 178225
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 37.9364,
+    "face": 10.0,
+    "revenue": 65.6766,
+    "oi": 0.6625,
+    "fin": 0.8381,
+    "dep": 0.2434,
+    "pbtx": 5.1566,
+    "exc": 0.0,
+    "pbt": 5.1566,
+    "pat": 4.0879,
+    "eps": 1.56,
+    "cash": 0.386,
+    "oeq": 17.9297,
+    "equity": 55.8661,
+    "debt_nc": 1.1354,
+    "debt_c": 8.3302,
+    "debt": 9.4656,
+    "shares": 3.7936,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 19:25:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457580_29052025072527_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95989_29052025192527_iXBRL_WEB.html",
+    "seq": 95989
+   }
+  }
+ },
+ "symbol": "NARMADA",
+ "name": "Narmada Agrobase Limited"
+}

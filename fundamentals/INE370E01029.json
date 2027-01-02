@@ -1,0 +1,63 @@
+{
+ "isin": "INE370E01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 29.2701,
+    "face": 1.0,
+    "revenue": 0.1152,
+    "oi": 0.0094,
+    "fin": 0.4324,
+    "dep": 0.4991,
+    "pbtx": -1.6169,
+    "exc": 0.0,
+    "pbt": -1.6169,
+    "pat": -1.5372,
+    "eps": -0.05,
+    "cash": 0.1749,
+    "oeq": -29.6773,
+    "equity": -0.4072,
+    "debt_nc": 6.2914,
+    "debt_c": 0.0,
+    "debt": 6.2914,
+    "shares": 29.2701,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 20:02:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676576_29052026080241_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164011_29052026200242_iXBRL_WEB.html",
+    "seq": 164011
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 29.2701,
+    "face": 1.0,
+    "revenue": 0.0,
+    "oi": 0.0151,
+    "fin": 0.5025,
+    "dep": 0.6438,
+    "pbtx": -1.7813,
+    "exc": 0.0,
+    "pbt": -1.7813,
+    "pat": -1.664,
+    "eps": -0.12,
+    "cash": 0.0002,
+    "oeq": -28.1388,
+    "equity": 1.1313,
+    "debt_nc": 6.3509,
+    "debt_c": 0.0,
+    "debt": 6.3509,
+    "shares": 29.2701,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 22:15:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453828_27052025101502_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94607_27052025221502_iXBRL_WEB.html",
+    "seq": 94607
+   }
+  }
+ },
+ "symbol": "VIVIDHA",
+ "name": "Visagar Polytex Limited"
+}

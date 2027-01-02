@@ -1,0 +1,63 @@
+{
+ "isin": "INE268B01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.5606,
+    "face": 10.0,
+    "revenue": 23.7316,
+    "oi": 2.0263,
+    "fin": 7.0859,
+    "dep": 6.4233,
+    "pbtx": -16.9331,
+    "exc": 0.0,
+    "pbt": -16.9331,
+    "pat": -16.9331,
+    "eps": -7.85,
+    "cash": 0.1291,
+    "oeq": -184.3153,
+    "equity": -162.7547,
+    "debt_nc": 163.55,
+    "debt_c": 61.2882,
+    "debt": 224.8382,
+    "shares": 2.1561,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 17:10:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670643_21052026051025_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159678_21052026171025_iXBRL_WEB.html",
+    "seq": 159678
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 21.5606,
+    "face": 10.0,
+    "revenue": 43.3119,
+    "oi": 0.7089,
+    "fin": 5.9142,
+    "dep": 6.6892,
+    "pbtx": -26.924,
+    "exc": 0.0,
+    "pbt": -26.924,
+    "pat": -26.9393,
+    "eps": -12.49,
+    "cash": 0.1416,
+    "oeq": -167.7994,
+    "equity": -146.2388,
+    "debt_nc": 161.25,
+    "debt_c": 50.9584,
+    "debt": 212.2084,
+    "shares": 2.1561,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 20:32:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444893_20052025083259_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92264_20052025203259_iXBRL_WEB.html",
+    "seq": 92264
+   }
+  }
+ },
+ "symbol": "KREBSBIO",
+ "name": "Krebs Biochemicals and Industries Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INE376C01038",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.3947,
+    "face": 10.0,
+    "revenue": 395.8115,
+    "oi": 6.1542,
+    "fin": 5.6544,
+    "dep": 3.6173,
+    "pbtx": -8.7648,
+    "exc": 0.0,
+    "pbt": -8.7648,
+    "pat": -8.7648,
+    "eps": -8.43,
+    "cash": 6.6011,
+    "oeq": -9.1459,
+    "equity": 1.2488,
+    "debt_nc": 41.4438,
+    "debt_c": 28.4375,
+    "debt": 69.8813,
+    "shares": 1.0395,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "26-Jun-2026 13:38:33",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1685134_26062026013832_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_170110_26062026133832_iXBRL_WEB.html",
+    "seq": 170110
+   }
+  }
+ },
+ "symbol": "CLCIND",
+ "name": "CLC Industries Limited"
+}

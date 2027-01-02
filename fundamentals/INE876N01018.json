@@ -1,0 +1,63 @@
+{
+ "isin": "INE876N01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.546,
+    "face": 1.0,
+    "revenue": 2793.1235,
+    "oi": 23.0702,
+    "fin": 12.7234,
+    "dep": 231.108,
+    "pbtx": 324.6337,
+    "exc": -6.3287,
+    "pbt": 318.305,
+    "pat": 337.6861,
+    "eps": 16.44,
+    "cash": 16.1589,
+    "oeq": 2125.3286,
+    "equity": 2145.8746,
+    "debt_nc": 38.4143,
+    "debt_c": 0.0,
+    "debt": 38.4143,
+    "shares": 20.546,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-Apr-2026 22:55:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1660723_28042026105537_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153891_28042026225537_iXBRL_WEB.html",
+    "seq": 153891
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 20.511,
+    "face": 1.0,
+    "revenue": 2708.8337,
+    "oi": 19.8635,
+    "fin": 22.6859,
+    "dep": 153.0128,
+    "pbtx": 145.489,
+    "exc": 0.0,
+    "pbt": 145.489,
+    "pat": 91.2464,
+    "eps": 4.45,
+    "cash": 48.2195,
+    "oeq": 1787.3989,
+    "equity": 1807.9099,
+    "debt_nc": 32.5184,
+    "debt_c": 0.0,
+    "debt": 32.5184,
+    "shares": 20.511,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-Apr-2025 14:07:51",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1415632_16042025020750_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_85064_16042025140751_iXBRL_WEB.html",
+    "seq": 85064
+   }
+  }
+ },
+ "symbol": "ORIENTCEM",
+ "name": "Orient Cement Limited"
+}

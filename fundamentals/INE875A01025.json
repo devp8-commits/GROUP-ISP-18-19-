@@ -1,0 +1,35 @@
+{
+ "isin": "INE875A01025",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 156.5795,
+    "face": 2.0,
+    "revenue": 21.4465,
+    "oi": 34.9414,
+    "fin": 3063.7831,
+    "dep": 5.3243,
+    "pbtx": -3074.5922,
+    "exc": 0.0,
+    "pbt": -3074.5922,
+    "pat": -3076.1119,
+    "eps": -39.29,
+    "cash": 49.6218,
+    "oeq": -18133.6241,
+    "equity": -17977.0446,
+    "debt_nc": 0.0,
+    "debt_c": 13151.8048,
+    "debt": 13151.8048,
+    "shares": 78.2897,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 22:03:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1460760_30052025100359_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_97242_30052025220359_iXBRL_WEB.html",
+    "seq": 97242
+   }
+  }
+ },
+ "symbol": "IVRCLINFRA",
+ "name": "IVRCL Limited"
+}

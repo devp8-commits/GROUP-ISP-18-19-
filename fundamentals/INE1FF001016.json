@@ -1,0 +1,61 @@
+{
+ "isin": "INE1FF001016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 38.386,
+    "face": 10.0,
+    "revenue": 313.3761,
+    "oi": 0.6519,
+    "fin": 4.9552,
+    "dep": 0.824,
+    "pbtx": 16.6047,
+    "exc": 0.0,
+    "pbt": 16.6047,
+    "pat": 12.436,
+    "eps": 3.65,
+    "cash": 22.6107,
+    "oeq": 127.2454,
+    "equity": 165.6314,
+    "debt_nc": 0.0,
+    "debt_c": 100.2459,
+    "debt": 100.2459,
+    "shares": 3.8386,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:25:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676888_29052026092557_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164253_29052026212557_iXBRL_WEB.html",
+    "seq": 164253
+   },
+   "consolidated": {
+    "cap": 38.386,
+    "face": 10.0,
+    "revenue": 357.5615,
+    "oi": 2.0322,
+    "fin": 5.0623,
+    "dep": 0.836,
+    "pbtx": 16.9244,
+    "exc": 0.0,
+    "pbt": 16.9244,
+    "pat": 12.7557,
+    "eps": 3.12,
+    "cash": 33.0729,
+    "oeq": 155.587,
+    "equity": 202.3846,
+    "debt_nc": 0.0,
+    "debt_c": 100.2459,
+    "debt": 100.2459,
+    "shares": 3.8386,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:26:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676893_29052026092637_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164258_29052026212637_iXBRL_WEB.html",
+    "seq": 164258
+   }
+  }
+ },
+ "symbol": "JKIPL",
+ "name": "Jinkushal Industries Limited"
+}

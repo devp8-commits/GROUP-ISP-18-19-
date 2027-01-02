@@ -1,0 +1,63 @@
+{
+ "isin": "INE266Y01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 22.8279,
+    "face": 10.0,
+    "revenue": 4065.1283,
+    "oi": 5.198,
+    "fin": 16.219,
+    "dep": 10.7561,
+    "pbtx": 282.6988,
+    "exc": 0.0,
+    "pbt": 282.6988,
+    "pat": 211.8404,
+    "eps": 92.97,
+    "cash": 25.7546,
+    "oeq": 609.7845,
+    "equity": 632.6124,
+    "debt_nc": 3.369,
+    "debt_c": 284.0125,
+    "debt": 287.3815,
+    "shares": 2.2828,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-May-2026 17:54:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672031_23052026055413_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160592_23052026175413_iXBRL_WEB.html",
+    "seq": 160592
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 22.6604,
+    "face": 10.0,
+    "revenue": 3310.7901,
+    "oi": 1.5552,
+    "fin": 14.4392,
+    "dep": 9.1118,
+    "pbtx": 150.9764,
+    "exc": 0.0,
+    "pbt": 150.9764,
+    "pat": 112.6954,
+    "eps": 50.04,
+    "cash": 22.903,
+    "oeq": 381.4746,
+    "equity": 404.135,
+    "debt_nc": 3.9467,
+    "debt_c": 161.0211,
+    "debt": 164.9678,
+    "shares": 2.266,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2025 19:13:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1441519_16052025071329_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91482_16052025191329_iXBRL_WEB.html",
+    "seq": 91482
+   }
+  }
+ },
+ "symbol": "DPABHUSHAN",
+ "name": "D. P. Abhushan Limited"
+}

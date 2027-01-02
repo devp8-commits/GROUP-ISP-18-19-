@@ -1,0 +1,62 @@
+{
+ "isin": "INE116A01032",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.369,
+    "face": 0.0,
+    "revenue": 1441.4988,
+    "oi": 17.243,
+    "fin": 11.21,
+    "dep": 49.5599,
+    "pbtx": 133.8839,
+    "exc": 0.9654,
+    "pbt": 134.8493,
+    "pat": 101.4113,
+    "eps": 19.56,
+    "cash": 31.833,
+    "oeq": 610.6204,
+    "equity": 620.9894,
+    "debt_nc": 31.6524,
+    "debt_c": 61.3074,
+    "debt": 92.9598,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 22:18:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664276_06052026101820_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155925_06052026221820_iXBRL_WEB.html",
+    "seq": 155925
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.369,
+    "face": 2.0,
+    "revenue": 1392.356,
+    "oi": 10.3825,
+    "fin": 17.3238,
+    "dep": 41.5771,
+    "pbtx": 76.2458,
+    "exc": 0.0,
+    "pbt": 76.2458,
+    "pat": 54.0646,
+    "eps": 10.43,
+    "cash": 26.5419,
+    "oeq": 542.8147,
+    "equity": 553.1837,
+    "debt_nc": 62.3582,
+    "debt_c": 122.4309,
+    "debt": 184.7891,
+    "shares": 5.1845,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2025 19:54:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433358_07052025075417_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89645_07052025195417_iXBRL_WEB.html",
+    "seq": 89645
+   }
+  }
+ },
+ "symbol": "APCOTEXIND",
+ "name": "Apcotex Industries Limited"
+}

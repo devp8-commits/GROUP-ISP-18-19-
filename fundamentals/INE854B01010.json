@@ -1,0 +1,63 @@
+{
+ "isin": "INE854B01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 970.99,
+    "face": 10.0,
+    "revenue": 7131.82,
+    "oi": 13.13,
+    "fin": 426.22,
+    "dep": 300.96,
+    "pbtx": 613.49,
+    "exc": -10.04,
+    "pbt": 603.45,
+    "pat": 463.11,
+    "eps": 4.77,
+    "cash": 126.08,
+    "oeq": 1870.37,
+    "equity": 2841.36,
+    "debt_nc": 1311.8,
+    "debt_c": 784.88,
+    "debt": 2096.68,
+    "shares": 97.099,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-Apr-2026 18:22:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1658635_24042026062218_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_152751_24042026182218_iXBRL_WEB.html",
+    "seq": 152751
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 970.99,
+    "face": 10.0,
+    "revenue": 5999.73,
+    "oi": 12.63,
+    "fin": 562.38,
+    "dep": 286.74,
+    "pbtx": 103.2,
+    "exc": 0.0,
+    "pbt": 103.2,
+    "pat": 112.68,
+    "eps": 1.16,
+    "cash": 155.79,
+    "oeq": 1404.58,
+    "equity": 2375.57,
+    "debt_nc": 2409.28,
+    "debt_c": 313.62,
+    "debt": 2722.9,
+    "shares": 97.099,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Apr-2025 20:04:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1425309_25042025080458_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_87015_25042025200458_iXBRL_WEB.html",
+    "seq": 87015
+   }
+  }
+ },
+ "symbol": "JAYNECOIND",
+ "name": "Jayaswal Neco Industries Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE187A01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 81.87,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.15,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": -4.27,
+    "exc": -1.13,
+    "pbt": -5.4,
+    "pat": -5.41,
+    "eps": -0.66,
+    "cash": 1.48,
+    "oeq": -2940.03,
+    "equity": -2858.16,
+    "debt_nc": 0.0,
+    "debt_c": 2359.84,
+    "debt": 2359.84,
+    "shares": 8.187,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 19:38:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669520_19052026073820_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158987_19052026193820_iXBRL_WEB.html",
+    "seq": 158987
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 81.87,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.08,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": -2.66,
+    "exc": -2.61,
+    "pbt": -5.27,
+    "pat": -5.27,
+    "eps": -0.64,
+    "cash": 4.37,
+    "oeq": -2934.62,
+    "equity": -2852.75,
+    "debt_nc": 0.0,
+    "debt_c": 2359.84,
+    "debt": 2359.84,
+    "shares": 8.187,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 16:06:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456722_29052025040639_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95644_29052025160639_iXBRL_WEB.html",
+    "seq": 95644
+   }
+  }
+ },
+ "symbol": "JBFIND",
+ "name": "JBF Industries Limited"
+}

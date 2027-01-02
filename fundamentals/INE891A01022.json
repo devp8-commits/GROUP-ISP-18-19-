@@ -1,0 +1,35 @@
+{
+ "isin": "INE891A01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.0,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 56.1732,
+    "fin": 56.1314,
+    "dep": 0.099,
+    "pbtx": -0.3645,
+    "exc": 0.0,
+    "pbt": -0.3645,
+    "pat": -0.3645,
+    "eps": -0.36,
+    "cash": 1.607,
+    "oeq": -138.7912,
+    "equity": -128.7912,
+    "debt_nc": 426.2938,
+    "debt_c": 116.7912,
+    "debt": 543.085,
+    "shares": 1.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 19:23:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677816_30052026072316_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164975_30052026192316_iXBRL_WEB.html",
+    "seq": 164975
+   }
+  }
+ },
+ "symbol": "DSKULKARNI",
+ "name": "DS Kulkarni Developers Limited"
+}

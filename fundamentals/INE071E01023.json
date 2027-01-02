@@ -1,0 +1,63 @@
+{
+ "isin": "INE071E01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.25,
+    "face": 1.0,
+    "revenue": 1515.0934,
+    "oi": 7.5168,
+    "fin": 61.073,
+    "dep": 33.2386,
+    "pbtx": 16.7351,
+    "exc": 0.0,
+    "pbt": 16.7351,
+    "pat": 13.612,
+    "eps": 1.21,
+    "cash": 1.9544,
+    "oeq": 222.4326,
+    "equity": 233.6826,
+    "debt_nc": 62.1842,
+    "debt_c": 605.7627,
+    "debt": 667.9469,
+    "shares": 11.25,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 17:09:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665985_12052026050918_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156919_12052026170918_iXBRL_WEB.html",
+    "seq": 156919
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.25,
+    "face": 1.0,
+    "revenue": 1407.4127,
+    "oi": 13.3929,
+    "fin": 48.4339,
+    "dep": 27.5021,
+    "pbtx": -22.1111,
+    "exc": 0.0,
+    "pbt": -22.1111,
+    "pat": -16.3131,
+    "eps": -1.45,
+    "cash": 0.9384,
+    "oeq": 223.7181,
+    "equity": 234.9681,
+    "debt_nc": 83.6458,
+    "debt_c": 430.1925,
+    "debt": 513.8383,
+    "shares": 11.25,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2025 11:08:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436973_13052025110834_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90412_13052025110835_iXBRL_WEB.html",
+    "seq": 90412
+   }
+  }
+ },
+ "symbol": "UGARSUGAR",
+ "name": "The Ugar Sugar Works Limited"
+}

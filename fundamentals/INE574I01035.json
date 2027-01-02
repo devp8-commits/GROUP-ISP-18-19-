@@ -1,0 +1,63 @@
+{
+ "isin": "INE574I01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.0,
+    "face": 2.0,
+    "revenue": 0.0,
+    "oi": 0.0039,
+    "fin": 22.5402,
+    "dep": 10.0326,
+    "pbtx": -33.5026,
+    "exc": 0.0,
+    "pbt": -33.5026,
+    "pat": -91.6552,
+    "eps": -8.73,
+    "cash": 0.0038,
+    "oeq": -403.1323,
+    "equity": -382.1323,
+    "debt_nc": 0.0,
+    "debt_c": 551.7179,
+    "debt": 551.7179,
+    "shares": 10.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 23:54:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678165_30052026115412_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165252_30052026235412_iXBRL_WEB.html",
+    "seq": 165252
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 21.0,
+    "face": 2.0,
+    "revenue": 0.0,
+    "oi": 0.9546,
+    "fin": 23.6538,
+    "dep": 10.4544,
+    "pbtx": -99.0054,
+    "exc": 0.0,
+    "pbt": -99.0054,
+    "pat": -87.4886,
+    "eps": -8.33,
+    "cash": 0.0038,
+    "oeq": -311.4805,
+    "equity": -290.4805,
+    "debt_nc": 0.0,
+    "debt_c": 527.6315,
+    "debt": 527.6315,
+    "shares": 10.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "04-Jun-2025 20:17:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1463120_04062025081725_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97771_04062025201726_iXBRL_WEB.html",
+    "seq": 97771
+   }
+  }
+ },
+ "symbol": "ARCOTECH",
+ "name": "Arcotech Limited"
+}

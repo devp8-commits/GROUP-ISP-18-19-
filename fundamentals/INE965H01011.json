@@ -1,0 +1,61 @@
+{
+ "isin": "INE965H01011",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 87.267,
+    "face": 1.0,
+    "revenue": 356.342,
+    "oi": 14.002,
+    "fin": 88.205,
+    "dep": 43.611,
+    "pbtx": -195.406,
+    "exc": 0.0,
+    "pbt": -195.406,
+    "pat": -195.406,
+    "eps": -2.24,
+    "cash": 53.859,
+    "oeq": -1381.565,
+    "equity": -1294.298,
+    "debt_nc": 11.252,
+    "debt_c": 745.572,
+    "debt": 756.824,
+    "shares": 87.267,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Jun-2025 19:26:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1475169_30062025072608_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_101302_30062025192608_iXBRL_WEB.html",
+    "seq": 101302
+   },
+   "consolidated": {
+    "cap": 87.267,
+    "face": 1.0,
+    "revenue": 1178.508,
+    "oi": 33.217,
+    "fin": 96.383,
+    "dep": 125.161,
+    "pbtx": -204.744,
+    "exc": 0.0,
+    "pbt": -204.744,
+    "pat": -213.259,
+    "eps": -2.45,
+    "cash": 80.006,
+    "oeq": -1255.823,
+    "equity": -1145.96,
+    "debt_nc": 12.352,
+    "debt_c": 757.666,
+    "debt": 770.018,
+    "shares": 87.267,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Jun-2025 20:00:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1475217_30062025080009_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_101318_30062025200009_iXBRL_WEB.html",
+    "seq": 101318
+   }
+  }
+ },
+ "symbol": "SITINET",
+ "name": "Siti Networks Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE03Q201024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.547,
+    "face": 2.0,
+    "revenue": 2551.832,
+    "oi": 60.411,
+    "fin": 5.372,
+    "dep": 75.357,
+    "pbtx": 776.966,
+    "exc": -25.657,
+    "pbt": 751.309,
+    "pat": 564.483,
+    "eps": 45.99,
+    "cash": 1.982,
+    "oeq": 3307.585,
+    "equity": 3332.132,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 12.2735,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 20:51:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667376_14052026085118_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157731_14052026205118_iXBRL_WEB.html",
+    "seq": 157731
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.507,
+    "face": 2.0,
+    "revenue": 2386.884,
+    "oi": 34.57,
+    "fin": 2.414,
+    "dep": 60.609,
+    "pbtx": 654.131,
+    "exc": 0.0,
+    "pbt": 654.131,
+    "pat": 485.627,
+    "eps": 39.63,
+    "cash": 71.062,
+    "oeq": 2792.865,
+    "equity": 2817.372,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 12.2535,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2025 21:43:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440594_15052025094342_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91230_15052025214342_iXBRL_WEB.html",
+    "seq": 91230
+   }
+  }
+ },
+ "symbol": "ALIVUS",
+ "name": "Alivus Life Sciences Limited"
+}

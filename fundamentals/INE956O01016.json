@@ -1,0 +1,61 @@
+{
+ "isin": "INE956O01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 347.283,
+    "face": 2.0,
+    "revenue": 5247.835,
+    "oi": 202.011,
+    "fin": 128.674,
+    "dep": 419.366,
+    "pbtx": 635.322,
+    "exc": -18.911,
+    "pbt": 616.411,
+    "pat": 475.884,
+    "eps": 2.8,
+    "cash": 219.607,
+    "oeq": 8771.768,
+    "equity": 9119.051,
+    "debt_nc": 54.903,
+    "debt_c": 24.45,
+    "debt": 79.353,
+    "shares": 173.6415,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 18:13:46",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670065_20052026061345_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159309_20052026181346_iXBRL_WEB.html",
+    "seq": 159309
+   },
+   "consolidated": {
+    "cap": 347.283,
+    "face": 2.0,
+    "revenue": 8814.04,
+    "oi": 174.295,
+    "fin": 178.454,
+    "dep": 1048.384,
+    "pbtx": 700.438,
+    "exc": -15.709,
+    "pbt": 684.729,
+    "pat": 500.95,
+    "eps": 2.91,
+    "cash": 973.298,
+    "oeq": 8391.228,
+    "equity": 8851.74,
+    "debt_nc": 133.573,
+    "debt_c": 85.981,
+    "debt": 219.554,
+    "shares": 173.6415,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 18:15:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670068_20052026061503_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159311_20052026181503_iXBRL_WEB.html",
+    "seq": 159311
+   }
+  }
+ },
+ "symbol": "LENSKART",
+ "name": "Lenskart Solutions Limited"
+}

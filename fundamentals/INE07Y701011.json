@@ -1,0 +1,63 @@
+{
+ "isin": "INE07Y701011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 8.92,
+    "face": 2.0,
+    "revenue": 8147.71,
+    "oi": 239.92,
+    "fin": 12.78,
+    "dep": 104.25,
+    "pbtx": 1375.16,
+    "exc": -54.24,
+    "pbt": 1320.92,
+    "pat": 987.84,
+    "eps": 221.63,
+    "cash": 4689.17,
+    "oeq": 5167.04,
+    "equity": 5175.96,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 4.46,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 22:20:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672813_25052026102004_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161083_25052026222005_iXBRL_WEB.html",
+    "seq": 161083
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 8.92,
+    "face": 2.0,
+    "revenue": 6384.93,
+    "oi": 57.17,
+    "fin": 45.24,
+    "dep": 91.35,
+    "pbtx": 516.39,
+    "exc": 0.0,
+    "pbt": 516.39,
+    "pat": 383.98,
+    "eps": 90.36,
+    "cash": 3806.55,
+    "oeq": 4205.19,
+    "equity": 4214.11,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 4.46,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 21:51:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1439222_14052025095126_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90889_14052025215127_iXBRL_WEB.html",
+    "seq": 90889
+   }
+  }
+ },
+ "symbol": "POWERINDIA",
+ "name": "Hitachi Energy India Limited"
+}

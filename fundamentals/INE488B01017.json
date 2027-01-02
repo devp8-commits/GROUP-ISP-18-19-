@@ -1,0 +1,63 @@
+{
+ "isin": "INE488B01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 2.566,
+    "face": 10.0,
+    "revenue": 548.655,
+    "oi": 22.967,
+    "fin": 5.768,
+    "dep": 31.026,
+    "pbtx": 48.002,
+    "exc": -0.453,
+    "pbt": 47.549,
+    "pat": 35.302,
+    "eps": 137.57,
+    "cash": 27.302,
+    "oeq": 339.442,
+    "equity": 342.008,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.2566,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 22:59:46",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677044_29052026105946_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164375_29052026225946_iXBRL_WEB.html",
+    "seq": 164375
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 2.566,
+    "face": 10.0,
+    "revenue": 554.405,
+    "oi": 18.61,
+    "fin": 6.182,
+    "dep": 29.79,
+    "pbtx": 34.395,
+    "exc": 0.0,
+    "pbt": 34.395,
+    "pat": 25.608,
+    "eps": 99.8,
+    "cash": 15.348,
+    "oeq": 308.745,
+    "equity": 311.311,
+    "debt_nc": 19.578,
+    "debt_c": 7.119,
+    "debt": 26.697,
+    "shares": 0.2566,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 15:37:49",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454511_28052025033749_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94805_28052025153749_iXBRL_WEB.html",
+    "seq": 94805
+   }
+  }
+ },
+ "symbol": "TASTYBITE",
+ "name": "Tasty Bite Eatables Limited"
+}

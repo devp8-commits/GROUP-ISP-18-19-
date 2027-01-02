@@ -1,0 +1,63 @@
+{
+ "isin": "INE517B01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 1954.93,
+    "face": 10.0,
+    "revenue": 1160.23,
+    "oi": 7.53,
+    "fin": 1360.98,
+    "dep": 141.83,
+    "pbtx": -870.25,
+    "exc": 654.95,
+    "pbt": -215.3,
+    "pat": -215.3,
+    "eps": -1.1,
+    "cash": 15.4,
+    "oeq": -21938.31,
+    "equity": -19983.38,
+    "debt_nc": 2919.77,
+    "debt_c": 17743.27,
+    "debt": 20663.04,
+    "shares": 195.493,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-Apr-2026 20:31:52",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1658021_23042026083151_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_152457_23042026203151_iXBRL_WEB.html",
+    "seq": 152457
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 1954.93,
+    "face": 10.0,
+    "revenue": 1308.04,
+    "oi": 8.1,
+    "fin": 1694.04,
+    "dep": 167.93,
+    "pbtx": -1275.32,
+    "exc": 0.0,
+    "pbt": -1275.32,
+    "pat": -1275.32,
+    "eps": -6.52,
+    "cash": 42.37,
+    "oeq": -21525.22,
+    "equity": -19570.29,
+    "debt_nc": 10865.08,
+    "debt_c": 9477.08,
+    "debt": 20342.16,
+    "shares": 195.493,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 15:14:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1452573_27052025031417_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94227_27052025151417_iXBRL_WEB.html",
+    "seq": 94227
+   }
+  }
+ },
+ "symbol": "TTML",
+ "name": "Tata Teleservices (Maharashtra) Limited"
+}

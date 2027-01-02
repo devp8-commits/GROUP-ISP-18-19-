@@ -1,0 +1,61 @@
+{
+ "isin": "INE861A01058",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 377.4437,
+    "face": 1.0,
+    "revenue": 0.4342,
+    "oi": 0.0069,
+    "fin": 0.0,
+    "dep": 2.6159,
+    "pbtx": -10.1056,
+    "exc": 0.0,
+    "pbt": -10.1056,
+    "pat": -9.5234,
+    "eps": -0.03,
+    "cash": 0.0008,
+    "oeq": 35.9056,
+    "equity": 413.3493,
+    "debt_nc": 2.4275,
+    "debt_c": 29.0497,
+    "debt": 31.4772,
+    "shares": 377.4437,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 19:10:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451438_26052025071057_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93929_26052025191057_iXBRL_WEB.html",
+    "seq": 93929
+   },
+   "consolidated": {
+    "cap": 377.4437,
+    "face": 1.0,
+    "revenue": 0.4342,
+    "oi": 0.0069,
+    "fin": 0.0,
+    "dep": 2.6159,
+    "pbtx": -10.1056,
+    "exc": 0.0,
+    "pbt": -10.1056,
+    "pat": -9.5234,
+    "eps": -0.03,
+    "cash": 0.0443,
+    "oeq": 44.331,
+    "equity": 421.7747,
+    "debt_nc": 2.4275,
+    "debt_c": 29.0497,
+    "debt": 31.4772,
+    "shares": 377.4437,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 19:20:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451472_26052025072055_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93940_26052025192056_iXBRL_WEB.html",
+    "seq": 93940
+   }
+  }
+ },
+ "symbol": "VISESHINFO",
+ "name": "Visesh Infotecnics Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE0V9Q01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 48.872,
+    "face": 1.0,
+    "revenue": 142.76,
+    "oi": 41.786,
+    "fin": 0.079,
+    "dep": 1.61,
+    "pbtx": 135.122,
+    "exc": 0.0,
+    "pbt": 135.122,
+    "pat": 100.485,
+    "eps": 2.14,
+    "cash": 518.345,
+    "oeq": 1677.804,
+    "equity": 1726.676,
+    "debt_nc": 1.0,
+    "debt_c": 75.0,
+    "debt": 76.0,
+    "shares": 48.872,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 21:13:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666230_12052026091337_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157076_12052026211337_iXBRL_WEB.html",
+    "seq": 157076
+   },
+   "consolidated": {
+    "cap": 48.872,
+    "face": 1.0,
+    "revenue": 768.951,
+    "oi": 49.766,
+    "fin": 1.942,
+    "dep": 1.672,
+    "pbtx": 326.746,
+    "exc": 0.0,
+    "pbt": 326.746,
+    "pat": 243.303,
+    "eps": 5.04,
+    "cash": 748.842,
+    "oeq": 1862.207,
+    "equity": 1918.687,
+    "debt_nc": 26.715,
+    "debt_c": 103.82,
+    "debt": 130.535,
+    "shares": 48.872,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 21:15:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666234_12052026091731_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157078_12052026211732_iXBRL_WEB.html",
+    "seq": 157078
+   }
+  }
+ },
+ "symbol": "LOTUSDEV",
+ "name": "Sri Lotus Developers and Realty Limited"
+}

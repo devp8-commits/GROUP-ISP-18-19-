@@ -1,0 +1,63 @@
+{
+ "isin": "INE561M01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 27.3044,
+    "face": 10.0,
+    "revenue": 73.4713,
+    "oi": 3.165,
+    "fin": 7.0183,
+    "dep": 4.8478,
+    "pbtx": -4.9619,
+    "exc": 0.0,
+    "pbt": -4.9619,
+    "pat": -7.1084,
+    "eps": -6.0,
+    "cash": 0.4038,
+    "oeq": 114.8298,
+    "equity": 142.1342,
+    "debt_nc": 32.7455,
+    "debt_c": 57.5407,
+    "debt": 90.2862,
+    "shares": 2.7304,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "22-Jun-2026 13:27:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1683160_22062026012712_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_168067_22062026132714_iXBRL_WEB.html",
+    "seq": 168067
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 20.9681,
+    "face": 10.0,
+    "revenue": 101.4696,
+    "oi": 2.9989,
+    "fin": 5.1289,
+    "dep": 2.466,
+    "pbtx": 2.1189,
+    "exc": 0.0,
+    "pbt": 2.1189,
+    "pat": 1.0851,
+    "eps": 0.52,
+    "cash": 0.1426,
+    "oeq": 82.9004,
+    "equity": 103.8685,
+    "debt_nc": 37.6165,
+    "debt_c": 54.4763,
+    "debt": 92.0928,
+    "shares": 2.0968,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 20:14:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455423_28052025081418_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95177_28052025201418_iXBRL_WEB.html",
+    "seq": 95177
+   }
+  }
+ },
+ "symbol": "ISHANCH",
+ "name": "Ishan Dyes and Chemicals Limited"
+}

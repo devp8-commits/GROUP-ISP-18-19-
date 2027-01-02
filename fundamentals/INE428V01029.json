@@ -1,0 +1,61 @@
+{
+ "isin": "INE428V01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.068,
+    "face": 2.0,
+    "revenue": 629.743,
+    "oi": 15.434,
+    "fin": 49.761,
+    "dep": 57.609,
+    "pbtx": -3.769,
+    "exc": 0.0,
+    "pbt": -3.769,
+    "pat": -8.06,
+    "eps": -0.89,
+    "cash": 93.678,
+    "oeq": 950.838,
+    "equity": 970.906,
+    "debt_nc": 7.21,
+    "debt_c": 4.507,
+    "debt": 11.717,
+    "shares": 10.034,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 22:55:51",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669676_19052026105550_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159103_19052026225551_iXBRL_WEB.html",
+    "seq": 159103
+   },
+   "consolidated": {
+    "cap": 20.068,
+    "face": 2.0,
+    "revenue": 998.845,
+    "oi": 24.513,
+    "fin": 60.242,
+    "dep": 90.667,
+    "pbtx": 100.567,
+    "exc": 0.0,
+    "pbt": 100.567,
+    "pat": 76.84,
+    "eps": 8.48,
+    "cash": 123.889,
+    "oeq": 1096.425,
+    "equity": 1116.493,
+    "debt_nc": 45.123,
+    "debt_c": 34.584,
+    "debt": 79.707,
+    "shares": 10.034,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 22:29:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669667_19052026102942_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159095_19052026222942_iXBRL_WEB.html",
+    "seq": 159095
+   }
+  }
+ },
+ "symbol": "NEPHROPLUS",
+ "name": "Nephrocare Health Services Limited"
+}

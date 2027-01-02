@@ -1,0 +1,63 @@
+{
+ "isin": "INE083C01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.9946,
+    "face": 5.0,
+    "revenue": 788.658,
+    "oi": 13.0386,
+    "fin": 2.1427,
+    "dep": 15.0928,
+    "pbtx": 48.8162,
+    "exc": 0.0,
+    "pbt": 48.8162,
+    "pat": 36.6883,
+    "eps": 14.12,
+    "cash": 4.5384,
+    "oeq": 436.0544,
+    "equity": 449.049,
+    "debt_nc": 0.0,
+    "debt_c": 19.9972,
+    "debt": 19.9972,
+    "shares": 2.5989,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 22:32:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1659830_27042026103231_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153364_27042026223231_iXBRL_WEB.html",
+    "seq": 153364
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.9946,
+    "face": 10.0,
+    "revenue": 780.4535,
+    "oi": 9.4333,
+    "fin": 1.265,
+    "dep": 15.2235,
+    "pbtx": 44.92,
+    "exc": 0.0,
+    "pbt": 44.92,
+    "pat": 33.4423,
+    "eps": 12.87,
+    "cash": 4.611,
+    "oeq": 414.5569,
+    "equity": 427.5515,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.2995,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-Apr-2025 19:39:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1426819_28042025073924_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_87565_28042025193924_iXBRL_WEB.html",
+    "seq": 87565
+   }
+  }
+ },
+ "symbol": "PLASTIBLEN",
+ "name": "Plastiblends India Limited"
+}

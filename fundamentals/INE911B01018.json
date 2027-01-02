@@ -1,0 +1,57 @@
+{
+ "isin": "INE911B01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.1963,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.4837,
+    "fin": 0.9293,
+    "dep": 0.006,
+    "pbtx": -1.7835,
+    "exc": 0.0,
+    "pbt": -1.7835,
+    "pat": -1.7835,
+    "eps": -1.39,
+    "cash": 0.0515,
+    "oeq": -91.0437,
+    "equity": -76.8474,
+    "shares": 1.4196,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 20:37:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1672726_25052026083714_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_161012_25052026203714_iXBRL_WEB.html",
+    "seq": 161012
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.2,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 6.73,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": 3.47,
+    "exc": 0.12,
+    "pbt": 3.59,
+    "pat": 3.59,
+    "eps": 2.78,
+    "cash": 0.82,
+    "oeq": -89.37,
+    "equity": -75.17,
+    "shares": 1.42,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2025 20:12:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1440377_15052025081244_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_91168_15052025201244_iXBRL_WEB.html",
+    "seq": 91168
+   }
+  }
+ },
+ "symbol": "TCIFINANCE",
+ "name": "Tci Finance Limited"
+}

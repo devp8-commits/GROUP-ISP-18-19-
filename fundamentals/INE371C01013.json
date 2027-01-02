@@ -1,0 +1,63 @@
+{
+ "isin": "INE371C01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.61,
+    "face": 10.0,
+    "revenue": 374.8629,
+    "oi": 6.8435,
+    "fin": 1.1465,
+    "dep": 9.3759,
+    "pbtx": 20.0433,
+    "exc": 0.0,
+    "pbt": 20.0433,
+    "pat": 14.7594,
+    "eps": 13.91,
+    "cash": 3.4917,
+    "oeq": 340.0124,
+    "equity": 350.6224,
+    "debt_nc": 0.0,
+    "debt_c": 6.1108,
+    "debt": 6.1108,
+    "shares": 1.061,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2026 16:27:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667708_15052026042720_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157948_15052026162720_iXBRL_WEB.html",
+    "seq": 157948
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.61,
+    "face": 10.0,
+    "revenue": 368.4994,
+    "oi": 6.9703,
+    "fin": 0.5693,
+    "dep": 7.9503,
+    "pbtx": 30.3494,
+    "exc": 0.0,
+    "pbt": 30.3494,
+    "pat": 22.818,
+    "eps": 21.51,
+    "cash": 0.8515,
+    "oeq": 352.8,
+    "equity": 363.41,
+    "debt_nc": 0.0,
+    "debt_c": 12.2379,
+    "debt": 12.2379,
+    "shares": 1.061,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 17:28:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444367_20052025052827_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92164_20052025172827_iXBRL_WEB.html",
+    "seq": 92164
+   }
+  }
+ },
+ "symbol": "PODDARMENT",
+ "name": "Poddar Pigments Limited"
+}

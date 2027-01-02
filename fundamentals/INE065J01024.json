@@ -1,0 +1,63 @@
+{
+ "isin": "INE065J01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 109.622,
+    "face": 1.0,
+    "revenue": 112.3463,
+    "oi": 5.8462,
+    "fin": 0.0609,
+    "dep": 0.1245,
+    "pbtx": 0.4156,
+    "exc": 0.0,
+    "pbt": 0.4156,
+    "pat": 0.0988,
+    "eps": 0.0,
+    "cash": 0.1797,
+    "oeq": 26.481,
+    "equity": 136.103,
+    "debt_nc": 0.2163,
+    "debt_c": 1.0696,
+    "debt": 1.2859,
+    "shares": 109.622,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 17:36:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674087_27052026053622_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162031_27052026173622_iXBRL_WEB.html",
+    "seq": 162031
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 109.622,
+    "face": 1.0,
+    "revenue": 64.7953,
+    "oi": 3.3474,
+    "fin": 0.0,
+    "dep": 0.0288,
+    "pbtx": 4.8317,
+    "exc": 0.0,
+    "pbt": 4.8317,
+    "pat": 3.3754,
+    "eps": 0.03,
+    "cash": 0.5892,
+    "oeq": 26.3471,
+    "equity": 135.9691,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 109.622,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-Apr-2025 22:12:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1419363_18042025101247_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_85494_18042025221247_iXBRL_WEB.html",
+    "seq": 85494
+   }
+  }
+ },
+ "symbol": "TPHQ",
+ "name": "Teamo Productions HQ Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE278M01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 150.5192,
+    "face": 10.0,
+    "revenue": 687.4589,
+    "oi": 3.1226,
+    "fin": 15.8704,
+    "dep": 56.7342,
+    "pbtx": 48.6819,
+    "exc": 0.0,
+    "pbt": 48.6819,
+    "pat": 30.1456,
+    "eps": 2.0,
+    "cash": 14.7471,
+    "oeq": 1807.4358,
+    "equity": 1957.955,
+    "debt_nc": 92.6477,
+    "debt_c": 75.8483,
+    "debt": 168.496,
+    "shares": 15.0519,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "20-Apr-2026 18:40:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1655397_20042026064046_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_151647_20042026184046_iXBRL_WEB.html",
+    "seq": 151647
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 150.5192,
+    "face": 10.0,
+    "revenue": 484.494,
+    "oi": 5.2663,
+    "fin": 20.6996,
+    "dep": 50.9086,
+    "pbtx": -60.8321,
+    "exc": -6.1109,
+    "pbt": -66.943,
+    "pat": -45.302,
+    "eps": -3.01,
+    "cash": 3.8454,
+    "oeq": 1777.9668,
+    "equity": 1928.486,
+    "debt_nc": 105.0379,
+    "debt_c": 50.5989,
+    "debt": 155.6368,
+    "shares": 15.0519,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "09-May-2025 18:15:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1435082_09052025061548_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90012_09052025181548_iXBRL_WEB.html",
+    "seq": 90012
+   }
+  }
+ },
+ "symbol": "NAVKARCORP",
+ "name": "Navkar Corporation Limited"
+}

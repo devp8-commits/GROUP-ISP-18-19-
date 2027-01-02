@@ -1,0 +1,63 @@
+{
+ "isin": "INE048B01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.393,
+    "face": 2.0,
+    "revenue": 287.225,
+    "oi": 11.995,
+    "fin": 1.028,
+    "dep": 9.444,
+    "pbtx": 59.597,
+    "exc": -2.079,
+    "pbt": 57.518,
+    "pat": 43.082,
+    "eps": 6.4,
+    "cash": 10.042,
+    "oeq": 262.779,
+    "equity": 276.172,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 6.6965,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 20:58:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1659793_27042026085818_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153335_27042026205818_iXBRL_WEB.html",
+    "seq": 153335
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.28,
+    "face": 2.0,
+    "revenue": 268.716,
+    "oi": 8.19,
+    "fin": 0.958,
+    "dep": 8.131,
+    "pbtx": 50.172,
+    "exc": 19.687,
+    "pbt": 69.859,
+    "pat": 55.361,
+    "eps": 8.26,
+    "cash": 11.215,
+    "oeq": 226.67,
+    "equity": 239.95,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 6.64,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2025 23:10:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1432787_06052025111008_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89533_06052025231008_iXBRL_WEB.html",
+    "seq": 89533
+   }
+  }
+ },
+ "symbol": "JAGSNPHARM",
+ "name": "Jagsonpal Pharmaceuticals Limited"
+}

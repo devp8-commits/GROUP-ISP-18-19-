@@ -1,0 +1,63 @@
+{
+ "isin": "INE353A01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 33.6717,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 4.8937,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": 1.2232,
+    "exc": 0.0,
+    "pbt": 1.2232,
+    "pat": 0.9103,
+    "eps": 0.27,
+    "cash": 5.5322,
+    "oeq": 25.619,
+    "equity": 59.2907,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.3672,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-Apr-2026 14:40:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1656072_21042026024034_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_151802_21042026144034_iXBRL_WEB.html",
+    "seq": 151802
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 33.6717,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 4.9431,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": 1.0385,
+    "exc": 0.0,
+    "pbt": 1.0385,
+    "pat": 0.5908,
+    "eps": 0.18,
+    "cash": 0.0,
+    "oeq": 26.3791,
+    "equity": 60.0508,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.3672,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "02-May-2025 18:03:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1430680_02052025060311_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89132_02052025180311_iXBRL_WEB.html",
+    "seq": 89132
+   }
+  }
+ },
+ "symbol": "NDLVENTURE",
+ "name": "NDL Ventures Limited"
+}

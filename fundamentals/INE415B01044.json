@@ -1,0 +1,61 @@
+{
+ "isin": "INE415B01044",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.21,
+    "face": 1.0,
+    "revenue": 245.0309,
+    "oi": 2.042,
+    "fin": 1.3629,
+    "dep": 0.7523,
+    "pbtx": 42.2266,
+    "exc": -0.0117,
+    "pbt": 42.2149,
+    "pat": 46.2877,
+    "eps": 2.69,
+    "cash": 7.5302,
+    "oeq": 200.3441,
+    "equity": 217.5541,
+    "debt_nc": 0.5997,
+    "debt_c": 0.0982,
+    "debt": 0.6979,
+    "shares": 17.21,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 16:48:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671349_22052026044808_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160174_22052026164808_iXBRL_WEB.html",
+    "seq": 160174
+   },
+   "consolidated": {
+    "cap": 17.21,
+    "face": 1.0,
+    "revenue": 245.4254,
+    "oi": 2.0421,
+    "fin": 1.3629,
+    "dep": 0.7523,
+    "pbtx": 42.264,
+    "exc": -0.0117,
+    "pbt": 42.2523,
+    "pat": 46.3251,
+    "eps": 2.69,
+    "cash": 7.602,
+    "oeq": 200.4033,
+    "equity": 217.6133,
+    "debt_nc": 0.5997,
+    "debt_c": 0.0982,
+    "debt": 0.6979,
+    "shares": 17.21,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 21:09:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671752_22052026090920_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160395_22052026210920_iXBRL_WEB.html",
+    "seq": 160395
+   }
+  }
+ },
+ "symbol": "MARSONS",
+ "name": "Marsons Limited"
+}

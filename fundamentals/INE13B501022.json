@@ -1,0 +1,61 @@
+{
+ "isin": "INE13B501022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 25.422,
+    "face": 2.0,
+    "revenue": 2262.22,
+    "oi": 116.483,
+    "fin": 25.197,
+    "dep": 17.224,
+    "pbtx": 89.204,
+    "exc": -3.946,
+    "pbt": 85.258,
+    "pat": 62.285,
+    "eps": 5.2,
+    "cash": 6.158,
+    "oeq": 979.113,
+    "equity": 1004.535,
+    "debt_nc": 1.129,
+    "debt_c": 152.535,
+    "debt": 153.664,
+    "shares": 12.711,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 20:53:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670260_20052026085336_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159437_20052026205336_iXBRL_WEB.html",
+    "seq": 159437
+   },
+   "consolidated": {
+    "cap": 25.422,
+    "face": 2.0,
+    "revenue": 4548.437,
+    "oi": 39.56,
+    "fin": 71.303,
+    "dep": 64.16,
+    "pbtx": 445.599,
+    "exc": -3.946,
+    "pbt": 441.653,
+    "pat": 357.115,
+    "eps": 29.83,
+    "cash": 27.902,
+    "oeq": 1335.644,
+    "equity": 1360.834,
+    "debt_nc": 210.825,
+    "debt_c": 670.471,
+    "debt": 881.296,
+    "shares": 12.711,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 20:54:01",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670261_20052026085400_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159438_20052026205401_iXBRL_WEB.html",
+    "seq": 159438
+   }
+  }
+ },
+ "symbol": "SAATVIKGL",
+ "name": "Saatvik Green Energy Limited"
+}

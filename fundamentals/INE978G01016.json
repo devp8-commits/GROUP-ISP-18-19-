@@ -1,0 +1,63 @@
+{
+ "isin": "INE978G01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 29.0,
+    "face": 10.0,
+    "revenue": 69.5401,
+    "oi": 19.241,
+    "fin": 1.7183,
+    "dep": 3.2543,
+    "pbtx": 6.0994,
+    "exc": 0.0,
+    "pbt": 6.0994,
+    "pat": 7.061,
+    "eps": 2.43,
+    "cash": 1.193,
+    "oeq": 187.0462,
+    "equity": 216.0462,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.9,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 19:22:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676474_29052026072217_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163945_29052026192217_iXBRL_WEB.html",
+    "seq": 163945
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 29.0,
+    "face": 10.0,
+    "revenue": 139.4223,
+    "oi": 13.7738,
+    "fin": 1.6739,
+    "dep": 3.0308,
+    "pbtx": 12.9524,
+    "exc": 0.0,
+    "pbt": 12.9524,
+    "pat": 9.7915,
+    "eps": 3.38,
+    "cash": 1.0352,
+    "oeq": 179.948,
+    "equity": 208.948,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.9,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-May-2025 18:22:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454980_28052025062214_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95024_28052025182215_iXBRL_WEB.html",
+    "seq": 95024
+   }
+  }
+ },
+ "symbol": "SPLIL",
+ "name": "SPL Industries Limited"
+}

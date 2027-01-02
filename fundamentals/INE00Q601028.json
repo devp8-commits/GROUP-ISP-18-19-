@@ -1,0 +1,61 @@
+{
+ "isin": "INE00Q601028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 19.677,
+    "face": 5.0,
+    "revenue": 630.185,
+    "oi": 11.516,
+    "fin": 0.74,
+    "dep": 21.181,
+    "pbtx": 113.121,
+    "exc": 0.0,
+    "pbt": 113.121,
+    "pat": 83.753,
+    "eps": 21.28,
+    "cash": 70.274,
+    "oeq": 504.944,
+    "equity": 524.621,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.9354,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "18-Jun-2026 18:14:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1682564_18062026061437_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167659_18062026181437_iXBRL_WEB.html",
+    "seq": 167659
+   },
+   "consolidated": {
+    "cap": 19.677,
+    "face": 5.0,
+    "revenue": 634.233,
+    "oi": 11.516,
+    "fin": 0.906,
+    "dep": 21.181,
+    "pbtx": 111.619,
+    "exc": 0.0,
+    "pbt": 111.619,
+    "pat": 82.653,
+    "eps": 21.0,
+    "cash": 70.327,
+    "oeq": 503.291,
+    "equity": 522.968,
+    "debt_nc": 3.666,
+    "debt_c": 0.0,
+    "debt": 3.666,
+    "shares": 3.9354,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2026 22:23:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672138_23052026102322_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160663_23052026222322_iXBRL_WEB.html",
+    "seq": 160663
+   }
+  }
+ },
+ "symbol": "STUDDS",
+ "name": "Studds Accessories Limited"
+}

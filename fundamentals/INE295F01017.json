@@ -1,0 +1,63 @@
+{
+ "isin": "INE295F01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.8796,
+    "face": 10.0,
+    "revenue": 943.153,
+    "oi": 8.3092,
+    "fin": 1.7933,
+    "dep": 23.9498,
+    "pbtx": 62.8507,
+    "exc": -1.5918,
+    "pbt": 61.2589,
+    "pat": 45.6378,
+    "eps": 25.53,
+    "cash": 13.0067,
+    "oeq": 354.3782,
+    "equity": 372.2578,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.788,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 19:41:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665678_11052026074110_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156730_11052026194110_iXBRL_WEB.html",
+    "seq": 156730
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.8796,
+    "face": 10.0,
+    "revenue": 864.5015,
+    "oi": 6.9758,
+    "fin": 5.1868,
+    "dep": 23.0943,
+    "pbtx": 43.9468,
+    "exc": 0.0,
+    "pbt": 43.9468,
+    "pat": 32.5331,
+    "eps": 18.2,
+    "cash": 9.667,
+    "oeq": 307.3996,
+    "equity": 325.2792,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.788,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "07-Jul-2025 12:05:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1477926_07072025120526_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_101850_07072025120526_iXBRL_WEB.html",
+    "seq": 101850
+   }
+  }
+ },
+ "symbol": "BUTTERFLY",
+ "name": "Butterfly Gandhimathi Appliances Limited"
+}

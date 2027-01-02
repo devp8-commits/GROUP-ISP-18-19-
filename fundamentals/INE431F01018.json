@@ -1,0 +1,63 @@
+{
+ "isin": "INE431F01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 3.0959,
+    "face": 10.0,
+    "revenue": 68.3032,
+    "oi": 2.591,
+    "fin": 3.7931,
+    "dep": 2.3066,
+    "pbtx": -2.7623,
+    "exc": -0.0595,
+    "pbt": -2.8218,
+    "pat": -6.6705,
+    "eps": -21.55,
+    "cash": 1.2536,
+    "oeq": 446.4283,
+    "equity": 449.5242,
+    "debt_nc": 5.9729,
+    "debt_c": 39.2619,
+    "debt": 45.2348,
+    "shares": 0.3096,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 15:06:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672998_26052026030611_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161218_26052026150611_iXBRL_WEB.html",
+    "seq": 161218
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 3.0959,
+    "face": 10.0,
+    "revenue": 50.571,
+    "oi": 0.5625,
+    "fin": 2.5173,
+    "dep": 2.598,
+    "pbtx": 0.4953,
+    "exc": 0.0,
+    "pbt": 0.4953,
+    "pat": 0.2411,
+    "eps": 0.78,
+    "cash": 0.3896,
+    "oeq": 208.8772,
+    "equity": 211.9731,
+    "debt_nc": 4.7967,
+    "debt_c": 41.4356,
+    "debt": 46.2323,
+    "shares": 0.3096,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 15:22:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1450942_26052025032210_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93785_26052025152210_iXBRL_WEB.html",
+    "seq": 93785
+   }
+  }
+ },
+ "symbol": "PKTEA",
+ "name": "The Peria Karamalai Tea & Produce Company Limited"
+}

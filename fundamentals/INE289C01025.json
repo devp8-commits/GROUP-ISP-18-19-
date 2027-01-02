@@ -1,0 +1,57 @@
+{
+ "isin": "INE289C01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 9.0021,
+    "face": 10.0,
+    "revenue": 5.489,
+    "oi": 0.006,
+    "fin": 0.0,
+    "dep": 0.0043,
+    "pbtx": 1.3871,
+    "exc": 0.0,
+    "pbt": 1.3871,
+    "pat": 0.7167,
+    "eps": 0.85,
+    "cash": 4.8083,
+    "oeq": 39.5294,
+    "equity": 48.5315,
+    "shares": 0.9002,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-Sep-2026 17:26:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1726029_21092026052636_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_195038_21092026172637_iXBRL_WEB.html",
+    "seq": 195038
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 9.0021,
+    "face": 10.0,
+    "revenue": 3.5293,
+    "oi": 0.1753,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": 2.8153,
+    "exc": 0.0,
+    "pbt": 2.8153,
+    "pat": 2.347,
+    "eps": 2.6,
+    "cash": 2.1818,
+    "oeq": 38.7654,
+    "equity": 47.7675,
+    "shares": 0.9002,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 19:44:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1446207_21052025074446_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_92585_21052025194447_iXBRL_WEB.html",
+    "seq": 92585
+   }
+  }
+ },
+ "symbol": "TEAMGTY",
+ "name": "Times Guaranty Limited"
+}

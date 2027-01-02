@@ -1,0 +1,61 @@
+{
+ "isin": "INE220J01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 1198.2208,
+    "face": 6.0,
+    "revenue": 0.5292,
+    "oi": 17.8556,
+    "fin": 107.637,
+    "dep": 2.5008,
+    "pbtx": -97.6768,
+    "exc": 102.7384,
+    "pbt": 5.0616,
+    "pat": 5.0616,
+    "eps": 0.03,
+    "cash": 1.8437,
+    "oeq": -1530.1882,
+    "equity": -331.9674,
+    "debt_nc": 0.0,
+    "debt_c": 403.9573,
+    "debt": 403.9573,
+    "shares": 199.7035,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-Dec-2026 11:54:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1770693_31122026115505_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_223305_31122026115505_iXBRL_WEB.html",
+    "seq": 223305
+   },
+   "consolidated": {
+    "cap": 1198.2208,
+    "face": 6.0,
+    "revenue": 456.5355,
+    "oi": 31.0603,
+    "fin": 112.1815,
+    "dep": 20.4229,
+    "pbtx": -116.9679,
+    "exc": 48.3869,
+    "pbt": -68.581,
+    "pat": -35.5566,
+    "eps": -0.18,
+    "cash": 6.05,
+    "oeq": -1531.7948,
+    "equity": -333.574,
+    "debt_nc": 0.0,
+    "debt_c": 403.9573,
+    "debt": 403.9573,
+    "shares": 199.7035,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-Dec-2026 11:56:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1770694_31122026115632_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_223306_31122026115633_iXBRL_WEB.html",
+    "seq": 223306
+   }
+  }
+ },
+ "symbol": "FCONSUMER",
+ "name": "Future Consumer Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INE084K01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 38.8294,
+    "face": 10.0,
+    "revenue": 287.6767,
+    "oi": 3.3707,
+    "fin": 20.7457,
+    "dep": 18.73,
+    "pbtx": 23.7535,
+    "exc": -2.6288,
+    "pbt": 21.1247,
+    "pat": 14.8752,
+    "eps": 4.33,
+    "cash": 81.0103,
+    "oeq": 181.3816,
+    "equity": 220.211,
+    "debt_nc": 161.9706,
+    "debt_c": 72.4474,
+    "debt": 234.418,
+    "shares": 3.8829,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 14:57:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675816_29052026025750_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163450_29052026145750_iXBRL_WEB.html",
+    "seq": 163450
+   }
+  }
+ },
+ "symbol": "AMANTA",
+ "name": "Amanta Healthcare Limited"
+}

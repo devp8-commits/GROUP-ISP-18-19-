@@ -1,0 +1,63 @@
+{
+ "isin": "INE274Y01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.441,
+    "face": 1.0,
+    "revenue": 2102.537,
+    "oi": 49.175,
+    "fin": 0.276,
+    "dep": 10.374,
+    "pbtx": 304.332,
+    "exc": -3.104,
+    "pbt": 301.228,
+    "pat": 225.145,
+    "eps": 19.68,
+    "cash": 165.904,
+    "oeq": 1380.779,
+    "equity": 1392.22,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 11.441,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-May-2026 22:00:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669009_18052026100239_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158720_18052026220239_iXBRL_WEB.html",
+    "seq": 158720
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.441,
+    "face": 1.0,
+    "revenue": 2073.915,
+    "oi": 42.805,
+    "fin": -0.867,
+    "dep": 10.925,
+    "pbtx": 350.882,
+    "exc": 0.0,
+    "pbt": 350.882,
+    "pat": 260.096,
+    "eps": 22.73,
+    "cash": 45.946,
+    "oeq": 1145.696,
+    "equity": 1157.137,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 11.441,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 20:53:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453645_27052025085338_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94554_27052025205338_iXBRL_WEB.html",
+    "seq": 94554
+   }
+  }
+ },
+ "symbol": "AJAXENGG",
+ "name": "Ajax Engineering Limited"
+}

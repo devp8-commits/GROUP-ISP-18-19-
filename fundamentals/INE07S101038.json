@@ -1,0 +1,61 @@
+{
+ "isin": "INE07S101038",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.953,
+    "face": 1.0,
+    "revenue": 283.885,
+    "oi": 2.5902,
+    "fin": 5.412,
+    "dep": 12.3586,
+    "pbtx": 7.4823,
+    "exc": -2.4886,
+    "pbt": 4.9937,
+    "pat": 3.4534,
+    "eps": 0.25,
+    "cash": 1.4011,
+    "oeq": 181.9937,
+    "equity": 195.9467,
+    "debt_nc": 6.0277,
+    "debt_c": 92.9571,
+    "debt": 98.9848,
+    "shares": 13.953,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 20:29:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675363_28052026082922_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163097_28052026202922_iXBRL_WEB.html",
+    "seq": 163097
+   },
+   "consolidated": {
+    "cap": 13.953,
+    "face": 1.0,
+    "revenue": 297.0434,
+    "oi": 2.5144,
+    "fin": 6.3968,
+    "dep": 14.3223,
+    "pbtx": 10.4987,
+    "exc": -2.5761,
+    "pbt": 7.9226,
+    "pat": 5.2921,
+    "eps": 0.33,
+    "cash": 2.3724,
+    "oeq": 190.3382,
+    "equity": 217.4199,
+    "debt_nc": 8.8934,
+    "debt_c": 101.3285,
+    "debt": 110.2219,
+    "shares": 13.953,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 21:00:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675407_28052026090243_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163132_28052026210243_iXBRL_WEB.html",
+    "seq": 163132
+   }
+  }
+ },
+ "symbol": "PAVNAIND",
+ "name": "Pavna Industries Limited"
+}

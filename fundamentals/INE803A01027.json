@@ -1,0 +1,63 @@
+{
+ "isin": "INE803A01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.78,
+    "face": 4.0,
+    "revenue": 0.0,
+    "oi": 0.4392,
+    "fin": 0.0,
+    "dep": 0.0033,
+    "pbtx": -0.1021,
+    "exc": 0.0,
+    "pbt": -0.1021,
+    "pat": -0.1021,
+    "eps": -0.03,
+    "cash": 0.119,
+    "oeq": -23.4648,
+    "equity": -7.6848,
+    "debt_nc": 0.0,
+    "debt_c": 2.7173,
+    "debt": 2.7173,
+    "shares": 3.945,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "05-Aug-2026 17:31:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1708421_05082026053135_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_182728_05082026173135_iXBRL_WEB.html",
+    "seq": 182728
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.78,
+    "face": 4.0,
+    "revenue": 0.21,
+    "oi": 0.1696,
+    "fin": 0.0,
+    "dep": 0.0026,
+    "pbtx": -0.012,
+    "exc": 0.0,
+    "pbt": -0.012,
+    "pat": -0.012,
+    "eps": 0.0,
+    "cash": 0.1463,
+    "oeq": -23.366,
+    "equity": -7.586,
+    "debt_nc": 0.1855,
+    "debt_c": 0.0,
+    "debt": 0.1855,
+    "shares": 3.945,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-May-2025 00:57:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454043_28052025125718_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94657_28052025005718_iXBRL_WEB.html",
+    "seq": 94657
+   }
+  }
+ },
+ "symbol": "ATNINTER",
+ "name": "ATN International Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE152B01027",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 29.42,
+    "face": 2.0,
+    "revenue": 1.38,
+    "oi": 19.92,
+    "fin": 0.04,
+    "dep": 0.3,
+    "pbtx": 12.88,
+    "exc": 3.57,
+    "pbt": 16.45,
+    "pat": 16.81,
+    "eps": 1.18,
+    "cash": 34.47,
+    "oeq": 888.99,
+    "equity": 918.41,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 14.71,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2025 22:34:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440653_15052025103431_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91254_15052025223431_iXBRL_WEB.html",
+    "seq": 91254
+   },
+   "consolidated": {
+    "cap": 29.42,
+    "face": 2.0,
+    "revenue": 1509.94,
+    "oi": 30.57,
+    "fin": 23.13,
+    "dep": 73.37,
+    "pbtx": 0.39,
+    "exc": 3.49,
+    "pbt": 3.88,
+    "pat": 11.95,
+    "eps": 0.93,
+    "cash": 71.02,
+    "oeq": 783.68,
+    "equity": 875.94,
+    "debt_nc": 0.0,
+    "debt_c": 19.36,
+    "debt": 19.36,
+    "shares": 14.71,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2025 22:35:02",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440654_15052025103502_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91255_15052025223502_iXBRL_WEB.html",
+    "seq": 91255
+   }
+  }
+ },
+ "symbol": "ACLGATI",
+ "name": "Allcargo Gati Limited"
+}

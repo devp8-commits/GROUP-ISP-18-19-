@@ -1,0 +1,35 @@
+{
+ "isin": "INR661I01014",
+ "years": {
+  "2025-03-31": {
+   "consolidated": {
+    "cap": 72.16,
+    "face": 10.0,
+    "revenue": 452.48,
+    "oi": 210.16,
+    "fin": 599.57,
+    "dep": 12.94,
+    "pbtx": -968.46,
+    "exc": -4.64,
+    "pbt": -973.1,
+    "pat": -973.1,
+    "eps": -134.75,
+    "cash": 51.59,
+    "oeq": -1680.3,
+    "equity": -1639.79,
+    "debt_nc": 433.18,
+    "debt_c": 3036.72,
+    "debt": 3469.9,
+    "shares": 7.216,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 13:05:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456404_29052025010535_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95504_29052025130535_iXBRL_WEB.html",
+    "seq": 95504
+   }
+  }
+ },
+ "symbol": "BGRENERGY",
+ "name": "BGR Energy Systems Limited"
+}

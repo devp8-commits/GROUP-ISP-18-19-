@@ -1,0 +1,63 @@
+{
+ "isin": "INE437B01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 7.7739,
+    "face": 10.0,
+    "revenue": 78.8615,
+    "oi": 7.8893,
+    "fin": 0.7208,
+    "dep": 2.6614,
+    "pbtx": -16.9071,
+    "exc": -7.3731,
+    "pbt": -24.2802,
+    "pat": -24.0567,
+    "eps": -30.95,
+    "cash": 2.2874,
+    "oeq": 174.9241,
+    "equity": 182.698,
+    "debt_nc": 0.0,
+    "debt_c": 19.5004,
+    "debt": 19.5004,
+    "shares": 0.7774,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 16:07:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674903_28052026040748_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162700_28052026160748_iXBRL_WEB.html",
+    "seq": 162700
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 7.7739,
+    "face": 10.0,
+    "revenue": 89.2229,
+    "oi": 15.4564,
+    "fin": 5.1283,
+    "dep": 2.5877,
+    "pbtx": -13.5826,
+    "exc": 0.0,
+    "pbt": -13.5826,
+    "pat": -13.3054,
+    "eps": -17.12,
+    "cash": 37.7273,
+    "oeq": 201.2562,
+    "equity": 209.0301,
+    "debt_nc": 0.0,
+    "debt_c": 18.4224,
+    "debt": 18.4224,
+    "shares": 0.7774,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 15:56:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448611_23052025035605_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93188_23052025155605_iXBRL_WEB.html",
+    "seq": 93188
+   }
+  }
+ },
+ "symbol": "KAKATCEM",
+ "name": "Kakatiya Cement Sugar & Industries Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INE750R01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 42.2386,
+    "face": 10.0,
+    "revenue": 462.4044,
+    "oi": 0.6759,
+    "fin": 9.4343,
+    "dep": 8.1748,
+    "pbtx": 13.1311,
+    "exc": 0.0,
+    "pbt": 13.1311,
+    "pat": 9.3463,
+    "eps": 2.21,
+    "cash": 4.1903,
+    "oeq": 154.3442,
+    "equity": 196.5828,
+    "debt_nc": 14.3226,
+    "debt_c": 94.4796,
+    "debt": 108.8022,
+    "shares": 4.2239,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 20:59:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677960_30052026085914_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165083_30052026205914_iXBRL_WEB.html",
+    "seq": 165083
+   }
+  }
+ },
+ "symbol": "AARNAV",
+ "name": "Aarnav Fashions Limited"
+}

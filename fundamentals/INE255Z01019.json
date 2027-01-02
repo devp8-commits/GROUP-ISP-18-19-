@@ -1,0 +1,63 @@
+{
+ "isin": "INE255Z01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.5565,
+    "face": 10.0,
+    "revenue": 245.5801,
+    "oi": 34.0064,
+    "fin": 12.2413,
+    "dep": 169.2269,
+    "pbtx": -21.1995,
+    "exc": 0.0,
+    "pbt": -21.1995,
+    "pat": -15.5659,
+    "eps": -7.75,
+    "cash": 321.571,
+    "oeq": 1664.4953,
+    "equity": 1685.0518,
+    "debt_nc": 118.0239,
+    "debt_c": 41.0636,
+    "debt": 159.0875,
+    "shares": 2.0556,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-Apr-2026 17:12:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1659457_27042026051254_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153155_27042026171254_iXBRL_WEB.html",
+    "seq": 153155
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 19.9679,
+    "face": 10.0,
+    "revenue": 163.9608,
+    "oi": 39.4268,
+    "fin": 13.2201,
+    "dep": 60.0761,
+    "pbtx": 62.7914,
+    "exc": 0.0,
+    "pbt": 62.7914,
+    "pat": 47.494,
+    "eps": 28.28,
+    "cash": 463.6812,
+    "oeq": 1572.8058,
+    "equity": 1592.7737,
+    "debt_nc": 49.9334,
+    "debt_c": 23.0312,
+    "debt": 72.9646,
+    "shares": 1.9968,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "09-May-2025 16:09:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1434867_09052025040957_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89960_09052025160957_iXBRL_WEB.html",
+    "seq": 89960
+   }
+  }
+ },
+ "symbol": "E2E",
+ "name": "E2E Networks Limited"
+}

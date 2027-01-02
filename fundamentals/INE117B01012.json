@@ -1,0 +1,35 @@
+{
+ "isin": "INE117B01012",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 9.15,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 0.0001,
+    "dep": 0.0006,
+    "pbtx": -0.663,
+    "exc": 0.0,
+    "pbt": -0.663,
+    "pat": -0.663,
+    "eps": -2.3,
+    "cash": 0.1019,
+    "oeq": -2.0316,
+    "equity": 7.1184,
+    "debt_nc": 4.4627,
+    "debt_c": 0.0,
+    "debt": 4.4627,
+    "shares": 0.915,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 22:31:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460849_30052025103157_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97269_30052025223158_iXBRL_WEB.html",
+    "seq": 97269
+   }
+  }
+ },
+ "symbol": "CURAA",
+ "name": "Cura Technologies Limited"
+}

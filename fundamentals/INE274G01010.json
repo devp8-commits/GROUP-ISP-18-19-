@@ -1,0 +1,55 @@
+{
+ "isin": "INE274G01010",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 121.6377,
+    "face": -0.27,
+    "revenue": 23.9086,
+    "oi": 1.1656,
+    "fin": 45.4873,
+    "dep": 0.1471,
+    "pbtx": -50.934,
+    "exc": 0.0,
+    "pbt": -50.934,
+    "pat": -49.0056,
+    "eps": -0.85,
+    "cash": 2.5241,
+    "oeq": 5686.9255,
+    "equity": 5808.5632,
+    "shares": -450.51,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "15-May-2025 17:33:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1439948_15052025053334_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_91068_15052025173335_iXBRL_WEB.html",
+    "seq": 91068
+   },
+   "consolidated": {
+    "cap": 121.6377,
+    "face": 2.0,
+    "revenue": 394.7702,
+    "oi": 92.113,
+    "fin": 64.1984,
+    "dep": 30.1367,
+    "pbtx": -13.9906,
+    "exc": 0.0,
+    "pbt": -13.9906,
+    "pat": -67.6486,
+    "eps": 0.95,
+    "cash": 265.4435,
+    "oeq": 2714.1852,
+    "equity": 2876.8176,
+    "shares": 60.8188,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "15-May-2025 17:33:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1439949_15052025053342_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_91069_15052025173342_iXBRL_WEB.html",
+    "seq": 91069
+   }
+  }
+ },
+ "symbol": "DHANI",
+ "name": "Dhani Services Limited"
+}

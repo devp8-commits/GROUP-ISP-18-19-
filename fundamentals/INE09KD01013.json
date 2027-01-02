@@ -1,0 +1,63 @@
+{
+ "isin": "INE09KD01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.463,
+    "face": 10.0,
+    "revenue": 47.2929,
+    "oi": 0.0114,
+    "fin": 1.0371,
+    "dep": 0.6098,
+    "pbtx": 3.2869,
+    "exc": 0.0,
+    "pbt": 3.2869,
+    "pat": 2.4154,
+    "eps": 2.11,
+    "cash": 1.2598,
+    "oeq": 26.5977,
+    "equity": 38.0607,
+    "debt_nc": 0.5112,
+    "debt_c": 14.2425,
+    "debt": 14.7537,
+    "shares": 1.1463,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 20:00:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672674_25052026080055_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160983_25052026200055_iXBRL_WEB.html",
+    "seq": 160983
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.463,
+    "face": 10.0,
+    "revenue": 60.5001,
+    "oi": 0.0709,
+    "fin": 0.877,
+    "dep": 0.6304,
+    "pbtx": 8.5181,
+    "exc": 0.0,
+    "pbt": 8.5181,
+    "pat": 6.2989,
+    "eps": 5.5,
+    "cash": 0.0239,
+    "oeq": 25.007,
+    "equity": 36.47,
+    "debt_nc": 0.779,
+    "debt_c": 11.0757,
+    "debt": 11.8547,
+    "shares": 1.1463,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 18:05:51",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451221_26052025060551_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93886_26052025180552_iXBRL_WEB.html",
+    "seq": 93886
+   }
+  }
+ },
+ "symbol": "ATAM",
+ "name": "Atam Valves Limited"
+}

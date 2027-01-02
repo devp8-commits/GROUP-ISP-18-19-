@@ -1,0 +1,63 @@
+{
+ "isin": "INE017W01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.6898,
+    "face": 10.0,
+    "revenue": 192.2514,
+    "oi": 2.0497,
+    "fin": 0.4944,
+    "dep": 2.9098,
+    "pbtx": 6.5468,
+    "exc": 0.0,
+    "pbt": 6.5468,
+    "pat": 4.6108,
+    "eps": 3.37,
+    "cash": 0.0717,
+    "oeq": 110.588,
+    "equity": 124.2778,
+    "debt_nc": 0.0,
+    "debt_c": 6.5992,
+    "debt": 6.5992,
+    "shares": 1.369,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 13:20:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671196_22052026012008_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160082_22052026132008_iXBRL_WEB.html",
+    "seq": 160082
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.6898,
+    "face": 10.0,
+    "revenue": 178.4201,
+    "oi": 2.7042,
+    "fin": 0.6362,
+    "dep": 2.7514,
+    "pbtx": 6.281,
+    "exc": 0.0,
+    "pbt": 6.281,
+    "pat": 4.1197,
+    "eps": 3.01,
+    "cash": 2.3719,
+    "oeq": 106.5228,
+    "equity": 120.2126,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.369,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 10:25:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448171_23052025102500_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93077_23052025102500_iXBRL_WEB.html",
+    "seq": 93077
+   }
+  }
+ },
+ "symbol": "SMLT",
+ "name": "Sarthak Metals Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE098F01031",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 2.8911,
+    "face": 1.0,
+    "revenue": 502.5527,
+    "oi": 17.5739,
+    "fin": 0.195,
+    "dep": 6.319,
+    "pbtx": 86.7445,
+    "exc": -8.8567,
+    "pbt": 77.8878,
+    "pat": 57.9178,
+    "eps": 20.03,
+    "cash": 11.2723,
+    "oeq": 367.3415,
+    "equity": 370.2326,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.8911,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 20:10:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665094_08052026081040_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156407_08052026201040_iXBRL_WEB.html",
+    "seq": 156407
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 2.8911,
+    "face": 1.0,
+    "revenue": 451.8163,
+    "oi": 17.6787,
+    "fin": 0.2192,
+    "dep": 6.5261,
+    "pbtx": 69.134,
+    "exc": 0.0,
+    "pbt": 69.134,
+    "pat": 50.8347,
+    "eps": 17.58,
+    "cash": 10.1552,
+    "oeq": 323.7235,
+    "equity": 326.6146,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.8911,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2025 20:12:46",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1440378_15052025081245_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91169_15052025201246_iXBRL_WEB.html",
+    "seq": 91169
+   }
+  }
+ },
+ "symbol": "AMRUTANJAN",
+ "name": "Amrutanjan Health Care Limited"
+}

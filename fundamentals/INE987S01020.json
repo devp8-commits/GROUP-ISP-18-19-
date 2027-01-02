@@ -1,0 +1,35 @@
+{
+ "isin": "INE987S01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 33.878,
+    "face": 5.0,
+    "revenue": 3106.971,
+    "oi": 21.411,
+    "fin": 44.04,
+    "dep": 21.94,
+    "pbtx": 147.553,
+    "exc": -1.638,
+    "pbt": 145.915,
+    "pat": 110.126,
+    "eps": 18.38,
+    "cash": 72.116,
+    "oeq": 774.223,
+    "equity": 808.101,
+    "debt_nc": 25.986,
+    "debt_c": 290.225,
+    "debt": 316.211,
+    "shares": 6.7756,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 19:55:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672665_25052026075514_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160974_25052026195514_iXBRL_WEB.html",
+    "seq": 160974
+   }
+  }
+ },
+ "symbol": "KSHINTL",
+ "name": "KSH International Limited"
+}

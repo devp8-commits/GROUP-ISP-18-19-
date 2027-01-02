@@ -1,0 +1,80 @@
+{
+ "isin": "INE210A01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.9564,
+    "face": 10.0,
+    "revenue": 1.5393,
+    "oi": 151.1786,
+    "fin": 0.1019,
+    "dep": 0.0016,
+    "pbtx": 1.3075,
+    "exc": 0.0,
+    "pbt": 1.3075,
+    "pat": -1.2541,
+    "eps": -1.14,
+    "cash": 0.2689,
+    "oeq": -226.8625,
+    "equity": -215.9061,
+    "shares": 1.0956,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 19:51:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1673463_26052026075155_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_161528_26052026195155_iXBRL_WEB.html",
+    "seq": 161528
+   },
+   "consolidated": {
+    "cap": 10.9564,
+    "face": 10.0,
+    "revenue": 1.5393,
+    "oi": 151.1786,
+    "fin": 0.1019,
+    "dep": 0.0016,
+    "pbtx": 1.3075,
+    "exc": 0.0,
+    "pbt": 1.3075,
+    "pat": -1.2577,
+    "eps": -1.15,
+    "cash": 0.2689,
+    "oeq": -232.2444,
+    "equity": -221.288,
+    "shares": 1.0956,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 19:53:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1673467_26052026075310_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_161532_26052026195310_iXBRL_WEB.html",
+    "seq": 161532
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.9564,
+    "face": 10.0,
+    "revenue": 2.8549,
+    "oi": 44.692,
+    "fin": 1.2897,
+    "dep": 0.0016,
+    "pbtx": -229.8696,
+    "exc": 0.0,
+    "pbt": -229.8696,
+    "pat": -181.3898,
+    "eps": -165.56,
+    "cash": 0.0966,
+    "oeq": -233.0897,
+    "equity": -222.1333,
+    "shares": 1.0956,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-May-2025 20:54:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1455526_28052025085413_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_95215_28052025205413_iXBRL_WEB.html",
+    "seq": 95215
+   }
+  }
+ },
+ "symbol": "WILLAMAGOR",
+ "name": "Williamson Magor & Company Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INE024F01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.4402,
+    "face": 10.0,
+    "revenue": 651.9399,
+    "oi": 26.0462,
+    "fin": 0.4728,
+    "dep": 4.0228,
+    "pbtx": 211.9691,
+    "exc": 0.0,
+    "pbt": 211.9691,
+    "pat": 158.161,
+    "eps": 138.25,
+    "cash": 21.4831,
+    "oeq": 479.4058,
+    "equity": 490.846,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.144,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2026 18:09:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663745_05052026060916_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155622_05052026180916_iXBRL_WEB.html",
+    "seq": 155622
+   }
+  }
+ },
+ "symbol": "SHILCTECH",
+ "name": "Shilchar Technologies Limited"
+}

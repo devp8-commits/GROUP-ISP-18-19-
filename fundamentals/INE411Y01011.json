@@ -1,0 +1,35 @@
+{
+ "isin": "INE411Y01011",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 162.7361,
+    "face": 10.0,
+    "revenue": 2.6993,
+    "oi": 0.1919,
+    "fin": 0.0,
+    "dep": 0.3199,
+    "pbtx": -1.6579,
+    "exc": -19.6484,
+    "pbt": -21.3063,
+    "pat": -21.1346,
+    "eps": -3.36,
+    "cash": 0.4527,
+    "oeq": 30.869,
+    "equity": 193.6051,
+    "debt_nc": 0.0,
+    "debt_c": 3.8354,
+    "debt": 3.8354,
+    "shares": 16.2736,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2025 21:33:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1461875_31052025093350_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97535_31052025213350_iXBRL_WEB.html",
+    "seq": 97535
+   }
+  }
+ },
+ "symbol": "DIL",
+ "name": "Debock Industries Limited"
+}

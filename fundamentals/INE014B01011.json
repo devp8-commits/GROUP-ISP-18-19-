@@ -1,0 +1,63 @@
+{
+ "isin": "INE014B01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.9637,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0001,
+    "fin": 0.0,
+    "dep": 0.0367,
+    "pbtx": -0.4247,
+    "exc": 0.0,
+    "pbt": -0.4247,
+    "pat": -0.4247,
+    "eps": -0.22,
+    "cash": 0.0,
+    "oeq": -37.6365,
+    "equity": -18.6728,
+    "debt_nc": 12.926,
+    "debt_c": 0.0,
+    "debt": 12.926,
+    "shares": 1.8964,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 17:02:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673998_27052026050244_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161966_27052026170244_iXBRL_WEB.html",
+    "seq": 161966
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 18.9637,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0001,
+    "fin": 0.0,
+    "dep": 0.024,
+    "pbtx": -0.3874,
+    "exc": 0.0,
+    "pbt": -0.3874,
+    "pat": -0.3874,
+    "eps": -0.2,
+    "cash": 0.0001,
+    "oeq": -37.2119,
+    "equity": -18.2482,
+    "debt_nc": 12.5695,
+    "debt_c": 0.0,
+    "debt": 12.5695,
+    "shares": 1.8964,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 17:35:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451139_26052025053527_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93861_26052025173527_iXBRL_WEB.html",
+    "seq": 93861
+   }
+  }
+ },
+ "symbol": "TECILCHEM",
+ "name": "TECIL Chemicals and Hydro Power Limited"
+}

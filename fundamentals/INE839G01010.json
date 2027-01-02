@@ -1,0 +1,63 @@
+{
+ "isin": "INE839G01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 8.8816,
+    "face": 10.0,
+    "revenue": 1043.7085,
+    "oi": 1.6245,
+    "fin": 0.3638,
+    "dep": 5.3045,
+    "pbtx": 11.4233,
+    "exc": 0.0,
+    "pbt": 11.4233,
+    "pat": 8.3001,
+    "eps": 9.35,
+    "cash": 14.0279,
+    "oeq": 204.5121,
+    "equity": 213.3937,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.8882,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 14:53:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672981_26052026025345_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161201_26052026145345_iXBRL_WEB.html",
+    "seq": 161201
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 8.8816,
+    "face": 10.0,
+    "revenue": 865.542,
+    "oi": 1.9509,
+    "fin": 0.2323,
+    "dep": 5.6708,
+    "pbtx": 1.3406,
+    "exc": 0.0,
+    "pbt": 1.3406,
+    "pat": 1.02,
+    "eps": 1.15,
+    "cash": 25.2853,
+    "oeq": 197.1999,
+    "equity": 206.0815,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 0.8882,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 13:49:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1450824_26052025014932_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93761_26052025134932_iXBRL_WEB.html",
+    "seq": 93761
+   }
+  }
+ },
+ "symbol": "JOCIL",
+ "name": "Jocil Limited"
+}

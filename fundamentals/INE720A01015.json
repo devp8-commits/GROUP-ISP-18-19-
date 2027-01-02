@@ -1,0 +1,63 @@
+{
+ "isin": "INE720A01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 59.1868,
+    "face": 10.0,
+    "revenue": 591.3867,
+    "oi": 9.1117,
+    "fin": 0.7401,
+    "dep": 8.5069,
+    "pbtx": 97.028,
+    "exc": -0.2582,
+    "pbt": 96.7698,
+    "pat": 72.49,
+    "eps": 12.32,
+    "cash": 10.2728,
+    "oeq": 313.0685,
+    "equity": 372.2553,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 5.9187,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2026 18:19:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663760_05052026061913_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155628_05052026181913_iXBRL_WEB.html",
+    "seq": 155628
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 59.1868,
+    "face": 10.0,
+    "revenue": 577.3394,
+    "oi": 11.4883,
+    "fin": 1.1031,
+    "dep": 8.4073,
+    "pbtx": 82.2078,
+    "exc": 0.0,
+    "pbt": 82.2078,
+    "pat": 65.8178,
+    "eps": 11.18,
+    "cash": 13.7153,
+    "oeq": 246.9682,
+    "equity": 306.155,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 5.9187,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 16:23:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454622_28052025042304_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94858_28052025162304_iXBRL_WEB.html",
+    "seq": 94858
+   }
+  }
+ },
+ "symbol": "KOTHARIPET",
+ "name": "Kothari Petrochemicals Limited"
+}

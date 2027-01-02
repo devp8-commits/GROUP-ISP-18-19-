@@ -1,0 +1,63 @@
+{
+ "isin": "INE974Z01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.3533,
+    "face": 10.0,
+    "revenue": 25.7434,
+    "oi": 2.5647,
+    "fin": 0.0037,
+    "dep": 0.5533,
+    "pbtx": 1.2668,
+    "exc": 0.0,
+    "pbt": 1.2668,
+    "pat": 0.9015,
+    "eps": 0.68,
+    "cash": 0.5257,
+    "oeq": 58.8069,
+    "equity": 72.1602,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.3353,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:35:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676910_29052026093534_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164269_29052026213535_iXBRL_WEB.html",
+    "seq": 164269
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 13.3533,
+    "face": 10.0,
+    "revenue": 77.0635,
+    "oi": 3.1986,
+    "fin": 0.1421,
+    "dep": 0.5417,
+    "pbtx": 6.3977,
+    "exc": 0.0,
+    "pbt": 6.3977,
+    "pat": 4.7539,
+    "eps": 3.56,
+    "cash": 0.0723,
+    "oeq": 58.2688,
+    "equity": 71.6221,
+    "debt_nc": 0.3448,
+    "debt_c": 0.0,
+    "debt": 0.3448,
+    "shares": 1.3353,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 20:04:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460245_30052025080406_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97047_30052025200406_iXBRL_WEB.html",
+    "seq": 97047
+   }
+  }
+ },
+ "symbol": "PRITI",
+ "name": "Priti International Limited"
+}

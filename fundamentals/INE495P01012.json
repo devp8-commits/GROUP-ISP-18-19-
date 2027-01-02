@@ -1,0 +1,61 @@
+{
+ "isin": "INE495P01012",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 61.347,
+    "face": 10.0,
+    "revenue": 1741.905,
+    "oi": 24.157,
+    "fin": 12.786,
+    "dep": 71.239,
+    "pbtx": 161.739,
+    "exc": 0.0,
+    "pbt": 161.739,
+    "pat": 121.029,
+    "eps": 20.1,
+    "cash": 22.253,
+    "oeq": 1030.56,
+    "equity": 1091.907,
+    "debt_nc": 60.87,
+    "debt_c": 70.452,
+    "debt": 131.322,
+    "shares": 6.1347,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 17:57:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457095_29052025055743_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95804_29052025175744_iXBRL_WEB.html",
+    "seq": 95804
+   },
+   "consolidated": {
+    "cap": 61.347,
+    "face": 10.0,
+    "revenue": 1873.878,
+    "oi": 28.978,
+    "fin": 12.877,
+    "dep": 75.872,
+    "pbtx": 191.682,
+    "exc": 0.0,
+    "pbt": 191.682,
+    "pat": 143.233,
+    "eps": 23.79,
+    "cash": 86.159,
+    "oeq": 1104.433,
+    "equity": 1165.78,
+    "debt_nc": 60.87,
+    "debt_c": 70.452,
+    "debt": 131.322,
+    "shares": 6.1347,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 18:00:00",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457106_29052025060000_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95808_29052025180000_iXBRL_WEB.html",
+    "seq": 95808
+   }
+  }
+ },
+ "symbol": "BECTORFOOD",
+ "name": "Mrs. Bectors Food Specialities Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE562B01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 33.1356,
+    "face": 10.0,
+    "revenue": 544.6774,
+    "oi": 4.2662,
+    "fin": 14.495,
+    "dep": 23.3412,
+    "pbtx": 3.9253,
+    "exc": -2.0086,
+    "pbt": 1.9167,
+    "pat": 1.1359,
+    "eps": 0.34,
+    "cash": 6.9599,
+    "oeq": 229.8007,
+    "equity": 262.9363,
+    "debt_nc": 240.1172,
+    "debt_c": 90.7938,
+    "debt": 330.911,
+    "shares": 3.3136,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 20:18:46",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670227_20052026081846_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159414_20052026201846_iXBRL_WEB.html",
+    "seq": 159414
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 33.1356,
+    "face": 10.0,
+    "revenue": 641.8168,
+    "oi": 11.7519,
+    "fin": 15.9712,
+    "dep": 23.456,
+    "pbtx": 11.0757,
+    "exc": 0.0,
+    "pbt": 11.0757,
+    "pat": 8.091,
+    "eps": 2.44,
+    "cash": 1.3328,
+    "oeq": 231.0075,
+    "equity": 264.1431,
+    "debt_nc": 272.2017,
+    "debt_c": 26.9198,
+    "debt": 299.1215,
+    "shares": 3.3136,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 14:26:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458921_30052025022647_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96479_30052025142647_iXBRL_WEB.html",
+    "seq": 96479
+   }
+  }
+ },
+ "symbol": "RAJSREESUG",
+ "name": "Rajshree Sugars & Chemicals Limited"
+}

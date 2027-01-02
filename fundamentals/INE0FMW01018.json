@@ -1,0 +1,87 @@
+{
+ "isin": "INE0FMW01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 19.3374,
+    "face": 10.0,
+    "revenue": 152.2973,
+    "oi": 0.3547,
+    "fin": 7.8903,
+    "dep": 3.5097,
+    "exc": 0.0,
+    "pbt": 9.4522,
+    "eps": 3.56,
+    "cash": 0.1096,
+    "shares": 1.9337,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 18:45:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1677729_30052026064540_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_164916_30052026184540_iXBRL_WEB.html",
+    "seq": 164916
+   },
+   "consolidated": {
+    "cap": 19.3374,
+    "face": 10.0,
+    "revenue": 172.8765,
+    "oi": 1.0531,
+    "fin": 6.5516,
+    "dep": 3.9393,
+    "exc": 0.0,
+    "pbt": 16.4399,
+    "eps": 5.4,
+    "cash": 1.1954,
+    "shares": 1.9337,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 18:48:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1677740_30052026064854_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_164924_30052026184854_iXBRL_WEB.html",
+    "seq": 164924
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.85,
+    "face": 10.0,
+    "revenue": 144.8673,
+    "oi": 0.4558,
+    "fin": 5.9553,
+    "dep": 3.3982,
+    "exc": 0.0,
+    "pbt": 14.4218,
+    "eps": 5.84,
+    "cash": 0.3868,
+    "shares": 1.785,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 15:49:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1459101_30052025034939_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_96560_30052025154940_iXBRL_WEB.html",
+    "seq": 96560
+   },
+   "consolidated": {
+    "cap": 17.85,
+    "face": 10.0,
+    "revenue": 156.0141,
+    "oi": 1.7157,
+    "fin": 4.6358,
+    "dep": 3.8254,
+    "exc": 0.0,
+    "pbt": 18.6621,
+    "eps": 6.77,
+    "cash": 1.0651,
+    "shares": 1.785,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 15:54:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1459114_30052025035420_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_96566_30052025155420_iXBRL_WEB.html",
+    "seq": 96566
+   }
+  }
+ },
+ "symbol": "QMSMEDI",
+ "name": "Qms Medical Allied Services Limited"
+}

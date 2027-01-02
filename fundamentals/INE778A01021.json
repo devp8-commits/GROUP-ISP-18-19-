@@ -1,0 +1,63 @@
+{
+ "isin": "INE778A01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.326,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0034,
+    "fin": 0.293,
+    "dep": 0.0422,
+    "pbtx": -0.6215,
+    "exc": 0.0,
+    "pbt": -0.6215,
+    "pat": -0.6215,
+    "eps": -0.44,
+    "cash": 0.0449,
+    "oeq": -4.0321,
+    "equity": 10.2939,
+    "debt_nc": 0.0,
+    "debt_c": 70.633,
+    "debt": 70.633,
+    "shares": 1.4326,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-Apr-2026 17:12:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1657823_23042026051222_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_152357_23042026171222_iXBRL_WEB.html",
+    "seq": 152357
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.326,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0003,
+    "fin": 0.1597,
+    "dep": 0.0433,
+    "pbtx": -0.7701,
+    "exc": 0.0,
+    "pbt": -0.7701,
+    "pat": -0.827,
+    "eps": -0.58,
+    "cash": 4.0146,
+    "oeq": -3.4057,
+    "equity": 10.9203,
+    "debt_nc": 0.0,
+    "debt_c": 70.1054,
+    "debt": 70.1054,
+    "shares": 1.4326,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 16:31:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459233_30052025043135_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96621_30052025163135_iXBRL_WEB.html",
+    "seq": 96621
+   }
+  }
+ },
+ "symbol": "TECHIN",
+ "name": "Techindia Nirman Limited"
+}

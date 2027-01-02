@@ -1,0 +1,63 @@
+{
+ "isin": "INE657B01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.0609,
+    "face": 2.0,
+    "revenue": 0.175,
+    "oi": 0.0728,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": -0.2812,
+    "exc": 0.0,
+    "pbt": -0.2812,
+    "pat": -0.2812,
+    "eps": -0.05,
+    "cash": 0.0211,
+    "oeq": -11.7486,
+    "equity": -0.6877,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 5.5305,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-Jun-2026 14:49:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1682248_17062026024916_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167466_17062026144916_iXBRL_WEB.html",
+    "seq": 167466
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.0609,
+    "face": 2.0,
+    "revenue": 0.06,
+    "oi": 0.0301,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": -0.1148,
+    "exc": -2.4905,
+    "pbt": -2.6053,
+    "pat": -2.6053,
+    "eps": -0.47,
+    "cash": 0.029,
+    "oeq": -11.7542,
+    "equity": -0.6933,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 5.5305,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 23:33:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455980_28052025113344_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95368_28052025233344_iXBRL_WEB.html",
+    "seq": 95368
+   }
+  }
+ },
+ "symbol": "BLUECHIP",
+ "name": "Blue Chip India Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INE249C01011",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 88.26,
+    "face": 10.0,
+    "revenue": 424.49,
+    "oi": 29.51,
+    "fin": 6.01,
+    "dep": 3.24,
+    "pbtx": 37.64,
+    "exc": 1.24,
+    "pbt": 38.88,
+    "pat": 38.88,
+    "eps": 12.96,
+    "cash": 0.27,
+    "oeq": 524.38,
+    "equity": 612.64,
+    "debt_nc": 0.0,
+    "debt_c": 78.96,
+    "debt": 78.96,
+    "shares": 8.826,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 22:00:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455750_28052025100041_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95300_28052025220041_iXBRL_WEB.html",
+    "seq": 95300
+   }
+  }
+ },
+ "symbol": "FEDDERELEC",
+ "name": "Fedders Electric and Engineering Limited"
+}

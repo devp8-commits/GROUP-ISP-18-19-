@@ -1,0 +1,63 @@
+{
+ "isin": "INE882A01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 41.508,
+    "face": 10.0,
+    "revenue": 980.8661,
+    "oi": 23.3751,
+    "fin": 37.4986,
+    "dep": 32.6824,
+    "pbtx": 1.6044,
+    "exc": -0.5983,
+    "pbt": 1.0061,
+    "pat": 3.2614,
+    "eps": 0.79,
+    "cash": 1.0313,
+    "oeq": 69.2278,
+    "equity": 110.7358,
+    "debt_nc": 102.497,
+    "debt_c": 238.8291,
+    "debt": 341.3261,
+    "shares": 4.1508,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2026 18:10:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664517_07052026061020_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156045_07052026181020_iXBRL_WEB.html",
+    "seq": 156045
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 41.51,
+    "face": 10.0,
+    "revenue": 1047.03,
+    "oi": 22.57,
+    "fin": 36.68,
+    "dep": 34.17,
+    "pbtx": -25.63,
+    "exc": 0.0,
+    "pbt": -25.63,
+    "pat": -24.2,
+    "eps": -5.83,
+    "cash": 0.22,
+    "oeq": 67.38,
+    "equity": 108.89,
+    "debt_nc": 146.89,
+    "debt_c": 268.64,
+    "debt": 415.53,
+    "shares": 4.151,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2025 18:32:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1434156_08052025063207_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89787_08052025183207_iXBRL_WEB.html",
+    "seq": 89787
+   }
+  }
+ },
+ "symbol": "MARALOVER",
+ "name": "Maral Overseas Limited"
+}

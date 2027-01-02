@@ -1,0 +1,63 @@
+{
+ "isin": "INE198H01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 28.4543,
+    "face": 10.0,
+    "revenue": 472.269,
+    "oi": 6.0971,
+    "fin": 5.0018,
+    "dep": 2.853,
+    "pbtx": 5.4142,
+    "exc": 0.0,
+    "pbt": 5.4142,
+    "pat": 3.9676,
+    "eps": 1.39,
+    "cash": 1.3986,
+    "oeq": 121.9689,
+    "equity": 150.4232,
+    "debt_nc": 0.974,
+    "debt_c": 48.9876,
+    "debt": 49.9616,
+    "shares": 2.8454,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 22:46:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678100_30052026104630_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165202_30052026224630_iXBRL_WEB.html",
+    "seq": 165202
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 28.0543,
+    "face": 10.0,
+    "revenue": 473.9433,
+    "oi": 9.8124,
+    "fin": 4.017,
+    "dep": 1.9449,
+    "pbtx": 6.1019,
+    "exc": 0.0,
+    "pbt": 6.1019,
+    "pat": 4.0239,
+    "eps": 3.27,
+    "cash": 1.4733,
+    "oeq": 110.4261,
+    "equity": 138.4804,
+    "debt_nc": 1.9866,
+    "debt_c": 32.8694,
+    "debt": 34.856,
+    "shares": 2.8054,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2025 15:08:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1461596_31052025030810_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97475_31052025150810_iXBRL_WEB.html",
+    "seq": 97475
+   }
+  }
+ },
+ "symbol": "AAREYDRUGS",
+ "name": "Aarey Drugs & Pharmaceuticals Limited"
+}

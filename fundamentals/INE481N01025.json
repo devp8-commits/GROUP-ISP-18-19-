@@ -1,0 +1,57 @@
+{
+ "isin": "INE481N01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.866,
+    "face": 2.0,
+    "revenue": 1914.589,
+    "oi": 8.133,
+    "fin": 792.322,
+    "dep": 18.902,
+    "pbtx": 707.754,
+    "exc": 0.0,
+    "pbt": 707.754,
+    "pat": 540.383,
+    "eps": 52.35,
+    "cash": 448.702,
+    "oeq": 4335.673,
+    "equity": 4356.539,
+    "shares": 10.433,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 21:35:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1664261_06052026093512_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_155917_06052026213512_iXBRL_WEB.html",
+    "seq": 155917
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 18.011,
+    "face": 2.0,
+    "revenue": 1529.947,
+    "oi": 9.256,
+    "fin": 715.27,
+    "dep": 15.53,
+    "pbtx": 501.588,
+    "exc": 0.0,
+    "pbt": 501.588,
+    "pat": 382.068,
+    "eps": 42.83,
+    "cash": 599.128,
+    "oeq": 2503.271,
+    "equity": 2521.282,
+    "shares": 9.0055,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "09-May-2025 14:14:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1434697_09052025021458_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_89936_09052025141458_iXBRL_WEB.html",
+    "seq": 89936
+   }
+  }
+ },
+ "symbol": "HOMEFIRST",
+ "name": "Home First Finance Company India Limited"
+}

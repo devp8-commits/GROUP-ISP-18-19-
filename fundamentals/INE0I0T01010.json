@@ -1,0 +1,61 @@
+{
+ "isin": "INE0I0T01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 31.8331,
+    "face": 10.0,
+    "revenue": 834.8121,
+    "oi": 3.5193,
+    "fin": 32.8352,
+    "dep": 26.3182,
+    "pbtx": 25.6076,
+    "exc": 0.0,
+    "pbt": 25.6076,
+    "pat": 15.787,
+    "eps": 5.25,
+    "cash": 0.566,
+    "oeq": 381.4943,
+    "equity": 413.3274,
+    "debt_nc": 118.0896,
+    "debt_c": 149.5708,
+    "debt": 267.6604,
+    "shares": 3.1833,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Aug-2026 15:46:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1719080_29082026034907_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_190529_29082026154908_iXBRL_WEB.html",
+    "seq": 190529
+   },
+   "consolidated": {
+    "cap": 31.8331,
+    "face": 10.0,
+    "revenue": 823.6046,
+    "oi": 2.389,
+    "fin": 33.4657,
+    "dep": 27.9109,
+    "pbtx": 24.5102,
+    "exc": 0.0,
+    "pbt": 24.5102,
+    "pat": 15.0253,
+    "eps": 5.0,
+    "cash": 0.0,
+    "oeq": 380.3902,
+    "equity": 412.3691,
+    "debt_nc": 123.4376,
+    "debt_c": 153.0949,
+    "debt": 276.5325,
+    "shares": 3.1833,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "11-Oct-2026 16:32:52",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1735754_11102026043249_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_200449_11102026163251_iXBRL_WEB.html",
+    "seq": 200449
+   }
+  }
+ },
+ "symbol": "VOEPL",
+ "name": "Virtuoso Optoelectronics Limited"
+}

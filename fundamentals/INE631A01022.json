@@ -1,0 +1,63 @@
+{
+ "isin": "INE631A01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 7.67,
+    "face": 1.0,
+    "revenue": 518.72,
+    "oi": 19.63,
+    "fin": 0.0,
+    "dep": 16.06,
+    "pbtx": 107.48,
+    "exc": -4.78,
+    "pbt": 102.7,
+    "pat": 76.66,
+    "eps": 9.99,
+    "cash": 1.33,
+    "oeq": 432.39,
+    "equity": 440.06,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 7.67,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2026 15:33:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663611_05052026033316_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155563_05052026153316_iXBRL_WEB.html",
+    "seq": 155563
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 7.67,
+    "face": 1.0,
+    "revenue": 604.62,
+    "oi": 14.66,
+    "fin": 0.0,
+    "dep": 13.3,
+    "pbtx": 130.09,
+    "exc": 0.0,
+    "pbt": 130.09,
+    "pat": 96.03,
+    "eps": 12.52,
+    "cash": 15.0,
+    "oeq": 395.32,
+    "equity": 402.99,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 7.67,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-Apr-2025 17:12:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1423988_24042025051227_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_86558_24042025171227_iXBRL_WEB.html",
+    "seq": 86558
+   }
+  }
+ },
+ "symbol": "SHANTIGEAR",
+ "name": "Shanthi Gears Limited"
+}

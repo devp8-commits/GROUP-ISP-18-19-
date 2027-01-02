@@ -1,0 +1,63 @@
+{
+ "isin": "INE747K01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 19.5,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 1.3975,
+    "fin": 1.005,
+    "dep": 0.4012,
+    "pbtx": -0.7541,
+    "exc": 0.0,
+    "pbt": -0.7541,
+    "pat": -1.8465,
+    "eps": -0.95,
+    "cash": 0.0753,
+    "oeq": -21.3621,
+    "equity": -1.8621,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.95,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 22:04:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674551_27052026100414_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162405_27052026220414_iXBRL_WEB.html",
+    "seq": 162405
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 19.5,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 1.2147,
+    "fin": 1.3026,
+    "dep": 0.7325,
+    "pbtx": -10.9433,
+    "exc": 27.2692,
+    "pbt": 16.3259,
+    "pat": 16.1501,
+    "eps": 8.28,
+    "cash": 0.1472,
+    "oeq": -18.8639,
+    "equity": 0.6361,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.95,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 21:44:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458151_29052025094439_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96178_29052025214439_iXBRL_WEB.html",
+    "seq": 96178
+   }
+  }
+ },
+ "symbol": "TARAPUR",
+ "name": "Tarapur Transformers Limited"
+}

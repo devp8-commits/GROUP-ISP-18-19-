@@ -1,0 +1,35 @@
+{
+ "isin": "INE25E901019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 26.67,
+    "face": 10.0,
+    "revenue": 449.1649,
+    "oi": 2.6123,
+    "fin": 7.4634,
+    "dep": 0.7574,
+    "pbtx": 51.5033,
+    "exc": 0.0,
+    "pbt": 51.5033,
+    "pat": 40.0206,
+    "eps": 15.53,
+    "cash": 2.9868,
+    "oeq": 110.2704,
+    "equity": 136.9404,
+    "debt_nc": 2.4998,
+    "debt_c": 45.1683,
+    "debt": 47.6681,
+    "shares": 2.667,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 20:51:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669601_19052026085116_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159041_19052026205116_iXBRL_WEB.html",
+    "seq": 159041
+   }
+  }
+ },
+ "symbol": "OMPOWER",
+ "name": "Om Power Transmission Limited"
+}

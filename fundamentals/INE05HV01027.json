@@ -1,0 +1,35 @@
+{
+ "isin": "INE05HV01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 142.8,
+    "face": 2.0,
+    "revenue": 2316.53,
+    "oi": 80.92,
+    "fin": 0.08,
+    "dep": 34.76,
+    "pbtx": 823.64,
+    "exc": 0.0,
+    "pbt": 823.64,
+    "pat": 613.18,
+    "eps": 8.59,
+    "cash": 459.1,
+    "oeq": 2140.44,
+    "equity": 2283.24,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 71.4,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "26-Jul-2026 11:18:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1701665_26072026111855_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_178343_26072026111855_iXBRL_WEB.html",
+    "seq": 178343
+   }
+  }
+ },
+ "symbol": "CMPDI",
+ "name": "Central Mine Planning & Design Institute Limited"
+}

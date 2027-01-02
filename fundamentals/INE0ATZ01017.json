@@ -1,0 +1,63 @@
+{
+ "isin": "INE0ATZ01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 37.104,
+    "face": 10.0,
+    "revenue": 101.22,
+    "oi": 5.194,
+    "fin": 0.114,
+    "dep": 2.048,
+    "pbtx": 37.303,
+    "exc": 0.0,
+    "pbt": 37.303,
+    "pat": 27.66,
+    "eps": 7.51,
+    "cash": 2.746,
+    "oeq": 79.023,
+    "equity": 116.127,
+    "debt_nc": 1.004,
+    "debt_c": 0.603,
+    "debt": 1.607,
+    "shares": 3.7104,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "13-Aug-2026 16:10:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1713451_13082026041021_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_186452_13082026161021_iXBRL_WEB.html",
+    "seq": 186452
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 37.104,
+    "face": 10.0,
+    "revenue": 100.1939,
+    "oi": 2.526,
+    "fin": 0.0,
+    "dep": 1.382,
+    "pbtx": 34.2708,
+    "exc": 0.0,
+    "pbt": 34.2708,
+    "pat": 25.3081,
+    "eps": 6.91,
+    "cash": 3.0355,
+    "oeq": 53.0009,
+    "equity": 90.1049,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.7104,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 17:44:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447225_22052025054428_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92838_22052025174428_iXBRL_WEB.html",
+    "seq": 92838
+   }
+  }
+ },
+ "symbol": "KRONOX",
+ "name": "Kronox Lab Sciences Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE293A01013",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 165.89,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 14.4,
+    "fin": 0.67,
+    "dep": 29.65,
+    "pbtx": -26.06,
+    "exc": 0.0,
+    "pbt": -26.06,
+    "pat": -26.06,
+    "eps": -1.57,
+    "cash": 227.5,
+    "oeq": -6279.42,
+    "equity": -6113.53,
+    "debt_nc": 0.0,
+    "debt_c": 7027.02,
+    "debt": 7027.02,
+    "shares": 16.589,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-Jun-2025 19:15:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1462361_02062025071534_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97628_02062025191534_iXBRL_WEB.html",
+    "seq": 97628
+   },
+   "consolidated": {
+    "cap": 165.89,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 14.4,
+    "fin": 0.67,
+    "dep": 29.65,
+    "pbtx": -26.07,
+    "exc": 0.0,
+    "pbt": -26.07,
+    "pat": -26.07,
+    "eps": -1.56,
+    "cash": 228.82,
+    "oeq": -10482.47,
+    "equity": -10316.58,
+    "debt_nc": 0.0,
+    "debt_c": 10845.78,
+    "debt": 10845.78,
+    "shares": 16.589,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-Jun-2025 19:26:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1462375_02062025072659_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97634_02062025192659_iXBRL_WEB.html",
+    "seq": 97634
+   }
+  }
+ },
+ "symbol": "ROLTA",
+ "name": "Rolta India Limited"
+}

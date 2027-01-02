@@ -1,0 +1,35 @@
+{
+ "isin": "INE361K01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 332.4,
+    "face": 10.0,
+    "revenue": 29.8632,
+    "oi": 0.0114,
+    "fin": 0.0415,
+    "dep": 0.4024,
+    "pbtx": 4.1383,
+    "exc": 0.0,
+    "pbt": 4.1383,
+    "pat": 2.9683,
+    "eps": 0.09,
+    "cash": 0.6562,
+    "oeq": -17.438,
+    "equity": 314.962,
+    "debt_nc": 10.2535,
+    "debt_c": 0.0,
+    "debt": 10.2535,
+    "shares": 33.24,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "01-Jun-2026 19:23:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678579_01062026072319_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165427_01062026192320_iXBRL_WEB.html",
+    "seq": 165427
+   }
+  }
+ },
+ "symbol": "GRADIENTE",
+ "name": "Gradiente Infotainment Limited"
+}

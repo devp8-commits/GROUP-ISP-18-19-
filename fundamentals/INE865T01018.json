@@ -1,0 +1,63 @@
+{
+ "isin": "INE865T01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 9.5,
+    "face": 1.0,
+    "revenue": 807.88,
+    "oi": 21.48,
+    "fin": 3.35,
+    "dep": 15.41,
+    "pbtx": 126.25,
+    "exc": 0.0,
+    "pbt": 126.25,
+    "pat": 93.59,
+    "eps": 9.86,
+    "cash": 22.79,
+    "oeq": 659.98,
+    "equity": 669.48,
+    "debt_nc": 17.52,
+    "debt_c": 5.33,
+    "debt": 22.85,
+    "shares": 9.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 19:52:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671666_22052026075222_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160337_22052026195222_iXBRL_WEB.html",
+    "seq": 160337
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 9.5,
+    "face": 1.0,
+    "revenue": 809.08,
+    "oi": 20.92,
+    "fin": 3.21,
+    "dep": 13.1,
+    "pbtx": 128.72,
+    "exc": 0.0,
+    "pbt": 128.72,
+    "pat": 95.76,
+    "eps": 10.09,
+    "cash": 35.42,
+    "oeq": 573.38,
+    "equity": 582.88,
+    "debt_nc": 8.92,
+    "debt_c": 0.26,
+    "debt": 9.18,
+    "shares": 9.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 19:44:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451551_26052025074455_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93959_26052025194455_iXBRL_WEB.html",
+    "seq": 93959
+   }
+  }
+ },
+ "symbol": "PDMJEPAPER",
+ "name": "Pudumjee Paper Products Limited"
+}

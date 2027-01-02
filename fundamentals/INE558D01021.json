@@ -1,0 +1,63 @@
+{
+ "isin": "INE558D01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 8.0604,
+    "face": 2.0,
+    "revenue": 15.3964,
+    "oi": 5.0878,
+    "fin": 0.0117,
+    "dep": 0.0628,
+    "pbtx": 17.2335,
+    "exc": 0.0,
+    "pbt": 17.2335,
+    "pat": 14.7862,
+    "eps": 3.67,
+    "cash": 3.7278,
+    "oeq": 199.1063,
+    "equity": 207.1667,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 4.0302,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 17:44:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672463_25052026054418_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160853_25052026174418_iXBRL_WEB.html",
+    "seq": 160853
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 8.0604,
+    "face": 2.0,
+    "revenue": 21.1592,
+    "oi": 4.8114,
+    "fin": 0.0002,
+    "dep": 0.0738,
+    "pbtx": 21.1863,
+    "exc": 0.0,
+    "pbt": 21.1863,
+    "pat": 17.4901,
+    "eps": 4.34,
+    "cash": 0.7948,
+    "oeq": 212.7592,
+    "equity": 220.8196,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 4.0302,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 19:36:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455281_28052025073624_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95130_28052025193624_iXBRL_WEB.html",
+    "seq": 95130
+   }
+  }
+ },
+ "symbol": "CORALFINAC",
+ "name": "Coral India Finance & Housing Limited"
+}

@@ -1,0 +1,57 @@
+{
+ "isin": "INE020D01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 30.9776,
+    "face": 2.0,
+    "revenue": 97.2659,
+    "oi": 1.9219,
+    "fin": 31.9679,
+    "dep": 0.936,
+    "pbtx": 20.073,
+    "exc": 0.0,
+    "pbt": 20.073,
+    "pat": 14.9749,
+    "eps": 1.15,
+    "cash": 7.091,
+    "oeq": 201.8164,
+    "equity": 232.794,
+    "shares": 15.4888,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2026 19:42:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1667980_15052026074206_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_158103_15052026194206_iXBRL_WEB.html",
+    "seq": 158103
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.0137,
+    "face": 2.0,
+    "revenue": 81.9817,
+    "oi": 0.5642,
+    "fin": 29.3406,
+    "dep": 3.0247,
+    "pbtx": 18.137,
+    "exc": 0.0,
+    "pbt": 18.137,
+    "pat": 13.4459,
+    "eps": 1.12,
+    "cash": 11.3145,
+    "oeq": 155.0177,
+    "equity": 179.0314,
+    "shares": 12.0069,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2025 16:33:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1441140_16052025043353_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_91400_16052025163354_iXBRL_WEB.html",
+    "seq": 91400
+   }
+  }
+ },
+ "symbol": "BAIDFIN",
+ "name": "Baid Finserv Limited"
+}

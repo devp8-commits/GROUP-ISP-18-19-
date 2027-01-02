@@ -1,0 +1,63 @@
+{
+ "isin": "INE02AR01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 56.91,
+    "face": 10.0,
+    "revenue": 1416.57,
+    "oi": 9.84,
+    "fin": 13.03,
+    "dep": 0.69,
+    "pbtx": 15.26,
+    "exc": 0.0,
+    "pbt": 15.26,
+    "pat": 11.3,
+    "eps": 1.99,
+    "cash": 127.07,
+    "oeq": 62.05,
+    "equity": 118.96,
+    "debt_nc": 40.81,
+    "debt_c": 156.5,
+    "debt": 197.31,
+    "shares": 5.691,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2026 17:58:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668352_16052026055816_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158352_16052026175816_iXBRL_WEB.html",
+    "seq": 158352
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 56.91,
+    "face": 10.0,
+    "revenue": 1274.26,
+    "oi": 9.79,
+    "fin": 15.65,
+    "dep": 0.47,
+    "pbtx": 9.55,
+    "exc": 0.0,
+    "pbt": 9.55,
+    "pat": 6.99,
+    "eps": 1.23,
+    "cash": 137.6,
+    "oeq": 50.56,
+    "equity": 107.47,
+    "debt_nc": 40.83,
+    "debt_c": 178.78,
+    "debt": 219.61,
+    "shares": 5.691,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-May-2025 15:30:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1442124_17052025033015_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91644_17052025153015_iXBRL_WEB.html",
+    "seq": 91644
+   }
+  }
+ },
+ "symbol": "ANMOL",
+ "name": "Anmol India Limited"
+}

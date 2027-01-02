@@ -1,0 +1,35 @@
+{
+ "isin": "INE638A01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.44,
+    "face": 2.0,
+    "revenue": 557.33,
+    "oi": 7.02,
+    "fin": 0.46,
+    "dep": 3.7,
+    "pbtx": 18.06,
+    "exc": -0.73,
+    "pbt": 17.33,
+    "pat": 12.76,
+    "eps": 2.07,
+    "cash": 58.67,
+    "oeq": 165.81,
+    "equity": 178.25,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 6.22,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 22:56:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674599_27052026105620_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162438_27052026225620_iXBRL_WEB.html",
+    "seq": 162438
+   }
+  }
+ },
+ "symbol": "SINGERIND",
+ "name": "Singer India Limited"
+}

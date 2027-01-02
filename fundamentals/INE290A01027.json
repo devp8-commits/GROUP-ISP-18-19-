@@ -1,0 +1,63 @@
+{
+ "isin": "INE290A01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.0531,
+    "face": 5.0,
+    "revenue": 3217.9238,
+    "oi": 15.1887,
+    "fin": 54.3875,
+    "dep": 91.3486,
+    "pbtx": 26.0393,
+    "exc": 0.0,
+    "pbt": 26.0393,
+    "pat": 21.8193,
+    "eps": 6.92,
+    "cash": 1.2065,
+    "oeq": 1494.0649,
+    "equity": 1512.118,
+    "debt_nc": 184.2561,
+    "debt_c": 798.7107,
+    "debt": 982.9668,
+    "shares": 3.6106,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 16:02:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674888_28052026040246_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162688_28052026160246_iXBRL_WEB.html",
+    "seq": 162688
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 18.0531,
+    "face": 5.0,
+    "revenue": 3284.558,
+    "oi": 34.3486,
+    "fin": 74.2013,
+    "dep": 95.2157,
+    "pbtx": 21.1325,
+    "exc": 0.0,
+    "pbt": 21.1325,
+    "pat": 12.3525,
+    "eps": 3.09,
+    "cash": 32.6055,
+    "oeq": 1471.3114,
+    "equity": 1489.3645,
+    "debt_nc": 185.0847,
+    "debt_c": 915.7947,
+    "debt": 1100.8794,
+    "shares": 3.6106,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 17:36:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454835_28052025053629_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94953_28052025173629_iXBRL_WEB.html",
+    "seq": 94953
+   }
+  }
+ },
+ "symbol": "NAHARSPING",
+ "name": "Nahar Spinning Mills Limited"
+}

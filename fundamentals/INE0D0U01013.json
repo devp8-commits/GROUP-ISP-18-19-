@@ -1,0 +1,63 @@
+{
+ "isin": "INE0D0U01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.8268,
+    "face": 10.0,
+    "revenue": 20.3786,
+    "oi": 1.424,
+    "fin": 0.0,
+    "dep": 0.3216,
+    "pbtx": 2.7603,
+    "exc": 0.0,
+    "pbt": 2.7603,
+    "pat": 2.0629,
+    "eps": 1.61,
+    "cash": 3.869,
+    "oeq": 18.1372,
+    "equity": 30.964,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.2827,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 15:12:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677367_30052026031226_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164630_30052026151226_iXBRL_WEB.html",
+    "seq": 164630
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.8268,
+    "face": 10.0,
+    "revenue": 25.4555,
+    "oi": 1.5701,
+    "fin": 0.0,
+    "dep": 0.4672,
+    "pbtx": 4.7007,
+    "exc": 0.0,
+    "pbt": 4.7007,
+    "pat": 3.5103,
+    "eps": 2.74,
+    "cash": 0.9735,
+    "oeq": 17.9983,
+    "equity": 30.8251,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.2827,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-May-2025 16:02:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1430515_02052025040229_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89102_02052025160229_iXBRL_WEB.html",
+    "seq": 89102
+   }
+  }
+ },
+ "symbol": "AAATECH",
+ "name": "Aaa Technologies Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INE965W01036",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 86.715,
+    "face": 10.0,
+    "revenue": 2278.23,
+    "oi": 4.1924,
+    "fin": 30.0644,
+    "dep": 6.3564,
+    "pbtx": 49.9185,
+    "exc": 0.0,
+    "pbt": 49.9185,
+    "pat": 37.4831,
+    "eps": 4.99,
+    "cash": 0.6594,
+    "oeq": 355.1315,
+    "equity": 441.8465,
+    "debt_nc": 0.0,
+    "debt_c": 257.9436,
+    "debt": 257.9436,
+    "shares": 8.6715,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 22:12:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674557_27052026101214_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162411_27052026221214_iXBRL_WEB.html",
+    "seq": 162411
+   }
+  }
+ },
+ "symbol": "BMWVENTLTD",
+ "name": "BMW Ventures Limited"
+}

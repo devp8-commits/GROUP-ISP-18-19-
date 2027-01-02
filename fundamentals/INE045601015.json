@@ -1,0 +1,61 @@
+{
+ "isin": "INE045601015",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 40.29,
+    "face": 10.0,
+    "revenue": 333.85,
+    "oi": 11.86,
+    "fin": 5.52,
+    "dep": 13.54,
+    "pbtx": 86.8,
+    "exc": 0.0,
+    "pbt": 86.8,
+    "pat": 65.06,
+    "eps": 16.42,
+    "cash": 29.91,
+    "oeq": 603.17,
+    "equity": 643.46,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 4.029,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2025 21:57:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1429912_30042025095728_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_88986_30042025215728_iXBRL_WEB.html",
+    "seq": 88986
+   },
+   "consolidated": {
+    "cap": 40.29,
+    "face": 10.0,
+    "revenue": 364.66,
+    "oi": 7.92,
+    "fin": 6.62,
+    "dep": 14.93,
+    "pbtx": 83.58,
+    "exc": 0.0,
+    "pbt": 83.58,
+    "pat": 61.49,
+    "eps": 16.02,
+    "cash": 34.47,
+    "oeq": 599.65,
+    "equity": 636.62,
+    "debt_nc": 0.88,
+    "debt_c": 22.21,
+    "debt": 23.09,
+    "shares": 4.029,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "08-May-2025 18:22:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1434139_08052025062226_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89778_08052025182226_iXBRL_WEB.html",
+    "seq": 89778
+   }
+  }
+ },
+ "symbol": "PARAS",
+ "name": "Paras Defence And Space Technologies Limited"
+}

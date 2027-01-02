@@ -1,0 +1,63 @@
+{
+ "isin": "INE721Z01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.9465,
+    "face": 10.0,
+    "revenue": 92.005,
+    "oi": 0.2021,
+    "fin": 2.5886,
+    "dep": 3.8792,
+    "pbtx": 11.4213,
+    "exc": 0.0,
+    "pbt": 11.4213,
+    "pat": 6.7976,
+    "eps": 3.27,
+    "cash": 0.0115,
+    "oeq": 27.6657,
+    "equity": 48.6122,
+    "debt_nc": 11.8527,
+    "debt_c": 15.8949,
+    "debt": 27.7476,
+    "shares": 2.0947,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2026 13:55:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668268_16052026015556_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158304_16052026135556_iXBRL_WEB.html",
+    "seq": 158304
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.4732,
+    "face": 10.0,
+    "revenue": 77.9305,
+    "oi": 0.2198,
+    "fin": 1.3621,
+    "dep": 1.8068,
+    "pbtx": 11.8636,
+    "exc": 0.0,
+    "pbt": 11.8636,
+    "pat": 8.2432,
+    "eps": 7.86,
+    "cash": 0.1309,
+    "oeq": 32.5565,
+    "equity": 43.0297,
+    "debt_nc": 18.0795,
+    "debt_c": 13.7772,
+    "debt": 31.8567,
+    "shares": 1.0473,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2025 16:31:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1442988_19052025043145_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91846_19052025163145_iXBRL_WEB.html",
+    "seq": 91846
+   }
+  }
+ },
+ "symbol": "AARON",
+ "name": "Aaron Industries Limited"
+}

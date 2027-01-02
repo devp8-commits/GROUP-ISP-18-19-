@@ -1,0 +1,61 @@
+{
+ "isin": "INE1C6T01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 138.469,
+    "face": 2.0,
+    "revenue": 1074.5587,
+    "oi": 112.969,
+    "fin": 8.1183,
+    "dep": 23.0817,
+    "pbtx": 211.905,
+    "exc": 0.0,
+    "pbt": 211.905,
+    "pat": 155.7487,
+    "eps": 2.47,
+    "cash": 65.8582,
+    "oeq": 2540.3767,
+    "equity": 2678.8457,
+    "debt_nc": 0.0,
+    "debt_c": 52.6151,
+    "debt": 52.6151,
+    "shares": 69.2345,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-Apr-2026 23:20:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1660732_28042026112014_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153896_28042026232014_iXBRL_WEB.html",
+    "seq": 153896
+   },
+   "consolidated": {
+    "cap": 138.469,
+    "face": 2.0,
+    "revenue": 5049.8773,
+    "oi": 53.5152,
+    "fin": 154.6619,
+    "dep": 295.6327,
+    "pbtx": 1337.5953,
+    "exc": 0.0,
+    "pbt": 1337.5953,
+    "pat": 1081.5515,
+    "eps": 17.17,
+    "cash": 242.6232,
+    "oeq": 3556.4719,
+    "equity": 3694.9409,
+    "debt_nc": 48.9458,
+    "debt_c": 128.3182,
+    "debt": 177.264,
+    "shares": 69.2345,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-Apr-2026 23:21:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1660734_28042026112110_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153897_28042026232110_iXBRL_WEB.html",
+    "seq": 153897
+   }
+  }
+ },
+ "symbol": "EMMVEE",
+ "name": "Emmvee Photovoltaic Power Limited"
+}

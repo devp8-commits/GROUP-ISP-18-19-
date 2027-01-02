@@ -1,0 +1,63 @@
+{
+ "isin": "INE382T01030",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 34.6895,
+    "face": 2.0,
+    "revenue": 6.4827,
+    "oi": 1.2296,
+    "fin": 0.7795,
+    "dep": 1.6249,
+    "pbtx": -91.3217,
+    "exc": 0.0,
+    "pbt": -91.3217,
+    "pat": -91.2634,
+    "eps": -5.37,
+    "cash": 28.9338,
+    "oeq": 47.494,
+    "equity": 82.1835,
+    "debt_nc": 6.0543,
+    "debt_c": 9.5,
+    "debt": 15.5543,
+    "shares": 17.3448,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 21:16:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672764_25052026091659_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161045_25052026211659_iXBRL_WEB.html",
+    "seq": 161045
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 32.5723,
+    "face": 2.0,
+    "revenue": 5.6902,
+    "oi": 0.0705,
+    "fin": 0.0255,
+    "dep": 0.204,
+    "pbtx": -2.61,
+    "exc": 0.0,
+    "pbt": -2.61,
+    "pat": -2.6432,
+    "eps": -0.16,
+    "cash": 49.7637,
+    "oeq": 132.7315,
+    "equity": 165.3038,
+    "debt_nc": 0.0,
+    "debt_c": 0.134,
+    "debt": 0.134,
+    "shares": 16.2861,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-Jun-2025 18:01:01",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1469807_23062025060059_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_98951_23062025180100_iXBRL_WEB.html",
+    "seq": 98951
+   }
+  }
+ },
+ "symbol": "GVPTECH",
+ "name": "GVP Infotech Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INE0NLT01028",
+ "years": {
+  "2025-03-31": {
+   "consolidated": {
+    "cap": 90.8565,
+    "face": 10.0,
+    "revenue": 519.3533,
+    "oi": 25.6551,
+    "fin": 0.7509,
+    "dep": 6.226,
+    "pbtx": 79.1353,
+    "exc": 0.0,
+    "pbt": 79.1353,
+    "pat": 58.812,
+    "eps": 5.79,
+    "cash": 70.6781,
+    "oeq": 391.8532,
+    "equity": 518.2833,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 9.0856,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-Oct-2026 18:44:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1743401_21102026064421_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_202849_21102026184421_iXBRL_WEB.html",
+    "seq": 202849
+   }
+  }
+ },
+ "symbol": "BLSE",
+ "name": "BLS E-Services Limited"
+}

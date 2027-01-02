@@ -1,0 +1,63 @@
+{
+ "isin": "INE655B01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 6.5975,
+    "face": 10.0,
+    "revenue": 25.4868,
+    "oi": 1.6224,
+    "fin": 1.8007,
+    "dep": 1.574,
+    "pbtx": 2.2627,
+    "exc": 0.0,
+    "pbt": 2.2627,
+    "pat": 1.7746,
+    "eps": 2.69,
+    "cash": 0.3855,
+    "oeq": 51.0492,
+    "equity": 57.6467,
+    "debt_nc": 4.8472,
+    "debt_c": 15.6819,
+    "debt": 20.5291,
+    "shares": 0.6598,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 15:21:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674841_28052026032106_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162649_28052026152106_iXBRL_WEB.html",
+    "seq": 162649
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 6.6142,
+    "face": 10.0,
+    "revenue": 31.5632,
+    "oi": 1.9905,
+    "fin": 0.6679,
+    "dep": 1.3937,
+    "pbtx": 4.0528,
+    "exc": 0.0,
+    "pbt": 4.0528,
+    "pat": 3.0881,
+    "eps": 4.65,
+    "cash": 1.3957,
+    "oeq": 49.228,
+    "equity": 55.8422,
+    "debt_nc": 0.0,
+    "debt_c": 8.583,
+    "debt": 8.583,
+    "shares": 0.6614,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 11:40:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458659_30052025114019_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96360_30052025114019_iXBRL_WEB.html",
+    "seq": 96360
+   }
+  }
+ },
+ "symbol": "BANARBEADS",
+ "name": "Banaras Beads Limited"
+}

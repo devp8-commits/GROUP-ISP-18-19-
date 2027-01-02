@@ -1,0 +1,63 @@
+{
+ "isin": "INE524B01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 6.076,
+    "face": 5.0,
+    "revenue": 191.7702,
+    "oi": 11.8447,
+    "fin": 0.0932,
+    "dep": 3.4273,
+    "pbtx": 91.9088,
+    "exc": -0.9318,
+    "pbt": 90.977,
+    "pat": 68.3643,
+    "eps": 56.26,
+    "cash": 5.168,
+    "oeq": 309.8717,
+    "equity": 315.9477,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.2152,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 21:14:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672761_25052026091427_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161043_25052026211427_iXBRL_WEB.html",
+    "seq": 161043
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 6.076,
+    "face": 5.0,
+    "revenue": 172.5368,
+    "oi": 11.8877,
+    "fin": 0.1784,
+    "dep": 3.3514,
+    "pbtx": 76.7472,
+    "exc": 0.0,
+    "pbt": 76.7472,
+    "pat": 58.6741,
+    "eps": 48.28,
+    "cash": 2.4311,
+    "oeq": 259.6603,
+    "equity": 265.7363,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.2152,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-Oct-2025 11:38:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1559461_29102025113816_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_122541_29102025113816_iXBRL_WEB.html",
+    "seq": 122541
+   }
+  }
+ },
+ "symbol": "GANDHITUBE",
+ "name": "Gandhi Special Tubes Limited"
+}

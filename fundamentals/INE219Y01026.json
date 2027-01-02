@@ -1,0 +1,61 @@
+{
+ "isin": "INE219Y01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.98,
+    "face": 1.0,
+    "revenue": 197.4239,
+    "oi": 2.1633,
+    "fin": 3.1229,
+    "dep": 3.4447,
+    "pbtx": 47.9056,
+    "exc": 0.0,
+    "pbt": 47.9056,
+    "pat": 35.2154,
+    "eps": 1.41,
+    "cash": 0.6227,
+    "oeq": 85.9536,
+    "equity": 110.9336,
+    "debt_nc": 35.2883,
+    "debt_c": 17.5251,
+    "debt": 52.8134,
+    "shares": 24.98,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "01-Jun-2026 12:12:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678324_01062026121227_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165338_01062026121227_iXBRL_WEB.html",
+    "seq": 165338
+   },
+   "consolidated": {
+    "cap": 24.98,
+    "face": 1.0,
+    "revenue": 197.3825,
+    "oi": 1.8662,
+    "fin": 3.123,
+    "dep": 3.5265,
+    "pbtx": 47.6172,
+    "exc": 0.0,
+    "pbt": 47.6172,
+    "pat": 34.9151,
+    "eps": 1.4,
+    "cash": 0.7226,
+    "oeq": 86.0031,
+    "equity": 112.5122,
+    "debt_nc": 36.0816,
+    "debt_c": 17.5251,
+    "debt": 53.6067,
+    "shares": 24.98,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2026 18:39:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678277_31052026063956_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165319_31052026183957_iXBRL_WEB.html",
+    "seq": 165319
+   }
+  }
+ },
+ "symbol": "RMDRIP",
+ "name": "R M Drip and Sprinklers Systems Limited"
+}

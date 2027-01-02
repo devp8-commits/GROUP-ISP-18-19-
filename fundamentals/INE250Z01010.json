@@ -1,0 +1,63 @@
+{
+ "isin": "INE250Z01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.052,
+    "face": 10.0,
+    "revenue": 110.4391,
+    "oi": 0.0542,
+    "fin": 2.2433,
+    "dep": 0.9022,
+    "pbtx": 13.9202,
+    "exc": 0.0,
+    "pbt": 13.9202,
+    "pat": 13.1229,
+    "eps": 6.54,
+    "cash": 6.123,
+    "oeq": 72.4819,
+    "equity": 92.5339,
+    "debt_nc": 0.9519,
+    "debt_c": 36.0836,
+    "debt": 37.0355,
+    "shares": 2.0052,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-May-2026 20:37:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676703_29052026083754_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164106_29052026203754_iXBRL_WEB.html",
+    "seq": 164106
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 20.052,
+    "face": 10.0,
+    "revenue": 103.8384,
+    "oi": 0.182,
+    "fin": 1.4882,
+    "dep": 1.0978,
+    "pbtx": 16.5306,
+    "exc": 0.0,
+    "pbt": 16.5306,
+    "pat": 16.2674,
+    "eps": 8.12,
+    "cash": 0.2478,
+    "oeq": 58.4665,
+    "equity": 78.5185,
+    "debt_nc": 2.9344,
+    "debt_c": 11.9019,
+    "debt": 14.8363,
+    "shares": 2.0052,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "19-Jun-2025 10:22:43",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1468321_19062025102241_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_98582_19062025102241_iXBRL_WEB.html",
+    "seq": 98582
+   }
+  }
+ },
+ "symbol": "INDOUS",
+ "name": "Indo Us Biotech Limited"
+}

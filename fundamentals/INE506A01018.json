@@ -1,0 +1,63 @@
+{
+ "isin": "INE506A01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 28.0,
+    "face": 10.0,
+    "revenue": 1208.3253,
+    "oi": 5.7731,
+    "fin": 88.9623,
+    "dep": 157.9171,
+    "pbtx": 6.5783,
+    "exc": 0.0,
+    "pbt": 6.5783,
+    "pat": 4.7535,
+    "eps": 5.28,
+    "cash": 142.8769,
+    "oeq": 1202.3521,
+    "equity": 1230.3521,
+    "debt_nc": 815.1468,
+    "debt_c": 272.3426,
+    "debt": 1087.4894,
+    "shares": 2.8,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2026 19:26:33",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669512_19052026072633_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158980_19052026192633_iXBRL_WEB.html",
+    "seq": 158980
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 28.0,
+    "face": 10.0,
+    "revenue": 1142.1387,
+    "oi": 5.8343,
+    "fin": 38.087,
+    "dep": 151.5944,
+    "pbtx": -44.1367,
+    "exc": 18.0511,
+    "pbt": -26.0856,
+    "pat": -27.4566,
+    "eps": -12.07,
+    "cash": 47.6551,
+    "oeq": 1193.4901,
+    "equity": 1221.4901,
+    "debt_nc": 692.4272,
+    "debt_c": 230.5067,
+    "debt": 922.9339,
+    "shares": 2.8,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2025 18:31:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1444610_20052025063104_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92195_20052025183104_iXBRL_WEB.html",
+    "seq": 92195
+   }
+  }
+ },
+ "symbol": "DREDGECORP",
+ "name": "Dredging Corporation of India Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE365O01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.9498,
+    "face": 2.0,
+    "revenue": 188.4374,
+    "oi": 3.3047,
+    "fin": 4.0181,
+    "dep": 1.0764,
+    "pbtx": -1.9216,
+    "exc": 0.0,
+    "pbt": -1.9216,
+    "pat": -1.5816,
+    "eps": -0.23,
+    "cash": 2.5383,
+    "oeq": 8.2672,
+    "equity": 22.217,
+    "debt_nc": 0.4748,
+    "debt_c": 4.7326,
+    "debt": 5.2074,
+    "shares": 6.9749,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "11-Jul-2026 16:04:33",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1691003_11072026040432_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_173891_11072026160432_iXBRL_WEB.html",
+    "seq": 173891
+   },
+   "consolidated": {
+    "cap": 13.9498,
+    "face": 2.0,
+    "revenue": 13812.8232,
+    "oi": 28.3952,
+    "fin": 12.2813,
+    "dep": 3.0365,
+    "pbtx": 8.4111,
+    "exc": 0.0,
+    "pbt": 8.4111,
+    "pat": 3.964,
+    "eps": 0.57,
+    "cash": 18.3919,
+    "oeq": 202.4255,
+    "equity": 216.3753,
+    "debt_nc": 19.2859,
+    "debt_c": 135.8272,
+    "debt": 155.1131,
+    "shares": 6.9749,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "11-Jul-2026 16:03:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1691001_11072026040357_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_173890_11072026160357_iXBRL_WEB.html",
+    "seq": 173890
+   }
+  }
+ },
+ "symbol": "ABANSENT",
+ "name": "Abans Enterprises Limited"
+}

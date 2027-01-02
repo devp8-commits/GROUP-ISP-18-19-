@@ -1,0 +1,63 @@
+{
+ "isin": "INE230B01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.0291,
+    "face": 5.0,
+    "revenue": 0.4216,
+    "oi": 0.7472,
+    "fin": 0.7305,
+    "dep": 0.0576,
+    "pbtx": -1.801,
+    "exc": -3.3779,
+    "pbt": -5.1789,
+    "pat": -5.1789,
+    "eps": -2.58,
+    "cash": 0.0906,
+    "oeq": 4.7067,
+    "equity": 14.7358,
+    "debt_nc": 0.0,
+    "debt_c": 6.6843,
+    "debt": 6.6843,
+    "shares": 2.0058,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "20-Jun-2026 17:19:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1683053_20062026051912_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167974_20062026171912_iXBRL_WEB.html",
+    "seq": 167974
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.0291,
+    "face": 5.0,
+    "revenue": 2.6081,
+    "oi": 0.8754,
+    "fin": 0.9028,
+    "dep": 0.065,
+    "pbtx": -0.7176,
+    "exc": 0.0,
+    "pbt": -0.7176,
+    "pat": -0.7176,
+    "eps": -0.36,
+    "cash": 0.0876,
+    "oeq": 9.9577,
+    "equity": 19.9868,
+    "debt_nc": 0.0,
+    "debt_c": 5.7487,
+    "debt": 5.7487,
+    "shares": 2.0058,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 15:34:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454503_28052025033436_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94801_28052025153437_iXBRL_WEB.html",
+    "seq": 94801
+   }
+  }
+ },
+ "symbol": "CREATIVEYE",
+ "name": "Creative Eye Limited"
+}

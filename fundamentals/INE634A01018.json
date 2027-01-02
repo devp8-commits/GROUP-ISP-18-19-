@@ -1,0 +1,63 @@
+{
+ "isin": "INE634A01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.14,
+    "face": 10.0,
+    "revenue": 865.45,
+    "oi": 37.36,
+    "fin": 0.16,
+    "dep": 23.24,
+    "pbtx": 95.68,
+    "exc": -9.99,
+    "pbt": 85.69,
+    "pat": 64.24,
+    "eps": 63.33,
+    "cash": 66.33,
+    "oeq": 793.23,
+    "equity": 803.37,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.014,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 19:27:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673417_26052026072720_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161499_26052026192720_iXBRL_WEB.html",
+    "seq": 161499
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.14,
+    "face": 10.0,
+    "revenue": 794.23,
+    "oi": 42.28,
+    "fin": 0.46,
+    "dep": 21.8,
+    "pbtx": 107.7,
+    "exc": 0.0,
+    "pbt": 107.7,
+    "pat": 79.94,
+    "eps": 78.81,
+    "cash": 30.65,
+    "oeq": 853.39,
+    "equity": 863.53,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.014,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "19-May-2025 18:22:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1443258_19052025062235_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91898_19052025182235_iXBRL_WEB.html",
+    "seq": 91898
+   }
+  }
+ },
+ "symbol": "HONDAPOWER",
+ "name": "Honda India Power Products Limited"
+}

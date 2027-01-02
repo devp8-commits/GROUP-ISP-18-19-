@@ -1,0 +1,35 @@
+{
+ "isin": "INE216H01027",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.4934,
+    "face": 2.0,
+    "revenue": 3.6227,
+    "oi": 1.3766,
+    "fin": 6.6249,
+    "dep": 0.8542,
+    "pbtx": -32.1435,
+    "exc": 0.0,
+    "pbt": -32.1435,
+    "pat": -32.1435,
+    "eps": -2.62,
+    "cash": 1.041,
+    "oeq": -3117.4712,
+    "equity": -3092.9778,
+    "debt_nc": 53.8334,
+    "debt_c": 2627.032,
+    "debt": 2680.8654,
+    "shares": 12.2467,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Sep-2025 15:33:49",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1532353_25092025033349_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_116187_25092025153349_iXBRL_WEB.html",
+    "seq": 116187
+   }
+  }
+ },
+ "symbol": "EDUCOMP",
+ "name": "Educomp Solutions Limited"
+}

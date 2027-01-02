@@ -1,0 +1,63 @@
+{
+ "isin": "INE419A01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 82.8886,
+    "face": 10.0,
+    "revenue": 246.7807,
+    "oi": 10.8631,
+    "fin": 4.4865,
+    "dep": 14.5679,
+    "pbtx": -23.9683,
+    "exc": 21.3361,
+    "pbt": -2.6322,
+    "pat": 6.6109,
+    "eps": 0.8,
+    "cash": 0.2223,
+    "oeq": 212.7355,
+    "equity": 295.6241,
+    "debt_nc": 0.0,
+    "debt_c": 69.6591,
+    "debt": 69.6591,
+    "shares": 8.2889,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "04-May-2026 18:38:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663375_04052026063820_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155453_04052026183820_iXBRL_WEB.html",
+    "seq": 155453
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 82.8886,
+    "face": 10.0,
+    "revenue": 310.0158,
+    "oi": 16.4061,
+    "fin": 3.5728,
+    "dep": 14.6553,
+    "pbtx": 10.4269,
+    "exc": 6.3391,
+    "pbt": 16.766,
+    "pat": 10.4252,
+    "eps": 1.26,
+    "cash": 0.8181,
+    "oeq": 206.4141,
+    "equity": 289.3027,
+    "debt_nc": 0.0,
+    "debt_c": 49.1737,
+    "debt": 49.1737,
+    "shares": 8.2889,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 16:38:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456820_29052025043810_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95681_29052025163810_iXBRL_WEB.html",
+    "seq": 95681
+   }
+  }
+ },
+ "symbol": "KOTARISUG",
+ "name": "Kothari Sugars And Chemicals Limited"
+}

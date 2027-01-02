@@ -1,0 +1,35 @@
+{
+ "isin": "INE00YJ01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.779,
+    "face": 10.0,
+    "revenue": 273.8781,
+    "oi": 11.1237,
+    "fin": 3.1856,
+    "dep": 9.7734,
+    "pbtx": 70.2525,
+    "exc": 0.0,
+    "pbt": 70.2525,
+    "pat": 52.9164,
+    "eps": 24.97,
+    "cash": 23.9473,
+    "oeq": 338.6481,
+    "equity": 360.4271,
+    "debt_nc": 0.1837,
+    "debt_c": 0.197,
+    "debt": 0.3807,
+    "shares": 2.1779,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 00:00:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664759_08052026120247_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156229_08052026000247_iXBRL_WEB.html",
+    "seq": 156229
+   }
+  }
+ },
+ "symbol": "JARO",
+ "name": "Jaro Institute of Technology Management and Research Limited"
+}

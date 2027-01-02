@@ -1,0 +1,61 @@
+{
+ "isin": "INE278R01034",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 261.4379,
+    "face": 1.0,
+    "revenue": 17.9924,
+    "oi": 2.0449,
+    "fin": 3.5884,
+    "dep": 0.1089,
+    "pbtx": -39.4088,
+    "exc": 0.0,
+    "pbt": -39.4088,
+    "pat": -39.4367,
+    "eps": -0.15,
+    "cash": 3.7218,
+    "oeq": 596.3143,
+    "equity": 857.7522,
+    "debt_nc": 0.0,
+    "debt_c": 22.3749,
+    "debt": 22.3749,
+    "shares": 261.4379,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "10-Jul-2025 19:11:43",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1480424_10072025071142_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_102395_10072025191143_iXBRL_WEB.html",
+    "seq": 102395
+   },
+   "consolidated": {
+    "cap": 261.4379,
+    "face": 1.0,
+    "revenue": 17.9924,
+    "oi": 4.999,
+    "fin": 3.5884,
+    "dep": 0.1089,
+    "pbtx": -38.3097,
+    "exc": 0.0,
+    "pbt": -38.3097,
+    "pat": -38.3376,
+    "eps": -0.11,
+    "cash": 700.7865,
+    "oeq": 620.046,
+    "equity": 881.4839,
+    "debt_nc": 41.5131,
+    "debt_c": 22.3749,
+    "debt": 63.888,
+    "shares": 261.4379,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "10-Jul-2025 19:16:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1480431_10072025071619_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_102397_10072025191619_iXBRL_WEB.html",
+    "seq": 102397
+   }
+  }
+ },
+ "symbol": "DHARAN",
+ "name": "DHARAN INFRA-EPC LIMITED"
+}

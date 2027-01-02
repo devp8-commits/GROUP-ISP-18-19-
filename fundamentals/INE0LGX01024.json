@@ -1,0 +1,61 @@
+{
+ "isin": "INE0LGX01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 22.0395,
+    "face": 1.0,
+    "revenue": 98.0252,
+    "oi": 7.5772,
+    "fin": 2.5819,
+    "dep": 3.1939,
+    "pbtx": 9.3523,
+    "exc": 0.0,
+    "pbt": 9.3523,
+    "pat": 7.1833,
+    "eps": 0.33,
+    "cash": 1.9241,
+    "oeq": 419.8203,
+    "equity": 441.8598,
+    "debt_nc": 34.2507,
+    "debt_c": 17.6131,
+    "debt": 51.8638,
+    "shares": 22.0395,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 23:41:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672846_25052026114127_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161111_25052026234127_iXBRL_WEB.html",
+    "seq": 161111
+   },
+   "consolidated": {
+    "cap": 22.0395,
+    "face": 1.0,
+    "revenue": 2146.0213,
+    "oi": 17.5025,
+    "fin": 23.5409,
+    "dep": 35.7979,
+    "pbtx": 245.2853,
+    "exc": 0.0,
+    "pbt": 245.2853,
+    "pat": 200.6315,
+    "eps": 9.1,
+    "cash": 87.991,
+    "oeq": 785.1024,
+    "equity": 808.4749,
+    "debt_nc": 468.8894,
+    "debt_c": 365.9073,
+    "debt": 834.7967,
+    "shares": 22.0395,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 22:32:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672819_25052026103240_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161090_25052026223240_iXBRL_WEB.html",
+    "seq": 161090
+   }
+  }
+ },
+ "symbol": "INA",
+ "name": "Insolation Energy Limited"
+}

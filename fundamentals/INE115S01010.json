@@ -1,0 +1,61 @@
+{
+ "isin": "INE115S01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.4381,
+    "face": 10.0,
+    "revenue": 450.678,
+    "oi": 29.2645,
+    "fin": 26.6298,
+    "dep": 6.0073,
+    "pbtx": 12.886,
+    "exc": 0.0,
+    "pbt": 12.886,
+    "pat": 9.9952,
+    "eps": 8.04,
+    "cash": 0.4156,
+    "oeq": 141.1378,
+    "equity": 153.5759,
+    "debt_nc": 56.194,
+    "debt_c": 307.1497,
+    "debt": 363.3437,
+    "shares": 1.2438,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "12-Jun-2026 10:33:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1681055_12062026103319_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_166916_12062026103320_iXBRL_WEB.html",
+    "seq": 166916
+   },
+   "consolidated": {
+    "cap": 11.6154,
+    "face": 10.0,
+    "revenue": 646.1995,
+    "oi": 45.326,
+    "fin": 26.6408,
+    "dep": 6.132,
+    "pbtx": 40.4505,
+    "exc": 0.0,
+    "pbt": 40.4505,
+    "pat": 31.9025,
+    "eps": 25.65,
+    "cash": 15.9421,
+    "oeq": 166.8956,
+    "equity": 182.7246,
+    "debt_nc": 53.4123,
+    "debt_c": 307.2944,
+    "debt": 360.7067,
+    "shares": 1.1615,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "12-Jun-2026 10:33:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1681056_12062026103326_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_166917_12062026103326_iXBRL_WEB.html",
+    "seq": 166917
+   }
+  }
+ },
+ "symbol": "HALDER",
+ "name": "Halder Venture Limited"
+}

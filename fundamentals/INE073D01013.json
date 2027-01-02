@@ -1,0 +1,63 @@
+{
+ "isin": "INE073D01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 3.9346,
+    "face": 10.0,
+    "revenue": 344.6522,
+    "oi": 4.3759,
+    "fin": 3.2348,
+    "dep": 6.2882,
+    "pbtx": 3.3601,
+    "exc": 0.0,
+    "pbt": 3.3601,
+    "pat": 2.5671,
+    "eps": 6.52,
+    "cash": 0.2946,
+    "oeq": 98.1048,
+    "equity": 102.0394,
+    "debt_nc": 1.7085,
+    "debt_c": 44.0818,
+    "debt": 45.7903,
+    "shares": 0.3935,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 20:43:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672732_25052026084316_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161019_25052026204316_iXBRL_WEB.html",
+    "seq": 161019
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 3.9346,
+    "face": 10.0,
+    "revenue": 352.213,
+    "oi": 2.814,
+    "fin": 4.0289,
+    "dep": 5.9676,
+    "pbtx": 6.141,
+    "exc": 0.0,
+    "pbt": 6.141,
+    "pat": 5.1728,
+    "eps": 13.15,
+    "cash": 0.2891,
+    "oeq": 95.418,
+    "equity": 99.3526,
+    "debt_nc": 3.9752,
+    "debt_c": 51.7429,
+    "debt": 55.7181,
+    "shares": 0.3935,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2025 13:47:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1450578_25052025014728_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93689_25052025134728_iXBRL_WEB.html",
+    "seq": 93689
+   }
+  }
+ },
+ "symbol": "SUNDRMBRAK",
+ "name": "Sundaram Brake Linings Limited"
+}

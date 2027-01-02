@@ -1,0 +1,63 @@
+{
+ "isin": "INE681B01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 91.67,
+    "face": 10.0,
+    "revenue": 1482.51,
+    "oi": 28.75,
+    "fin": 6.02,
+    "dep": 43.63,
+    "pbtx": 246.02,
+    "exc": 0.0,
+    "pbt": 246.02,
+    "pat": 183.62,
+    "eps": 20.03,
+    "cash": 4.93,
+    "oeq": 648.7,
+    "equity": 740.37,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 9.167,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 17:39:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666031_12052026053912_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156940_12052026173912_iXBRL_WEB.html",
+    "seq": 156940
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 91.67,
+    "face": 10.0,
+    "revenue": 1356.36,
+    "oi": 22.65,
+    "fin": 6.27,
+    "dep": 44.33,
+    "pbtx": 216.32,
+    "exc": 0.0,
+    "pbt": 216.32,
+    "pat": 160.99,
+    "eps": 17.56,
+    "cash": 61.48,
+    "oeq": 505.01,
+    "equity": 596.68,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 9.167,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2025 18:19:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1441405_16052025061904_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91450_16052025181905_iXBRL_WEB.html",
+    "seq": 91450
+   }
+  }
+ },
+ "symbol": "INDRAMEDCO",
+ "name": "Indraprastha Medical Corporation Limited"
+}

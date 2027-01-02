@@ -1,0 +1,63 @@
+{
+ "isin": "INE899L01030",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.3398,
+    "face": 1.0,
+    "revenue": 16.6385,
+    "oi": 9.3835,
+    "fin": 0.154,
+    "dep": 0.4813,
+    "pbtx": 4.8259,
+    "exc": 0.0,
+    "pbt": 4.8259,
+    "pat": 3.1626,
+    "eps": 0.24,
+    "cash": 0.5874,
+    "oeq": 75.3256,
+    "equity": 88.6654,
+    "debt_nc": 0.0,
+    "debt_c": 24.0,
+    "debt": 24.0,
+    "shares": 13.3398,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "16-May-2026 15:21:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668293_16052026032122_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158320_16052026152122_iXBRL_WEB.html",
+    "seq": 158320
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.6627,
+    "face": 1.0,
+    "revenue": 26.9351,
+    "oi": 7.4201,
+    "fin": 0.3034,
+    "dep": 0.4965,
+    "pbtx": 11.0327,
+    "exc": 0.0,
+    "pbt": 11.0327,
+    "pat": 8.8504,
+    "eps": 0.83,
+    "cash": 0.3871,
+    "oeq": 74.8233,
+    "equity": 85.486,
+    "debt_nc": 0.0,
+    "debt_c": 24.0,
+    "debt": 24.0,
+    "shares": 10.6627,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 19:44:49",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455336_28052025074449_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95146_28052025194449_iXBRL_WEB.html",
+    "seq": 95146
+   }
+  }
+ },
+ "symbol": "UEL",
+ "name": "Ujaas Energy Limited"
+}

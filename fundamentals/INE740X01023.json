@@ -1,0 +1,63 @@
+{
+ "isin": "INE740X01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.2737,
+    "face": 1.0,
+    "revenue": 72.7499,
+    "oi": 1.3857,
+    "fin": 1.1183,
+    "dep": 1.4905,
+    "pbtx": 6.0295,
+    "exc": 0.0,
+    "pbt": 6.0295,
+    "pat": 4.3527,
+    "eps": 0.25,
+    "cash": 0.7784,
+    "oeq": 34.7599,
+    "equity": 52.0336,
+    "debt_nc": 0.2402,
+    "debt_c": 19.5096,
+    "debt": 19.7498,
+    "shares": 17.2737,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "15-Oct-2026 18:06:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1739218_15102026060633_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_201509_15102026180634_iXBRL_WEB.html",
+    "seq": 201509
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.2737,
+    "face": 1.0,
+    "revenue": 63.4204,
+    "oi": 3.4226,
+    "fin": 1.1441,
+    "dep": 2.306,
+    "pbtx": 7.7538,
+    "exc": 0.0,
+    "pbt": 7.7538,
+    "pat": 5.8364,
+    "eps": 0.34,
+    "cash": 0.1916,
+    "oeq": 30.323,
+    "equity": 47.5967,
+    "debt_nc": 0.3423,
+    "debt_c": 7.8591,
+    "debt": 8.2014,
+    "shares": 17.2737,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 17:49:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459589_30052025054926_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96763_30052025174926_iXBRL_WEB.html",
+    "seq": 96763
+   }
+  }
+ },
+ "symbol": "MONTEIL",
+ "name": "Lorenzini Apparels Limited"
+}

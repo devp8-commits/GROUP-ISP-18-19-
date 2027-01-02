@@ -1,0 +1,49 @@
+{
+ "isin": "INE029Q01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.4469,
+    "face": 10.0,
+    "revenue": 724.8597,
+    "oi": 0.5567,
+    "fin": 21.9789,
+    "dep": 3.033,
+    "exc": 0.0,
+    "pbt": 36.5163,
+    "eps": 26.08,
+    "cash": 0.4268,
+    "shares": 1.0447,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Apr-2026 16:42:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1661161_29042026044215_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_154163_29042026164215_iXBRL_WEB.html",
+    "seq": 154163
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.3685,
+    "face": 10.0,
+    "revenue": 524.3068,
+    "oi": 0.2319,
+    "fin": 15.2909,
+    "dep": 1.4587,
+    "exc": 0.0,
+    "pbt": 24.1161,
+    "eps": 17.37,
+    "cash": 0.3878,
+    "shares": 1.0368,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "20-May-2025 19:19:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1444757_20052025071947_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_92217_20052025191947_iXBRL_WEB.html",
+    "seq": 92217
+   }
+  }
+ },
+ "symbol": "BAHETI",
+ "name": "Baheti Recycling Industries Limited"
+}

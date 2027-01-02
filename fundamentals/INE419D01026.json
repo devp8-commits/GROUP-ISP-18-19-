@@ -1,0 +1,63 @@
+{
+ "isin": "INE419D01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 9.9452,
+    "face": 2.0,
+    "revenue": 1439.5773,
+    "oi": 10.7205,
+    "fin": 9.0243,
+    "dep": 4.6398,
+    "pbtx": 153.7867,
+    "exc": 0.0,
+    "pbt": 153.7867,
+    "pat": 114.7786,
+    "eps": 23.1,
+    "cash": 0.3165,
+    "oeq": 828.256,
+    "equity": 838.2012,
+    "debt_nc": 73.8771,
+    "debt_c": 8.8564,
+    "debt": 82.7335,
+    "shares": 4.9726,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 20:03:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673483_26052026080313_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161543_26052026200313_iXBRL_WEB.html",
+    "seq": 161543
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 9.9452,
+    "face": 2.0,
+    "revenue": 1495.2558,
+    "oi": 8.68,
+    "fin": 9.7748,
+    "dep": 3.6111,
+    "pbtx": 136.3681,
+    "exc": 0.0,
+    "pbt": 136.3681,
+    "pat": 102.8796,
+    "eps": 20.68,
+    "cash": 0.215,
+    "oeq": 723.3268,
+    "equity": 733.272,
+    "debt_nc": 62.0559,
+    "debt_c": 61.1069,
+    "debt": 123.1628,
+    "shares": 4.9726,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 21:53:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455732_28052025095344_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95294_28052025215345_iXBRL_WEB.html",
+    "seq": 95294
+   }
+  }
+ },
+ "symbol": "CLSEL",
+ "name": "Chaman Lal Setia Exports Limited"
+}

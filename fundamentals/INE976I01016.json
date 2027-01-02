@@ -1,0 +1,55 @@
+{
+ "isin": "INE976I01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 4244.87,
+    "face": 10.0,
+    "revenue": 23051.5,
+    "oi": 37.88,
+    "fin": 11022.86,
+    "dep": 483.1,
+    "pbtx": 4293.51,
+    "exc": -36.15,
+    "pbt": 4257.36,
+    "pat": 3201.14,
+    "eps": 7.77,
+    "cash": 2911.55,
+    "oeq": 34767.72,
+    "equity": 39012.59,
+    "shares": 424.487,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-Apr-2026 18:15:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1657910_23042026061649_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_152403_23042026181650_iXBRL_WEB.html",
+    "seq": 152403
+   },
+   "consolidated": {
+    "cap": 4216.69,
+    "face": 10.0,
+    "revenue": 31539.89,
+    "oi": 42.73,
+    "fin": 15985.31,
+    "dep": 537.52,
+    "pbtx": 6601.56,
+    "exc": -44.04,
+    "pbt": 6557.52,
+    "pat": 4890.91,
+    "eps": 11.76,
+    "cash": 3640.56,
+    "oeq": 41644.8,
+    "equity": 47107.31,
+    "shares": 421.669,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-Apr-2026 18:20:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1657921_23042026062014_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_152406_23042026182014_iXBRL_WEB.html",
+    "seq": 152406
+   }
+  }
+ },
+ "symbol": "TATACAP",
+ "name": "Tata Capital Limited"
+}

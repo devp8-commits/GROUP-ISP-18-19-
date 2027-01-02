@@ -1,0 +1,63 @@
+{
+ "isin": "INE734N01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 167.088,
+    "face": 10.0,
+    "revenue": 604.3811,
+    "oi": 3.6449,
+    "fin": 26.7541,
+    "dep": 67.5935,
+    "pbtx": 0.1814,
+    "exc": -2.7419,
+    "pbt": -2.5605,
+    "pat": 3.3027,
+    "eps": 0.2,
+    "cash": 0.0,
+    "oeq": 235.0173,
+    "equity": 402.1053,
+    "debt_nc": 93.3569,
+    "debt_c": 0.0,
+    "debt": 93.3569,
+    "shares": 16.7088,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 19:04:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664162_06052026070418_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155845_06052026190418_iXBRL_WEB.html",
+    "seq": 155845
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 167.088,
+    "face": 10.0,
+    "revenue": 552.5345,
+    "oi": 4.2378,
+    "fin": 24.4555,
+    "dep": 63.0763,
+    "pbtx": 5.9947,
+    "exc": 0.0,
+    "pbt": 5.9947,
+    "pat": 5.6908,
+    "eps": 0.34,
+    "cash": 4.3928,
+    "oeq": 239.9123,
+    "equity": 407.0003,
+    "debt_nc": 96.3139,
+    "debt_c": 34.2392,
+    "debt": 130.5531,
+    "shares": 16.7088,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jun-2025 14:45:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1474498_30062025024542_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_101086_30062025144543_iXBRL_WEB.html",
+    "seq": 101086
+   }
+  }
+ },
+ "symbol": "SNOWMAN",
+ "name": "Snowman Logistics Limited"
+}

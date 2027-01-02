@@ -1,0 +1,57 @@
+{
+ "isin": "INE841B01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 44.3782,
+    "face": 10.0,
+    "revenue": 25.1127,
+    "oi": 0.0402,
+    "fin": 0.1873,
+    "dep": 0.2396,
+    "pbtx": 9.6538,
+    "exc": 0.0,
+    "pbt": 9.6538,
+    "pat": 7.1248,
+    "eps": 1.61,
+    "cash": 1.4106,
+    "oeq": 54.3627,
+    "equity": 98.7409,
+    "shares": 4.4378,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-Apr-2026 21:14:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1655627_20042026091414_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_151687_20042026211414_iXBRL_WEB.html",
+    "seq": 151687
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 44.3782,
+    "face": 0.26,
+    "revenue": 26.7755,
+    "oi": 0.0333,
+    "fin": 0.1218,
+    "dep": 0.4379,
+    "pbtx": 11.4993,
+    "exc": 0.0,
+    "pbt": 11.4993,
+    "pat": 8.4633,
+    "eps": 1.91,
+    "cash": 1.1486,
+    "oeq": 47.2735,
+    "equity": 91.6517,
+    "shares": 170.6854,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-Apr-2025 21:49:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1424317_24042025094934_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_86662_24042025214934_iXBRL_WEB.html",
+    "seq": 86662
+   }
+  }
+ },
+ "symbol": "INDBANK",
+ "name": "Indbank Merchant Banking Services Limited"
+}

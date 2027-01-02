@@ -1,0 +1,61 @@
+{
+ "isin": "INE875B01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 19.3187,
+    "face": 10.0,
+    "revenue": 1.4673,
+    "oi": 3.2586,
+    "fin": 1.454,
+    "dep": 0.2253,
+    "pbtx": -11.1018,
+    "exc": 0.0,
+    "pbt": -11.1018,
+    "pat": -12.1294,
+    "eps": -6.28,
+    "cash": 14.5598,
+    "oeq": 196.3172,
+    "equity": 215.6359,
+    "debt_nc": 150.0644,
+    "debt_c": 61.2921,
+    "debt": 211.3565,
+    "shares": 1.9319,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 23:23:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674621_27052026112310_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162453_27052026232310_iXBRL_WEB.html",
+    "seq": 162453
+   },
+   "consolidated": {
+    "cap": 19.3187,
+    "face": 10.0,
+    "revenue": 228.7562,
+    "oi": 12.8844,
+    "fin": 24.8324,
+    "dep": 1.4227,
+    "pbtx": -75.8854,
+    "exc": 14.2892,
+    "pbt": -61.5962,
+    "pat": -87.9885,
+    "eps": -45.55,
+    "cash": 32.5312,
+    "oeq": 259.3101,
+    "equity": 318.9017,
+    "debt_nc": 181.2168,
+    "debt_c": 88.6248,
+    "debt": 269.8416,
+    "shares": 1.9319,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "24-Jun-2026 15:21:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1683946_24062026032100_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_168704_24062026152100_iXBRL_WEB.html",
+    "seq": 168704
+   }
+  }
+ },
+ "symbol": "NIMBSPROJ",
+ "name": "Nimbus Projects Limited"
+}

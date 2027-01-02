@@ -1,0 +1,61 @@
+{
+ "isin": "INE333I01044",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 56.5446,
+    "face": 1.0,
+    "revenue": 15.722,
+    "oi": 0.1419,
+    "fin": 0.0071,
+    "dep": 60.1801,
+    "pbtx": -62.4813,
+    "exc": -70.9877,
+    "pbt": -133.469,
+    "pat": -133.469,
+    "eps": -23.6,
+    "cash": 1.3111,
+    "oeq": 164.4326,
+    "equity": 220.9772,
+    "debt_nc": 0.0,
+    "debt_c": 41.9762,
+    "debt": 41.9762,
+    "shares": 56.5446,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jul-2026 14:49:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1704998_30072026024916_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_180460_30072026144916_iXBRL_WEB.html",
+    "seq": 180460
+   },
+   "consolidated": {
+    "cap": 56.5446,
+    "face": 1.0,
+    "revenue": 15.9731,
+    "oi": 0.1419,
+    "fin": 0.0072,
+    "dep": 60.1801,
+    "pbtx": -255.1935,
+    "exc": -70.9877,
+    "pbt": -326.1812,
+    "pat": -326.1812,
+    "eps": -5.77,
+    "cash": 1.4134,
+    "oeq": 163.6742,
+    "equity": 220.2188,
+    "debt_nc": 0.0,
+    "debt_c": 41.9762,
+    "debt": 41.9762,
+    "shares": 56.5446,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "11-May-2026 17:51:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665560_11052026055115_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156664_11052026175115_iXBRL_WEB.html",
+    "seq": 156664
+   }
+  }
+ },
+ "symbol": "NEUEON",
+ "name": "Neueon Corporation Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE498E01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.3289,
+    "face": 10.0,
+    "revenue": 593.8162,
+    "oi": 0.5625,
+    "fin": 19.9727,
+    "dep": 10.1124,
+    "pbtx": 4.7897,
+    "exc": 0.0,
+    "pbt": 4.7897,
+    "pat": 1.5614,
+    "eps": 5.94,
+    "cash": 0.0881,
+    "oeq": 78.4476,
+    "equity": 83.7765,
+    "debt_nc": 52.7744,
+    "debt_c": 136.8725,
+    "debt": 189.6469,
+    "shares": 0.5329,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "17-Sep-2026 16:37:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1725024_17092026043705_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_194564_17092026163705_iXBRL_WEB.html",
+    "seq": 194564
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.3289,
+    "face": 10.0,
+    "revenue": 662.1564,
+    "oi": 0.1549,
+    "fin": 18.8486,
+    "dep": 7.7384,
+    "pbtx": 5.5352,
+    "exc": 0.0,
+    "pbt": 5.5352,
+    "pat": 3.1331,
+    "eps": 5.95,
+    "cash": 0.1122,
+    "oeq": 77.2482,
+    "equity": 82.5771,
+    "debt_nc": 64.9223,
+    "debt_c": 173.6872,
+    "debt": 238.6095,
+    "shares": 0.5329,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 20:23:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455452_28052025082331_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95192_28052025202331_iXBRL_WEB.html",
+    "seq": 95192
+   }
+  }
+ },
+ "symbol": "SALONA",
+ "name": "Salona Cotspin Limited"
+}

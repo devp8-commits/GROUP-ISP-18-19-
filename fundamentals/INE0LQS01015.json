@@ -1,0 +1,63 @@
+{
+ "isin": "INE0LQS01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 4.3229,
+    "face": 10.0,
+    "revenue": 158.2714,
+    "oi": 1.284,
+    "fin": 0.7517,
+    "dep": 0.8238,
+    "pbtx": -15.9219,
+    "exc": 0.0,
+    "pbt": -15.9219,
+    "pat": -15.8495,
+    "eps": -36.66,
+    "cash": 3.9241,
+    "oeq": 25.5628,
+    "equity": 29.8857,
+    "debt_nc": 0.0,
+    "debt_c": 188.3107,
+    "debt": 188.3107,
+    "shares": 0.4323,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2026 16:00:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664879_08052026040026_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156304_08052026160026_iXBRL_WEB.html",
+    "seq": 156304
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 4.3229,
+    "face": 10.0,
+    "revenue": 74.0399,
+    "oi": 1.5333,
+    "fin": 1.477,
+    "dep": 0.8055,
+    "pbtx": -44.9341,
+    "exc": 0.0,
+    "pbt": -44.9341,
+    "pat": -45.4009,
+    "eps": -105.02,
+    "cash": 17.0501,
+    "oeq": 41.0977,
+    "equity": 45.4206,
+    "debt_nc": 0.0,
+    "debt_c": 190.014,
+    "debt": 190.014,
+    "shares": 0.4323,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 16:48:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436276_12052025044803_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90264_12052025164804_iXBRL_WEB.html",
+    "seq": 90264
+   }
+  }
+ },
+ "symbol": "TIPSFILMS",
+ "name": "Tips Films Limited"
+}

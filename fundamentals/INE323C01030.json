@@ -1,0 +1,63 @@
+{
+ "isin": "INE323C01030",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.5364,
+    "face": 2.0,
+    "revenue": 1305.5683,
+    "oi": 44.821,
+    "fin": 47.4187,
+    "dep": 19.7815,
+    "pbtx": 123.3469,
+    "exc": 64.3335,
+    "pbt": 187.6804,
+    "pat": 141.1106,
+    "eps": 26.79,
+    "cash": 37.7262,
+    "oeq": 1473.8234,
+    "equity": 1484.3598,
+    "debt_nc": 1.2108,
+    "debt_c": 409.7028,
+    "debt": 410.9136,
+    "shares": 5.2682,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 19:13:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667253_14052026071401_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157639_14052026191402_iXBRL_WEB.html",
+    "seq": 157639
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.5364,
+    "face": 2.0,
+    "revenue": 1491.2314,
+    "oi": 8.9406,
+    "fin": 62.347,
+    "dep": 14.6997,
+    "pbtx": 118.0688,
+    "exc": 545.2205,
+    "pbt": 663.2893,
+    "pat": 558.0524,
+    "eps": 105.93,
+    "cash": 14.2275,
+    "oeq": 1366.1309,
+    "equity": 1376.6673,
+    "debt_nc": 0.9742,
+    "debt_c": 448.5259,
+    "debt": 449.5001,
+    "shares": 5.2682,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 20:44:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1439072_14052025084423_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90853_14052025204423_iXBRL_WEB.html",
+    "seq": 90853
+   }
+  }
+ },
+ "symbol": "INDIANHUME",
+ "name": "Indian Hume Pipe Company Limited"
+}

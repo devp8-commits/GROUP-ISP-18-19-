@@ -1,0 +1,63 @@
+{
+ "isin": "INE439T01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.251,
+    "face": 10.0,
+    "revenue": 46.4107,
+    "oi": 1.4825,
+    "fin": 0.062,
+    "dep": 3.5443,
+    "pbtx": 1.4124,
+    "exc": 0.0,
+    "pbt": 1.4124,
+    "pat": 1.0606,
+    "eps": 1.03,
+    "cash": 3.3154,
+    "oeq": 72.0842,
+    "equity": 82.3352,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.0251,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 18:59:01",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676412_29052026065901_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163895_29052026185901_iXBRL_WEB.html",
+    "seq": 163895
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.251,
+    "face": 10.0,
+    "revenue": 76.5172,
+    "oi": 0.9082,
+    "fin": 0.2004,
+    "dep": 3.5138,
+    "pbtx": 6.6242,
+    "exc": 0.0,
+    "pbt": 6.6242,
+    "pat": 4.8311,
+    "eps": 4.71,
+    "cash": 2.0499,
+    "oeq": 72.5598,
+    "equity": 82.8108,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.0251,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 22:48:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458365_29052025104828_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96249_29052025224828_iXBRL_WEB.html",
+    "seq": 96249
+   }
+  }
+ },
+ "symbol": "NITIRAJ",
+ "name": "Nitiraj Engineers Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE470A01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.27,
+    "face": 10.0,
+    "revenue": 5089.76,
+    "oi": 48.74,
+    "fin": 43.5,
+    "dep": 62.64,
+    "pbtx": 928.36,
+    "exc": -34.33,
+    "pbt": 894.03,
+    "pat": 522.32,
+    "eps": 463.66,
+    "cash": 812.14,
+    "oeq": 1756.88,
+    "equity": 1768.15,
+    "debt_nc": 159.22,
+    "debt_c": 10.53,
+    "debt": 169.75,
+    "shares": 1.127,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 18:38:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671525_22052026063813_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160264_22052026183813_iXBRL_WEB.html",
+    "seq": 160264
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.2651,
+    "face": 10.0,
+    "revenue": 4445.5563,
+    "oi": 70.2652,
+    "fin": 11.1751,
+    "dep": 55.287,
+    "pbtx": 773.4066,
+    "exc": 0.0,
+    "pbt": 773.4066,
+    "pat": 476.0674,
+    "eps": 422.6,
+    "cash": 932.7792,
+    "oeq": 1835.2318,
+    "equity": 1846.4969,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.1265,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 21:26:43",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455634_28052025092643_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95253_28052025212643_iXBRL_WEB.html",
+    "seq": 95253
+   }
+  }
+ },
+ "symbol": "3MINDIA",
+ "name": "3M India Limited"
+}

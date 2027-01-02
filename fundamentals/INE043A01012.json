@@ -1,0 +1,63 @@
+{
+ "isin": "INE043A01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 157.2968,
+    "face": 10.0,
+    "revenue": 224.372,
+    "oi": 2.3279,
+    "fin": 36.0318,
+    "dep": 7.4232,
+    "pbtx": -63.2471,
+    "exc": 610.4445,
+    "pbt": 547.1974,
+    "pat": 582.5474,
+    "eps": 37.03,
+    "cash": 3.0532,
+    "oeq": -5603.3494,
+    "equity": -5446.0526,
+    "debt_nc": 327.9487,
+    "debt_c": 4553.3986,
+    "debt": 4881.3473,
+    "shares": 15.7297,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 19:28:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667277_14052026072810_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157658_14052026192810_iXBRL_WEB.html",
+    "seq": 157658
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 157.2968,
+    "face": 10.0,
+    "revenue": 253.8794,
+    "oi": 6.3446,
+    "fin": 33.846,
+    "dep": 11.5708,
+    "pbtx": 25.4156,
+    "exc": 1.5526,
+    "pbt": 26.9682,
+    "pat": -8.3818,
+    "eps": -0.54,
+    "cash": 0.4203,
+    "oeq": -6186.6165,
+    "equity": -6029.3197,
+    "debt_nc": 295.1804,
+    "debt_c": 5333.0749,
+    "debt": 5628.2553,
+    "shares": 15.7297,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2025 21:07:49",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433434_07052025090749_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89654_07052025210749_iXBRL_WEB.html",
+    "seq": 89654
+   }
+  }
+ },
+ "symbol": "GTL",
+ "name": "GTL Limited"
+}

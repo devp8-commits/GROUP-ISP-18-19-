@@ -1,0 +1,61 @@
+{
+ "isin": "INE05TO01019",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 103.552,
+    "face": 10.0,
+    "revenue": 2030.019,
+    "oi": 4.533,
+    "fin": 86.037,
+    "dep": 6.367,
+    "pbtx": 104.239,
+    "exc": 0.0,
+    "pbt": 104.239,
+    "pat": 76.484,
+    "eps": 9.26,
+    "cash": 1.448,
+    "oeq": 758.754,
+    "equity": 862.306,
+    "debt_nc": 0.639,
+    "debt_c": 757.446,
+    "debt": 758.085,
+    "shares": 10.3552,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-May-2026 20:54:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668975_18052026085416_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158694_18052026205416_iXBRL_WEB.html",
+    "seq": 158694
+   },
+   "consolidated": {
+    "cap": 103.552,
+    "face": 10.0,
+    "revenue": 2287.138,
+    "oi": 4.533,
+    "fin": 86.037,
+    "dep": 6.45,
+    "pbtx": 137.261,
+    "exc": 0.0,
+    "pbt": 137.261,
+    "pat": 103.301,
+    "eps": 12.51,
+    "cash": 2.451,
+    "oeq": 820.58,
+    "equity": 924.132,
+    "debt_nc": 0.639,
+    "debt_c": 757.446,
+    "debt": 758.085,
+    "shares": 10.3552,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-May-2026 21:18:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668984_18052026091807_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158701_18052026211808_iXBRL_WEB.html",
+    "seq": 158701
+   }
+  }
+ },
+ "symbol": "AEROPLANE",
+ "name": "Amir Chand Jagdish Kumar (Exports) Limited"
+}

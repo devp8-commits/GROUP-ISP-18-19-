@@ -1,0 +1,63 @@
+{
+ "isin": "INE428O01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 25.2114,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0231,
+    "fin": 0.0,
+    "dep": 0.3437,
+    "pbtx": -0.8456,
+    "exc": 0.8943,
+    "pbt": 0.0487,
+    "pat": 0.0487,
+    "eps": 0.02,
+    "cash": 0.0,
+    "oeq": -24.6627,
+    "equity": 0.5487,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 2.5211,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2026 15:22:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668294_16052026032220_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158321_16052026152220_iXBRL_WEB.html",
+    "seq": 158321
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 25.2114,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.1915,
+    "fin": 4.147,
+    "dep": 0.4788,
+    "pbtx": -5.672,
+    "exc": 8.3006,
+    "pbt": 2.6286,
+    "pat": 2.6286,
+    "eps": 1.04,
+    "cash": 1.1937,
+    "oeq": -337.0541,
+    "equity": -311.8427,
+    "debt_nc": 0.0,
+    "debt_c": 186.2273,
+    "debt": 186.2273,
+    "shares": 2.5211,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "19-Feb-2026 16:58:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1627938_19022026045831_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_143980_19022026165831_iXBRL_WEB.html",
+    "seq": 143980
+   }
+  }
+ },
+ "symbol": "AIFL",
+ "name": "Ashapura Intimates Fashion Limited"
+}

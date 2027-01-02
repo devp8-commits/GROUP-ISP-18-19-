@@ -1,0 +1,63 @@
+{
+ "isin": "INE985A01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.252,
+    "face": 2.0,
+    "revenue": 59.2391,
+    "oi": 3.1799,
+    "fin": 2.9105,
+    "dep": 7.3044,
+    "pbtx": 11.939,
+    "exc": 0.0,
+    "pbt": 11.939,
+    "pat": 9.0544,
+    "eps": 1.77,
+    "cash": 0.5746,
+    "oeq": 110.9145,
+    "equity": 121.1665,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 5.126,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 16:50:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670611_21052026045014_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159658_21052026165014_iXBRL_WEB.html",
+    "seq": 159658
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.252,
+    "face": 2.0,
+    "revenue": 53.4237,
+    "oi": 6.1899,
+    "fin": 1.6688,
+    "dep": 5.0276,
+    "pbtx": 17.8146,
+    "exc": 0.0,
+    "pbt": 17.8146,
+    "pat": 13.9968,
+    "eps": 2.73,
+    "cash": 0.7675,
+    "oeq": 105.8258,
+    "equity": 116.0778,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 5.126,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 12:39:39",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1445399_21052025123939_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92388_21052025123939_iXBRL_WEB.html",
+    "seq": 92388
+   }
+  }
+ },
+ "symbol": "SINCLAIR",
+ "name": "Sinclairs Hotels Limited"
+}

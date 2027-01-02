@@ -1,0 +1,63 @@
+{
+ "isin": "INE346W01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 31.25,
+    "face": 10.0,
+    "revenue": 931.1375,
+    "oi": 17.3121,
+    "fin": 4.4962,
+    "dep": 15.364,
+    "pbtx": 53.0096,
+    "exc": 0.0,
+    "pbt": 53.0096,
+    "pat": 38.8476,
+    "eps": 12.43,
+    "cash": 18.457,
+    "oeq": 496.7423,
+    "equity": 527.9923,
+    "debt_nc": 1.6541,
+    "debt_c": 4.023,
+    "debt": 5.6771,
+    "shares": 3.125,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 22:30:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678080_30052026103255_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165188_30052026223255_iXBRL_WEB.html",
+    "seq": 165188
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 31.25,
+    "face": 10.0,
+    "revenue": 813.5524,
+    "oi": 4.5522,
+    "fin": 8.7847,
+    "dep": 15.3373,
+    "pbtx": 5.6083,
+    "exc": 0.0,
+    "pbt": 5.6083,
+    "pat": 3.8765,
+    "eps": 1.24,
+    "cash": 2.1207,
+    "oeq": 463.2314,
+    "equity": 494.4814,
+    "debt_nc": 5.5195,
+    "debt_c": 67.1307,
+    "debt": 72.6502,
+    "shares": 3.125,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 22:57:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458397_29052025105724_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96260_29052025225725_iXBRL_WEB.html",
+    "seq": 96260
+   }
+  }
+ },
+ "symbol": "APEX",
+ "name": "Apex Frozen Foods Limited"
+}

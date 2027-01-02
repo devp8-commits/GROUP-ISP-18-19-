@@ -1,0 +1,63 @@
+{
+ "isin": "INE349W01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.0184,
+    "face": 10.0,
+    "revenue": 2693.5181,
+    "oi": 5.0565,
+    "fin": 74.1147,
+    "dep": 61.5413,
+    "pbtx": 90.519,
+    "exc": -2.1026,
+    "pbt": 88.4164,
+    "pat": 57.3053,
+    "eps": 28.63,
+    "cash": 1.9057,
+    "oeq": 1104.4421,
+    "equity": 1124.4605,
+    "debt_nc": 326.8034,
+    "debt_c": 1079.4359,
+    "debt": 1406.2393,
+    "shares": 2.0018,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2026 19:34:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666150_12052026073414_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157012_12052026193414_iXBRL_WEB.html",
+    "seq": 157012
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 20.0184,
+    "face": 10.0,
+    "revenue": 2635.5908,
+    "oi": 3.8052,
+    "fin": 85.7867,
+    "dep": 58.1275,
+    "pbtx": 135.9052,
+    "exc": 0.0,
+    "pbt": 135.9052,
+    "pat": 87.9351,
+    "eps": 43.93,
+    "cash": 3.5286,
+    "oeq": 1081.1039,
+    "equity": 1101.1223,
+    "debt_nc": 296.4812,
+    "debt_c": 1073.4327,
+    "debt": 1369.9139,
+    "shares": 2.0018,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 19:54:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436648_12052025075424_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90338_12052025195424_iXBRL_WEB.html",
+    "seq": 90338
+   }
+  }
+ },
+ "symbol": "AVADHSUGAR",
+ "name": "Avadh Sugar & Energy Limited"
+}

@@ -1,0 +1,57 @@
+{
+ "isin": "INE007N01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 374.21,
+    "face": 10.0,
+    "revenue": 2223.6,
+    "oi": 3.01,
+    "fin": 879.32,
+    "dep": 54.47,
+    "pbtx": 461.01,
+    "exc": 0.0,
+    "pbt": 461.01,
+    "pat": 343.6,
+    "eps": 9.2,
+    "cash": 1339.73,
+    "oeq": 2551.89,
+    "equity": 2926.1,
+    "shares": 37.421,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-Apr-2026 21:21:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1660692_28042026092137_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_153868_28042026212138_iXBRL_WEB.html",
+    "seq": 153868
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 372.72,
+    "face": 10.0,
+    "revenue": 2035.79,
+    "oi": 44.03,
+    "fin": 853.78,
+    "dep": 48.85,
+    "pbtx": 303.75,
+    "exc": 0.0,
+    "pbt": 303.75,
+    "pat": 225.18,
+    "eps": 6.06,
+    "cash": 724.6,
+    "oeq": 2174.64,
+    "equity": 2547.36,
+    "shares": 37.272,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Apr-2025 18:40:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1428175_29042025064013_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_88177_29042025184013_iXBRL_WEB.html",
+    "seq": 88177
+   }
+  }
+ },
+ "symbol": "FEDFINA",
+ "name": "Fedbank Financial Services Limited"
+}

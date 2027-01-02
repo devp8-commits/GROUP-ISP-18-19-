@@ -1,0 +1,63 @@
+{
+ "isin": "INE058B01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.4,
+    "face": 10.0,
+    "revenue": 64.68,
+    "oi": 4.51,
+    "fin": 0.68,
+    "dep": 0.71,
+    "pbtx": 3.25,
+    "exc": 0.0,
+    "pbt": 3.25,
+    "pat": 2.29,
+    "eps": 4.24,
+    "cash": 6.1,
+    "oeq": 78.71,
+    "equity": 84.11,
+    "debt_nc": 0.0,
+    "debt_c": 2.12,
+    "debt": 2.12,
+    "shares": 0.54,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 16:43:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676017_29052026044358_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163598_29052026164358_iXBRL_WEB.html",
+    "seq": 163598
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.4,
+    "face": 10.0,
+    "revenue": 72.1,
+    "oi": 4.07,
+    "fin": 0.84,
+    "dep": 0.82,
+    "pbtx": -2.08,
+    "exc": 4.48,
+    "pbt": 2.4,
+    "pat": 1.71,
+    "eps": 3.17,
+    "cash": 6.51,
+    "oeq": 76.57,
+    "equity": 81.97,
+    "debt_nc": 0.02,
+    "debt_c": 7.74,
+    "debt": 7.76,
+    "shares": 0.54,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 13:47:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1458859_30052025014757_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96446_30052025134757_iXBRL_WEB.html",
+    "seq": 96446
+   }
+  }
+ },
+ "symbol": "ZENITHEXPO",
+ "name": "Zenith Exports Limited"
+}

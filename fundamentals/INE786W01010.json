@@ -1,0 +1,61 @@
+{
+ "isin": "INE786W01010",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 23.9906,
+    "face": 10.0,
+    "revenue": 399.0182,
+    "oi": 6.85,
+    "fin": 19.4769,
+    "dep": 8.8689,
+    "pbtx": 29.9637,
+    "exc": 0.0,
+    "pbt": 29.9637,
+    "pat": 20.0307,
+    "eps": 8.35,
+    "cash": 10.4645,
+    "oeq": 164.4696,
+    "equity": 188.4602,
+    "debt_nc": 26.7045,
+    "debt_c": 168.7592,
+    "debt": 195.4637,
+    "shares": 2.3991,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-May-2025 23:36:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455986_28052025113626_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95374_28052025233626_iXBRL_WEB.html",
+    "seq": 95374
+   },
+   "consolidated": {
+    "cap": 23.9906,
+    "face": 10.0,
+    "revenue": 421.9225,
+    "oi": 6.8643,
+    "fin": 19.4768,
+    "dep": 8.8689,
+    "pbtx": 29.9779,
+    "exc": 0.0,
+    "pbt": 29.9779,
+    "pat": 20.0376,
+    "eps": 8.35,
+    "cash": 10.4838,
+    "oeq": 164.6997,
+    "equity": 188.6903,
+    "debt_nc": 26.7045,
+    "debt_c": 168.7592,
+    "debt": 195.4637,
+    "shares": 2.3991,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 23:35:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1455982_28052025113519_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95370_28052025233519_iXBRL_WEB.html",
+    "seq": 95370
+   }
+  }
+ },
+ "symbol": "RKEC",
+ "name": "RKEC Projects Limited"
+}

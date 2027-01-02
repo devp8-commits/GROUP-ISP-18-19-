@@ -1,0 +1,61 @@
+{
+ "isin": "INE024E01016",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 36.332,
+    "face": 10.0,
+    "revenue": 92.4052,
+    "oi": 7.3113,
+    "fin": 3.3125,
+    "dep": 0.0086,
+    "pbtx": 2.986,
+    "exc": 0.0,
+    "pbt": 2.986,
+    "pat": 2.1047,
+    "eps": 0.65,
+    "cash": 0.4267,
+    "oeq": 53.0563,
+    "equity": 89.3883,
+    "debt_nc": 42.4336,
+    "debt_c": 5.9194,
+    "debt": 48.353,
+    "shares": 3.6332,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "02-Jun-2025 12:56:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1462046_02062025125630_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97580_02062025125631_iXBRL_WEB.html",
+    "seq": 97580
+   },
+   "consolidated": {
+    "cap": 36.332,
+    "face": 10.0,
+    "revenue": 92.4052,
+    "oi": 12.9056,
+    "fin": 3.3267,
+    "dep": 0.0086,
+    "pbtx": 8.0234,
+    "exc": 0.0,
+    "pbt": 8.0234,
+    "pat": 5.7407,
+    "eps": 1.78,
+    "cash": 0.4399,
+    "oeq": 75.7941,
+    "equity": 112.1261,
+    "debt_nc": 42.4336,
+    "debt_c": 5.9194,
+    "debt": 48.353,
+    "shares": 3.6332,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-Aug-2025 15:43:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1515163_20082025034342_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_112125_20082025154343_iXBRL_WEB.html",
+    "seq": 112125
+   }
+  }
+ },
+ "symbol": "PRUDMOULI",
+ "name": "Prudential Sugar Corporation Limited"
+}

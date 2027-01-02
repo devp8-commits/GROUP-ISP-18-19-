@@ -1,0 +1,57 @@
+{
+ "isin": "INE859A01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 180.0101,
+    "face": 10.0,
+    "revenue": 1698.7616,
+    "oi": 0.2982,
+    "fin": 1312.4554,
+    "dep": 2.7738,
+    "pbtx": 239.839,
+    "exc": 1.7584,
+    "pbt": 241.5974,
+    "pat": 181.6155,
+    "eps": 10.09,
+    "cash": 0.4448,
+    "oeq": 1529.5642,
+    "equity": 1709.5743,
+    "shares": 18.001,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-Apr-2026 16:12:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1655012_20042026042051_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_151575_20042026162051_iXBRL_WEB.html",
+    "seq": 151575
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 180.0101,
+    "face": 10.0,
+    "revenue": 1675.9837,
+    "oi": 0.2952,
+    "fin": 1312.4093,
+    "dep": 3.4186,
+    "pbtx": 308.7551,
+    "exc": 2.1995,
+    "pbt": 310.9546,
+    "pat": 233.0307,
+    "eps": 12.95,
+    "cash": 62.2867,
+    "oeq": 1365.1885,
+    "equity": 1545.1986,
+    "shares": 18.001,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-May-2025 22:00:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1430913_02052025100003_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_89192_02052025220003_iXBRL_WEB.html",
+    "seq": 89192
+   }
+  }
+ },
+ "symbol": "PNBGILTS",
+ "name": "PNB GILTS LTD."
+}

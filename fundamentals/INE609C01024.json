@@ -1,0 +1,63 @@
+{
+ "isin": "INE609C01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.0,
+    "face": 10.0,
+    "revenue": 128.1394,
+    "oi": 4.7296,
+    "fin": 5.9671,
+    "dep": 4.3785,
+    "pbtx": -1.5729,
+    "exc": 0.0,
+    "pbt": -1.5729,
+    "pat": -1.1733,
+    "eps": -1.17,
+    "cash": 0.158,
+    "oeq": 54.5203,
+    "equity": 64.5203,
+    "debt_nc": 3.3788,
+    "debt_c": 52.7727,
+    "debt": 56.1515,
+    "shares": 1.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 17:32:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675038_28052026053306_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162819_28052026173307_iXBRL_WEB.html",
+    "seq": 162819
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.0,
+    "face": 10.0,
+    "revenue": 142.5366,
+    "oi": 4.7127,
+    "fin": 7.0419,
+    "dep": 4.7017,
+    "pbtx": -3.7435,
+    "exc": 0.0,
+    "pbt": -3.7435,
+    "pat": -2.7755,
+    "eps": -2.78,
+    "cash": 0.1412,
+    "oeq": 55.4905,
+    "equity": 65.4905,
+    "debt_nc": 5.9655,
+    "debt_c": 55.6097,
+    "debt": 61.5752,
+    "shares": 1.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-May-2025 15:10:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454460_28052025031039_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94786_28052025151039_iXBRL_WEB.html",
+    "seq": 94786
+   }
+  }
+ },
+ "symbol": "ORIENTLTD",
+ "name": "Orient Press Limited"
+}

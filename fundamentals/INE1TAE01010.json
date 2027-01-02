@@ -1,0 +1,61 @@
+{
+ "isin": "INE1TAE01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 736.0,
+    "face": 2.0,
+    "revenue": 77399.0,
+    "oi": 1035.0,
+    "fin": 629.0,
+    "dep": 1702.0,
+    "pbtx": 8682.0,
+    "exc": -3700.0,
+    "pbt": 4982.0,
+    "pat": 3362.0,
+    "eps": 9.13,
+    "cash": 2057.0,
+    "oeq": 12663.0,
+    "equity": 13399.0,
+    "debt_nc": 896.0,
+    "debt_c": 2033.0,
+    "debt": 2929.0,
+    "shares": 368.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 17:28:33",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666524_13052026052834_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157218_13052026172835_iXBRL_WEB.html",
+    "seq": 157218
+   },
+   "consolidated": {
+    "cap": 736.0,
+    "face": 2.0,
+    "revenue": 83855.0,
+    "oi": 1124.0,
+    "fin": 874.0,
+    "dep": 1945.0,
+    "pbtx": 5922.0,
+    "exc": -1428.0,
+    "pbt": 4494.0,
+    "pat": 3030.0,
+    "eps": 8.23,
+    "cash": 6899.0,
+    "oeq": 11998.0,
+    "equity": 12734.0,
+    "debt_nc": 1344.0,
+    "debt_c": 3473.0,
+    "debt": 4817.0,
+    "shares": 368.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 17:22:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666515_13052026052222_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157214_13052026172222_iXBRL_WEB.html",
+    "seq": 157214
+   }
+  }
+ },
+ "symbol": "TMCV",
+ "name": "Tata Motors Limited"
+}

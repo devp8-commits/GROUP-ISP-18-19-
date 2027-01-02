@@ -1,0 +1,63 @@
+{
+ "isin": "INE733A01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.6083,
+    "face": 10.0,
+    "revenue": 409.9382,
+    "oi": 23.6426,
+    "fin": 0.9308,
+    "dep": 6.9712,
+    "pbtx": 34.2277,
+    "exc": 0.0,
+    "pbt": 34.2277,
+    "pat": 32.7534,
+    "eps": 20.98,
+    "cash": 9.3359,
+    "oeq": 692.6906,
+    "equity": 708.2989,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.5608,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 20:29:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672713_25052026082912_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161006_25052026202912_iXBRL_WEB.html",
+    "seq": 161006
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.6083,
+    "face": 10.0,
+    "revenue": 436.335,
+    "oi": 23.9392,
+    "fin": 0.9641,
+    "dep": 6.3895,
+    "pbtx": 53.4431,
+    "exc": 0.0,
+    "pbt": 53.4431,
+    "pat": 41.1445,
+    "eps": 26.36,
+    "cash": 22.6462,
+    "oeq": 665.2956,
+    "equity": 680.9039,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.5608,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 19:30:49",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457602_29052025073048_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96000_29052025193049_iXBRL_WEB.html",
+    "seq": 96000
+   }
+  }
+ },
+ "symbol": "STARPAPER",
+ "name": "Star Paper Mills Limited"
+}

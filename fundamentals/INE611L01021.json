@@ -1,0 +1,63 @@
+{
+ "isin": "INE611L01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.13,
+    "face": 2.0,
+    "revenue": 377.67,
+    "oi": 4.14,
+    "fin": 19.06,
+    "dep": 14.08,
+    "pbtx": 3.29,
+    "exc": -0.58,
+    "pbt": 2.71,
+    "pat": -4.91,
+    "eps": -0.98,
+    "cash": 0.05,
+    "oeq": 173.79,
+    "equity": 183.92,
+    "debt_nc": 0.0,
+    "debt_c": 83.6,
+    "debt": 83.6,
+    "shares": 5.065,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2026 21:17:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668416_16052026091740_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158400_16052026211741_iXBRL_WEB.html",
+    "seq": 158400
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 9.14,
+    "face": 2.0,
+    "revenue": 340.6,
+    "oi": 4.76,
+    "fin": 20.96,
+    "dep": 17.94,
+    "pbtx": -41.01,
+    "exc": 0.0,
+    "pbt": -41.01,
+    "pat": -42.66,
+    "eps": -9.48,
+    "cash": 12.85,
+    "oeq": 173.68,
+    "equity": 182.82,
+    "debt_nc": 1.13,
+    "debt_c": 85.04,
+    "debt": 86.17,
+    "shares": 4.57,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 18:45:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453239_27052025064523_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94428_27052025184524_iXBRL_WEB.html",
+    "seq": 94428
+   }
+  }
+ },
+ "symbol": "INDTERRAIN",
+ "name": "Indian Terrain Fashions Limited"
+}

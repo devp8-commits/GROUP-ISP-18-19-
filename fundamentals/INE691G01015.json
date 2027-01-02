@@ -1,0 +1,35 @@
+{
+ "isin": "INE691G01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 87.9316,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 1.003,
+    "fin": 0.0019,
+    "dep": 6.7646,
+    "pbtx": -6.434,
+    "exc": 0.0,
+    "pbt": -6.434,
+    "pat": -6.434,
+    "eps": -0.73,
+    "cash": 0.5219,
+    "oeq": -409.5739,
+    "equity": -321.6423,
+    "debt_nc": 267.5999,
+    "debt_c": 0.0,
+    "debt": 267.5999,
+    "shares": 8.7932,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "01-Oct-2026 17:21:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1732177_01102026052125_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_199411_01102026172126_iXBRL_WEB.html",
+    "seq": 199411
+   }
+  }
+ },
+ "symbol": "IMPEXFERRO",
+ "name": "Impex Ferro Tech Limited"
+}

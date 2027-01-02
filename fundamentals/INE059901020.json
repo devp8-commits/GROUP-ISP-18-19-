@@ -1,0 +1,61 @@
+{
+ "isin": "INE059901020",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 39.67,
+    "face": 2.0,
+    "revenue": 49.66,
+    "oi": 8.25,
+    "fin": 10.55,
+    "dep": 14.66,
+    "pbtx": -12.84,
+    "exc": 0.0,
+    "pbt": -12.84,
+    "pat": -11.96,
+    "eps": -0.61,
+    "cash": 0.78,
+    "oeq": 445.9,
+    "equity": 485.57,
+    "debt_nc": 131.71,
+    "debt_c": 4.08,
+    "debt": 135.79,
+    "shares": 19.835,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-May-2025 12:42:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1452396_27052025124221_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94162_27052025124221_iXBRL_WEB.html",
+    "seq": 94162
+   },
+   "consolidated": {
+    "cap": 39.67,
+    "face": 2.0,
+    "revenue": 54.86,
+    "oi": 3.81,
+    "fin": 4.07,
+    "dep": 15.57,
+    "pbtx": -137.81,
+    "exc": 0.0,
+    "pbt": -137.81,
+    "pat": -136.61,
+    "eps": -6.89,
+    "cash": 16.64,
+    "oeq": -230.85,
+    "equity": -191.18,
+    "debt_nc": 68.34,
+    "debt_c": 223.08,
+    "debt": 291.42,
+    "shares": 19.835,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-May-2025 12:43:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1452397_27052025124307_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94163_27052025124307_iXBRL_WEB.html",
+    "seq": 94163
+   }
+  }
+ },
+ "symbol": "IEL",
+ "name": "Indiabulls Enterprises Limited"
+}

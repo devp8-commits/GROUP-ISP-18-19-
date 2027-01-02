@@ -1,0 +1,57 @@
+{
+ "isin": "INE018E01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 951.6,
+    "face": 10.0,
+    "revenue": 19899.63,
+    "oi": 807.99,
+    "fin": 3071.58,
+    "dep": 136.25,
+    "pbtx": 2913.19,
+    "exc": 0.0,
+    "pbt": 2913.19,
+    "pat": 2166.71,
+    "eps": 22.77,
+    "cash": 2103.67,
+    "oeq": 14773.9,
+    "equity": 15725.5,
+    "shares": 95.16,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 19:38:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1659723_27042026073820_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_153300_27042026193820_iXBRL_WEB.html",
+    "seq": 153300
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 951.36,
+    "face": 10.0,
+    "revenue": 18072.22,
+    "oi": 564.93,
+    "fin": 3178.4,
+    "dep": 146.82,
+    "pbtx": 2580.68,
+    "exc": 0.0,
+    "pbt": 2580.68,
+    "pat": 1916.41,
+    "eps": 20.15,
+    "cash": 2537.53,
+    "oeq": 12830.36,
+    "equity": 13781.72,
+    "shares": 95.136,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Apr-2025 00:06:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1424370_25042025120656_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_86679_25042025000656_iXBRL_WEB.html",
+    "seq": 86679
+   }
+  }
+ },
+ "symbol": "SBICARD",
+ "name": "Sbi Cards And Payment Services Limited"
+}

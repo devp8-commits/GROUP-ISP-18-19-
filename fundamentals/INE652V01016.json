@@ -1,0 +1,35 @@
+{
+ "isin": "INE652V01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 39.8884,
+    "face": 10.0,
+    "revenue": 871.4063,
+    "oi": 5.5055,
+    "fin": 10.5126,
+    "dep": 23.7288,
+    "pbtx": 56.8187,
+    "exc": 0.0,
+    "pbt": 56.8187,
+    "pat": 42.386,
+    "eps": 11.04,
+    "cash": 72.5446,
+    "oeq": 330.58,
+    "equity": 370.4684,
+    "debt_nc": 7.1228,
+    "debt_c": 1.1621,
+    "debt": 8.2849,
+    "shares": 3.9888,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 22:23:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671810_22052026102318_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160436_22052026222318_iXBRL_WEB.html",
+    "seq": 160436
+   }
+  }
+ },
+ "symbol": "GANESHCP",
+ "name": "Ganesh Consumer Products Limited"
+}

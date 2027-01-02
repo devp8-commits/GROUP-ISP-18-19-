@@ -1,0 +1,63 @@
+{
+ "isin": "INE613A01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 19.0,
+    "face": 1.0,
+    "revenue": 2897.0,
+    "oi": 42.0,
+    "fin": 10.0,
+    "dep": 117.0,
+    "pbtx": 276.0,
+    "exc": -26.0,
+    "pbt": 250.0,
+    "pat": 184.0,
+    "eps": 9.46,
+    "cash": 39.0,
+    "oeq": 2024.0,
+    "equity": 2043.0,
+    "debt_nc": 0.0,
+    "debt_c": 7.0,
+    "debt": 7.0,
+    "shares": 19.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-Apr-2026 22:36:34",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1659831_27042026103634_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153367_27042026223634_iXBRL_WEB.html",
+    "seq": 153367
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 19.0,
+    "face": 1.0,
+    "revenue": 2663.0,
+    "oi": 32.0,
+    "fin": 12.0,
+    "dep": 120.0,
+    "pbtx": 186.0,
+    "exc": 1.0,
+    "pbt": 187.0,
+    "pat": 125.0,
+    "eps": 6.43,
+    "cash": 28.0,
+    "oeq": 1885.0,
+    "equity": 1904.0,
+    "debt_nc": 51.0,
+    "debt_c": 12.0,
+    "debt": 63.0,
+    "shares": 19.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "24-Apr-2025 23:47:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1424363_24042025114722_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_86675_24042025234722_iXBRL_WEB.html",
+    "seq": 86675
+   }
+  }
+ },
+ "symbol": "RALLIS",
+ "name": "Rallis India Limited"
+}

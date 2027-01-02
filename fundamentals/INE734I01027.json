@@ -1,0 +1,32 @@
+{
+ "isin": "INE734I01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.005,
+    "face": 1.0,
+    "revenue": 207.2183,
+    "oi": 2.6453,
+    "fin": 48.921,
+    "dep": 3.4212,
+    "pbtx": 34.5952,
+    "exc": 0.0,
+    "pbt": 34.5952,
+    "pat": 26.0341,
+    "eps": 1.89,
+    "cash": 102.1219,
+    "oeq": 330.8957,
+    "equity": 344.9007,
+    "shares": 14.005,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "04-Aug-2026 15:08:35",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1707475_04082026030834_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_182065_04082026150834_iXBRL_WEB.html",
+    "seq": 182065
+   }
+  }
+ },
+ "symbol": "FINKURVE",
+ "name": "Finkurve Financial Services Limited"
+}

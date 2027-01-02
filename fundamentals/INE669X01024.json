@@ -1,0 +1,35 @@
+{
+ "isin": "INE669X01024",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.452,
+    "face": 2.0,
+    "revenue": 458.3149,
+    "oi": 41.1805,
+    "fin": 7.9135,
+    "dep": 7.3702,
+    "pbtx": 47.711,
+    "exc": 0.0,
+    "pbt": 47.711,
+    "pat": 36.226,
+    "eps": 6.93,
+    "cash": 8.0093,
+    "oeq": 134.3266,
+    "equity": 144.7786,
+    "debt_nc": 32.8082,
+    "debt_c": 78.3256,
+    "debt": 111.1338,
+    "shares": 5.226,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "09-Jun-2025 15:28:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1464569_09062025032855_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97976_09062025152855_iXBRL_WEB.html",
+    "seq": 97976
+   }
+  }
+ },
+ "symbol": "GEEKAYWIRE",
+ "name": "Geekay Wires Limited"
+}

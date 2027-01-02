@@ -1,0 +1,61 @@
+{
+ "isin": "INE598D01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 28.1096,
+    "face": 1.0,
+    "revenue": 235.46,
+    "oi": 0.0415,
+    "fin": 7.0574,
+    "dep": 4.1944,
+    "pbtx": 40.8267,
+    "exc": 0.0,
+    "pbt": 40.8267,
+    "pat": 32.744,
+    "eps": 1.16,
+    "cash": 25.2323,
+    "oeq": 106.5241,
+    "equity": 134.6337,
+    "debt_nc": 30.7983,
+    "debt_c": 0.0,
+    "debt": 30.7983,
+    "shares": 28.1096,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 18:07:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675096_28052026060718_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162871_28052026180718_iXBRL_WEB.html",
+    "seq": 162871
+   },
+   "consolidated": {
+    "cap": 28.1096,
+    "face": 1.0,
+    "revenue": 235.4598,
+    "oi": 0.0416,
+    "fin": 7.0574,
+    "dep": 4.2621,
+    "pbtx": 41.4826,
+    "exc": 0.0,
+    "pbt": 41.4826,
+    "pat": 33.3999,
+    "eps": 1.19,
+    "cash": 26.7337,
+    "oeq": 106.3638,
+    "equity": 134.4748,
+    "debt_nc": 30.8284,
+    "debt_c": 0.0,
+    "debt": 30.8284,
+    "shares": 28.1096,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 18:08:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675098_28052026060816_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162873_28052026180816_iXBRL_WEB.html",
+    "seq": 162873
+   }
+  }
+ },
+ "symbol": "ALGOQUANT",
+ "name": "Algoquant Fintech Limited"
+}

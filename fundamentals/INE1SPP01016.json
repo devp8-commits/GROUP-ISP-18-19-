@@ -1,0 +1,35 @@
+{
+ "isin": "INE1SPP01016",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.378,
+    "face": 10.0,
+    "revenue": 199.946,
+    "oi": 5.52,
+    "fin": 3.598,
+    "dep": 9.92,
+    "pbtx": -16.349,
+    "exc": -0.505,
+    "pbt": -16.854,
+    "pat": -12.739,
+    "eps": -6.93,
+    "cash": 1.962,
+    "oeq": 57.13,
+    "equity": 75.508,
+    "debt_nc": 0.0,
+    "debt_c": 16.11,
+    "debt": 16.11,
+    "shares": 1.8378,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2026 18:49:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1671547_22052026064912_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160271_22052026184912_iXBRL_WEB.html",
+    "seq": 160271
+   }
+  }
+ },
+ "symbol": "KSR",
+ "name": "KSR Footwear Limited"
+}

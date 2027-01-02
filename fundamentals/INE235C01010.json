@@ -1,0 +1,61 @@
+{
+ "isin": "INE235C01010",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 133.2651,
+    "face": 10.0,
+    "revenue": 1003.3704,
+    "oi": 2.368,
+    "fin": 3.5873,
+    "dep": 20.7864,
+    "pbtx": -9.6892,
+    "exc": 170.031,
+    "pbt": 160.3418,
+    "pat": 151.0097,
+    "eps": 14.35,
+    "cash": 40.4164,
+    "oeq": 51.943,
+    "equity": 185.2081,
+    "debt_nc": 46.8623,
+    "debt_c": 24.308,
+    "debt": 71.1703,
+    "shares": 13.3265,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Apr-2025 18:22:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1425087_25042025062228_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_86955_25042025182229_iXBRL_WEB.html",
+    "seq": 86955
+   },
+   "consolidated": {
+    "cap": 133.2651,
+    "face": 10.0,
+    "revenue": 1003.3705,
+    "oi": 2.368,
+    "fin": 3.5874,
+    "dep": 20.7864,
+    "pbtx": -9.6892,
+    "exc": 189.2823,
+    "pbt": 179.5931,
+    "pat": 170.261,
+    "eps": 16.17,
+    "cash": 40.4164,
+    "oeq": 51.943,
+    "equity": 185.2081,
+    "debt_nc": 46.8623,
+    "debt_c": 24.308,
+    "debt": 71.1703,
+    "shares": 13.3265,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Apr-2025 18:22:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1425088_25042025062242_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_86956_25042025182242_iXBRL_WEB.html",
+    "seq": 86956
+   }
+  }
+ },
+ "symbol": "SUMEETINDS",
+ "name": "Sumeet Industries Limited"
+}

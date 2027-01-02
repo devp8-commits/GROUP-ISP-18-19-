@@ -1,0 +1,61 @@
+{
+ "isin": "INE0OU201013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.4,
+    "face": 2.0,
+    "revenue": 451.16,
+    "oi": 13.78,
+    "fin": 5.82,
+    "dep": 14.18,
+    "pbtx": 12.24,
+    "exc": -20.82,
+    "pbt": -8.58,
+    "pat": -12.12,
+    "eps": -1.39,
+    "cash": 0.22,
+    "oeq": 346.86,
+    "equity": 364.26,
+    "debt_nc": 10.74,
+    "debt_c": 48.86,
+    "debt": 59.6,
+    "shares": 8.7,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-Jul-2026 12:09:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1703636_29072026120917_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_179587_29072026120917_iXBRL_WEB.html",
+    "seq": 179587
+   },
+   "consolidated": {
+    "cap": 17.4,
+    "face": 2.0,
+    "revenue": 451.16,
+    "oi": 13.78,
+    "fin": 5.82,
+    "dep": 14.18,
+    "pbtx": 12.24,
+    "exc": -20.82,
+    "pbt": -8.58,
+    "pat": -13.78,
+    "eps": -1.58,
+    "cash": 0.22,
+    "oeq": 355.89,
+    "equity": 373.29,
+    "debt_nc": 10.74,
+    "debt_c": 48.86,
+    "debt": 59.6,
+    "shares": 8.7,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "29-Jul-2026 12:09:25",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1703637_29072026120924_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_179588_29072026120925_iXBRL_WEB.html",
+    "seq": 179588
+   }
+  }
+ },
+ "symbol": "DCMSIL",
+ "name": "DCM Shriram International Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE268H01044",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 112.209,
+    "face": 1.0,
+    "revenue": 23.3635,
+    "oi": 0.9551,
+    "fin": 0.157,
+    "dep": 0.6871,
+    "pbtx": 4.3085,
+    "exc": -0.0051,
+    "pbt": 4.3034,
+    "pat": 2.9382,
+    "eps": 0.03,
+    "cash": 3.0316,
+    "oeq": 47.5941,
+    "equity": 159.8031,
+    "debt_nc": 5.4513,
+    "debt_c": 0.2867,
+    "debt": 5.738,
+    "shares": 112.209,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "15-Jul-2026 14:49:04",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1693053_15072026024904_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_174645_15072026144904_iXBRL_WEB.html",
+    "seq": 174645
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 44.8838,
+    "face": 2.0,
+    "revenue": 16.0561,
+    "oi": 1.2148,
+    "fin": 0.2542,
+    "dep": 0.9919,
+    "pbtx": 0.6971,
+    "exc": 0.0,
+    "pbt": 0.6971,
+    "pat": 0.3135,
+    "eps": 0.01,
+    "cash": 2.5831,
+    "oeq": 112.5422,
+    "equity": 157.426,
+    "debt_nc": 5.9355,
+    "debt_c": 0.2855,
+    "debt": 6.221,
+    "shares": 22.4419,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 23:48:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1456003_28052025114848_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95382_28052025234848_iXBRL_WEB.html",
+    "seq": 95382
+   }
+  }
+ },
+ "symbol": "NAVKARURB",
+ "name": "Navkar Urbanstructure Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE597L01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.8,
+    "face": 10.0,
+    "revenue": 42.1721,
+    "oi": 5.1287,
+    "fin": 0.4226,
+    "dep": 1.4879,
+    "pbtx": 0.6371,
+    "exc": 0.0,
+    "pbt": 0.6371,
+    "pat": 3.3478,
+    "eps": 2.26,
+    "cash": 0.8437,
+    "oeq": 166.0111,
+    "equity": 180.8111,
+    "debt_nc": 0.0,
+    "debt_c": 2.7344,
+    "debt": 2.7344,
+    "shares": 1.48,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:10:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676835_29052026091032_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164207_29052026211032_iXBRL_WEB.html",
+    "seq": 164207
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 14.8,
+    "face": 10.0,
+    "revenue": 42.1933,
+    "oi": 10.2153,
+    "fin": 0.5493,
+    "dep": 2.0467,
+    "pbtx": -3.808,
+    "exc": -0.2599,
+    "pbt": -4.0679,
+    "pat": 1.7865,
+    "eps": 2.42,
+    "cash": 0.9267,
+    "oeq": 163.184,
+    "equity": 177.984,
+    "debt_nc": 0.0,
+    "debt_c": 8.7142,
+    "debt": 8.7142,
+    "shares": 1.48,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2025 17:54:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1461743_31052025055445_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97506_31052025175445_iXBRL_WEB.html",
+    "seq": 97506
+   }
+  }
+ },
+ "symbol": "LOVABLE",
+ "name": "Lovable Lingerie Limited"
+}

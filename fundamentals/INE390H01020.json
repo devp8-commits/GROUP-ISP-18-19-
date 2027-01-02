@@ -1,0 +1,63 @@
+{
+ "isin": "INE390H01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 28.1883,
+    "face": 1.0,
+    "revenue": 763.3949,
+    "oi": 11.301,
+    "fin": 0.7724,
+    "dep": 5.8307,
+    "pbtx": 105.5229,
+    "exc": 0.0,
+    "pbt": 105.5229,
+    "pat": 78.3527,
+    "eps": 2.78,
+    "cash": 27.8206,
+    "oeq": 368.1767,
+    "equity": 396.365,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 28.1883,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "01-Jun-2026 18:11:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678511_01062026061118_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165403_01062026181118_iXBRL_WEB.html",
+    "seq": 165403
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 27.7383,
+    "face": 1.0,
+    "revenue": 747.4887,
+    "oi": 10.4564,
+    "fin": 0.2053,
+    "dep": 5.2662,
+    "pbtx": 80.4009,
+    "exc": 0.0,
+    "pbt": 80.4009,
+    "pat": 60.8674,
+    "eps": 2.21,
+    "cash": 35.1591,
+    "oeq": 288.608,
+    "equity": 316.3463,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 27.7383,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2025 15:00:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433841_08052025030044_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89719_08052025150044_iXBRL_WEB.html",
+    "seq": 89719
+   }
+  }
+ },
+ "symbol": "KAMDHENU",
+ "name": "Kamdhenu Limited"
+}

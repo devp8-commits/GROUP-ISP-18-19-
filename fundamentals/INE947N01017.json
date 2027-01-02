@@ -1,0 +1,61 @@
+{
+ "isin": "INE947N01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 670.666,
+    "face": 10.0,
+    "revenue": 123.858,
+    "oi": 54.534,
+    "fin": 8.853,
+    "dep": 9.45,
+    "pbtx": 37.284,
+    "exc": 18.745,
+    "pbt": 56.029,
+    "pat": 49.799,
+    "eps": 0.82,
+    "cash": 99.882,
+    "oeq": 1197.032,
+    "equity": 1867.698,
+    "debt_nc": 0.0,
+    "debt_c": 11.514,
+    "debt": 11.514,
+    "shares": 67.0666,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 00:19:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673674_27052026121915_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161718_27052026001916_iXBRL_WEB.html",
+    "seq": 161718
+   },
+   "consolidated": {
+    "cap": 670.666,
+    "face": 10.0,
+    "revenue": 1230.436,
+    "oi": 65.379,
+    "fin": 92.354,
+    "dep": 137.691,
+    "pbtx": -75.595,
+    "exc": 4.059,
+    "pbt": -71.536,
+    "pat": -113.248,
+    "eps": -1.87,
+    "cash": 301.489,
+    "oeq": 815.819,
+    "equity": 1485.546,
+    "debt_nc": 100.173,
+    "debt_c": 303.405,
+    "debt": 403.578,
+    "shares": 67.0666,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 23:19:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673665_26052026111906_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161710_26052026231906_iXBRL_WEB.html",
+    "seq": 161710
+   }
+  }
+ },
+ "symbol": "AEQUS",
+ "name": "Aequs Limited"
+}

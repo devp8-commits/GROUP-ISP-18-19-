@@ -1,0 +1,63 @@
+{
+ "isin": "INE558R01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.8382,
+    "face": 10.0,
+    "revenue": 176.4911,
+    "oi": 1.5399,
+    "fin": 3.9352,
+    "dep": 0.147,
+    "pbtx": 17.613,
+    "exc": 0.0,
+    "pbt": 17.613,
+    "pat": 12.6018,
+    "eps": 11.63,
+    "cash": 1.3974,
+    "oeq": 54.8991,
+    "equity": 65.7373,
+    "debt_nc": 0.0,
+    "debt_c": 44.3803,
+    "debt": 44.3803,
+    "shares": 1.0838,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 19:31:36",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675252_28052026073136_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163008_28052026193136_iXBRL_WEB.html",
+    "seq": 163008
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.8382,
+    "face": 10.0,
+    "revenue": 112.0991,
+    "oi": 1.0531,
+    "fin": 3.1559,
+    "dep": 0.1402,
+    "pbtx": 11.7021,
+    "exc": 0.0,
+    "pbt": 11.7021,
+    "pat": 9.2435,
+    "eps": 9.08,
+    "cash": 0.9273,
+    "oeq": 42.2972,
+    "equity": 53.1354,
+    "debt_nc": 0.321,
+    "debt_c": 37.566,
+    "debt": 37.887,
+    "shares": 1.0838,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 17:13:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447121_22052025051354_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92812_22052025171354_iXBRL_WEB.html",
+    "seq": 92812
+   }
+  }
+ },
+ "symbol": "HECPROJECT",
+ "name": "HEC Infra Projects Limited"
+}

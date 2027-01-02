@@ -1,0 +1,61 @@
+{
+ "isin": "INE838B01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 8.3105,
+    "face": 5.0,
+    "revenue": 1241.84,
+    "oi": 41.22,
+    "fin": 4.59,
+    "dep": 26.36,
+    "pbtx": 209.39,
+    "exc": -18.82,
+    "pbt": 190.57,
+    "pat": 142.93,
+    "eps": 85.99,
+    "cash": 22.7559,
+    "oeq": 1240.2362,
+    "equity": 1248.5467,
+    "debt_nc": 0.0,
+    "debt_c": 1.2263,
+    "debt": 1.2263,
+    "shares": 1.6621,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 17:37:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673201_26052026053748_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161367_26052026173748_iXBRL_WEB.html",
+    "seq": 161367
+   },
+   "consolidated": {
+    "cap": 8.3105,
+    "face": 5.0,
+    "revenue": 1241.84,
+    "oi": 41.22,
+    "fin": 4.59,
+    "dep": 26.36,
+    "pbtx": 209.39,
+    "exc": -18.82,
+    "pbt": 190.57,
+    "pat": 145.72,
+    "eps": 87.67,
+    "cash": 22.7559,
+    "oeq": 1266.4293,
+    "equity": 1274.7398,
+    "debt_nc": 0.0,
+    "debt_c": 1.2263,
+    "debt": 1.2263,
+    "shares": 1.6621,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 17:48:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673217_26052026054841_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161377_26052026174841_iXBRL_WEB.html",
+    "seq": 161377
+   }
+  }
+ },
+ "symbol": "BHARATRAS",
+ "name": "Bharat Rasayan Limited"
+}

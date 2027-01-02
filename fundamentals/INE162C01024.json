@@ -1,0 +1,63 @@
+{
+ "isin": "INE162C01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 33.4221,
+    "face": 1.0,
+    "revenue": 0.0,
+    "oi": 1.4982,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": -0.3537,
+    "exc": 0.0,
+    "pbt": -0.3537,
+    "pat": -0.3537,
+    "eps": -0.01,
+    "cash": 0.0003,
+    "oeq": -13.437,
+    "equity": 19.9851,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 33.4221,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 18:09:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677652_30052026060910_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164860_30052026180910_iXBRL_WEB.html",
+    "seq": 164860
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 33.4221,
+    "face": 1.0,
+    "revenue": 0.0,
+    "oi": 1.4008,
+    "fin": 0.0001,
+    "dep": 0.0,
+    "pbtx": 0.0926,
+    "exc": 0.0,
+    "pbt": 0.0926,
+    "pat": 0.0782,
+    "eps": 0.0,
+    "cash": 0.0002,
+    "oeq": -13.0833,
+    "equity": 20.3388,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 33.4221,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-May-2025 16:44:27",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459285_30052025044426_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96647_30052025164427_iXBRL_WEB.html",
+    "seq": 96647
+   }
+  }
+ },
+ "symbol": "PARASPETRO",
+ "name": "Paras Petrofils Limited"
+}

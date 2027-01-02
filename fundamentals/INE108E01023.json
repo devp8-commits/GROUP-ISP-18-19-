@@ -1,0 +1,63 @@
+{
+ "isin": "INE108E01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 47.3878,
+    "face": 1.0,
+    "revenue": 137.1125,
+    "oi": 2.0913,
+    "fin": 1.5441,
+    "dep": 3.6402,
+    "pbtx": 2.7639,
+    "exc": 0.4156,
+    "pbt": 3.1795,
+    "pat": 3.1795,
+    "eps": 0.07,
+    "cash": 0.0808,
+    "oeq": 43.3043,
+    "equity": 90.6921,
+    "debt_nc": 2.8537,
+    "debt_c": 17.1637,
+    "debt": 20.0174,
+    "shares": 47.3878,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 17:40:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672459_25052026054014_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160852_25052026174014_iXBRL_WEB.html",
+    "seq": 160852
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 47.3878,
+    "face": 1.0,
+    "revenue": 127.4255,
+    "oi": 1.9795,
+    "fin": 2.6751,
+    "dep": 4.3367,
+    "pbtx": -3.4147,
+    "exc": -1.706,
+    "pbt": -5.1207,
+    "pat": -5.1207,
+    "eps": -0.11,
+    "cash": 3.2057,
+    "oeq": 40.15,
+    "equity": 87.5378,
+    "debt_nc": 4.9219,
+    "debt_c": 20.5872,
+    "debt": 25.5091,
+    "shares": 47.3878,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 17:41:47",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447214_22052025054147_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92833_22052025174147_iXBRL_WEB.html",
+    "seq": 92833
+   }
+  }
+ },
+ "symbol": "SUNDARAM",
+ "name": "Sundaram Multi Pap Limited"
+}

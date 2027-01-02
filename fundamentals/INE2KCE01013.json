@@ -1,0 +1,35 @@
+{
+ "isin": "INE2KCE01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 235.0,
+    "face": 1.0,
+    "revenue": 2245.3,
+    "oi": 0.3,
+    "fin": 29.7,
+    "dep": 172.3,
+    "pbtx": -311.6,
+    "exc": -113.9,
+    "pbt": -425.5,
+    "pat": -368.8,
+    "eps": -1.57,
+    "cash": 14.0,
+    "oeq": 437.2,
+    "equity": 672.2,
+    "debt_nc": 0.0,
+    "debt_c": 50.3,
+    "debt": 50.3,
+    "shares": 235.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 20:45:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670249_20052026084734_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159428_20052026204735_iXBRL_WEB.html",
+    "seq": 159428
+   }
+  }
+ },
+ "symbol": "KWIL",
+ "name": "Kwality Wall's (India) Limited"
+}

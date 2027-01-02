@@ -1,0 +1,63 @@
+{
+ "isin": "INE784B01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 70.71,
+    "face": 10.0,
+    "revenue": 0.22,
+    "oi": 1.48,
+    "fin": 0.0,
+    "dep": 9.8,
+    "pbtx": -12.55,
+    "exc": 0.0,
+    "pbt": -12.55,
+    "pat": -12.55,
+    "eps": -1.77,
+    "cash": 0.53,
+    "oeq": -520.48,
+    "equity": -449.77,
+    "debt_nc": 0.0,
+    "debt_c": 556.58,
+    "debt": 556.58,
+    "shares": 7.071,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Aug-2026 22:26:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1719177_29082026102608_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_190596_29082026222608_iXBRL_WEB.html",
+    "seq": 190596
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 70.71,
+    "face": 10.0,
+    "revenue": 4.19,
+    "oi": 0.87,
+    "fin": 0.0,
+    "dep": 9.83,
+    "pbtx": -17.3,
+    "exc": 0.0,
+    "pbt": -17.3,
+    "pat": -17.3,
+    "eps": -2.45,
+    "cash": 0.58,
+    "oeq": -507.92,
+    "equity": -437.21,
+    "debt_nc": 0.0,
+    "debt_c": 556.58,
+    "debt": 556.58,
+    "shares": 7.071,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-Oct-2026 13:09:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1735931_12102026010955_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_200494_12102026130955_iXBRL_WEB.html",
+    "seq": 200494
+   }
+  }
+ },
+ "symbol": "WINSOME",
+ "name": "Winsome Yarns Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE784R01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.8722,
+    "face": 1.0,
+    "revenue": 624.8958,
+    "oi": 1.219,
+    "fin": 18.6911,
+    "dep": 4.6484,
+    "pbtx": 21.2284,
+    "exc": 0.0,
+    "pbt": 21.2284,
+    "pat": 13.5971,
+    "eps": 0.81,
+    "cash": 0.2408,
+    "oeq": 151.625,
+    "equity": 168.4972,
+    "debt_nc": 17.1372,
+    "debt_c": 112.1288,
+    "debt": 129.266,
+    "shares": 16.8722,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 16:43:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665518_11052026044306_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156648_11052026164306_iXBRL_WEB.html",
+    "seq": 156648
+   },
+   "consolidated": {
+    "cap": 16.8722,
+    "face": 1.0,
+    "revenue": 617.9918,
+    "oi": 0.9219,
+    "fin": 18.7285,
+    "dep": 4.6484,
+    "pbtx": 23.7063,
+    "exc": 0.0,
+    "pbt": 23.7063,
+    "pat": 15.4513,
+    "eps": 0.92,
+    "cash": 0.3112,
+    "oeq": 153.4746,
+    "equity": 170.3468,
+    "debt_nc": 17.1372,
+    "debt_c": 112.1288,
+    "debt": 129.266,
+    "shares": 16.8722,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 16:44:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665520_11052026044404_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156649_11052026164404_iXBRL_WEB.html",
+    "seq": 156649
+   }
+  }
+ },
+ "symbol": "ARFIN",
+ "name": "Arfin India Limited"
+}

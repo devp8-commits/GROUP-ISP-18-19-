@@ -1,0 +1,63 @@
+{
+ "isin": "INE0LRY01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 40.0,
+    "face": 10.0,
+    "revenue": 152.967,
+    "oi": 5.377,
+    "fin": 3.029,
+    "dep": 18.726,
+    "pbtx": -55.734,
+    "exc": 0.0,
+    "pbt": -55.734,
+    "pat": -42.942,
+    "eps": -10.71,
+    "cash": 0.18,
+    "oeq": 217.929,
+    "equity": 257.929,
+    "debt_nc": 19.44,
+    "debt_c": 4.584,
+    "debt": 24.024,
+    "shares": 4.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-May-2026 23:32:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674632_27052026113254_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162459_27052026233254_iXBRL_WEB.html",
+    "seq": 162459
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 40.0,
+    "face": 10.0,
+    "revenue": 150.612,
+    "oi": 2.328,
+    "fin": 7.675,
+    "dep": 21.154,
+    "pbtx": -26.206,
+    "exc": 0.0,
+    "pbt": -26.206,
+    "pat": -19.675,
+    "eps": -6.12,
+    "cash": 9.837,
+    "oeq": 257.908,
+    "equity": 297.908,
+    "debt_nc": 22.335,
+    "debt_c": 63.081,
+    "debt": 85.416,
+    "shares": 4.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "24-May-2025 20:34:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1450373_24052025083450_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93631_24052025203450_iXBRL_WEB.html",
+    "seq": 93631
+   }
+  }
+ },
+ "symbol": "QUADFUTURE",
+ "name": "Quadrant Future Tek Limited"
+}

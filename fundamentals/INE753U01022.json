@@ -1,0 +1,63 @@
+{
+ "isin": "INE753U01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.291,
+    "face": 5.0,
+    "revenue": 352.888,
+    "oi": 22.283,
+    "fin": 0.31,
+    "dep": 29.237,
+    "pbtx": 62.749,
+    "exc": 0.0,
+    "pbt": 62.749,
+    "pat": 46.926,
+    "eps": 15.34,
+    "cash": 31.52,
+    "oeq": 620.165,
+    "equity": 635.456,
+    "debt_nc": 0.046,
+    "debt_c": 0.095,
+    "debt": 0.141,
+    "shares": 3.0582,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 19:54:24",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672663_25052026075423_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160973_25052026195424_iXBRL_WEB.html",
+    "seq": 160973
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.291,
+    "face": 5.0,
+    "revenue": 218.917,
+    "oi": 21.211,
+    "fin": 0.382,
+    "dep": 25.183,
+    "pbtx": 33.004,
+    "exc": 0.0,
+    "pbt": 33.004,
+    "pat": 24.392,
+    "eps": 7.97,
+    "cash": 15.436,
+    "oeq": 581.481,
+    "equity": 596.772,
+    "debt_nc": 0.141,
+    "debt_c": 0.091,
+    "debt": 0.232,
+    "shares": 3.0582,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "11-Jul-2025 12:45:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1480681_11072025124539_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_102459_11072025124539_iXBRL_WEB.html",
+    "seq": 102459
+   }
+  }
+ },
+ "symbol": "DIVGIITTS",
+ "name": "Divgi Torqtransfer Systems Limited"
+}

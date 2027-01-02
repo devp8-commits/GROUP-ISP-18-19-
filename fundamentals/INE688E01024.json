@@ -1,0 +1,35 @@
+{
+ "isin": "INE688E01024",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 3.2,
+    "face": 1.0,
+    "revenue": 0.0,
+    "oi": 6.1476,
+    "fin": 0.0,
+    "dep": 0.0003,
+    "pbtx": 5.6664,
+    "exc": 0.0,
+    "pbt": 5.6664,
+    "pat": 5.5822,
+    "eps": 1.74,
+    "cash": 0.7926,
+    "oeq": 843.2805,
+    "equity": 846.4805,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.2,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "01-Jul-2025 20:06:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1476098_01072025080606_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_101462_01072025200606_iXBRL_WEB.html",
+    "seq": 101462
+   }
+  }
+ },
+ "symbol": "HERCULES",
+ "name": "Hercules Hoists Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE1SY401010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 66.57,
+    "face": 10.0,
+    "revenue": 1615.74,
+    "oi": 109.94,
+    "fin": 59.88,
+    "dep": 20.22,
+    "pbtx": 325.45,
+    "exc": 0.0,
+    "pbt": 325.45,
+    "pat": 262.72,
+    "eps": 39.23,
+    "cash": 178.28,
+    "oeq": 1488.32,
+    "equity": 1554.89,
+    "debt_nc": 484.11,
+    "debt_c": 176.64,
+    "debt": 660.75,
+    "shares": 6.657,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2026 21:16:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663887_05052026091735_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155695_05052026211735_iXBRL_WEB.html",
+    "seq": 155695
+   },
+   "consolidated": {
+    "cap": 66.57,
+    "face": 10.0,
+    "revenue": 2990.79,
+    "oi": 48.63,
+    "fin": 97.69,
+    "dep": 23.13,
+    "pbtx": 374.64,
+    "exc": 0.0,
+    "pbt": 374.64,
+    "pat": 304.59,
+    "eps": 45.52,
+    "cash": 265.12,
+    "oeq": 1500.85,
+    "equity": 1567.42,
+    "debt_nc": 718.78,
+    "debt_c": 294.97,
+    "debt": 1013.75,
+    "shares": 6.657,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2026 21:16:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663886_05052026091729_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155694_05052026211729_iXBRL_WEB.html",
+    "seq": 155694
+   }
+  }
+ },
+ "symbol": "RAYMONDREL",
+ "name": "Raymond Realty Limited"
+}

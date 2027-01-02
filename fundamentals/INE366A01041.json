@@ -1,0 +1,63 @@
+{
+ "isin": "INE366A01041",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 18.5301,
+    "face": 1.0,
+    "revenue": 1401.9392,
+    "oi": 7.154,
+    "fin": 14.7724,
+    "dep": 36.7375,
+    "pbtx": 42.5224,
+    "exc": 0.0,
+    "pbt": 42.5224,
+    "pat": 30.838,
+    "eps": 1.66,
+    "cash": 13.0864,
+    "oeq": 810.1839,
+    "equity": 828.714,
+    "debt_nc": 55.5795,
+    "debt_c": 278.1202,
+    "debt": 333.6997,
+    "shares": 18.5301,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2026 18:22:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1667173_14052026062240_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157596_14052026182241_iXBRL_WEB.html",
+    "seq": 157596
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 18.5301,
+    "face": 1.0,
+    "revenue": 1358.8834,
+    "oi": 6.4395,
+    "fin": 18.5228,
+    "dep": 48.9275,
+    "pbtx": 52.4605,
+    "exc": 0.0,
+    "pbt": 52.4605,
+    "pat": 23.3357,
+    "eps": 1.26,
+    "cash": 82.0192,
+    "oeq": 787.6863,
+    "equity": 806.2164,
+    "debt_nc": 92.6325,
+    "debt_c": 410.574,
+    "debt": 503.2065,
+    "shares": 18.5301,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-May-2025 20:22:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1447798_22052025082256_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92971_22052025202256_iXBRL_WEB.html",
+    "seq": 92971
+   }
+  }
+ },
+ "symbol": "DWARKESH",
+ "name": "Dwarikesh Sugar Industries Limited"
+}

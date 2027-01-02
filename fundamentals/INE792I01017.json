@@ -1,0 +1,63 @@
+{
+ "isin": "INE792I01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.9278,
+    "face": 10.0,
+    "revenue": 953.8998,
+    "oi": 4.9782,
+    "fin": 25.7944,
+    "dep": 9.7834,
+    "pbtx": 27.7051,
+    "exc": 0.0,
+    "pbt": 27.7051,
+    "pat": 20.6435,
+    "eps": 15.88,
+    "cash": 0.6101,
+    "oeq": 188.8007,
+    "equity": 201.7285,
+    "debt_nc": 23.3183,
+    "debt_c": 76.1301,
+    "debt": 99.4484,
+    "shares": 1.2928,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 17:23:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675022_28052026052319_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162805_28052026172319_iXBRL_WEB.html",
+    "seq": 162805
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.9278,
+    "face": 10.0,
+    "revenue": 794.5629,
+    "oi": 3.9265,
+    "fin": 25.2161,
+    "dep": 8.4939,
+    "pbtx": 19.6422,
+    "exc": 0.0,
+    "pbt": 19.6422,
+    "pat": 14.6699,
+    "eps": 11.25,
+    "cash": 0.1655,
+    "oeq": 169.5595,
+    "equity": 182.4873,
+    "debt_nc": 25.0199,
+    "debt_c": 78.4104,
+    "debt": 103.4303,
+    "shares": 1.2928,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 19:14:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453341_27052025071453_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94471_27052025191453_iXBRL_WEB.html",
+    "seq": 94471
+   }
+  }
+ },
+ "symbol": "CORDSCABLE",
+ "name": "Cords Cable Industries Limited"
+}

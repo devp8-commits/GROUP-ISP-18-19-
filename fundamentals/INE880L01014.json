@@ -1,0 +1,63 @@
+{
+ "isin": "INE880L01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 607.7511,
+    "face": 10.0,
+    "revenue": 613.46,
+    "oi": 94.8,
+    "fin": 14.55,
+    "dep": 39.18,
+    "pbtx": 11.89,
+    "exc": 0.0,
+    "pbt": 11.89,
+    "pat": 16.57,
+    "eps": 0.27,
+    "cash": 74.6445,
+    "oeq": 1128.4766,
+    "equity": 1736.2277,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 60.7751,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "28-May-2026 14:32:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674795_28052026023250_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162607_28052026143250_iXBRL_WEB.html",
+    "seq": 162607
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 607.7511,
+    "face": 10.0,
+    "revenue": 590.52,
+    "oi": 50.1,
+    "fin": 15.25,
+    "dep": 39.51,
+    "pbtx": -205.07,
+    "exc": 0.0,
+    "pbt": -205.07,
+    "pat": -204.58,
+    "eps": -3.37,
+    "cash": 219.306,
+    "oeq": 1103.7525,
+    "equity": 1711.5036,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 60.7751,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 15:30:49",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459044_30052025033049_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96541_30052025153049_iXBRL_WEB.html",
+    "seq": 96541
+   }
+  }
+ },
+ "symbol": "KIOCL",
+ "name": "KIOCL Limited"
+}

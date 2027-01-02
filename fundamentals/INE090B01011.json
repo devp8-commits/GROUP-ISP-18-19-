@@ -1,0 +1,63 @@
+{
+ "isin": "INE090B01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.3882,
+    "face": 10.0,
+    "revenue": 484.4979,
+    "oi": 35.4985,
+    "fin": 16.4426,
+    "dep": 17.174,
+    "pbtx": 51.4774,
+    "exc": -2.02,
+    "pbt": 49.4574,
+    "pat": 37.041,
+    "eps": 17.32,
+    "cash": 28.1178,
+    "oeq": 325.3788,
+    "equity": 346.767,
+    "debt_nc": 19.0016,
+    "debt_c": 27.8528,
+    "debt": 46.8544,
+    "shares": 2.1388,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-May-2026 19:05:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663026_02052026070516_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155299_02052026190516_iXBRL_WEB.html",
+    "seq": 155299
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 21.3882,
+    "face": 10.0,
+    "revenue": 369.2586,
+    "oi": 24.4372,
+    "fin": 20.2399,
+    "dep": 19.1615,
+    "pbtx": 17.2595,
+    "exc": 18.0571,
+    "pbt": 35.3166,
+    "pat": 21.5465,
+    "eps": 10.07,
+    "cash": 13.7537,
+    "oeq": 293.8084,
+    "equity": 315.1966,
+    "debt_nc": 42.4442,
+    "debt_c": 27.9944,
+    "debt": 70.4386,
+    "shares": 2.1388,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-May-2025 20:48:56",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1430879_02052025084856_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89182_02052025204856_iXBRL_WEB.html",
+    "seq": 89182
+   }
+  }
+ },
+ "symbol": "OMAXAUTO",
+ "name": "Omax Autos Limited"
+}

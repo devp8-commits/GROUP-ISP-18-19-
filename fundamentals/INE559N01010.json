@@ -1,0 +1,57 @@
+{
+ "isin": "INE559N01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.7018,
+    "face": 10.0,
+    "revenue": 199.3425,
+    "oi": 0.3212,
+    "fin": 77.6602,
+    "dep": 5.9053,
+    "pbtx": 40.1457,
+    "exc": 0.0,
+    "pbt": 40.1457,
+    "pat": 32.4907,
+    "eps": 20.71,
+    "cash": 6.7714,
+    "oeq": 281.2118,
+    "equity": 296.9136,
+    "shares": 1.5702,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-May-2026 17:39:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1670689_21052026053910_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_159703_21052026173910_iXBRL_WEB.html",
+    "seq": 159703
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.6758,
+    "face": 10.0,
+    "revenue": 151.5025,
+    "oi": 3.0465,
+    "fin": 62.0434,
+    "dep": 6.6451,
+    "pbtx": 30.0568,
+    "exc": 0.0,
+    "pbt": 30.0568,
+    "pat": 24.395,
+    "eps": 17.45,
+    "cash": 15.4867,
+    "oeq": 248.2736,
+    "equity": 263.9494,
+    "shares": 1.5676,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "17-May-2025 11:37:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1441982_17052025113752_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_91619_17052025113752_iXBRL_WEB.html",
+    "seq": 91619
+   }
+  }
+ },
+ "symbol": "SRGHFL",
+ "name": "SRG Housing Finance Limited"
+}

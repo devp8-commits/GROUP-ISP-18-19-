@@ -1,0 +1,57 @@
+{
+ "isin": "INE707C01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 33.8755,
+    "face": 10.0,
+    "revenue": 41.5533,
+    "oi": 0.8035,
+    "fin": 11.9295,
+    "dep": 0.3454,
+    "pbtx": -36.4352,
+    "exc": 0.0,
+    "pbt": -36.4352,
+    "pat": -46.8247,
+    "eps": -20.02,
+    "cash": 1.6235,
+    "oeq": 27.6111,
+    "equity": 61.4866,
+    "shares": 3.3876,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 18:31:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1674214_27052026063126_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_162126_27052026183126_iXBRL_WEB.html",
+    "seq": 162126
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.8658,
+    "face": 10.0,
+    "revenue": 94.746,
+    "oi": 1.2543,
+    "fin": 19.1731,
+    "dep": 0.4626,
+    "pbtx": 1.6208,
+    "exc": 0.0,
+    "pbt": 1.6208,
+    "pat": 1.1109,
+    "eps": 0.66,
+    "cash": 11.7646,
+    "oeq": 69.0627,
+    "equity": 85.9285,
+    "shares": 1.6866,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "10-Jun-2025 11:44:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1464893_10062025114408_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_98040_10062025114408_iXBRL_WEB.html",
+    "seq": 98040
+   }
+  }
+ },
+ "symbol": "CAPTRUST",
+ "name": "Capital Trust Limited"
+}

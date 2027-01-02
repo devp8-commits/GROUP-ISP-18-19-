@@ -1,0 +1,61 @@
+{
+ "isin": "INE0UH301010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 61.833,
+    "face": 5.0,
+    "revenue": 511.682,
+    "oi": 24.965,
+    "fin": 39.058,
+    "dep": 46.033,
+    "pbtx": 105.718,
+    "exc": -0.1,
+    "pbt": 105.618,
+    "pat": 77.197,
+    "eps": 7.24,
+    "cash": 161.919,
+    "oeq": 622.73,
+    "equity": 684.563,
+    "debt_nc": 96.635,
+    "debt_c": 301.174,
+    "debt": 397.809,
+    "shares": 12.3666,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 19:48:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672650_25052026074808_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160967_25052026194808_iXBRL_WEB.html",
+    "seq": 160967
+   },
+   "consolidated": {
+    "cap": 61.833,
+    "face": 5.0,
+    "revenue": 511.299,
+    "oi": 24.513,
+    "fin": 39.483,
+    "dep": 48.164,
+    "pbtx": 107.973,
+    "exc": -0.1,
+    "pbt": 107.873,
+    "pat": 79.337,
+    "eps": 7.45,
+    "cash": 163.799,
+    "oeq": 617.888,
+    "equity": 679.696,
+    "debt_nc": 96.635,
+    "debt_c": 301.174,
+    "debt": 397.809,
+    "shares": 12.3666,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 19:50:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672656_25052026075007_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160970_25052026195007_iXBRL_WEB.html",
+    "seq": 160970
+   }
+  }
+ },
+ "symbol": "OMNI",
+ "name": "Omnitech Engineering Limited"
+}

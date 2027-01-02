@@ -1,0 +1,63 @@
+{
+ "isin": "INE236Y01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.5381,
+    "face": 10.0,
+    "revenue": 43.456,
+    "oi": 0.0038,
+    "fin": 1.3367,
+    "dep": 1.3167,
+    "pbtx": 2.1212,
+    "exc": 0.0,
+    "pbt": 2.1212,
+    "pat": 1.5041,
+    "eps": 0.88,
+    "cash": 0.0484,
+    "oeq": 11.4252,
+    "equity": 28.9633,
+    "debt_nc": 0.3381,
+    "debt_c": 12.5923,
+    "debt": 12.9304,
+    "shares": 1.7538,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-Apr-2026 21:38:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662647_30042026093822_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155095_30042026213822_iXBRL_WEB.html",
+    "seq": 155095
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.7191,
+    "face": 10.0,
+    "revenue": 46.2524,
+    "oi": 0.0138,
+    "fin": 1.7001,
+    "dep": 1.1786,
+    "pbtx": -4.8624,
+    "exc": 0.0,
+    "pbt": -4.8624,
+    "pat": -3.6406,
+    "eps": -2.51,
+    "cash": 0.4301,
+    "oeq": 12.1739,
+    "equity": 27.893,
+    "debt_nc": 1.0336,
+    "debt_c": 11.3605,
+    "debt": 12.3941,
+    "shares": 1.5719,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 19:28:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NONINDAS_1455250_28052025072838_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NONINDAS_95122_28052025192838_iXBRL_WEB.html",
+    "seq": 95122
+   }
+  }
+ },
+ "symbol": "NGIL",
+ "name": "Nakoda Group of Industries Limited"
+}

@@ -1,0 +1,35 @@
+{
+ "isin": "INE981B01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.0307,
+    "face": 10.0,
+    "revenue": 55.3406,
+    "oi": 0.5171,
+    "fin": 0.6447,
+    "dep": 7.436,
+    "pbtx": -11.358,
+    "exc": 0.0,
+    "pbt": -11.358,
+    "pat": -11.358,
+    "eps": -7.09,
+    "cash": 0.1552,
+    "oeq": -173.8308,
+    "equity": -157.8001,
+    "debt_nc": 1.5398,
+    "debt_c": 379.6662,
+    "debt": 381.206,
+    "shares": 1.6031,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-Sep-2026 18:52:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1724755_16092026065209_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_194416_16092026185209_iXBRL_WEB.html",
+    "seq": 194416
+   }
+  }
+ },
+ "symbol": "CMICABLES",
+ "name": "CMI Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE658G01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 144.77,
+    "face": 10.0,
+    "revenue": 207.4,
+    "oi": 0.17,
+    "fin": 20.31,
+    "dep": 10.86,
+    "pbtx": -16.48,
+    "exc": 16.09,
+    "pbt": -0.39,
+    "pat": -0.35,
+    "eps": -0.04,
+    "cash": 0.47,
+    "oeq": 1.85,
+    "equity": 146.62,
+    "debt_nc": 290.91,
+    "debt_c": 58.29,
+    "debt": 349.2,
+    "shares": 14.477,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "11-Jul-2026 14:18:58",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1690945_11072026021857_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_173862_11072026141857_iXBRL_WEB.html",
+    "seq": 173862
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 84.97,
+    "face": 10.0,
+    "revenue": 544.12,
+    "oi": 0.87,
+    "fin": 16.67,
+    "dep": 10.57,
+    "pbtx": -3.15,
+    "exc": -4.16,
+    "pbt": -7.31,
+    "pat": -6.43,
+    "eps": -0.76,
+    "cash": 0.19,
+    "oeq": -46.24,
+    "equity": 38.73,
+    "debt_nc": 125.0,
+    "debt_c": 52.53,
+    "debt": 177.53,
+    "shares": 8.497,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "01-Jun-2025 10:38:52",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1461922_01062025103852_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97548_01062025103852_iXBRL_WEB.html",
+    "seq": 97548
+   }
+  }
+ },
+ "symbol": "SALSTEEL",
+ "name": "S.A.L. Steel Limited"
+}

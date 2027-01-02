@@ -1,0 +1,63 @@
+{
+ "isin": "INE0RYC01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 116.0857,
+    "face": 10.0,
+    "revenue": 430.678,
+    "oi": 3.445,
+    "fin": 0.8891,
+    "dep": 1.4787,
+    "pbtx": 58.9796,
+    "exc": 0.0,
+    "pbt": 58.9796,
+    "pat": 43.8411,
+    "eps": 5.34,
+    "cash": 212.4709,
+    "oeq": 564.5178,
+    "equity": 680.6035,
+    "debt_nc": 0.0,
+    "debt_c": 34.01,
+    "debt": 34.01,
+    "shares": 11.6086,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2026 18:59:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1666617_13052026065908_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_157269_13052026185908_iXBRL_WEB.html",
+    "seq": 157269
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 79.3253,
+    "face": 10.0,
+    "revenue": 377.4503,
+    "oi": 2.0237,
+    "fin": 6.1481,
+    "dep": 1.166,
+    "pbtx": 42.4258,
+    "exc": 0.0,
+    "pbt": 42.4258,
+    "pat": 32.3286,
+    "eps": 4.98,
+    "cash": 58.9383,
+    "oeq": 221.5187,
+    "equity": 300.844,
+    "debt_nc": 0.0,
+    "debt_c": 2.4346,
+    "debt": 2.4346,
+    "shares": 7.9325,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-May-2025 11:53:40",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1441987_17052025115340_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91622_17052025115340_iXBRL_WEB.html",
+    "seq": 91622
+   }
+  }
+ },
+ "symbol": "STALLION",
+ "name": "Stallion India Fluorochemicals Limited"
+}

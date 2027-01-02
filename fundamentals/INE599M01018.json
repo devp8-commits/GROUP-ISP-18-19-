@@ -1,0 +1,63 @@
+{
+ "isin": "INE599M01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 85.04,
+    "face": 10.0,
+    "revenue": 1213.86,
+    "oi": 333.86,
+    "fin": 9.06,
+    "dep": 45.01,
+    "pbtx": 637.31,
+    "exc": -21.08,
+    "pbt": 616.23,
+    "pat": 497.02,
+    "eps": 58.44,
+    "cash": 6.72,
+    "oeq": 5021.44,
+    "equity": 5106.48,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 8.504,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-Apr-2026 23:41:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1650270_13042026114116_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_150637_13042026234117_iXBRL_WEB.html",
+    "seq": 150637
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 85.04,
+    "face": 10.0,
+    "revenue": 1141.93,
+    "oi": 386.54,
+    "fin": 10.51,
+    "dep": 47.26,
+    "pbtx": 664.15,
+    "exc": 0.0,
+    "pbt": 664.15,
+    "pat": 584.2,
+    "eps": 68.7,
+    "cash": 10.3,
+    "oeq": 4521.46,
+    "equity": 4606.5,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 8.504,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-Apr-2025 23:26:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1419390_18042025112630_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_85498_18042025232630_iXBRL_WEB.html",
+    "seq": 85498
+   }
+  }
+ },
+ "symbol": "JUSTDIAL",
+ "name": "Just Dial Limited"
+}

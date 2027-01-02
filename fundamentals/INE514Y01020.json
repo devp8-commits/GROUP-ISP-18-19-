@@ -1,0 +1,63 @@
+{
+ "isin": "INE514Y01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.6498,
+    "face": 2.0,
+    "revenue": 678.9453,
+    "oi": 1.9951,
+    "fin": 3.4504,
+    "dep": 0.1705,
+    "pbtx": 13.5286,
+    "exc": 0.0,
+    "pbt": 13.5286,
+    "pat": 9.8542,
+    "eps": 0.56,
+    "cash": 0.1181,
+    "oeq": 111.453,
+    "equity": 129.1028,
+    "debt_nc": 0.0,
+    "debt_c": 24.3853,
+    "debt": 24.3853,
+    "shares": 8.8249,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 18:21:57",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665592_11052026062157_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156680_11052026182157_iXBRL_WEB.html",
+    "seq": 156680
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 16.7498,
+    "face": 2.0,
+    "revenue": 579.902,
+    "oi": 2.6131,
+    "fin": 5.1319,
+    "dep": 0.1726,
+    "pbtx": 11.3694,
+    "exc": 0.0,
+    "pbt": 11.3694,
+    "pat": 8.4276,
+    "eps": 1.01,
+    "cash": 0.2505,
+    "oeq": 94.0613,
+    "equity": 110.8111,
+    "debt_nc": 0.0,
+    "debt_c": 32.1055,
+    "debt": 32.1055,
+    "shares": 8.3749,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "02-May-2025 18:44:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1430732_02052025064407_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89141_02052025184407_iXBRL_WEB.html",
+    "seq": 89141
+   }
+  }
+ },
+ "symbol": "MOKSH",
+ "name": "Moksh Ornaments Limited"
+}

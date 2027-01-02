@@ -1,0 +1,61 @@
+{
+ "isin": "INE212S01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.2,
+    "face": 1.0,
+    "revenue": 1866.2,
+    "oi": 63.1,
+    "fin": 19.2,
+    "dep": 68.0,
+    "pbtx": 277.3,
+    "exc": -30.2,
+    "pbt": 247.1,
+    "pat": 186.5,
+    "eps": 11.62,
+    "cash": 57.8,
+    "oeq": 3261.2,
+    "equity": 3278.4,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 17.2,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 23:50:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665785_11052026115014_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156805_11052026235014_iXBRL_WEB.html",
+    "seq": 156805
+   },
+   "consolidated": {
+    "cap": 17.2,
+    "face": 1.0,
+    "revenue": 3299.7,
+    "oi": 62.9,
+    "fin": 47.4,
+    "dep": 135.8,
+    "pbtx": 388.0,
+    "exc": -11.0,
+    "pbt": 377.0,
+    "pat": 286.8,
+    "eps": 18.22,
+    "cash": 206.7,
+    "oeq": 3167.7,
+    "equity": 3186.3,
+    "debt_nc": 0.0,
+    "debt_c": 286.0,
+    "debt": 286.0,
+    "shares": 17.2,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 23:50:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665786_11052026115022_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156806_11052026235022_iXBRL_WEB.html",
+    "seq": 156806
+   }
+  }
+ },
+ "symbol": "FRACTAL",
+ "name": "Fractal Analytics Limited"
+}

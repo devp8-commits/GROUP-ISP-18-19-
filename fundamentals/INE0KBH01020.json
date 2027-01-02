@@ -1,0 +1,63 @@
+{
+ "isin": "INE0KBH01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 34.693,
+    "face": 2.0,
+    "revenue": 947.321,
+    "oi": 68.654,
+    "fin": 6.239,
+    "dep": 24.002,
+    "pbtx": 332.512,
+    "exc": 0.0,
+    "pbt": 332.512,
+    "pat": 247.816,
+    "eps": 14.29,
+    "cash": 60.857,
+    "oeq": 1325.219,
+    "equity": 1359.912,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 17.3465,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-May-2026 15:59:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672346_25052026035920_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160779_25052026155920_iXBRL_WEB.html",
+    "seq": 160779
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 34.693,
+    "face": 2.0,
+    "revenue": 1029.985,
+    "oi": 46.256,
+    "fin": 0.098,
+    "dep": 17.789,
+    "pbtx": 406.099,
+    "exc": 0.0,
+    "pbt": 406.099,
+    "pat": 305.203,
+    "eps": 17.59,
+    "cash": 32.979,
+    "oeq": 1098.418,
+    "equity": 1133.111,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 17.3465,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 17:12:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1438570_14052025051206_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90726_14052025171206_iXBRL_WEB.html",
+    "seq": 90726
+   }
+  }
+ },
+ "symbol": "BLUEJET",
+ "name": "Blue Jet Healthcare Limited"
+}

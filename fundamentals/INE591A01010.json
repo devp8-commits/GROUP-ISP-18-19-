@@ -1,0 +1,63 @@
+{
+ "isin": "INE591A01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 51.9895,
+    "face": 10.0,
+    "revenue": 70.0941,
+    "oi": 1.7171,
+    "fin": 1.0752,
+    "dep": 69.5835,
+    "pbtx": -64.3555,
+    "exc": 0.0,
+    "pbt": -64.3555,
+    "pat": -61.4825,
+    "eps": -12.01,
+    "cash": 8.0895,
+    "oeq": 145.4309,
+    "equity": 197.4204,
+    "debt_nc": 10.226,
+    "debt_c": 14.651,
+    "debt": 24.877,
+    "shares": 5.1989,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 17:20:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670653_21052026052014_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159683_21052026172014_iXBRL_WEB.html",
+    "seq": 159683
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 47.8395,
+    "face": 10.0,
+    "revenue": 122.9031,
+    "oi": 2.8645,
+    "fin": 5.514,
+    "dep": 69.6007,
+    "pbtx": -29.1007,
+    "exc": 0.0,
+    "pbt": -29.1007,
+    "pat": -31.8613,
+    "eps": -7.1,
+    "cash": 13.4629,
+    "oeq": 183.581,
+    "equity": 231.4205,
+    "debt_nc": 17.8105,
+    "debt_c": 26.975,
+    "debt": 44.7855,
+    "shares": 4.7839,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "08-May-2025 16:55:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433987_08052025045541_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89751_08052025165541_iXBRL_WEB.html",
+    "seq": 89751
+   }
+  }
+ },
+ "symbol": "OILCOUNTUB",
+ "name": "Oil Country Tubular Limited"
+}

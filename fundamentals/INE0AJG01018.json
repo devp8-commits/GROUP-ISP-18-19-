@@ -1,0 +1,63 @@
+{
+ "isin": "INE0AJG01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 285.0,
+    "face": 10.0,
+    "revenue": 0.9924,
+    "oi": 4.0565,
+    "fin": 8.0056,
+    "dep": 0.1403,
+    "pbtx": -13.5752,
+    "exc": 0.0,
+    "pbt": -13.5752,
+    "pat": -11.2201,
+    "eps": -0.39,
+    "cash": 25.0355,
+    "oeq": 148.7117,
+    "equity": 433.7117,
+    "debt_nc": 21.0,
+    "debt_c": 5.0,
+    "debt": 26.0,
+    "shares": 28.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 18:01:51",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670043_20052026060151_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159296_20052026180151_iXBRL_WEB.html",
+    "seq": 159296
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 285.0,
+    "face": 10.0,
+    "revenue": 0.9064,
+    "oi": 6.9212,
+    "fin": 6.0941,
+    "dep": 0.1216,
+    "pbtx": -9.2823,
+    "exc": 0.0,
+    "pbt": -9.2823,
+    "pat": -7.5185,
+    "eps": -0.26,
+    "cash": 50.0395,
+    "oeq": 113.5227,
+    "equity": 398.5227,
+    "debt_nc": 53.7908,
+    "debt_c": 6.0,
+    "debt": 59.7908,
+    "shares": 28.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 16:10:28",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454584_28052025041028_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94843_28052025161028_iXBRL_WEB.html",
+    "seq": 94843
+   }
+  }
+ },
+ "symbol": "HEMIPROP",
+ "name": "Hemisphere Properties India Limited"
+}

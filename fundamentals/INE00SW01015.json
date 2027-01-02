@@ -1,0 +1,61 @@
+{
+ "isin": "INE00SW01015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.7236,
+    "face": 10.0,
+    "revenue": 81.6227,
+    "oi": 4.1352,
+    "fin": 3.0769,
+    "dep": 0.1637,
+    "pbtx": 8.3728,
+    "exc": 0.0,
+    "pbt": 8.3728,
+    "pat": 6.0265,
+    "eps": 3.6,
+    "cash": 5.5691,
+    "oeq": 81.9032,
+    "equity": 98.6268,
+    "debt_nc": 0.0458,
+    "debt_c": 25.1591,
+    "debt": 25.2049,
+    "shares": 1.6724,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-May-2026 15:03:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673845_27052026030318_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161841_27052026150318_iXBRL_WEB.html",
+    "seq": 161841
+   },
+   "consolidated": {
+    "cap": 16.7236,
+    "face": 10.0,
+    "revenue": 210.1696,
+    "oi": 3.3505,
+    "fin": 7.0853,
+    "dep": 2.0753,
+    "pbtx": 9.2857,
+    "exc": 0.0,
+    "pbt": 9.2857,
+    "pat": 6.8466,
+    "eps": 3.85,
+    "cash": 5.8253,
+    "oeq": 80.5615,
+    "equity": 103.6425,
+    "debt_nc": 22.1579,
+    "debt_c": 51.7879,
+    "debt": 73.9458,
+    "shares": 1.6724,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 00:02:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1669705_20052026120248_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159125_20052026000248_iXBRL_WEB.html",
+    "seq": 159125
+   }
+  }
+ },
+ "symbol": "BCPL",
+ "name": "BCPL Railway Infrastructure Limited"
+}

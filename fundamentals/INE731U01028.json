@@ -1,0 +1,63 @@
+{
+ "isin": "INE731U01028",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 20.0,
+    "face": 10.0,
+    "revenue": 33.2794,
+    "oi": 0.2285,
+    "fin": 1.0445,
+    "dep": 0.0471,
+    "pbtx": 2.3255,
+    "exc": 0.0,
+    "pbt": 2.3255,
+    "pat": -0.998,
+    "eps": -0.5,
+    "cash": 1.0394,
+    "oeq": -15.583,
+    "equity": 4.417,
+    "debt_nc": 27.0621,
+    "debt_c": 33.07,
+    "debt": 60.1321,
+    "shares": 2.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2026 22:02:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1672133_23052026100238_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_160660_23052026220238_iXBRL_WEB.html",
+    "seq": 160660
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 20.0,
+    "face": 10.0,
+    "revenue": 18.1983,
+    "oi": 0.2009,
+    "fin": 1.3351,
+    "dep": 0.019,
+    "pbtx": 1.9791,
+    "exc": 0.0,
+    "pbt": 1.9791,
+    "pat": -10.6049,
+    "eps": -5.3,
+    "cash": 0.0056,
+    "oeq": -14.604,
+    "equity": 5.396,
+    "debt_nc": 47.1457,
+    "debt_c": 12.0,
+    "debt": 59.1457,
+    "shares": 2.0,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 03:05:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454062_28052025030545_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94666_28052025030545_iXBRL_WEB.html",
+    "seq": 94666
+   }
+  }
+ },
+ "symbol": "DIGJAMLMTD",
+ "name": "Digjam Limited"
+}

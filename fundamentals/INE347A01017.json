@@ -1,0 +1,63 @@
+{
+ "isin": "INE347A01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 27.4973,
+    "face": 10.0,
+    "revenue": 1758.4061,
+    "oi": 43.9735,
+    "fin": 64.0425,
+    "dep": 80.851,
+    "pbtx": 115.947,
+    "exc": -21.7575,
+    "pbt": 94.1895,
+    "pat": 128.9503,
+    "eps": 46.9,
+    "cash": 8.2694,
+    "oeq": 949.795,
+    "equity": 977.2923,
+    "debt_nc": 275.2548,
+    "debt_c": 594.3236,
+    "debt": 869.5784,
+    "shares": 2.7497,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-May-2026 22:15:20",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668440_16052026101736_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158421_16052026221736_iXBRL_WEB.html",
+    "seq": 158421
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 27.4973,
+    "face": 10.0,
+    "revenue": 1680.9878,
+    "oi": 60.6238,
+    "fin": 69.4261,
+    "dep": 78.637,
+    "pbtx": 69.989,
+    "exc": 0.0,
+    "pbt": 69.989,
+    "pat": 45.0631,
+    "eps": 16.39,
+    "cash": 28.5471,
+    "oeq": 824.3859,
+    "equity": 851.8832,
+    "debt_nc": 194.2315,
+    "debt_c": 420.6894,
+    "debt": 614.9209,
+    "shares": 2.7497,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2025 09:33:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436911_13052025093350_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90406_13052025093350_iXBRL_WEB.html",
+    "seq": 90406
+   }
+  }
+ },
+ "symbol": "MANGLMCEM",
+ "name": "Mangalam Cement Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE177A01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 31.57,
+    "face": 10.0,
+    "revenue": 1392.37,
+    "oi": 38.43,
+    "fin": 1.5,
+    "dep": 15.11,
+    "pbtx": 355.19,
+    "exc": -11.8,
+    "pbt": 343.39,
+    "pat": 256.03,
+    "eps": 81.1,
+    "cash": 157.52,
+    "oeq": 584.15,
+    "equity": 615.72,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.157,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 19:58:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676569_29052026075807_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164005_29052026195808_iXBRL_WEB.html",
+    "seq": 164005
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 31.57,
+    "face": 10.0,
+    "revenue": 1336.29,
+    "oi": 38.29,
+    "fin": 1.36,
+    "dep": 17.06,
+    "pbtx": 360.36,
+    "exc": 0.0,
+    "pbt": 360.36,
+    "pat": 267.53,
+    "eps": 84.75,
+    "cash": 209.01,
+    "oeq": 577.77,
+    "equity": 609.34,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 3.157,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "31-May-2025 11:52:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1461399_31052025115212_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97428_31052025115212_iXBRL_WEB.html",
+    "seq": 97428
+   }
+  }
+ },
+ "symbol": "INGERRAND",
+ "name": "Ingersoll Rand (India) Limited"
+}

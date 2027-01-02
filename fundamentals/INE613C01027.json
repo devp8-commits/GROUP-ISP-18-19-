@@ -1,0 +1,35 @@
+{
+ "isin": "INE613C01027",
+ "years": {
+  "2025-03-31": {
+   "consolidated": {
+    "cap": 116.879,
+    "face": 2.0,
+    "revenue": 597.236,
+    "oi": 4.1869,
+    "fin": 24.5037,
+    "dep": 42.4536,
+    "pbtx": 142.721,
+    "exc": 0.0,
+    "pbt": 142.721,
+    "pat": 102.7301,
+    "eps": 3.52,
+    "cash": 47.4833,
+    "oeq": 400.5886,
+    "equity": 517.8689,
+    "debt_nc": 116.6707,
+    "debt_c": 129.563,
+    "debt": 246.2337,
+    "shares": 58.4395,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "09-May-2025 12:41:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1434631_09052025124145_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89920_09052025124145_iXBRL_WEB.html",
+    "seq": 89920
+   }
+  }
+ },
+ "symbol": "MCLOUD",
+ "name": "Magellanic Cloud Limited"
+}

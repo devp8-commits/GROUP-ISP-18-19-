@@ -1,0 +1,63 @@
+{
+ "isin": "INE761H01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 11.1539,
+    "face": 10.0,
+    "revenue": 5246.7758,
+    "oi": 63.8961,
+    "fin": 49.7844,
+    "dep": 106.6297,
+    "pbtx": 1060.3419,
+    "exc": -35.0042,
+    "pbt": 1025.3377,
+    "pat": 763.8232,
+    "eps": 684.81,
+    "cash": 267.2603,
+    "oeq": 1491.4442,
+    "equity": 1502.5981,
+    "debt_nc": 9.025,
+    "debt_c": 2.8522,
+    "debt": 11.8772,
+    "shares": 1.1154,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2026 16:31:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670598_21052026043251_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159650_21052026163251_iXBRL_WEB.html",
+    "seq": 159650
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 11.1539,
+    "face": 10.0,
+    "revenue": 4934.9095,
+    "oi": 61.6346,
+    "fin": 46.3789,
+    "dep": 99.227,
+    "pbtx": 978.5793,
+    "exc": 0.0,
+    "pbt": 978.5793,
+    "pat": 729.1419,
+    "eps": 653.71,
+    "cash": 238.2878,
+    "oeq": 1396.0418,
+    "equity": 1407.1957,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 1.1154,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "15-May-2025 17:56:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1439991_15052025055650_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91078_15052025175650_iXBRL_WEB.html",
+    "seq": 91078
+   }
+  }
+ },
+ "symbol": "PAGEIND",
+ "name": "Page Industries Limited"
+}

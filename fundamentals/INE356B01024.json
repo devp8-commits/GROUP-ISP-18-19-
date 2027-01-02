@@ -1,0 +1,55 @@
+{
+ "isin": "INE356B01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 13.725,
+    "face": 1.0,
+    "revenue": 77.4312,
+    "oi": 0.8733,
+    "fin": 3.0862,
+    "dep": 3.51,
+    "pbtx": 34.0559,
+    "exc": -0.1104,
+    "pbt": 33.9455,
+    "pat": 25.0209,
+    "eps": 1.83,
+    "cash": 12.8301,
+    "oeq": 228.8615,
+    "equity": 242.5865,
+    "shares": 13.725,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Apr-2026 23:01:08",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1661614_29042026110230_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_154465_29042026230231_iXBRL_WEB.html",
+    "seq": 154465
+   },
+   "consolidated": {
+    "cap": 13.725,
+    "face": 1.0,
+    "revenue": 146.1747,
+    "oi": 1.4359,
+    "fin": 4.4305,
+    "dep": 4.7156,
+    "pbtx": 23.3292,
+    "exc": -0.6147,
+    "pbt": 22.7145,
+    "pat": 13.8371,
+    "eps": 1.01,
+    "cash": 23.7977,
+    "oeq": 300.1993,
+    "equity": 313.9134,
+    "shares": 13.725,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-Apr-2026 23:02:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1661613_29042026110225_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_154464_29042026230225_iXBRL_WEB.html",
+    "seq": 154464
+   }
+  }
+ },
+ "symbol": "SYSTMTXC",
+ "name": "Systematix Corporate Services Limited"
+}

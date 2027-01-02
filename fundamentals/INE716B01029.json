@@ -1,0 +1,63 @@
+{
+ "isin": "INE716B01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.7832,
+    "face": 1.0,
+    "revenue": 375.5149,
+    "oi": 18.7783,
+    "fin": 0.1998,
+    "dep": 2.5008,
+    "pbtx": 291.8729,
+    "exc": 0.0,
+    "pbt": 291.8729,
+    "pat": 216.7454,
+    "eps": 16.96,
+    "cash": 7.1772,
+    "oeq": 247.1698,
+    "equity": 259.953,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 12.7832,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "23-Apr-2026 17:01:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1657811_23042026050154_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_152352_23042026170154_iXBRL_WEB.html",
+    "seq": 152352
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.7832,
+    "face": 1.0,
+    "revenue": 310.6873,
+    "oi": 18.9923,
+    "fin": 0.3039,
+    "dep": 2.1957,
+    "pbtx": 223.1823,
+    "exc": 0.0,
+    "pbt": 223.1823,
+    "pat": 166.5615,
+    "eps": 13.02,
+    "cash": 40.8109,
+    "oeq": 196.7582,
+    "equity": 209.5414,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 12.7832,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "10-Jul-2025 10:30:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1479765_10072025103019_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_102264_10072025103019_iXBRL_WEB.html",
+    "seq": 102264
+   }
+  }
+ },
+ "symbol": "TIPSMUSIC",
+ "name": "Tips Music Limited"
+}

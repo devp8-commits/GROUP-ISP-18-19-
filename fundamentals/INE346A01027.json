@@ -1,0 +1,32 @@
+{
+ "isin": "INE346A01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 49.426,
+    "face": 1.0,
+    "revenue": 5764.629,
+    "oi": 236.29,
+    "fin": 17.767,
+    "dep": 105.514,
+    "pbtx": 4406.841,
+    "exc": 0.0,
+    "pbt": 4406.841,
+    "pat": 3298.261,
+    "eps": 66.73,
+    "cash": 133.973,
+    "oeq": 4121.744,
+    "equity": 4171.17,
+    "shares": 49.426,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-Apr-2026 18:54:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1650156_13042026065414_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_150618_13042026185414_iXBRL_WEB.html",
+    "seq": 150618
+   }
+  }
+ },
+ "symbol": "ICICIAMC",
+ "name": "ICICI Prudential Asset Management Company Limited"
+}

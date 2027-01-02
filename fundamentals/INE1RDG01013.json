@@ -1,0 +1,35 @@
+{
+ "isin": "INE1RDG01013",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 31.698,
+    "face": 10.0,
+    "revenue": 439.028,
+    "oi": 2.035,
+    "fin": 9.867,
+    "dep": 0.663,
+    "pbtx": 86.472,
+    "exc": 0.0,
+    "pbt": 86.472,
+    "pat": 64.655,
+    "eps": 28.41,
+    "cash": 114.217,
+    "oeq": 483.502,
+    "equity": 515.2,
+    "debt_nc": 0.0,
+    "debt_c": 165.884,
+    "debt": 165.884,
+    "shares": 3.1698,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "11-May-2026 21:43:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1665751_11052026094310_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156777_11052026214310_iXBRL_WEB.html",
+    "seq": 156777
+   }
+  }
+ },
+ "symbol": "PNGSREVA",
+ "name": "PNGS Reva Diamond Jewellery Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE480M01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 14.6704,
+    "face": 10.0,
+    "revenue": 254.8858,
+    "oi": 0.2535,
+    "fin": 2.6819,
+    "dep": 2.551,
+    "pbtx": 28.4496,
+    "exc": -1.3735,
+    "pbt": 27.0761,
+    "pat": 19.3045,
+    "eps": 13.35,
+    "cash": 0.0537,
+    "oeq": 122.6362,
+    "equity": 137.3066,
+    "debt_nc": 1.4784,
+    "debt_c": 44.9641,
+    "debt": 46.4425,
+    "shares": 1.467,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 19:37:21",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677846_30052026073722_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164992_30052026193722_iXBRL_WEB.html",
+    "seq": 164992
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.6629,
+    "face": 10.0,
+    "revenue": 161.0322,
+    "oi": 0.7292,
+    "fin": 2.0158,
+    "dep": 2.2155,
+    "pbtx": 15.8804,
+    "exc": 0.0,
+    "pbt": 15.8804,
+    "pat": 12.7977,
+    "eps": 11.58,
+    "cash": 0.0856,
+    "oeq": 93.2889,
+    "equity": 105.9518,
+    "debt_nc": 2.4246,
+    "debt_c": 11.0535,
+    "debt": 13.4781,
+    "shares": 1.2663,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "30-Jun-2025 18:26:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1475047_30062025062643_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_101266_30062025182643_iXBRL_WEB.html",
+    "seq": 101266
+   }
+  }
+ },
+ "symbol": "THOMASCOTT",
+ "name": "Thomas Scott (India) Limited"
+}

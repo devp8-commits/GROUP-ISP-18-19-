@@ -1,0 +1,63 @@
+{
+ "isin": "INE050001010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 23.92,
+    "face": 10.0,
+    "revenue": 788.71,
+    "oi": 9.39,
+    "fin": 2.94,
+    "dep": 14.67,
+    "pbtx": 58.24,
+    "exc": 0.0,
+    "pbt": 58.24,
+    "pat": 43.26,
+    "eps": 18.09,
+    "cash": 18.72,
+    "oeq": 454.85,
+    "equity": 478.77,
+    "debt_nc": 2.86,
+    "debt_c": 16.31,
+    "debt": 19.17,
+    "shares": 2.392,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 18:46:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1677738_30052026064805_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164923_30052026184805_iXBRL_WEB.html",
+    "seq": 164923
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 23.92,
+    "face": 10.0,
+    "revenue": 780.48,
+    "oi": 12.51,
+    "fin": 6.99,
+    "dep": 11.06,
+    "pbtx": 112.17,
+    "exc": 0.0,
+    "pbt": 112.17,
+    "pat": 83.1,
+    "eps": 34.74,
+    "cash": 227.5,
+    "oeq": 419.79,
+    "equity": 443.71,
+    "debt_nc": 7.13,
+    "debt_c": 31.73,
+    "debt": 38.86,
+    "shares": 2.392,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 18:05:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1459705_30052025060515_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96813_30052025180515_iXBRL_WEB.html",
+    "seq": 96813
+   }
+  }
+ },
+ "symbol": "PPL",
+ "name": "Prakash Pipes Limited"
+}

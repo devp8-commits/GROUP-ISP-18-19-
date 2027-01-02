@@ -1,0 +1,63 @@
+{
+ "isin": "INE0KNT01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 48.85,
+    "face": 10.0,
+    "revenue": 2744.03,
+    "oi": 15.19,
+    "fin": 35.5,
+    "dep": 9.58,
+    "pbtx": 155.36,
+    "exc": -1.44,
+    "pbt": 153.92,
+    "pat": 114.98,
+    "eps": 23.54,
+    "cash": 108.59,
+    "oeq": 784.51,
+    "equity": 833.36,
+    "debt_nc": 7.31,
+    "debt_c": 451.67,
+    "debt": 458.98,
+    "shares": 4.885,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "10-Oct-2026 17:21:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1735461_10102026052114_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_200412_10102026172115_iXBRL_WEB.html",
+    "seq": 200412
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 48.847,
+    "face": 10.0,
+    "revenue": 2384.017,
+    "oi": 13.425,
+    "fin": 39.976,
+    "dep": 8.326,
+    "pbtx": 129.664,
+    "exc": 0.0,
+    "pbt": 129.664,
+    "pat": 100.421,
+    "eps": 20.56,
+    "cash": 25.303,
+    "oeq": 669.915,
+    "equity": 718.762,
+    "debt_nc": 12.035,
+    "debt_c": 355.946,
+    "debt": 367.981,
+    "shares": 4.8847,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 18:22:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454982_28052025062229_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_95026_28052025182230_iXBRL_WEB.html",
+    "seq": 95026
+   }
+  }
+ },
+ "symbol": "MVGJL",
+ "name": "Manoj Vaibhav Gems N Jewellers Limited"
+}

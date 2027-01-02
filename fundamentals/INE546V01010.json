@@ -1,0 +1,63 @@
+{
+ "isin": "INE546V01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.8,
+    "face": 10.0,
+    "revenue": 152.04,
+    "oi": 0.53,
+    "fin": 4.71,
+    "dep": 3.41,
+    "pbtx": 7.62,
+    "exc": 0.14,
+    "pbt": 7.76,
+    "pat": 4.97,
+    "eps": 2.0,
+    "cash": 0.81,
+    "oeq": 52.26,
+    "equity": 77.06,
+    "debt_nc": 10.5,
+    "debt_c": 37.53,
+    "debt": 48.03,
+    "shares": 2.48,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2026 19:24:41",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674340_27052026072441_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162229_27052026192441_iXBRL_WEB.html",
+    "seq": 162229
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 24.8,
+    "face": 10.0,
+    "revenue": 143.74,
+    "oi": 0.27,
+    "fin": 3.69,
+    "dep": 2.76,
+    "pbtx": 7.22,
+    "exc": 0.0,
+    "pbt": 7.22,
+    "pat": 5.6,
+    "eps": 2.26,
+    "cash": 0.34,
+    "oeq": 47.61,
+    "equity": 72.41,
+    "debt_nc": 7.95,
+    "debt_c": 34.02,
+    "debt": 41.97,
+    "shares": 2.48,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 17:55:37",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451191_26052025055537_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93873_26052025175537_iXBRL_WEB.html",
+    "seq": 93873
+   }
+  }
+ },
+ "symbol": "EIFFL",
+ "name": "Euro India Fresh Foods Limited"
+}

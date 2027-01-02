@@ -1,0 +1,63 @@
+{
+ "isin": "INE179G01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 142.9991,
+    "face": 1.0,
+    "revenue": 238.7726,
+    "oi": 2.3263,
+    "fin": 27.2468,
+    "dep": 12.7025,
+    "pbtx": 10.9891,
+    "exc": 0.0,
+    "pbt": 10.9891,
+    "pat": 8.5066,
+    "eps": 0.05,
+    "cash": 6.567,
+    "oeq": 361.8144,
+    "equity": 504.8135,
+    "debt_nc": 32.4961,
+    "debt_c": 217.5484,
+    "debt": 250.0445,
+    "shares": 142.9991,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:00:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676803_29052026090427_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164180_29052026210427_iXBRL_WEB.html",
+    "seq": 164180
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 94.0845,
+    "face": 25673.04,
+    "revenue": 214.9853,
+    "oi": 1.7707,
+    "fin": 28.1935,
+    "dep": 12.699,
+    "pbtx": 12.8589,
+    "exc": 0.0,
+    "pbt": 12.8589,
+    "pat": 10.937,
+    "eps": 1.15,
+    "cash": 3.382,
+    "oeq": 255.7352,
+    "equity": 349.8197,
+    "debt_nc": 47.381,
+    "debt_c": 223.3683,
+    "debt": 270.7493,
+    "shares": 0.0037,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "14-May-2025 23:41:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1439378_14052025114150_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90928_14052025234150_iXBRL_WEB.html",
+    "seq": 90928
+   }
+  }
+ },
+ "symbol": "DAVANGERE",
+ "name": "Davangere Sugar Company Limited"
+}

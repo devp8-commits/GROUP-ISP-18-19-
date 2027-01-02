@@ -1,0 +1,35 @@
+{
+ "isin": "INE1SJO01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 32.01,
+    "face": 10.0,
+    "revenue": 167.0156,
+    "oi": 0.01,
+    "fin": 6.4523,
+    "dep": 1.1638,
+    "pbtx": 41.6219,
+    "exc": 0.008,
+    "pbt": 41.6299,
+    "pat": 34.3879,
+    "eps": 10.74,
+    "cash": 0.2565,
+    "oeq": 60.5825,
+    "equity": 92.5925,
+    "debt_nc": 10.6764,
+    "debt_c": 62.2482,
+    "debt": 72.9246,
+    "shares": 3.201,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "02-Sep-2026 14:23:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1720171_02092026022318_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_191287_02092026142318_iXBRL_WEB.html",
+    "seq": 191287
+   }
+  }
+ },
+ "symbol": "RAMBHAJO",
+ "name": "Advit Jewels Limited"
+}

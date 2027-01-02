@@ -1,0 +1,63 @@
+{
+ "isin": "INE669A01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 50.1942,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.602,
+    "fin": 2.6866,
+    "dep": 0.0031,
+    "pbtx": -2.0877,
+    "exc": 0.0,
+    "pbt": -2.0877,
+    "pat": -3.002,
+    "eps": -0.6,
+    "cash": 0.0008,
+    "oeq": -111.4139,
+    "equity": -61.2197,
+    "debt_nc": 38.5033,
+    "debt_c": 0.0,
+    "debt": 38.5033,
+    "shares": 5.0194,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "17-Apr-2026 22:01:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1653796_17042026100137_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_151296_17042026220137_iXBRL_WEB.html",
+    "seq": 151296
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 50.1942,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 2.9126,
+    "dep": 0.0031,
+    "pbtx": -2.9157,
+    "exc": 0.0,
+    "pbt": -2.9157,
+    "pat": -3.733,
+    "eps": -0.74,
+    "cash": 0.0222,
+    "oeq": -108.4119,
+    "equity": -58.2177,
+    "debt_nc": 37.9508,
+    "debt_c": 0.0,
+    "debt": 37.9508,
+    "shares": 5.0194,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-Apr-2025 21:13:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1416422_16042025091311_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_85162_16042025211311_iXBRL_WEB.html",
+    "seq": 85162
+   }
+  }
+ },
+ "symbol": "INFOMEDIA",
+ "name": "Infomedia Press Limited"
+}

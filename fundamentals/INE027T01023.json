@@ -1,0 +1,61 @@
+{
+ "isin": "INE027T01023",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 50.1719,
+    "face": 5.0,
+    "revenue": 622.8291,
+    "oi": 1.3622,
+    "fin": 13.3965,
+    "dep": 4.8249,
+    "pbtx": 20.0581,
+    "exc": -0.0217,
+    "pbt": 20.0364,
+    "pat": 13.509,
+    "eps": 1.35,
+    "cash": 0.8886,
+    "oeq": 88.8288,
+    "equity": 139.0007,
+    "debt_nc": 20.1783,
+    "debt_c": 114.5804,
+    "debt": 134.7587,
+    "shares": 10.0344,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 22:31:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670342_20052026103250_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159494_20052026223250_iXBRL_WEB.html",
+    "seq": 159494
+   },
+   "consolidated": {
+    "cap": 50.1719,
+    "face": 5.0,
+    "revenue": 622.8291,
+    "oi": 1.3622,
+    "fin": 13.3965,
+    "dep": 4.8263,
+    "pbtx": 20.0552,
+    "exc": -0.0089,
+    "pbt": 20.0463,
+    "pat": 13.519,
+    "eps": 1.35,
+    "cash": 0.8887,
+    "oeq": 88.5528,
+    "equity": 138.7247,
+    "debt_nc": 20.1863,
+    "debt_c": 114.5805,
+    "debt": 134.7668,
+    "shares": 10.0344,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "20-May-2026 22:31:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670343_20052026103255_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159495_20052026223255_iXBRL_WEB.html",
+    "seq": 159495
+   }
+  }
+ },
+ "symbol": "RUDRA",
+ "name": "Rudra Global Infra Products Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE809A01032",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 17.6743,
+    "face": 5.0,
+    "revenue": 893.0434,
+    "oi": 1.3814,
+    "fin": 10.6674,
+    "dep": 7.8595,
+    "pbtx": 70.3058,
+    "exc": 0.0,
+    "pbt": 70.3058,
+    "pat": 52.7089,
+    "eps": 14.9,
+    "cash": 0.1545,
+    "oeq": 404.7929,
+    "equity": 422.4672,
+    "debt_nc": 5.4788,
+    "debt_c": 131.7278,
+    "debt": 137.2066,
+    "shares": 3.5349,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "18-May-2026 17:40:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1668747_18052026054019_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_158578_18052026174019_iXBRL_WEB.html",
+    "seq": 158578
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 17.6743,
+    "face": 5.0,
+    "revenue": 743.6908,
+    "oi": 3.5413,
+    "fin": 13.2058,
+    "dep": 8.2023,
+    "pbtx": 25.558,
+    "exc": 0.0,
+    "pbt": 25.558,
+    "pat": 13.673,
+    "eps": 3.86,
+    "cash": 0.1693,
+    "oeq": 353.5416,
+    "equity": 371.2159,
+    "debt_nc": 0.0,
+    "debt_c": 122.3995,
+    "debt": 122.3995,
+    "shares": 3.5349,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "15-May-2025 10:39:45",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1439469_15052025103944_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90955_15052025103944_iXBRL_WEB.html",
+    "seq": 90955
+   }
+  }
+ },
+ "symbol": "RAMAPHO",
+ "name": "Rama Phosphates Limited"
+}

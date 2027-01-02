@@ -1,0 +1,57 @@
+{
+ "isin": "INE865C01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 5.6509,
+    "face": 1.0,
+    "revenue": 468.591,
+    "oi": 4.7403,
+    "fin": 137.1818,
+    "dep": 11.7435,
+    "pbtx": 81.8357,
+    "exc": -3.1265,
+    "pbt": 78.7092,
+    "pat": 58.4759,
+    "eps": 10.35,
+    "cash": 97.9675,
+    "oeq": 294.6018,
+    "equity": 300.2527,
+    "shares": 5.6509,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "17-Apr-2026 20:12:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1653732_17042026081224_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_151284_17042026201224_iXBRL_WEB.html",
+    "seq": 151284
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 5.6509,
+    "face": 1.0,
+    "revenue": 447.6084,
+    "oi": 14.9718,
+    "fin": 125.9631,
+    "dep": 9.7842,
+    "pbtx": 101.648,
+    "exc": 0.0,
+    "pbt": 101.648,
+    "pat": 74.1908,
+    "eps": 13.13,
+    "cash": 63.0265,
+    "oeq": 230.4824,
+    "equity": 236.1333,
+    "shares": 5.6509,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-Apr-2025 12:00:38",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1422274_22042025120037_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_85955_22042025120038_iXBRL_WEB.html",
+    "seq": 85955
+   }
+  }
+ },
+ "symbol": "BIRLAMONEY",
+ "name": "Aditya Birla Money Limited"
+}

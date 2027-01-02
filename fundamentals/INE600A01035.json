@@ -1,0 +1,63 @@
+{
+ "isin": "INE600A01035",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 23.5,
+    "face": 1.0,
+    "revenue": 108.3417,
+    "oi": 0.3618,
+    "fin": 1.3944,
+    "dep": 1.8855,
+    "pbtx": 6.0547,
+    "exc": 0.0,
+    "pbt": 6.0547,
+    "pat": 4.4936,
+    "eps": 0.19,
+    "cash": 0.362,
+    "oeq": 60.4182,
+    "equity": 83.9182,
+    "debt_nc": 0.1569,
+    "debt_c": 15.2615,
+    "debt": 15.4184,
+    "shares": 23.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2026 16:52:06",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664445_07052026045208_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_156012_07052026165208_iXBRL_WEB.html",
+    "seq": 156012
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 23.5,
+    "face": 1.0,
+    "revenue": 100.149,
+    "oi": 0.6828,
+    "fin": 1.5415,
+    "dep": 1.497,
+    "pbtx": 7.0092,
+    "exc": 0.0,
+    "pbt": 7.0092,
+    "pat": 5.2426,
+    "eps": 0.22,
+    "cash": 0.379,
+    "oeq": 55.9246,
+    "equity": 79.4246,
+    "debt_nc": 0.399,
+    "debt_c": 9.0702,
+    "debt": 9.4692,
+    "shares": 23.5,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "12-May-2025 17:25:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436339_12052025052559_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90272_12052025172559_iXBRL_WEB.html",
+    "seq": 90272
+   }
+  }
+ },
+ "symbol": "PILITA",
+ "name": "PIL ITALICA LIFESTYLE LIMITED"
+}

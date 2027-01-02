@@ -1,0 +1,35 @@
+{
+ "isin": "INE0FS801015",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 663.17,
+    "face": 1.0,
+    "revenue": 11477.58,
+    "oi": 3.94,
+    "fin": 26.25,
+    "dep": 216.12,
+    "pbtx": 821.88,
+    "exc": 0.0,
+    "pbt": 821.88,
+    "pat": 625.18,
+    "eps": 0.94,
+    "cash": 66.24,
+    "oeq": 1498.54,
+    "equity": 2161.71,
+    "debt_nc": 115.25,
+    "debt_c": 117.92,
+    "debt": 233.17,
+    "shares": 663.17,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-Apr-2026 16:20:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1660262_28042026043231_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153611_28042026163231_iXBRL_WEB.html",
+    "seq": 153611
+   }
+  }
+ },
+ "symbol": "MSUMI",
+ "name": "Motherson Sumi Wiring India Limited"
+}

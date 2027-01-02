@@ -1,0 +1,63 @@
+{
+ "isin": "INE830C01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.1,
+    "face": 2.0,
+    "revenue": 1907.23,
+    "oi": 21.09,
+    "fin": 67.88,
+    "dep": 54.69,
+    "pbtx": 94.61,
+    "exc": -1.25,
+    "pbt": 93.36,
+    "pat": 61.38,
+    "eps": 9.34,
+    "cash": 0.14,
+    "oeq": 563.21,
+    "equity": 575.31,
+    "debt_nc": 403.24,
+    "debt_c": 413.91,
+    "debt": 817.15,
+    "shares": 6.05,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 19:01:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675208_28052026070242_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162966_28052026190243_iXBRL_WEB.html",
+    "seq": 162966
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.1,
+    "face": 2.0,
+    "revenue": 1928.04,
+    "oi": 4.46,
+    "fin": 61.19,
+    "dep": 51.69,
+    "pbtx": 33.39,
+    "exc": 0.0,
+    "pbt": 33.39,
+    "pat": 26.01,
+    "eps": 3.49,
+    "cash": 0.1,
+    "oeq": 665.62,
+    "equity": 677.72,
+    "debt_nc": 314.4,
+    "debt_c": 455.09,
+    "debt": 769.49,
+    "shares": 6.05,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "21-May-2025 00:13:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1445177_21052025121330_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_92345_21052025001330_iXBRL_WEB.html",
+    "seq": 92345
+   }
+  }
+ },
+ "symbol": "EMAMIPAP",
+ "name": "Emami Paper Mills Limited"
+}

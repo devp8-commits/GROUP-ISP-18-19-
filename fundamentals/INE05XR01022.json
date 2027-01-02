@@ -1,0 +1,35 @@
+{
+ "isin": "INE05XR01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 4657.0,
+    "face": 10.0,
+    "revenue": 13644.78,
+    "oi": 1279.48,
+    "fin": 158.64,
+    "dep": 477.56,
+    "pbtx": 149.18,
+    "exc": 0.0,
+    "pbt": 149.18,
+    "pat": 128.28,
+    "eps": 0.28,
+    "cash": 367.09,
+    "oeq": 1121.8,
+    "equity": 5778.8,
+    "debt_nc": 0.0,
+    "debt_c": 2000.0,
+    "debt": 2000.0,
+    "shares": 465.7,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "22-Apr-2026 22:33:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1657452_22042026103312_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_152216_22042026223314_iXBRL_WEB.html",
+    "seq": 152216
+   }
+  }
+ },
+ "symbol": "BHARATCOAL",
+ "name": "Bharat Coking Coal Limited"
+}

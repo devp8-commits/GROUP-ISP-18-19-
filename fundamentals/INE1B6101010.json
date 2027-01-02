@@ -1,0 +1,61 @@
+{
+ "isin": "INE1B6101010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 162.918,
+    "face": 10.0,
+    "revenue": 705.008,
+    "oi": 29.729,
+    "fin": 19.466,
+    "dep": 25.618,
+    "pbtx": 201.099,
+    "exc": 0.0,
+    "pbt": 201.099,
+    "pat": 156.41,
+    "eps": 9.99,
+    "cash": 7.455,
+    "oeq": 609.59,
+    "equity": 772.508,
+    "debt_nc": 67.333,
+    "debt_c": 195.938,
+    "debt": 263.271,
+    "shares": 16.2918,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:14:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676850_29052026091408_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164220_29052026211409_iXBRL_WEB.html",
+    "seq": 164220
+   },
+   "consolidated": {
+    "cap": 162.918,
+    "face": 10.0,
+    "revenue": 709.378,
+    "oi": 29.729,
+    "fin": 19.471,
+    "dep": 26.084,
+    "pbtx": 197.472,
+    "exc": 0.0,
+    "pbt": 197.472,
+    "pat": 152.692,
+    "eps": 9.75,
+    "cash": 8.344,
+    "oeq": 605.959,
+    "equity": 768.877,
+    "debt_nc": 67.333,
+    "debt_c": 195.938,
+    "debt": 263.271,
+    "shares": 16.2918,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:14:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676851_29052026091416_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164221_29052026211416_iXBRL_WEB.html",
+    "seq": 164221
+   }
+  }
+ },
+ "symbol": "SHREEJISPG",
+ "name": "Shreeji Shipping Global Limited"
+}

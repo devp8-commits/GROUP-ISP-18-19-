@@ -1,0 +1,35 @@
+{
+ "isin": "INE008Z01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 21.42,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0283,
+    "fin": 0.0106,
+    "dep": 0.5651,
+    "pbtx": -3.6061,
+    "exc": -6.1392,
+    "pbt": -9.7453,
+    "pat": -10.1085,
+    "eps": -0.47,
+    "cash": 0.0135,
+    "oeq": -6.078,
+    "equity": 15.342,
+    "debt_nc": 17.0298,
+    "debt_c": 20.1157,
+    "debt": 37.1455,
+    "shares": 2.142,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "18-Aug-2026 12:06:55",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1715572_18082026120653_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_188148_18082026120654_iXBRL_WEB.html",
+    "seq": 188148
+   }
+  }
+ },
+ "symbol": "SRPL",
+ "name": "Shree Ram Proteins Limited"
+}

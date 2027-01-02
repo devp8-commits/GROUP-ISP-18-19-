@@ -1,0 +1,61 @@
+{
+ "isin": "INE945H01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 36.4638,
+    "face": 1.0,
+    "revenue": 3060.0333,
+    "oi": 8.8991,
+    "fin": 96.2349,
+    "dep": 181.2187,
+    "pbtx": 197.415,
+    "exc": 18.1392,
+    "pbt": 215.5542,
+    "pat": 163.3354,
+    "eps": 4.62,
+    "cash": 5.5435,
+    "oeq": 865.8488,
+    "equity": 902.3126,
+    "debt_nc": 24.1189,
+    "debt_c": 229.7819,
+    "debt": 253.9008,
+    "shares": 36.4638,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 21:00:15",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675408_28052026090248_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163133_28052026210248_iXBRL_WEB.html",
+    "seq": 163133
+   },
+   "consolidated": {
+    "cap": 36.4638,
+    "face": 1.0,
+    "revenue": 3067.0513,
+    "oi": 10.3643,
+    "fin": 96.749,
+    "dep": 182.1957,
+    "pbtx": 186.9143,
+    "exc": 27.6892,
+    "pbt": 214.6035,
+    "pat": 162.0633,
+    "eps": 4.58,
+    "cash": 5.95,
+    "oeq": 865.8694,
+    "equity": 902.3332,
+    "debt_nc": 24.1189,
+    "debt_c": 229.7819,
+    "debt": 253.9008,
+    "shares": 36.4638,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2026 20:24:32",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1675356_28052026082434_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_163091_28052026202434_iXBRL_WEB.html",
+    "seq": 163091
+   }
+  }
+ },
+ "symbol": "V2RETAIL",
+ "name": "V2 Retail Limited"
+}

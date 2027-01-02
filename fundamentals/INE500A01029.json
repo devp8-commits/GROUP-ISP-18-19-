@@ -1,0 +1,63 @@
+{
+ "isin": "INE500A01029",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 59.031,
+    "face": 2.0,
+    "revenue": 2143.5857,
+    "oi": 19.0849,
+    "fin": 62.2069,
+    "dep": 103.8349,
+    "pbtx": 74.6138,
+    "exc": 0.0,
+    "pbt": 74.6138,
+    "pat": 48.1722,
+    "eps": 1.63,
+    "cash": 4.9376,
+    "oeq": 1015.7805,
+    "equity": 1074.8115,
+    "debt_nc": 119.8262,
+    "debt_c": 190.2071,
+    "debt": 310.0333,
+    "shares": 29.5155,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "05-May-2026 19:47:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1663834_05052026074744_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155668_05052026194744_iXBRL_WEB.html",
+    "seq": 155668
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 59.031,
+    "face": 2.0,
+    "revenue": 2000.3433,
+    "oi": 23.0864,
+    "fin": 67.2433,
+    "dep": 99.9271,
+    "pbtx": 49.363,
+    "exc": 0.0,
+    "pbt": 49.363,
+    "pat": 30.2841,
+    "eps": 1.03,
+    "cash": 11.3082,
+    "oeq": 973.6605,
+    "equity": 1032.6915,
+    "debt_nc": 217.6486,
+    "debt_c": 208.1067,
+    "debt": 425.7553,
+    "shares": 29.5155,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "13-May-2025 11:27:59",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1436989_13052025112759_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_90416_13052025112759_iXBRL_WEB.html",
+    "seq": 90416
+   }
+  }
+ },
+ "symbol": "DCW",
+ "name": "DCW Limited"
+}

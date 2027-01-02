@@ -1,0 +1,63 @@
+{
+ "isin": "INE900C01027",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.8644,
+    "face": 10.0,
+    "revenue": 890.5242,
+    "oi": 1.6753,
+    "fin": 14.149,
+    "dep": 19.7888,
+    "pbtx": 26.2188,
+    "exc": -1.0814,
+    "pbt": 25.1374,
+    "pat": 27.6769,
+    "eps": 17.45,
+    "cash": 18.9767,
+    "oeq": 20.2966,
+    "equity": 36.161,
+    "debt_nc": 0.0,
+    "debt_c": 70.2755,
+    "debt": 70.2755,
+    "shares": 1.5864,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "25-Apr-2026 14:49:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1658903_25042026024912_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_152885_25042026144912_iXBRL_WEB.html",
+    "seq": 152885
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.8644,
+    "face": 10.0,
+    "revenue": 775.2832,
+    "oi": 2.9879,
+    "fin": 14.8952,
+    "dep": 19.6777,
+    "pbtx": 16.7789,
+    "exc": 0.0,
+    "pbt": 16.7789,
+    "pat": 16.7789,
+    "eps": 10.58,
+    "cash": 4.4027,
+    "oeq": -7.1289,
+    "equity": 8.7355,
+    "debt_nc": 0.0,
+    "debt_c": 89.8763,
+    "debt": 89.8763,
+    "shares": 1.5864,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "19-May-2025 15:20:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1442882_19052025032025_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_91801_19052025152025_iXBRL_WEB.html",
+    "seq": 91801
+   }
+  }
+ },
+ "symbol": "ASAL",
+ "name": "Automotive Stampings and Assemblies Limited"
+}

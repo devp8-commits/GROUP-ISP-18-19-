@@ -1,0 +1,61 @@
+{
+ "isin": "INE455F01025",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 490.92,
+    "face": 2.0,
+    "revenue": 3117.29,
+    "oi": 289.6,
+    "fin": 972.73,
+    "dep": 449.25,
+    "pbtx": -1142.72,
+    "exc": -3787.01,
+    "pbt": -4929.73,
+    "pat": -4933.36,
+    "eps": -20.1,
+    "cash": 501.88,
+    "oeq": -1716.4,
+    "equity": -1225.48,
+    "debt_nc": 13392.67,
+    "debt_c": 2795.93,
+    "debt": 16188.6,
+    "shares": 245.46,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "01-Jul-2025 01:30:44",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1475377_01072025013042_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_101363_01072025013043_iXBRL_WEB.html",
+    "seq": 101363
+   },
+   "consolidated": {
+    "cap": 490.92,
+    "face": 2.0,
+    "revenue": 5795.77,
+    "oi": 347.65,
+    "fin": 1160.22,
+    "dep": 576.5,
+    "pbtx": -1547.78,
+    "exc": -1477.26,
+    "pbt": -3025.04,
+    "pat": -2822.89,
+    "eps": -11.17,
+    "cash": 599.65,
+    "oeq": -5811.17,
+    "equity": -5452.85,
+    "debt_nc": 13422.31,
+    "debt_c": 4535.18,
+    "debt": 17957.49,
+    "shares": 245.46,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "01-Jul-2025 14:41:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1475610_01072025024110_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_101397_01072025144110_iXBRL_WEB.html",
+    "seq": 101397
+   }
+  }
+ },
+ "symbol": "JPASSOCIAT",
+ "name": "Jaiprakash Associates Limited"
+}

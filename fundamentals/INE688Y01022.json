@@ -1,0 +1,63 @@
+{
+ "isin": "INE688Y01022",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.3975,
+    "face": 1.0,
+    "revenue": 28.9372,
+    "oi": 0.5356,
+    "fin": 1.9921,
+    "dep": 4.7165,
+    "pbtx": -1.258,
+    "exc": 0.0,
+    "pbt": -1.258,
+    "pat": -1.3946,
+    "eps": -0.09,
+    "cash": 0.159,
+    "oeq": -0.9689,
+    "equity": 14.4286,
+    "debt_nc": 3.0167,
+    "debt_c": 3.4337,
+    "debt": 6.4504,
+    "shares": 15.3975,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "27-May-2026 20:36:07",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1674453_27052026083606_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_162328_27052026203606_iXBRL_WEB.html",
+    "seq": 162328
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.3975,
+    "face": 1.0,
+    "revenue": 26.8359,
+    "oi": 0.5995,
+    "fin": 1.7791,
+    "dep": 4.5615,
+    "pbtx": -0.8456,
+    "exc": 0.0,
+    "pbt": -0.8456,
+    "pat": -0.5217,
+    "eps": -0.03,
+    "cash": 0.1753,
+    "oeq": 0.4053,
+    "equity": 15.8028,
+    "debt_nc": 0.4523,
+    "debt_c": 1.8248,
+    "debt": 2.2771,
+    "shares": 15.3975,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "27-May-2025 19:45:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1453435_27052025074511_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94496_27052025194512_iXBRL_WEB.html",
+    "seq": 94496
+   }
+  }
+ },
+ "symbol": "DANGEE",
+ "name": "Dangee Dums Limited"
+}

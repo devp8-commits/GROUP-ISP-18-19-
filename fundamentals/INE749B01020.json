@@ -1,0 +1,63 @@
+{
+ "isin": "INE749B01020",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 8.1314,
+    "face": 10.0,
+    "revenue": 0.1005,
+    "oi": 0.3145,
+    "fin": 0.0022,
+    "dep": 0.0005,
+    "pbtx": -0.7234,
+    "exc": 0.0,
+    "pbt": -0.7234,
+    "pat": -0.7404,
+    "eps": -0.91,
+    "cash": 0.6059,
+    "oeq": -6.8943,
+    "equity": 1.2371,
+    "debt_nc": 1.005,
+    "debt_c": 0.0,
+    "debt": 1.005,
+    "shares": 0.8131,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 22:19:13",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678067_30052026101914_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165176_30052026221914_iXBRL_WEB.html",
+    "seq": 165176
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 8.1314,
+    "face": 10.0,
+    "revenue": 0.3422,
+    "oi": 0.0413,
+    "fin": 0.0027,
+    "dep": 0.0117,
+    "pbtx": -0.8567,
+    "exc": 0.0192,
+    "pbt": -0.8375,
+    "pat": -0.8464,
+    "eps": -1.04,
+    "cash": 0.3737,
+    "oeq": -6.1539,
+    "equity": 1.9775,
+    "debt_nc": 0.25,
+    "debt_c": 0.0,
+    "debt": 0.25,
+    "shares": 0.8131,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2025 20:43:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1451758_26052025084353_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94003_26052025204353_iXBRL_WEB.html",
+    "seq": 94003
+   }
+  }
+ },
+ "symbol": "ORTINGLOBE",
+ "name": "ORTIN GLOBAL LIMITED"
+}

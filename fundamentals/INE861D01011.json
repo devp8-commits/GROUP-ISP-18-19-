@@ -1,0 +1,32 @@
+{
+ "isin": "INE861D01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 30.89,
+    "face": 10.0,
+    "revenue": 41.05,
+    "oi": 0.05,
+    "fin": 5.15,
+    "dep": 0.13,
+    "pbtx": 25.59,
+    "exc": 0.0,
+    "pbt": 25.59,
+    "pat": 19.48,
+    "eps": 6.31,
+    "cash": 1.26,
+    "oeq": 141.09,
+    "equity": 171.98,
+    "shares": 3.089,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "13-Jul-2026 13:36:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1691262_13072026013618_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_174019_13072026133618_iXBRL_WEB.html",
+    "seq": 174019
+   }
+  }
+ },
+ "symbol": "SAHLIBHFI",
+ "name": "Shalibhadra Finance Limited"
+}

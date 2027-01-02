@@ -1,0 +1,63 @@
+{
+ "isin": "INE415D01024",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 12.56,
+    "face": 2.0,
+    "revenue": 1950.9514,
+    "oi": 5.2824,
+    "fin": 10.17,
+    "dep": 35.2938,
+    "pbtx": 58.9763,
+    "exc": -1.3737,
+    "pbt": 57.6026,
+    "pat": 42.2312,
+    "eps": 6.72,
+    "cash": 15.3086,
+    "oeq": 217.0999,
+    "equity": 229.6599,
+    "debt_nc": 37.5043,
+    "debt_c": 12.7146,
+    "debt": 50.2189,
+    "shares": 6.28,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "06-May-2026 19:14:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1664173_06052026071420_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155854_06052026191420_iXBRL_WEB.html",
+    "seq": 155854
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 12.56,
+    "face": 2.0,
+    "revenue": 1288.8247,
+    "oi": 3.5857,
+    "fin": 8.9071,
+    "dep": 26.2399,
+    "pbtx": 43.8961,
+    "exc": 0.0,
+    "pbt": 43.8961,
+    "pat": 32.7003,
+    "eps": 5.21,
+    "cash": 2.9558,
+    "oeq": 181.9927,
+    "equity": 194.5527,
+    "debt_nc": 50.2189,
+    "debt_c": 29.7146,
+    "debt": 79.9335,
+    "shares": 6.28,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2025 21:59:52",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1433482_07052025095952_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_89665_07052025215952_iXBRL_WEB.html",
+    "seq": 89665
+   }
+  }
+ },
+ "symbol": "BHARATSE",
+ "name": "Bharat Seats Limited"
+}

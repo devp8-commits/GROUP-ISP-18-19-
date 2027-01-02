@@ -1,0 +1,61 @@
+{
+ "isin": "INE0Y8W01025",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 53.1515,
+    "face": 10.0,
+    "revenue": 176.4987,
+    "oi": 0.2539,
+    "fin": 4.3529,
+    "dep": 1.3631,
+    "pbtx": 40.6757,
+    "exc": 0.0,
+    "pbt": 40.6757,
+    "pat": 27.8082,
+    "eps": 5.93,
+    "cash": 3.4129,
+    "oeq": 156.6212,
+    "equity": 209.7727,
+    "debt_nc": 2.4806,
+    "debt_c": 43.1187,
+    "debt": 45.5993,
+    "shares": 5.3152,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 20:32:19",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676684_29052026083219_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164090_29052026203219_iXBRL_WEB.html",
+    "seq": 164090
+   },
+   "consolidated": {
+    "cap": 53.1515,
+    "face": 10.0,
+    "revenue": 171.9656,
+    "oi": 0.2554,
+    "fin": 3.7407,
+    "dep": 1.5241,
+    "pbtx": 42.5072,
+    "exc": 0.0,
+    "pbt": 42.5072,
+    "pat": 29.0881,
+    "eps": 6.11,
+    "cash": 4.3659,
+    "oeq": 177.0771,
+    "equity": 254.7942,
+    "debt_nc": 6.0937,
+    "debt_c": 37.559,
+    "debt": 43.6527,
+    "shares": 5.3152,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:50:53",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676937_29052026095053_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164291_29052026215054_iXBRL_WEB.html",
+    "seq": 164291
+   }
+  }
+ },
+ "symbol": "AHCL",
+ "name": "Anlon Healthcare Limited"
+}

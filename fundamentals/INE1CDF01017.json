@@ -1,0 +1,35 @@
+{
+ "isin": "INE1CDF01017",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 0.01,
+    "face": 1.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 0.0065,
+    "dep": 0.0,
+    "pbtx": -0.0366,
+    "exc": 0.0,
+    "pbt": -0.0366,
+    "pat": -0.0366,
+    "eps": -3.66,
+    "cash": 0.0067,
+    "oeq": -0.0841,
+    "equity": -0.0741,
+    "debt_nc": 0.0,
+    "debt_c": 0.0623,
+    "debt": 0.0623,
+    "shares": 0.01,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "16-Jun-2026 15:41:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1682016_16062026034119_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167303_16062026154119_iXBRL_WEB.html",
+    "seq": 167303
+   }
+  }
+ },
+ "symbol": "VAML",
+ "name": "Vedanta Aluminium Metal Limited"
+}

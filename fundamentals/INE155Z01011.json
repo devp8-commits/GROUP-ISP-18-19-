@@ -1,0 +1,63 @@
+{
+ "isin": "INE155Z01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 10.0042,
+    "face": 10.0,
+    "revenue": 333.1759,
+    "oi": 0.2624,
+    "fin": 1.5663,
+    "dep": 7.3955,
+    "pbtx": 45.2778,
+    "exc": 0.0018,
+    "pbt": 45.2796,
+    "pat": 33.8708,
+    "eps": 33.86,
+    "cash": 5.9477,
+    "oeq": 165.2422,
+    "equity": 175.2464,
+    "debt_nc": 0.2159,
+    "debt_c": 0.1712,
+    "debt": 0.3871,
+    "shares": 1.0004,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "16-Jun-2026 16:22:22",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1682032_16062026042221_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_167314_16062026162221_iXBRL_WEB.html",
+    "seq": 167314
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 10.0042,
+    "face": 10.0,
+    "revenue": 261.815,
+    "oi": 0.3555,
+    "fin": 0.5603,
+    "dep": 5.9384,
+    "pbtx": 35.4008,
+    "exc": -0.767,
+    "pbt": 34.6338,
+    "pat": 25.4417,
+    "eps": 25.43,
+    "cash": 5.9383,
+    "oeq": 132.82,
+    "equity": 142.8242,
+    "debt_nc": 0.141,
+    "debt_c": 0.0748,
+    "debt": 0.2158,
+    "shares": 1.0004,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2025 20:02:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1457752_29052025080228_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_96041_29052025200229_iXBRL_WEB.html",
+    "seq": 96041
+   }
+  }
+ },
+ "symbol": "MACPOWER",
+ "name": "Macpower CNC Machines Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE0B9A01018",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 16.3834,
+    "face": 10.0,
+    "revenue": 651.1848,
+    "oi": 1.6117,
+    "fin": 2.675,
+    "dep": 1.3559,
+    "pbtx": 4.0339,
+    "exc": 0.0,
+    "pbt": 4.0339,
+    "pat": 3.0364,
+    "eps": 2.14,
+    "cash": 0.554,
+    "oeq": 83.709,
+    "equity": 100.0924,
+    "debt_nc": 12.8292,
+    "debt_c": 7.8585,
+    "debt": 20.6877,
+    "shares": 1.6383,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 22:20:09",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678069_30052026102010_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165178_30052026222010_iXBRL_WEB.html",
+    "seq": 165178
+   },
+   "consolidated": {
+    "cap": 16.3834,
+    "face": 10.0,
+    "revenue": 651.1848,
+    "oi": 1.6907,
+    "fin": 3.1318,
+    "dep": 1.3559,
+    "pbtx": 3.6236,
+    "exc": 0.0,
+    "pbt": 3.6236,
+    "pat": 2.6261,
+    "eps": 1.85,
+    "cash": 0.6275,
+    "oeq": 83.2919,
+    "equity": 99.6753,
+    "debt_nc": 20.8711,
+    "debt_c": 17.2056,
+    "debt": 38.0767,
+    "shares": 1.6383,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2026 22:20:11",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1678070_30052026102017_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_165179_30052026222017_iXBRL_WEB.html",
+    "seq": 165179
+   }
+  }
+ },
+ "symbol": "BONLON",
+ "name": "Bonlon Industries Limited"
+}

@@ -1,0 +1,61 @@
+{
+ "isin": "INE546C01010",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 98.5715,
+    "face": 10.0,
+    "revenue": 1135.0624,
+    "oi": 7.7797,
+    "fin": 27.6643,
+    "dep": 23.1825,
+    "pbtx": 192.3976,
+    "exc": 0.0477,
+    "pbt": 192.4453,
+    "pat": 139.5587,
+    "eps": 14.42,
+    "cash": 11.0276,
+    "oeq": 804.3393,
+    "equity": 902.9108,
+    "debt_nc": 145.1009,
+    "debt_c": 385.5219,
+    "debt": 530.6228,
+    "shares": 9.8572,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "01-May-2026 13:03:05",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1662786_01052026010304_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_155181_01052026130304_iXBRL_WEB.html",
+    "seq": 155181
+   },
+   "consolidated": {
+    "cap": 98.5715,
+    "face": 10.0,
+    "revenue": 1135.0624,
+    "oi": 7.7798,
+    "fin": 27.6792,
+    "dep": 23.2846,
+    "pbtx": 190.2421,
+    "exc": 0.0454,
+    "pbt": 190.2875,
+    "pat": 137.5343,
+    "eps": 14.21,
+    "cash": 14.8923,
+    "oeq": 802.462,
+    "equity": 901.0335,
+    "debt_nc": 145.1009,
+    "debt_c": 385.5219,
+    "debt": 530.6228,
+    "shares": 9.8572,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-Apr-2026 20:11:31",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1660625_28042026082133_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_153830_28042026202133_iXBRL_WEB.html",
+    "seq": 153830
+   }
+  }
+ },
+ "symbol": "PICCADIL",
+ "name": "Piccadily Agro Industries Limited"
+}

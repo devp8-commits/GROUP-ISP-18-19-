@@ -1,0 +1,63 @@
+{
+ "isin": "INE414B01021",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 15.501,
+    "face": 1.0,
+    "revenue": 62.905,
+    "oi": 0.8102,
+    "fin": 0.0,
+    "dep": 0.932,
+    "pbtx": 1.5513,
+    "exc": 0.0,
+    "pbt": 1.5513,
+    "pat": 1.2758,
+    "eps": 0.16,
+    "cash": 0.0866,
+    "oeq": 1.7392,
+    "equity": 17.2402,
+    "debt_nc": 9.2278,
+    "debt_c": 0.0,
+    "debt": 9.2278,
+    "shares": 15.501,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-Jun-2026 20:22:16",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1685605_26062026082216_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_170642_26062026202217_iXBRL_WEB.html",
+    "seq": 170642
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 15.501,
+    "face": 1.0,
+    "revenue": 25.0472,
+    "oi": 0.0062,
+    "fin": 0.0032,
+    "dep": 1.1448,
+    "pbtx": -0.3232,
+    "exc": 0.0,
+    "pbt": -0.3232,
+    "pat": -0.3232,
+    "eps": -0.06,
+    "cash": 0.1195,
+    "oeq": 0.4634,
+    "equity": 15.9644,
+    "debt_nc": 5.1836,
+    "debt_c": 0.0,
+    "debt": 5.1836,
+    "shares": 15.501,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "30-May-2025 20:45:10",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1460459_30052025084510_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97127_30052025204510_iXBRL_WEB.html",
+    "seq": 97127
+   }
+  }
+ },
+ "symbol": "ANTGRAPHIC",
+ "name": "Antarctica Limited"
+}

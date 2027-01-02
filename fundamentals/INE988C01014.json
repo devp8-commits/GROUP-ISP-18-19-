@@ -1,0 +1,63 @@
+{
+ "isin": "INE988C01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 41.5143,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 2.4133,
+    "fin": 39.0868,
+    "dep": 21.9905,
+    "pbtx": -82.7651,
+    "exc": -21.9556,
+    "pbt": -104.7207,
+    "pat": -104.7207,
+    "eps": -19.94,
+    "cash": 0.135,
+    "oeq": -304.351,
+    "equity": -262.8367,
+    "debt_nc": 374.7464,
+    "debt_c": 16.9362,
+    "debt": 391.6826,
+    "shares": 4.1514,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "14-Oct-2026 12:27:03",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1737473_14102026122702_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_201024_14102026122703_iXBRL_WEB.html",
+    "seq": 201024
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 41.5143,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.7152,
+    "fin": 41.9215,
+    "dep": 22.0989,
+    "pbtx": -84.9183,
+    "exc": -8.077,
+    "pbt": -92.9953,
+    "pat": -92.9953,
+    "eps": -22.46,
+    "cash": 0.2062,
+    "oeq": -204.7957,
+    "equity": -163.2814,
+    "debt_nc": 361.4821,
+    "debt_c": 74.133,
+    "debt": 435.6151,
+    "shares": 4.1514,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "31-May-2025 13:04:23",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1461509_31052025010422_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_97453_31052025130423_iXBRL_WEB.html",
+    "seq": 97453
+   }
+  }
+ },
+ "symbol": "DHARSUGAR",
+ "name": "Dharani Sugars & Chemicals Limited"
+}

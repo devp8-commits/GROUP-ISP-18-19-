@@ -1,0 +1,63 @@
+{
+ "isin": "INE670X01014",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 50.1013,
+    "face": 10.0,
+    "revenue": 25.1407,
+    "oi": 0.1998,
+    "fin": 0.3862,
+    "dep": 6.0172,
+    "pbtx": -34.6077,
+    "exc": 0.0,
+    "pbt": -34.6077,
+    "pat": -34.0903,
+    "eps": -6.8,
+    "cash": 0.2878,
+    "oeq": -0.4784,
+    "equity": 49.6229,
+    "debt_nc": 0.0,
+    "debt_c": 9.7473,
+    "debt": 9.7473,
+    "shares": 5.0101,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "29-May-2026 21:22:30",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1676879_29052026092233_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_164246_29052026212233_iXBRL_WEB.html",
+    "seq": 164246
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 50.1013,
+    "face": 10.0,
+    "revenue": 142.4481,
+    "oi": 5.0122,
+    "fin": 2.6925,
+    "dep": 12.2998,
+    "pbtx": -3.714,
+    "exc": -15.6691,
+    "pbt": -19.3831,
+    "pat": -14.7573,
+    "eps": -2.95,
+    "cash": 0.2753,
+    "oeq": 33.612,
+    "equity": 83.7133,
+    "debt_nc": 0.4422,
+    "debt_c": 2.1275,
+    "debt": 2.5697,
+    "shares": 5.0101,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 17:36:33",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454836_28052025053633_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94954_28052025173633_iXBRL_WEB.html",
+    "seq": 94954
+   }
+  }
+ },
+ "symbol": "LASA",
+ "name": "Lasa Supergenerics Limited"
+}

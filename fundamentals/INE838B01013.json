@@ -1,0 +1,61 @@
+{
+ "isin": "INE838B01013",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 4.1552,
+    "face": 10.0,
+    "revenue": 1173.0,
+    "oi": 26.02,
+    "fin": 4.72,
+    "dep": 26.99,
+    "pbtx": 169.19,
+    "exc": 0.0,
+    "pbt": 169.19,
+    "pat": 125.1,
+    "eps": 301.07,
+    "cash": 55.4137,
+    "oeq": 1102.4664,
+    "equity": 1106.6216,
+    "debt_nc": 0.0,
+    "debt_c": 85.2192,
+    "debt": 85.2192,
+    "shares": 0.4155,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 17:23:12",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454804_28052025052312_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94942_28052025172313_iXBRL_WEB.html",
+    "seq": 94942
+   },
+   "consolidated": {
+    "cap": 4.1552,
+    "face": 10.0,
+    "revenue": 1173.0,
+    "oi": 26.02,
+    "fin": 4.72,
+    "dep": 26.99,
+    "pbtx": 169.19,
+    "exc": 0.0,
+    "pbt": 169.19,
+    "pat": 140.92,
+    "eps": 339.14,
+    "cash": 55.4137,
+    "oeq": 1125.844,
+    "equity": 1129.9992,
+    "debt_nc": 0.0,
+    "debt_c": 85.2192,
+    "debt": 85.2192,
+    "shares": 0.4155,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "28-May-2025 17:27:50",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1454813_28052025052750_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_94947_28052025172750_iXBRL_WEB.html",
+    "seq": 94947
+   }
+  }
+ },
+ "symbol": "BHARATRAS",
+ "name": "Bharat Rasayan Limited"
+}

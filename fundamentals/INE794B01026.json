@@ -1,0 +1,61 @@
+{
+ "isin": "INE794B01026",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 24.3623,
+    "face": 2.0,
+    "revenue": 210.8345,
+    "oi": 10.7395,
+    "fin": 1.9064,
+    "dep": 6.6562,
+    "pbtx": -59.8673,
+    "exc": 0.0,
+    "pbt": -59.8673,
+    "pat": -45.4932,
+    "eps": -3.79,
+    "cash": 24.1131,
+    "oeq": 617.0027,
+    "equity": 641.365,
+    "debt_nc": 0.0,
+    "debt_c": 13.6312,
+    "debt": 13.6312,
+    "shares": 12.1812,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 20:36:17",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673514_26052026083618_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161569_26052026203618_iXBRL_WEB.html",
+    "seq": 161569
+   },
+   "consolidated": {
+    "cap": 24.3623,
+    "face": 2.0,
+    "revenue": 210.8345,
+    "oi": 10.3328,
+    "fin": 1.9073,
+    "dep": 6.6551,
+    "pbtx": -64.0224,
+    "exc": 0.0,
+    "pbt": -64.0224,
+    "pat": -49.6483,
+    "eps": -4.09,
+    "cash": 24.6919,
+    "oeq": 599.5793,
+    "equity": 621.0706,
+    "debt_nc": 0.0,
+    "debt_c": 13.6312,
+    "debt": 13.6312,
+    "shares": 12.1812,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "26-May-2026 20:37:14",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1673516_26052026083716_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_161571_26052026203716_iXBRL_WEB.html",
+    "seq": 161571
+   }
+  }
+ },
+ "symbol": "BALAJITELE",
+ "name": "Balaji Telefilms Limited"
+}

@@ -1,0 +1,63 @@
+{
+ "isin": "INE998H01012",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 73.5073,
+    "face": 10.0,
+    "revenue": 21.1783,
+    "oi": 3.4411,
+    "fin": 0.294,
+    "dep": 1.1257,
+    "pbtx": 3.5996,
+    "exc": -0.8064,
+    "pbt": 2.7932,
+    "pat": 1.7938,
+    "eps": 0.38,
+    "cash": 0.6713,
+    "oeq": 26.2751,
+    "equity": 99.7824,
+    "debt_nc": 0.0,
+    "debt_c": 2.8664,
+    "debt": 2.8664,
+    "shares": 7.3507,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "16-Sep-2026 16:49:54",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1724647_16092026044953_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_194349_16092026164953_iXBRL_WEB.html",
+    "seq": 194349
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 73.5073,
+    "face": 10.0,
+    "revenue": 21.0203,
+    "oi": 0.8193,
+    "fin": 1.004,
+    "dep": 0.5574,
+    "pbtx": -5.6613,
+    "exc": 16.8572,
+    "pbt": 11.1959,
+    "pat": 8.5321,
+    "eps": 1.52,
+    "cash": 1.1304,
+    "oeq": 24.4921,
+    "equity": 97.9994,
+    "debt_nc": 0.0,
+    "debt_c": 0.0,
+    "debt": 0.0,
+    "shares": 7.3507,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 17:25:26",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448863_23052025052525_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93249_23052025172526_iXBRL_WEB.html",
+    "seq": 93249
+   }
+  }
+ },
+ "symbol": "ORIENTALTL",
+ "name": "Oriental Trimex Limited"
+}

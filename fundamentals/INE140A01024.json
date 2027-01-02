@@ -1,0 +1,55 @@
+{
+ "isin": "INE140A01024",
+ "years": {
+  "2025-03-31": {
+   "standalone": {
+    "cap": 45.1,
+    "face": 2.0,
+    "revenue": 2138.36,
+    "oi": 119.58,
+    "fin": 793.51,
+    "dep": 17.88,
+    "pbtx": 674.98,
+    "exc": 0.0,
+    "pbt": 674.98,
+    "pat": 503.73,
+    "eps": 22.35,
+    "cash": 1145.64,
+    "oeq": 21922.89,
+    "equity": 21967.99,
+    "shares": 22.55,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2025 10:20:48",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1432813_07052025102047_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_89542_07052025102048_iXBRL_WEB.html",
+    "seq": 89542
+   },
+   "consolidated": {
+    "cap": 45.08,
+    "face": 2.0,
+    "revenue": 10269.56,
+    "oi": 342.3,
+    "fin": 5281.88,
+    "dep": 213.69,
+    "pbtx": 508.28,
+    "exc": 0.0,
+    "pbt": 508.28,
+    "pat": 485.45,
+    "eps": 21.55,
+    "cash": 4991.84,
+    "oeq": 27050.86,
+    "equity": 27095.94,
+    "shares": 22.54,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "07-May-2025 10:34:29",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_NBFC_INDAS_1432825_07052025103429_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_NBFC_INDAS_89545_07052025103429_iXBRL_WEB.html",
+    "seq": 89545
+   }
+  }
+ },
+ "symbol": "PEL",
+ "name": "Piramal Enterprises Limited"
+}

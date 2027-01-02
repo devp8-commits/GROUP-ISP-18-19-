@@ -1,0 +1,63 @@
+{
+ "isin": "INE033B01011",
+ "years": {
+  "2026-03-31": {
+   "standalone": {
+    "cap": 26.8138,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": -0.0828,
+    "exc": 0.0,
+    "pbt": -0.0828,
+    "pat": -0.0828,
+    "eps": -0.03,
+    "cash": 0.0,
+    "oeq": -39.8903,
+    "equity": -13.0765,
+    "debt_nc": 13.2817,
+    "debt_c": 0.8557,
+    "debt": 14.1374,
+    "shares": 2.6814,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": true,
+    "filed": "21-May-2026 17:12:18",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1670647_21052026051218_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_159680_21052026171218_iXBRL_WEB.html",
+    "seq": 159680
+   }
+  },
+  "2025-03-31": {
+   "standalone": {
+    "cap": 26.8138,
+    "face": 10.0,
+    "revenue": 0.0,
+    "oi": 0.0,
+    "fin": 0.0,
+    "dep": 0.0,
+    "pbtx": -0.081,
+    "exc": 0.0,
+    "pbt": -0.081,
+    "pat": -0.081,
+    "eps": -0.03,
+    "cash": 0.0,
+    "oeq": -39.8075,
+    "equity": -12.9937,
+    "debt_nc": 13.2658,
+    "debt_c": 0.0,
+    "debt": 13.2658,
+    "shares": 2.6814,
+    "unit": "₹ crore (EPS and face value in ₹)",
+    "revision": false,
+    "filed": "23-May-2025 16:47:42",
+    "xbrl": "https://nsearchives.nseindia.in/corporate/xbrl/INTEGRATED_FILING_INDAS_1448773_23052025044742_WEB.xml",
+    "ixbrl": "https://nsearchives.nseindia.in/corporate/ixbrl/INTEGRATED_FILING_INDAS_93226_23052025164742_iXBRL_WEB.html",
+    "seq": 93226
+   }
+  }
+ },
+ "symbol": "QUINTEGRA",
+ "name": "Quintegra Solutions Limited"
+}
